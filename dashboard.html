@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROFIT PLUS</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#0b1018;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#171c26;
+ padding:20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #d4af37;
+}
+.logo{
+ color:#d4af37;
+ font-size:23px;
+ font-weight:bold;
+}
+button{
+ background:#d4af37;
+ color:#111;
+ border:0;
+ padding:12px 18px;
+ border-radius:8px;
+ font-size:18px;
+ cursor:pointer;
+}
+nav{
+ display:none;
+ background:#171c26;
+ padding:15px;
+}
+nav.open{display:block}
+nav a{
+ display:block;
+ padding:16px;
+ margin:7px 0;
+ color:white;
+ text-decoration:none;
+ background:#202632;
+ border-radius:10px;
+ border-right:3px solid #d4af37;
+}
+nav a:hover{
+ background:#40351e;
+}
+main{
+ padding:20px;
+ max-width:900px;
+ margin:auto;
+}
+h2,h3{color:#d4af37}
+.card{
+ background:#171c26;
+ border:1px solid #a88d36;
+ border-radius:18px;
+ padding:22px;
+ margin-bottom:15px;
+ text-align:center;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.grid a{
+ color:#d4af37;
+ text-decoration:none;
+}
+.grid .card{
+ margin:0;
+ min-height:115px;
+}
+footer{
+ text-align:center;
+ color:#9299a5;
+ padding:25px;
+ font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<button onclick="toggleMenu()">☰</button>
+<div class="logo">PROFIT PLUS</div>
+</header>
+
+<nav id="menu">
+<a href="dashboard.html">🏠 الرئيسية</a>
+<a href="profile.html">👤 البيانات الشخصية</a>
+<a href="tasks.html">📋 المهام اليومية</a>
+<a href="plans.html">💎 الباقات</a>
+<a href="earnings.html">📊 الأرباح والمكافآت</a>
+<a href="withdraw.html">💳 السحب</a>
+<a href="referrals.html">👥 دعوة الأصدقاء</a>
+<a href="history.html">📜 سجل العمليات</a>
+<a href="support.html">🎧 الدعم الفني</a>
+<a href="index.html">العودة إلى الحساب الحالي</a>
+</nav>
+
+<main>
+
+<div class="card">
+<h2>مرحباً بك في PROFIT PLUS</h2>
+<p>منصة الإعلانات والمهام والمكافآت</p>
+</div>
+
+<div class="card">
+<h3>رصيد النقاط التجريبية</h3>
+<p>سيظهر رصيدك بعد ربط الحساب</p>
+</div>
+
+<h3>الخدمات</h3>
+
+<div class="grid">
+
+<a href="profile.html">
+<div class="card">👤<h3>حسابي</h3></div>
+</a>
+
+<a href="tasks.html">
+<div class="card">📋<h3>المهام</h3></div>
+</a>
+
+<a href="plans.html">
+<div class="card">💎<h3>الباقات</h3></div>
+</a>
+
+<a href="earnings.html">
+<div class="card">📊<h3>المكافآت</h3></div>
+</a>
+
+<a href="withdraw.html">
+<div class="card">💳<h3>السحب</h3></div>
+</a>
+
+<a href="referrals.html">
+<div class="card">👥<h3>دعوة الأصدقاء</h3></div>
+</a>
+
+<a href="history.html">
+<div class="card">📜<h3>سجل العمليات</h3></div>
+</a>
+
+<a href="support.html">
+<div class="card">🎧<h3>الدعم الفني</h3></div>
+</a>
+
+</div>
+</main>
+
+<footer>
+© 2026 PROFIT PLUS
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("menu")
+ .classList.toggle("open");
+}
+</script>
+
+</body>
+</html>
