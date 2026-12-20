@@ -76,7 +76,7 @@ p{line-height:1.8}
 
 <div class="card">
 <h3>عدد الإحالات التجريبية</h3>
-<h1>0</h1>
+  <h1 id="referralCount">0</h1>
 </div>
 
 <div class="card">
@@ -142,7 +142,15 @@ async function loadReferral(){
     document.getElementById(
       "inviteLink"
     ).value = link;
+const {count, error: countError} = await client
+.from("profiles")
+.select("id", {count:"exact", head:true})
+.eq("referred_by", user.id);
 
+if(countError) throw countError;
+
+document.getElementById("referralCount")
+.textContent = count ?? 0;
   }catch(error){
     document.getElementById(
       "message"
