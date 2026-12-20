@@ -142,10 +142,8 @@ async function loadReferral(){
     document.getElementById(
       "inviteLink"
     ).value = link;
-const {count, error: countError} = await client
-.from("profiles")
-.select("id", {count:"exact", head:true})
-.eq("referred_by", user.id);
+    const {data: count, error: countError} =
+await client.rpc("get_referral_count");
 
 if(countError) throw countError;
 
