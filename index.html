@@ -233,7 +233,48 @@ async function loadReferralCount() {
 }
 
 loadReferralCount();
+const tasksBox = document.createElement("div");
+document.getElementById("dashboard").appendChild(tasksBox);
 
+async function loadTasks() {
+  tasksBox.textContent = "جاري تحميل المهام...";
+
+  const {data, error} = await client
+    .from("tasks")
+    .select("title, description, reward_points")
+    .eq("active", true);
+
+  if (error) {
+    tasksBox.textContent = "تعذر تحميل المهام";
+    return;
+  }
+
+  tasksBox.textContent = "";
+
+  const heading = document.createElement("h2");
+  heading.textContent = "المهام المتاحة";
+  tasksBox.appendChild(heading);
+
+  data.forEach(task => {
+    const item = document.createElement("div");
+    item.style.cssText = "border:1px solid #c9a52d;border-radius:15px;padding:15px;margin:15px 0;";
+
+    const title = document.createElement("h3");
+    title.textContent = task.title;
+
+    const desc = document.createElement("p");
+    desc.textContent = task.description;
+
+    const reward = document.createElement("p");
+    reward.style.color = "#c9a52d";
+    reward.textContent = "+" + task.reward_points + " نقاط تجريبية";
+
+    item.append(title, desc, reward);
+    tasksBox.appendChild(item);
+  });
+}
+
+loadTasks();
 client.auth.onAuthStateChange(() => {
   setTimeout(loadReferralCount, 0);
 });
