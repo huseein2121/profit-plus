@@ -110,9 +110,6 @@ return;
  const {data,error}=await client.auth.signUp({
   ...c,
   options:{
-   data: {
-  referral_code_used: new URLSearchParams(window.location.search).get("ref")
-},
     emailRedirectTo:"https://huseein2121.github.io/profit-plus/",
     data:{
       ref:new URLSearchParams(location.search).get("ref")
