@@ -419,6 +419,99 @@ client.auth.onAuthStateChange((event, session) => {
     historyBox.replaceChildren();
   }
 });
+ const adminPanel = document.createElement("section");
+
+adminPanel.style.cssText = `
+display:none;
+background:#171c26;
+border:1px solid #d4af37;
+border-radius:20px;
+padding:20px;
+margin:20px auto;
+max-width:600px;
+`;
+
+adminPanel.innerHTML = `
+<h2 style="color:#d4af37">
+لوحة الإدارة
+</h2>
+
+<div id="ppAdminStats" style="
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+"></div>
+
+<button id="ppAdminRefresh">
+تحديث الإحصائيات
+</button>
+`;
+
+document.body.appendChild(adminPanel);
+
+let adminRequest = 0;
+
+async function loadAdminPanel() {
+  const request = ++adminRequest;
+
+  adminPanel.style.display = "none";
+
+  const statsBox =
+    document.getElementById("ppAdminStats");
+
+  statsBox.replaceChildren();
+
+  const {data, error} =
+    await client.rpc("admin_stats");
+
+  if (request !== adminRequest) return;
+
+  if (error || !data) return;
+
+  const stats = [
+    ["عدد الأعضاء", data.total_users],
+    ["عدد المهام", data.total_tasks],
+    ["المهام المكتملة", data.completed_tasks],
+    ["النقاط التجريبية", data.total_points]
+  ];
+
+  stats.forEach(([label, value]) => {
+    const box = document.createElement("div");
+
+    box.style.cssText = `
+    border:1px solid #d4af37;
+    border-radius:12px;
+    padding:15px;
+    `;
+
+    const number = document.createElement("h2");
+    number.style.color = "#d4af37";
+    number.textContent = value ?? 0;
+
+    const name = document.createElement("p");
+    name.textContent = label;
+
+    box.append(number, name);
+    statsBox.appendChild(box);
+  });
+
+  adminPanel.style.display = "block";
+}
+
+document.getElementById("ppAdminRefresh")
+.onclick = loadAdminPanel;
+
+client.auth.onAuthStateChange((event, session) => {
+  adminRequest++;
+  adminPanel.style.display = "none";
+
+  document.getElementById("ppAdminStats")
+  .replaceChildren();
+
+  if (session) {
+    setTimeout(loadAdminPanel, 0);
+  }
+});
 </script>
 </body>
 </html>
