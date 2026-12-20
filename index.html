@@ -107,11 +107,14 @@ if(!c.email || c.password.length<8){
 msg.textContent="أدخل البريد وكلمة مرور من 8 أحرف على الأقل";
 return;
 }
-const {data,error}=await client.auth.signUp({
-...c,
-options:{
-emailRedirectTo:"https://huseein2121.github.io/profit-plus/"
-}
+ const {data,error}=await client.auth.signUp({
+  ...c,
+  options:{
+    emailRedirectTo:"https://huseein2121.github.io/profit-plus/",
+    data:{
+      ref:new URLSearchParams(location.search).get("ref")
+    }
+  }
 });
 msg.textContent=error
 ? error.message
