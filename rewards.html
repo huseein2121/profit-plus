@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROFIT PLUS - المكافآت</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+background:#0b1018;
+color:white;
+font-family:Arial,sans-serif;
+margin:0;
+padding:20px;
+text-align:center;
+}
+
+h1,h2,h3{
+color:#d4af37;
+}
+
+.card{
+background:#171c26;
+border:1px solid #d4af37;
+border-radius:20px;
+padding:25px;
+margin:20px auto;
+max-width:600px;
+}
+
+.balance{
+font-size:45px;
+color:#d4af37;
+font-weight:bold;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+max-width:600px;
+margin:auto;
+}
+
+.grid .card{
+margin:0;
+width:100%;
+padding:15px;
+}
+
+.gold{
+color:#d4af37;
+}
+
+.item{
+padding:15px;
+border-bottom:1px solid #444;
+}
+
+button,a{
+display:block;
+width:100%;
+background:#d4af37;
+color:#111;
+padding:15px;
+border:0;
+border-radius:10px;
+font-size:17px;
+text-decoration:none;
+margin-top:15px;
+}
+
+p{
+line-height:1.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>PROFIT PLUS</h1>
+<h2>📊 مركز المكافآت</h2>
+
+<div class="card">
+<p>رصيد النقاط التجريبية</p>
+<div class="balance" id="balance">...</div>
+<p>النقاط التجريبية ليست أموالاً قابلة للسحب</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h2 id="count">...</h2>
+<p>المهام المكتملة</p>
+</div>
+
+<div class="card">
+<h2 id="total">...</h2>
+<p>النقاط المكتسبة</p>
+</div>
+
+</div>
+
+<div class="card">
+<h2>سجل المكافآت</h2>
+<div id="history">جاري التحميل...</div>
+</div>
+
+<div class="card">
+<button onclick="loadRewards()">
+تحديث المكافآت
+</button>
+
+<a href="tasks.html">
+الانتقال إلى المهام
+</a>
+
+<a href="dashboard.html">
+العودة إلى الرئيسية
+</a>
+</div>
+
+<p id="message" role="status"></p>
+
+<script>
+
+const SUPABASE_URL = "https://nrhmdcxcrextgderorqr.supabase.co";
+const SUPABASE_KEY = "sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI";
+
+const client = supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+async function loadRewards(){
+
+const historyBox=document.getElementById("history");
+const message=document.getElementById("message");
+
+message.textContent="";
+historyBox.textContent="جاري التحميل...";
+
+try{
+
+const {data:{user},error:authError} =
+await client.auth.getUser();
+
+if(authError) throw authError;
+
+if(!user){
+location.href="index.html";
+return;
+}
+
+const {data:completed,error} =
+await client
+.from("task_completions")
+.select("task_id,points,completed_at")
+.eq("user_id",user.id)
+.order("completed_at",{ascending:false});
+
+if(error) throw error;
+
+const {data:tasks,error:taskError} =
+await client
+.from("tasks")
+.select("id,title");
+
+if(taskError) throw taskError;
+
+const names=new Map(
+tasks.map(t=>[t.id,t.title])
+);
+
+const total=completed.reduce(
+(sum,t)=>sum+Number(t.points || 0),0
+);
+
+document.getElementById("balance").textContent=total;
+document.getElementById("total").textContent=total;
+document.getElementById("count").textContent=completed.length;
+
+historyBox.replaceChildren();
+
+if(!completed.length){
+historyBox.textContent="لا توجد مكافآت حتى الآن";
+}
+
+completed.forEach(task=>{
+
+const item=document.createElement("div");
+item.className="item";
+
+const title=document.createElement("h3");
+title.textContent=names.get(task.task_id) || "مهمة مكتملة";
+
+const points=document.createElement("p");
+points.className="gold";
+points.textContent="+"+task.points+" نقاط تجريبية";
+
+const date=document.createElement("p");
+date.textContent=new Date(task.completed_at)
+.toLocaleString("ar-IQ");
+
+item.append(title,points,date);
+historyBox.appendChild(item);
+
+});
+
+}catch(error){
+
+historyBox.textContent="تعذر تحميل المكافآت";
+message.textContent=error.message;
+
+}
+
+}
+
+loadRewards();
+
+</script>
+
+</body>
+</html>
