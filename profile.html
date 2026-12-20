@@ -149,7 +149,7 @@ data.referral_code || "";
 saveBtn.disabled=false;
 
 }catch(error){
-message.textContent="تعذر تحميل البيانات. تحقق من الاتصال والإعدادات.";
+message.textContent = "Error: " + (error.message || String(error));
 }
 }
 
