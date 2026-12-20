@@ -96,40 +96,97 @@ p{line-height:1.8}
 </a>
 </div>
 
-<script>
-const link = new URL(
-"index.html",location.href
-).href;
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-document.getElementById(
-"inviteLink"
-).value=link;
+<script>
+const SUPABASE_URL = "YOUR_SUPABASE_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+let link = "";
+
+async function loadReferral(){
+  try{
+    const client = supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const {data:{user},error:authError} =
+    await client.auth.getUser();
+
+    if(authError || !user){
+      location.href="index.html";
+      return;
+    }
+
+    const {data,error} = await client
+    .from("profiles")
+    .select("referral_code")
+    .eq("id",user.id)
+    .single();
+
+    if(error) throw error;
+    if(!data.referral_code)
+      throw new Error("رمز الدعوة غير موجود");
+
+    const url = new URL(
+      "index.html",location.href
+    );
+
+    url.searchParams.set(
+      "ref",data.referral_code
+    );
+
+    link = url.href;
+
+    document.getElementById(
+      "inviteLink"
+    ).value = link;
+
+  }catch(error){
+    document.getElementById(
+      "message"
+    ).textContent = error.message;
+  }
+}
 
 async function copyLink(){
-try{
-await navigator.clipboard.writeText(link);
-document.getElementById("message")
-.textContent="تم نسخ الرابط بنجاح";
-}catch{
-document.getElementById("inviteLink").select();
-document.getElementById("message")
-.textContent="انسخ الرابط يدوياً";
-}
+  if(!link) return;
+
+  try{
+    await navigator.clipboard.writeText(link);
+
+    document.getElementById(
+      "message"
+    ).textContent="تم نسخ الرابط بنجاح";
+  }catch{
+    document.getElementById(
+      "inviteLink"
+    ).select();
+
+    document.getElementById(
+      "message"
+    ).textContent="انسخ الرابط يدوياً";
+  }
 }
 
 async function shareLink(){
-if(navigator.share){
-try{
-await navigator.share({
-title:"PROFIT PLUS",
-text:"تعرف على منصة PROFIT PLUS",
-url:link
-});
-}catch{}
-}else{
-await copyLink();
+  if(!link) return;
+
+  if(navigator.share){
+    try{
+      await navigator.share({
+        title:"PROFIT PLUS",
+        text:"تعرف على منصة PROFIT PLUS",
+        url:link
+      });
+    }catch{}
+  }else{
+    await copyLink();
+  }
 }
-}
+
+loadReferral();
 </script>
 
 </body>
