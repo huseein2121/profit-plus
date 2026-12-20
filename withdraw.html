@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROFIT PLUS - السحب</title>
+<style>
+*{box-sizing:border-box}
+body{
+background:#0b1018;
+color:white;
+font-family:Arial,sans-serif;
+text-align:center;
+margin:0;
+padding:20px;
+}
+h1,h2,h3{color:#d4af37}
+.card{
+background:#171c26;
+border:1px solid #d4af37;
+border-radius:20px;
+padding:25px;
+margin:20px auto;
+max-width:500px;
+}
+input,select{
+width:100%;
+padding:15px;
+margin:10px 0;
+background:#0b1018;
+color:white;
+border:1px solid #555;
+border-radius:10px;
+font-size:16px;
+}
+button,a{
+display:block;
+width:100%;
+padding:15px;
+margin-top:15px;
+background:#d4af37;
+color:#111;
+border:0;
+border-radius:10px;
+font-size:17px;
+font-weight:bold;
+text-decoration:none;
+}
+p{line-height:1.8}
+#message{color:#d4af37}
+</style>
+</head>
+<body>
+
+<h1>PROFIT PLUS</h1>
+<h2>مركز السحب</h2>
+
+<div class="card">
+<h3>الرصيد القابل للسحب</h3>
+<h1>$0.00</h1>
+<p>النقاط التجريبية غير قابلة للسحب</p>
+</div>
+
+<div class="card">
+<h2>طلب سحب تجريبي</h2>
+
+<p>طريقة السحب</p>
+<select>
+<option>USDT - TRC20</option>
+</select>
+
+<p>المبلغ التجريبي</p>
+<input id="amount" type="number"
+min="0.01" step="0.01"
+placeholder="أدخل المبلغ التجريبي">
+
+<button onclick="withdraw()">
+اختبار طلب السحب
+</button>
+
+<p id="message"></p>
+</div>
+
+<div class="card">
+<h2>سجل السحب</h2>
+<p>لا توجد عمليات سحب حقيقية</p>
+</div>
+
+<div class="card">
+<a href="dashboard.html">
+العودة إلى الرئيسية
+</a>
+</div>
+
+<script>
+function withdraw(){
+const amount = Number(
+document.getElementById("amount").value
+);
+const message =
+document.getElementById("message");
+
+if(!Number.isFinite(amount) || amount<=0){
+message.textContent="أدخل مبلغاً صحيحاً";
+return;
+}
+
+message.textContent=
+"هذا اختبار فقط. السحب الحقيقي غير متاح حالياً.";
+}
+</script>
+
+</body>
+</html>
