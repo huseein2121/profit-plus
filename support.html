@@ -1,0 +1,126 @@
+ 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROFIT PLUS - الدعم الفني</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+background:#0b1018;
+color:white;
+font-family:Arial,sans-serif;
+margin:0;
+padding:20px;
+text-align:center;
+}
+h1,h2,h3{
+color:#d4af37;
+}
+.card{
+background:#171c26;
+border:1px solid #d4af37;
+border-radius:20px;
+padding:25px;
+margin:20px auto;
+max-width:450px;
+}
+input,textarea,select{
+width:100%;
+padding:15px;
+margin:10px 0;
+background:#0b1018;
+color:white;
+border:1px solid #555;
+border-radius:10px;
+font-size:16px;
+}
+textarea{
+min-height:120px;
+}
+button,a{
+display:block;
+width:100%;
+padding:15px;
+margin-top:15px;
+background:#d4af37;
+color:#111;
+border:0;
+border-radius:10px;
+font-size:17px;
+font-weight:bold;
+text-decoration:none;
+}
+p{
+line-height:1.8;
+}
+</style>
+</head>
+
+<body>
+
+<h1>PROFIT PLUS</h1>
+<h2>🎧 الدعم الفني</h2>
+
+<div class="card">
+<h3>كيف يمكننا مساعدتك؟</h3>
+<p>مركز المساعدة والاستفسارات</p>
+
+<form id="supportForm">
+
+<input type="text" placeholder="الاسم الكامل" required>
+
+<input type="email" placeholder="البريد الإلكتروني" required>
+
+<select required>
+<option value="">اختر نوع المشكلة</option>
+<option>تسجيل الدخول</option>
+<option>المهام والمكافآت</option>
+<option>الباقات</option>
+<option>السحب</option>
+<option>دعوة الأصدقاء</option>
+<option>مشكلة أخرى</option>
+</select>
+
+<textarea placeholder="اكتب تفاصيل المشكلة" required></textarea>
+
+<button type="submit">اختبار الطلب</button>
+
+</form>
+
+<p id="message" role="status"></p>
+
+<p>هذه واجهة تجريبية، إرسال الطلبات غير مفعل حالياً.</p>
+
+</div>
+
+<div class="card">
+<h3>الأسئلة الشائعة</h3>
+
+<p>كيف أحصل على النقاط؟</p>
+<p>من خلال إكمال المهام التجريبية المتاحة.</p>
+
+<hr>
+
+<p>هل يمكن سحب النقاط التجريبية؟</p>
+<p>لا، النقاط التجريبية ليست أموالاً قابلة للسحب.</p>
+
+</div>
+
+<div class="card">
+<a href="dashboard.html">العودة إلى الرئيسية</a>
+</div>
+
+<script>
+document.getElementById("supportForm")
+.addEventListener("submit",function(e){
+e.preventDefault();
+document.getElementById("message").textContent=
+"تم اختبار النموذج بنجاح، لم يتم إرسال أي بيانات.";
+});
+</script>
+
+</body>
+</html>
