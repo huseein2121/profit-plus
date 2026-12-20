@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROFIT PLUS - المهام</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+background:#0b1018;
+color:white;
+font-family:Arial,sans-serif;
+margin:0;
+padding:20px;
+text-align:center;
+}
+h1,h2,h3{color:#d4af37}
+.card{
+background:#171c26;
+border:1px solid #d4af37;
+border-radius:18px;
+padding:20px;
+margin:15px auto;
+max-width:600px;
+}
+.points{
+font-size:32px;
+color:#d4af37;
+font-weight:bold;
+}
+button,a{
+display:block;
+width:100%;
+padding:15px;
+margin-top:15px;
+border:0;
+border-radius:10px;
+background:#d4af37;
+color:#111;
+font-size:17px;
+text-decoration:none;
+cursor:pointer;
+}
+button:disabled{
+opacity:.5;
+cursor:default;
+}
+.gold{color:#d4af37}
+.history{
+border-bottom:1px solid #444;
+padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>PROFIT PLUS</h1>
+<h2>مركز المهام</h2>
+
+<div class="card">
+<p>رصيد النقاط التجريبية</p>
+<div class="points" id="balance">...</div>
+<p>النقاط التجريبية ليست أموالاً قابلة للسحب</p>
+</div>
+
+<h2>المهام المتاحة</h2>
+
+<div id="tasks"></div>
+
+<p id="message" role="status"></p>
+
+<div class="card">
+<h2>سجل المهام والمكافآت</h2>
+<div id="history">جاري التحميل...</div>
+</div>
+
+<div class="card">
+<a href="dashboard.html">العودة إلى الرئيسية</a>
+</div>
+
+<script>
+
+const SUPABASE_URL = "YOUR_SUPABASE_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+const client = supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+const tasksBox = document.getElementById("tasks");
+const historyBox = document.getElementById("history");
+const message = document.getElementById("message");
+
+let currentUser;
+let busy = false;
+
+async function start(){
+
+const {data:{user},error} =
+await client.auth.getUser();
+
+if(error || !user){
+location.href="index.html";
+return;
+}
+
+currentUser=user;
+
+await loadTasks();
+
+}
+
+async function loadTasks(){
+
+try{
+
+const {data:tasks,error:taskError} =
+await client
+.from("tasks")
+.select("*");
+
+if(taskError) throw taskError;
+
+const {data:completed,error:historyError} =
+await client
+.from("task_completions")
+.select("task_id,points,completed_at")
+.eq("user_id",currentUser.id)
+.order("completed_at",{ascending:false});
+
+if(historyError) throw historyError;
+
+const done = new Set(
+completed.map(t=>t.task_id)
+);
+
+const total = completed.reduce(
+(sum,t)=>sum+Number(t.points || 0),0
+);
+
+document.getElementById("balance")
+.textContent=total;
+
+tasksBox.replaceChildren();
+
+if(!tasks.length){
+tasksBox.textContent="لا توجد مهام متاحة";
+}
+
+tasks.forEach(task=>{
+
+const card=document.createElement("div");
+card.className="card";
+
+const title=document.createElement("h3");
+title.textContent=task.title;
+
+const description=document.createElement("p");
+description.textContent=task.description || "";
+
+const reward=document.createElement("p");
+reward.className="gold";
+reward.textContent="+"+task.points+" نقاط تجريبية";
+
+const btn=document.createElement("button");
+
+btn.disabled=done.has(task.id);
+
+btn.textContent=btn.disabled
+? "تم إكمال المهمة"
+: "إكمال المهمة التجريبية";
+
+btn.onclick=()=>completeTask(task.id,btn);
+
+card.append(title,description,reward,btn);
+tasksBox.appendChild(card);
+
+});
+
+historyBox.replaceChildren();
+
+if(!completed.length){
+historyBox.textContent="لا توجد مهام مكتملة";
+}
+
+completed.forEach(item=>{
+
+const row=document.createElement("div");
+row.className="history";
+
+const task=tasks.find(
+t=>t.id===item.task_id
+);
+
+const name=document.createElement("h3");
+name.textContent=task?.title || "مهمة مكتملة";
+
+const points=document.createElement("p");
+points.className="gold";
+points.textContent="+"+item.points+" نقاط تجريبية";
+
+const date=document.createElement("p");
+date.textContent=new Date(item.completed_at)
+.toLocaleString("ar-IQ");
+
+row.append(name,points,date);
+historyBox.appendChild(row);
+
+});
+
+}catch(error){
+
+message.textContent="تعذر تحميل المهام: "+error.message;
+
+}
+
+}
+
+async function completeTask(id,btn){
+
+if(busy) return;
+
+busy=true;
+btn.disabled=true;
+message.textContent="جاري تسجيل المهمة...";
+
+try{
+
+const {error}=await client.rpc(
+"complete_demo_task",
+{p_task_id:id}
+);
+
+if(error) throw error;
+
+message.textContent="تم تسجيل المهمة بنجاح";
+
+await loadTasks();
+
+}catch(error){
+
+message.textContent="تعذر إكمال المهمة: "+error.message;
+btn.disabled=false;
+
+}finally{
+
+busy=false;
+
+}
+
+}
+
+start().catch(error=>{
+message.textContent=error.message;
+});
+
+</script>
+</body>
+</html>
