@@ -215,6 +215,37 @@ editNameBtn.onclick = async function () {
   alert("تم تعديل الاسم بنجاح");
   location.reload();
 };
+ const inviteBtn = document.createElement("button");
+inviteBtn.textContent = "نسخ رابط الدعوة";
+document.getElementById("dashboard").appendChild(inviteBtn);
+
+inviteBtn.onclick = async function () {
+  const {data: {user}} = await client.auth.getUser();
+  if (!user) return;
+
+  const {data, error} = await client
+    .from("profiles")
+    .select("referral_code")
+    .eq("id", user.id)
+    .single();
+
+  if (error || !data?.referral_code) {
+    alert("تعذر تحميل رابط الدعوة");
+    return;
+  }
+
+  const url = new URL(location.href);
+  url.search = "";
+  url.hash = "";
+  url.searchParams.set("ref", data.referral_code);
+
+  try {
+    await navigator.clipboard.writeText(url.href);
+    alert("تم نسخ رابط الدعوة بنجاح");
+  } catch {
+    prompt("انسخ رابط الدعوة", url.href);
+  }
+};
 </script>
 </body>
 </html>
