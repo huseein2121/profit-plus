@@ -141,6 +141,54 @@ document.getElementById("userEmail").textContent=
 session?.user?.email || "";
 });
 </script>
+<script>
+const profileBox = document.createElement("div");
+profileBox.style.cssText =
+"border-top:1px solid #d4af37;margin-top:20px;padding:15px;overflow-wrap:anywhere";
 
+document.getElementById("dashboard").appendChild(profileBox);
+
+let profileRequest = 0;
+
+async function loadProfile(session){
+  const request = ++profileRequest;
+  profileBox.textContent = "";
+
+  if(!session) return;
+
+  profileBox.textContent = "جاري تحميل بيانات العضوية...";
+
+  const {data,error} = await client
+    .from("profiles")
+    .select("full_name,member_id,referral_code")
+    .eq("id",session.user.id)
+    .maybeSingle();
+
+  if(request !== profileRequest) return;
+
+  if(error || !data){
+    profileBox.textContent = "تعذر تحميل بيانات العضوية";
+    return;
+  }
+
+  profileBox.textContent = "";
+
+  const fields = [
+    ["الاسم",data.full_name],
+    ["رقم العضوية",data.member_id],
+    ["رمز الدعوة",data.referral_code]
+  ];
+
+  fields.forEach(([label,value])=>{
+    const p = document.createElement("p");
+    p.textContent = label + ": " + (value || "غير محدد");
+    profileBox.appendChild(p);
+  });
+}
+
+client.auth.onAuthStateChange((event,session)=>{
+  setTimeout(()=>loadProfile(session),0);
+});
+</script>
 </body>
 </html>
