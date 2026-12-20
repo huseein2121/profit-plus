@@ -275,6 +275,65 @@ async function loadTasks() {
 }
 
 loadTasks();
+ const demoBox = document.createElement("div");
+document.getElementById("dashboard").appendChild(demoBox);
+
+const pointsText = document.createElement("h2");
+demoBox.appendChild(pointsText);
+
+const demoBtn = document.createElement("button");
+demoBtn.textContent = "إكمال مهمة قراءة التعليمات";
+demoBox.appendChild(demoBtn);
+
+const demoTaskId =
+"e9c9b5d8-ef72-4f69-b12c-493c15279724";
+
+async function refreshDemoPoints() {
+  const {data, error} = await client
+    .from("task_completions")
+    .select("task_id, points");
+
+  if (error) {
+    pointsText.textContent = "تعذر تحميل النقاط";
+    return;
+  }
+
+  const total = data.reduce(
+    (sum, row) => sum + row.points, 0
+  );
+
+  pointsText.textContent =
+    "رصيد النقاط التجريبية: " + total;
+
+  const done = data.some(
+    row => row.task_id === demoTaskId
+  );
+
+  demoBtn.disabled = done;
+  demoBtn.textContent = done
+    ? "تم إكمال المهمة"
+    : "إكمال مهمة قراءة التعليمات";
+}
+
+demoBtn.onclick = async function () {
+  demoBtn.disabled = true;
+
+  const {data, error} = await client.rpc(
+    "complete_demo_task",
+    {p_task_id: demoTaskId}
+  );
+
+  if (error) {
+    alert("تعذر إكمال المهمة");
+    demoBtn.disabled = false;
+    return;
+  }
+
+  alert("النقاط المضافة: " + data);
+  await refreshDemoPoints();
+};
+
+refreshDemoPoints();
 client.auth.onAuthStateChange(() => {
   setTimeout(loadReferralCount, 0);
 });
