@@ -1,64 +1,146 @@
-
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PROFIT PLUS</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body {
-  background: #0b1018;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  margin: 0;
-  padding: 20px;
+*{box-sizing:border-box}
+body{
+background:#0b1018;
+color:white;
+font-family:Arial,sans-serif;
+text-align:center;
+margin:0;
+padding:20px;
 }
-h1 {
-  color: #d4af37;
-  font-size: 36px;
+h1{color:#d4af37;font-size:36px}
+.card{
+background:#171d28;
+border:1px solid #d4af37;
+border-radius:20px;
+padding:25px;
+max-width:450px;
+margin:25px auto;
 }
-.card {
-  background: #151d29;
-  border: 1px solid #d4af37;
-  border-radius: 15px;
-  padding: 25px;
-  margin: 20px auto;
-  max-width: 400px;
+input{
+width:100%;
+padding:15px;
+margin:8px 0;
+border:1px solid #555;
+border-radius:10px;
+background:#0b1018;
+color:white;
+font-size:16px;
 }
-button {
-  background: #d4af37;
-  color: black;
-  border: none;
-  padding: 15px;
-  border-radius: 10px;
-  width: 100%;
-  font-size: 18px;
-  margin-top: 10px;
+button{
+width:100%;
+padding:15px;
+margin-top:12px;
+background:#d4af37;
+color:#111;
+border:0;
+border-radius:10px;
+font-size:17px;
+font-weight:bold;
 }
-p {
-  line-height: 1.8;
-}
+p{line-height:1.8}
+#message{color:#d4af37}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
+
 <h1>PROFIT PLUS</h1>
-<p>منصة الإعلانات والمكافآت</p>
+<p>منصة الإعلانات والمهام والمكافآت</p>
 
-<div class="card">
+<div class="card" id="auth">
 <h2>مرحباً بك</h2>
-<p>اكتشف المهام والإعلانات والمكافآت</p>
-<button disabled>تسجيل الدخول - قريباً</button>
-<button disabled>إنشاء حساب - قريباً</button>
+
+<input id="email" type="email"
+placeholder="البريد الإلكتروني">
+
+<input id="password" type="password"
+placeholder="كلمة المرور">
+
+<button onclick="register()">
+إنشاء حساب
+</button>
+
+<button onclick="login()">
+تسجيل الدخول
+</button>
 </div>
 
-<div class="card">
-<h2>المكافآت التجريبية</h2>
+<div class="card" id="dashboard" hidden>
+<h2>لوحة حسابك</h2>
+<p id="userEmail"></p>
+<p>المكافآت التجريبية</p>
 <h1>$0.00</h1>
-<p>المكافآت تعتمد على إيرادات الإعلانات الفعلية</p>
+<p>المكافآت تعتمد على الإيرادات الفعلية</p>
+<button onclick="logout()">
+تسجيل الخروج
+</button>
 </div>
 
-<p>نسخة تجريبية - المعاملات المالية غير مفعلة</p>
+<p id="message" role="status"></p>
+
+<script>
+const client = supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+);
+
+const msg = document.getElementById("message");
+
+function credentials(){
+return {
+email:document.getElementById("email").value.trim(),
+password:document.getElementById("password").value
+};
+}
+
+async function register(){
+const c=credentials();
+if(!c.email || c.password.length<8){
+msg.textContent="أدخل البريد وكلمة مرور من 8 أحرف على الأقل";
+return;
+}
+const {data,error}=await client.auth.signUp({
+...c,
+options:{
+emailRedirectTo:"https://huseein2121.github.io/profit-plus/"
+}
+});
+msg.textContent=error
+? error.message
+: data.session
+? "تم إنشاء الحساب"
+: "تحقق من بريدك الإلكتروني لتأكيد الحساب";
+}
+
+async function login(){
+const {error}=await client.auth.signInWithPassword(credentials());
+msg.textContent=error
+? error.message
+: "تم تسجيل الدخول بنجاح";
+}
+
+async function logout(){
+const {error}=await client.auth.signOut();
+msg.textContent=error
+? error.message
+: "تم تسجيل الخروج";
+}
+
+client.auth.onAuthStateChange((event,session)=>{
+document.getElementById("auth").hidden=!!session;
+document.getElementById("dashboard").hidden=!session;
+document.getElementById("userEmail").textContent=
+session?.user?.email || "";
+});
+</script>
+
 </body>
 </html>
-
