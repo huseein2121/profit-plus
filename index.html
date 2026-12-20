@@ -221,7 +221,22 @@ editNameBtn.onclick = async function () {
  const inviteBtn = document.createElement("button");
 inviteBtn.textContent = "نسخ رابط الدعوة";
 document.getElementById("dashboard").appendChild(inviteBtn);
+const referralCount = document.createElement("p");
+referralCount.textContent = "عدد المدعوين: ...";
+document.getElementById("dashboard").appendChild(referralCount);
 
+async function loadReferralCount() {
+  const {data, error} = await client.rpc("get_referral_count");
+  referralCount.textContent = error
+    ? "تعذر تحميل عدد المدعوين"
+    : "عدد المدعوين: " + data;
+}
+
+loadReferralCount();
+
+client.auth.onAuthStateChange(() => {
+  setTimeout(loadReferralCount, 0);
+});
 inviteBtn.onclick = async function () {
   const {data: {user}} = await client.auth.getUser();
   if (!user) return;
