@@ -364,6 +364,61 @@ inviteBtn.onclick = async function () {
     prompt("انسخ رابط الدعوة", url.href);
   }
 };
+ const historyBox = document.createElement("div");
+historyBox.style.cssText =
+  "margin-top:25px;padding:15px;border:1px solid #d4af37;border-radius:15px";
+
+document.getElementById("dashboard").appendChild(historyBox);
+
+async function loadTaskHistory() {
+  historyBox.replaceChildren();
+
+  const heading = document.createElement("h3");
+  heading.textContent = "سجل المهام والمكافآت";
+  heading.style.color = "#d4af37";
+  historyBox.appendChild(heading);
+
+  const {data, error} = await client.rpc("get_task_history");
+
+  if (error) {
+    historyBox.append("تعذر تحميل سجل المهام");
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    historyBox.append("لا توجد مهام مكتملة");
+    return;
+  }
+
+  data.forEach(task => {
+    const item = document.createElement("div");
+    item.style.cssText =
+      "padding:15px;border-bottom:1px solid #444";
+
+    const name = document.createElement("h4");
+    name.textContent = task.task_title;
+
+    const points = document.createElement("p");
+    points.style.color = "#d4af37";
+    points.textContent = "+" + task.points + " نقاط تجريبية";
+
+    const date = document.createElement("p");
+    date.textContent = new Date(task.completed_at)
+      .toLocaleString("ar-IQ");
+
+    item.append(name, points, date);
+    historyBox.appendChild(item);
+  });
+}
+
+client.auth.onAuthStateChange((event, session) => {
+  historyBox.hidden = !session;
+  if (session) {
+    setTimeout(loadTaskHistory, 0);
+  } else {
+    historyBox.replaceChildren();
+  }
+});
 </script>
 </body>
 </html>
