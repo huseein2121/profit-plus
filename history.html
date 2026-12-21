@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -21,7 +20,6 @@ padding:20px;
 }
 
 h1,h2,h3{color:#d4af37}
-
 h1{letter-spacing:2px}
 
 .card{
@@ -64,8 +62,8 @@ line-height:1.8;
 
 .grid{
 display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:8px;
 }
 
 .details{
@@ -83,8 +81,8 @@ margin:10px;
 
 .filters{
 display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:8px;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:6px;
 max-width:600px;
 margin:20px auto;
 }
@@ -92,8 +90,8 @@ margin:20px auto;
 .filters button{
 background:#202632;
 color:#a5acb8;
-font-size:14px;
-padding:14px 5px;
+font-size:13px;
+padding:14px 3px;
 margin:0;
 border:1px solid #343944;
 }
@@ -107,7 +105,7 @@ border-color:#d4af37;
 .item{
 display:flex;
 align-items:center;
-gap:12px;
+gap:10px;
 padding:18px 0;
 border-bottom:1px solid #343944;
 text-align:right;
@@ -120,8 +118,8 @@ border-bottom:0;
 .item-icon{
 background:#302b1c;
 border-radius:12px;
-width:45px;
-height:45px;
+width:42px;
+height:42px;
 display:flex;
 align-items:center;
 justify-content:center;
@@ -146,7 +144,7 @@ margin:5px 0;
 
 .amount{
 color:#79d6a0;
-font-size:18px;
+font-size:17px;
 font-weight:bold;
 direction:ltr;
 white-space:nowrap;
@@ -200,6 +198,14 @@ font-size:12px;
 padding:20px;
 }
 
+@media(max-width:360px){
+body{padding:12px}
+.card{padding:15px}
+.note{font-size:12px}
+.amount{font-size:14px}
+.filters button{font-size:11px}
+}
+
 </style>
 </head>
 
@@ -233,6 +239,11 @@ padding:20px;
 <p class="note">الإحالات المسجلة</p>
 </div>
 
+<div>
+<div class="number" id="adCount">...</div>
+<p class="note">الإعلانات المكتملة</p>
+</div>
+
 </div>
 
 </div>
@@ -255,6 +266,11 @@ onclick="setFilter('referrals')">
 الإحالات
 </button>
 
+<button data-filter="ads"
+onclick="setFilter('ads')">
+الإعلانات
+</button>
+
 </div>
 
 <div class="card">
@@ -271,6 +287,20 @@ onclick="setFilter('referrals')">
 onclick="loadHistory()">
 🔄 تحديث العمليات
 </button>
+
+</div>
+
+<div class="card">
+
+<h2>📢 مركز الإعلانات</h2>
+
+<p class="note">
+شاهد صور المنتجات واحصل على مكافآت تجريبية
+</p>
+
+<a href="ads.html">
+دخول مركز الإعلانات
+</a>
 
 </div>
 
@@ -385,8 +415,13 @@ row.className="item";
 const icon=document.createElement("div");
 icon.className="item-icon";
 
-icon.textContent=
-record.type==="tasks" ? "📋" : "👥";
+const icons={
+tasks:"📋",
+referrals:"👥",
+ads:"📢"
+};
+
+icon.textContent=icons[record.type] || "📜";
 
 const info=document.createElement("div");
 info.className="info";
@@ -401,7 +436,9 @@ const time=new Date(record.date);
 
 date.textContent=
 record.date && !isNaN(time.getTime())
-? time.toLocaleString("ar-IQ")
+? time.toLocaleString("ar-IQ",{
+timeZone:"Asia/Baghdad"
+})
 : "التاريخ غير متاح";
 
 const status=document.createElement("p");
@@ -429,7 +466,6 @@ if(loading) return;
 
 loading=true;
 loadFailed=false;
-
 records=[];
 
 const btn=document.getElementById("refreshBtn");
@@ -439,7 +475,7 @@ btn.disabled=true;
 show("message","");
 show("history","جاري تحميل العمليات...");
 
-["balance","taskCount","referralCount"]
+["balance","taskCount","referralCount","adCount"]
 .forEach(id=>show(id,"..."));
 
 try{
@@ -447,15 +483,20 @@ try{
 const {data:{user},error:authError}=
 await client.auth.getUser();
 
-if(authError) throw authError;
-
-if(!user){
+if(authError || !user){
 location.href="index.html";
 return;
 }
 
-const [completed,tasks,referrals,total,count]=
-await Promise.all([
+const [
+completed,
+tasks,
+referrals,
+total,
+count,
+adViews,
+ads
+]=await Promise.all([
 
 client.from("task_completions")
 .select("task_id,points,completed_at")
@@ -469,7 +510,15 @@ client.rpc("get_referral_history"),
 
 client.rpc("get_total_demo_points"),
 
-client.rpc("get_referral_count")
+client.rpc("get_referral_count"),
+
+client.from("ad_views")
+.select("ad_id,reward_points,viewed_at")
+.eq("user_id",user.id)
+.order("viewed_at",{ascending:false}),
+
+client.from("ads")
+.select("id,title")
 
 ]);
 
@@ -486,8 +535,21 @@ show("referralCount",
 count.error ? "—" : count.data ?? 0
 );
 
+show("adCount",
+adViews.error ? "—" :
+(adViews.data || []).length
+);
+
 const names=new Map(
-(tasks.data || []).map(t=>[t.id,t.title])
+(tasks.data || []).map(t=>[
+String(t.id),t.title
+])
+);
+
+const adNames=new Map(
+(ads.data || []).map(a=>[
+String(a.id),a.title
+])
 );
 
 if(!completed.error){
@@ -498,7 +560,7 @@ records.push({
 
 type:"tasks",
 
-title:names.get(item.task_id)
+title:names.get(String(item.task_id))
 || "مهمة مكتملة",
 
 date:item.completed_at,
@@ -536,13 +598,42 @@ status:"الحالة: "+
 
 }
 
+if(!adViews.error){
+
+(adViews.data || []).forEach(item=>{
+
+records.push({
+
+type:"ads",
+
+title:adNames.get(String(item.ad_id))
+|| "إعلان مكتمل",
+
+date:item.viewed_at,
+
+amount:"+"+formatUSD(item.reward_points),
+
+status:"مكافأة مشاهدة إعلان تجريبية"
+
+});
+
+});
+
+}
+
 records.sort((a,b)=>
 (Date.parse(b.date)||0)-
 (Date.parse(a.date)||0)
 );
 
 loadFailed=[
-completed,tasks,referrals,total,count
+completed,
+tasks,
+referrals,
+total,
+count,
+adViews,
+ads
 ].some(result=>Boolean(result.error));
 
 if(loadFailed){
@@ -562,7 +653,7 @@ show("message",
 loadFailed=true;
 records=[];
 
-["balance","taskCount","referralCount"]
+["balance","taskCount","referralCount","adCount"]
 .forEach(id=>show(id,"—"));
 
 show("message","تعذر تحميل البيانات");
@@ -580,6 +671,12 @@ renderHistory();
 }
 
 loadHistory();
+
+window.addEventListener("pageshow",event=>{
+if(event.persisted){
+loadHistory();
+}
+});
 
 </script>
 
