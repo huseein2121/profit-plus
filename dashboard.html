@@ -222,11 +222,11 @@ async function loadDashboardReferrals(){
     countBox.textContent = count ?? 0;
     pointsBox.textContent =
       (points ?? 0) + " نقطة";
-
+document.getElementById("dashboardBalance").textContent = (points ?? 0) + " نقطة";
   }catch(error){
     countBox.textContent = "تعذر التحميل";
     pointsBox.textContent = "تعذر التحميل";
-    console.error(error);
+    console.error(error);document.getElementById("dashboardBalance").textContent = "تعذر التحميل";
   }
 }
 
