@@ -112,7 +112,19 @@ footer{
 </nav>
 
 <main>
+<div class="card">
+  <h2>👥 الإحالات التجريبية</h2>
 
+  <p>عدد الأصدقاء المسجلين</p>
+  <h2 id="dashboardReferralCount">0</h2>
+
+  <p>مكافآت الإحالات التجريبية</p>
+  <h2 id="dashboardReferralPoints">0 نقطة</h2>
+
+  <p>نقاط تجريبية غير قابلة للسحب</p>
+
+  <a href="referral.html">دعوة الأصدقاء</a>
+</div>
 <div class="card">
 <h2>مرحباً بك في PROFIT PLUS</h2>
 <p>منصة الإعلانات والمهام والمكافآت</p>
@@ -172,6 +184,52 @@ function toggleMenu(){
  .classList.toggle("open");
 }
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+async function loadDashboardReferrals(){
+  const countBox = document.getElementById(
+    "dashboardReferralCount"
+  );
 
-</body>
+  const pointsBox = document.getElementById(
+    "dashboardReferralPoints"
+  );
+
+  try{
+    const client = supabase.createClient(
+      "YOUR_SUPABASE_URL",
+      "YOUR_SUPABASE_KEY"
+    );
+
+    const {data:{user}, error:authError} =
+      await client.auth.getUser();
+
+    if(authError || !user){
+      location.href = "index.html";
+      return;
+    }
+
+    const {data:count, error:countError} =
+      await client.rpc("get_referral_count");
+
+    if(countError) throw countError;
+
+    const {data:points, error:pointsError} =
+      await client.rpc("get_referral_points");
+
+    if(pointsError) throw pointsError;
+
+    countBox.textContent = count ?? 0;
+    pointsBox.textContent =
+      (points ?? 0) + " نقطة";
+
+  }catch(error){
+    countBox.textContent = "تعذر التحميل";
+    pointsBox.textContent = "تعذر التحميل";
+    console.error(error);
+  }
+}
+
+loadDashboardReferrals();
+     </script></body>
 </html>
