@@ -1,16 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PROFIT PLUS - المحفظة والمكافآت</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROFIT PLUS - المحفظة</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
-
 body{
 background:#0b1018;
 color:white;
@@ -19,10 +16,7 @@ margin:0;
 padding:16px;
 text-align:center;
 }
-
 h1,h2,h3{color:#d4af37}
-h1{letter-spacing:2px}
-
 .card{
 background:#171c26;
 border:1px solid #343944;
@@ -30,74 +24,55 @@ border-radius:22px;
 padding:20px;
 margin:18px auto;
 max-width:600px;
-box-shadow:0 5px 20px #0003;
 }
-
 .wallet{
 background:linear-gradient(135deg,#292820,#171c26);
 border:1px solid #d4af37;
 }
-
-.wallet-icon{
-font-size:45px;
-margin:10px;
-}
-
 .balance{
 font-size:45px;
 color:#d4af37;
 font-weight:bold;
 direction:ltr;
-margin:18px 0;
+margin:20px 0;
 }
-
 .demo{
 display:inline-block;
 background:#302b1c;
 color:#d4af37;
-padding:7px 15px;
+padding:8px 16px;
 border-radius:20px;
 font-size:12px;
 }
-
 .note{
 color:#a5acb8;
-font-size:12px;
+font-size:13px;
 line-height:1.8;
 }
-
 .grid{
 display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:8px;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
 max-width:600px;
 margin:auto;
 }
-
 .details{
 border-top:1px solid #51452a;
 padding-top:20px;
 margin-top:20px;
 }
-
 .money{
 color:#d4af37;
-font-size:21px;
+font-size:24px;
 font-weight:bold;
 direction:ltr;
-margin:10px 0;
-}
-
-.grid .card{
-margin:0;
-padding:15px 5px;
-}
-
-.grid .card h2{
-font-size:27px;
 margin:12px 0;
 }
-
+.grid .card{
+margin:0;
+padding:18px 8px;
+}
+.icon{font-size:28px}
 .item{
 display:flex;
 align-items:center;
@@ -107,26 +82,9 @@ padding:18px 5px;
 border-bottom:1px solid #343944;
 text-align:right;
 }
-
-.item:last-child{
-border-bottom:0;
-}
-
-.item h3{
-font-size:16px;
-margin:5px 0;
-}
-
-.item p{
-margin:5px 0;
-}
-
-.info{
-flex:1;
-min-width:0;
-overflow-wrap:anywhere;
-}
-
+.item:last-child{border-bottom:0}
+.item h3{font-size:16px;margin:5px 0}
+.info{flex:1;min-width:0;overflow-wrap:anywhere}
 .amount{
 color:#79d6a0;
 font-size:18px;
@@ -134,7 +92,6 @@ font-weight:bold;
 direction:ltr;
 white-space:nowrap;
 }
-
 button,a{
 display:block;
 width:100%;
@@ -149,61 +106,40 @@ text-decoration:none;
 margin-top:14px;
 cursor:pointer;
 }
-
-button:disabled{
-opacity:.5;
-cursor:default;
-}
-
+button:disabled{opacity:.5}
 .secondary{
 background:#252b36;
 color:#d4af37;
 border:1px solid #51452a;
 }
-
 .notice{
 background:#302b1c;
 color:#e7c765;
-border-radius:12px;
 padding:14px;
+border-radius:12px;
 font-size:13px;
 line-height:1.8;
 }
-
-p{line-height:1.8}
-
-#message{
-color:#e7c765;
-font-size:14px;
-}
-
-footer{
-color:#9299a5;
-font-size:12px;
-padding:20px;
-}
+#message{color:#e7c765;font-size:13px}
+footer{color:#9299a5;font-size:12px;padding:20px}
 </style>
 </head>
 
 <body>
 
 <h1>PROFIT PLUS</h1>
-
 <span class="demo">النسخة التجريبية</span>
-
 <h2>المحفظة والمكافآت</h2>
 
 <div class="card wallet">
 
-<div class="wallet-icon">💳</div>
+<div style="font-size:45px">💳</div>
 
 <p>إجمالي الرصيد التجريبي</p>
 
 <div class="balance" id="balance">...</div>
 
-<p class="note">
-رصيد تجريبي غير قابل للسحب
-</p>
+<p class="note">رصيد تجريبي غير قابل للسحب</p>
 
 <div class="grid details">
 
@@ -222,28 +158,55 @@ padding:20px;
 <div class="money" id="adTotal">...</div>
 </div>
 
+<div>
+<div class="note">مكافآت الحضور</div>
+<div class="money" id="dailyTotal">...</div>
+</div>
+
 </div>
 </div>
 
 <div class="grid">
 
 <div class="card">
-<div>📋</div>
+<div class="icon">📋</div>
 <h2 id="count">...</h2>
 <p class="note">المهام المكتملة</p>
 </div>
 
 <div class="card">
-<div>👥</div>
+<div class="icon">👥</div>
 <h2 id="referralCount">...</h2>
 <p class="note">الأصدقاء المسجلون</p>
 </div>
 
 <div class="card">
-<div>📢</div>
+<div class="icon">📢</div>
 <h2 id="adCount">...</h2>
 <p class="note">الإعلانات المكتملة</p>
 </div>
+
+<div class="card">
+<div class="icon">📅</div>
+<h2 id="dailyCount">...</h2>
+<p class="note">أيام الحضور المسجلة</p>
+</div>
+
+</div>
+
+<div class="card wallet">
+
+<div style="font-size:42px">🎁</div>
+
+<h2>الحضور اليومي</h2>
+
+<p class="note">
+سجل حضورك يومياً واجمع المكافآت التجريبية
+</p>
+
+<a href="daily.html">
+🎁 مركز الحضور اليومي
+</a>
 
 </div>
 
@@ -251,14 +214,7 @@ padding:20px;
 
 <h3>💰 زيادة المكافآت</h3>
 
-<p class="note">
-أكمل المهام وشاهد الإعلانات
-واجمع المكافآت التجريبية
-</p>
-
-<a href="ads.html">
-📢 مركز الإعلانات
-</a>
+<a href="ads.html">📢 مركز الإعلانات</a>
 
 <a class="secondary" href="tasks.html">
 📋 مركز المهام
@@ -274,9 +230,7 @@ padding:20px;
 
 <h2>📜 أحدث المكافآت</h2>
 
-<div id="history">
-جاري التحميل...
-</div>
+<div id="history">جاري التحميل...</div>
 
 <a class="secondary" href="history.html">
 عرض جميع العمليات
@@ -289,8 +243,7 @@ padding:20px;
 <h3>💳 إدارة المحفظة</h3>
 
 <div class="notice">
-جميع المكافآت تجريبية وليست أموالاً
-حقيقية ولا يمكن تحويلها أو سحبها.
+جميع المكافآت تجريبية وليست أموالاً حقيقية ولا يمكن سحبها أو تحويلها.
 </div>
 
 <button id="refreshBtn" onclick="loadRewards()">
@@ -324,37 +277,38 @@ const client=supabase.createClient(
 
 let loading=false;
 
-function formatUSD(points){
-return "$"+(Number(points || 0)/100).toFixed(2);
-}
-
 function show(id,value){
 document.getElementById(id).textContent=value;
 }
 
-function sumPoints(rows,column){
+function money(points){
+return "$"+(Number(points||0)/100).toFixed(2);
+}
+
+function sum(rows,key){
 return rows.reduce(
-(sum,row)=>sum+Number(row[column] || 0),0
+(s,r)=>s+Number(r[key]||0),0
 );
 }
 
-function renderHistory(records){
+function renderHistory(records,failed){
 
 const box=document.getElementById("history");
 
 box.replaceChildren();
 
+records.sort((a,b)=>
+(Date.parse(b.date)||0)-(Date.parse(a.date)||0)
+);
+
 if(!records.length){
-box.textContent="لا توجد مكافآت متاحة للعرض";
+box.textContent=failed
+? "تعذر تحميل بعض المكافآت"
+: "لا توجد مكافآت مسجلة";
 return;
 }
 
-records.sort((a,b)=>
-(Date.parse(b.date)||0)-
-(Date.parse(a.date)||0)
-);
-
-records.slice(0,10).forEach(record=>{
+records.slice(0,10).forEach(r=>{
 
 const item=document.createElement("div");
 item.className="item";
@@ -363,27 +317,26 @@ const info=document.createElement("div");
 info.className="info";
 
 const title=document.createElement("h3");
-title.textContent=record.title;
+title.textContent=r.title;
 
 const date=document.createElement("p");
 date.className="note";
 
-const time=new Date(record.date);
+const time=new Date(r.date);
 
-date.textContent=
-record.date && !isNaN(time.getTime())
+date.textContent=r.date && !isNaN(time.getTime())
 ? time.toLocaleString("ar-IQ")
 : "التاريخ غير متاح";
 
-const note=document.createElement("p");
-note.className="note";
-note.textContent=record.type;
+const type=document.createElement("p");
+type.className="note";
+type.textContent=r.type;
 
 const amount=document.createElement("div");
 amount.className="amount";
-amount.textContent="+"+formatUSD(record.points);
+amount.textContent="+"+money(r.points);
 
-info.append(title,date,note);
+info.append(title,date,type);
 item.append(info,amount);
 box.appendChild(item);
 
@@ -393,31 +346,29 @@ box.appendChild(item);
 
 async function loadRewards(){
 
-if(loading) return;
+if(loading)return;
 
 loading=true;
 
-const refreshBtn=
-document.getElementById("refreshBtn");
-
-refreshBtn.disabled=true;
-
-show("message","");
-show("history","جاري التحميل...");
+const btn=document.getElementById("refreshBtn");
+btn.disabled=true;
 
 const fields=[
 "balance","taskTotal","referralTotal",
-"adTotal","count","referralCount","adCount"
+"adTotal","dailyTotal","count",
+"referralCount","adCount","dailyCount"
 ];
 
 fields.forEach(id=>show(id,"..."));
 
+show("message","");
+show("history","جاري التحميل...");
+
 try{
 
-const {data:{user},error:authError}=
-await client.auth.getUser();
+const {data:{user},error}=await client.auth.getUser();
 
-if(authError) throw authError;
+if(error)throw error;
 
 if(!user){
 location.href="index.html";
@@ -425,13 +376,8 @@ return;
 }
 
 const [
-completed,
-tasks,
-total,
-referral,
-count,
-adViews,
-ads
+tasksDone,tasks,total,referral,
+refCount,adViews,ads,daily
 ]=await Promise.all([
 
 client.from("task_completions")
@@ -452,53 +398,47 @@ client.from("ad_views")
 .eq("user_id",user.id),
 
 client.from("ads")
-.select("id,title")
+.select("id,title"),
+
+client.from("daily_checkins")
+.select("*")
+.eq("user_id",user.id)
 
 ]);
 
 show("balance",
-total.error ? "—" : formatUSD(total.data)
-);
+total.error?"—":money(total.data));
 
 show("referralTotal",
-referral.error ? "—" : formatUSD(referral.data)
-);
+referral.error?"—":money(referral.data));
 
 show("referralCount",
-count.error ? "—" : count.data ?? 0
-);
+refCount.error?"—":refCount.data??0);
 
 const records=[];
 
-if(completed.error){
+if(tasksDone.error){
 
 show("taskTotal","—");
 show("count","—");
 
 }else{
 
-const rows=completed.data || [];
+const rows=tasksDone.data||[];
 
-show("taskTotal",
-formatUSD(sumPoints(rows,"points"))
-);
-
+show("taskTotal",money(sum(rows,"points")));
 show("count",rows.length);
 
 const names=new Map(
-(tasks.data || []).map(t=>[t.id,t.title])
+(tasks.data||[]).map(r=>[r.id,r.title])
 );
 
-rows.forEach(row=>{
-
-records.push({
-title:names.get(row.task_id) || "مهمة مكتملة",
-date:row.completed_at,
-points:row.points,
+rows.forEach(r=>records.push({
+title:names.get(r.task_id)||"مهمة مكتملة",
+date:r.completed_at,
+points:r.points,
 type:"مكافأة مهمة تجريبية"
-});
-
-});
+}));
 
 }
 
@@ -509,58 +449,77 @@ show("adCount","—");
 
 }else{
 
-const rows=adViews.data || [];
+const rows=adViews.data||[];
 
-show("adTotal",
-formatUSD(sumPoints(rows,"reward_points"))
-);
-
+show("adTotal",money(sum(rows,"reward_points")));
 show("adCount",rows.length);
 
 const names=new Map(
-(ads.data || []).map(a=>[a.id,a.title])
+(ads.data||[]).map(r=>[r.id,r.title])
 );
 
-rows.forEach(row=>{
-
-records.push({
-title:names.get(row.ad_id) || "إعلان مكتمل",
-date:row.viewed_at,
-points:row.reward_points,
+rows.forEach(r=>records.push({
+title:names.get(r.ad_id)||"إعلان مكتمل",
+date:r.viewed_at,
+points:r.reward_points,
 type:"مكافأة إعلان تجريبية"
-});
-
-});
+}));
 
 }
 
-renderHistory(records);
+let dailyInvalid=false;
 
-const failed=[
-completed,tasks,total,referral,
-count,adViews,ads
-].some(result=>Boolean(result.error));
+if(daily.error){
 
-if(failed){
-
-show("message",
-"تعذر تحميل بعض البيانات، حاول التحديث"
-);
+show("dailyTotal","—");
+show("dailyCount","—");
 
 }else{
 
-show("message",
-"✓ تم تحديث المحفظة بنجاح"
+const rows=daily.data||[];
+
+show("dailyCount",rows.length);
+
+dailyInvalid=rows.some(
+r=>r.reward_points==null
 );
 
+show("dailyTotal",dailyInvalid
+?"—":money(sum(rows,"reward_points")));
+
+rows.filter(r=>r.reward_points!=null)
+.forEach(r=>records.push({
+
+title:"🎁 الحضور اليومي"+
+(r.streak_day!=null
+?" - اليوم "+r.streak_day:""),
+
+date:r.created_at||r.checkin_date,
+
+points:r.reward_points,
+
+type:"مكافأة حضور تجريبية"
+
+}));
+
 }
+
+const failed=dailyInvalid||[
+tasksDone,tasks,total,referral,
+refCount,adViews,ads,daily
+].some(r=>Boolean(r.error));
+
+renderHistory(records,failed);
+
+show("message",failed
+?"تعذر تحميل بعض البيانات"
+:"✓ تم تحديث المحفظة بنجاح");
 
 }catch(error){
 
 fields.forEach(id=>show(id,"—"));
 
 show("history","تعذر تحميل المكافآت");
-
 show("message","تعذر تحميل بيانات المحفظة");
 
 console.error(error);
@@ -568,13 +527,17 @@ console.error(error);
 }finally{
 
 loading=false;
-refreshBtn.disabled=false;
+btn.disabled=false;
 
 }
 
 }
 
 loadRewards();
+
+window.addEventListener("pageshow",event=>{
+if(event.persisted)loadRewards();
+});
 
 </script>
 
