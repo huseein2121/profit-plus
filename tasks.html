@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -18,18 +19,31 @@ padding:20px;
 text-align:center;
 }
 h1,h2,h3{color:#d4af37}
+h1{letter-spacing:2px}
 .card{
 background:#171c26;
-border:1px solid #d4af37;
+border:1px solid #34333a;
 border-radius:18px;
 padding:20px;
 margin:15px auto;
 max-width:600px;
+box-shadow:0 5px 20px #0003;
+}
+.balance-card{
+background:linear-gradient(135deg,#20232c,#171c26);
+border:1px solid #d4af37;
 }
 .points{
-font-size:32px;
+font-size:42px;
 color:#d4af37;
 font-weight:bold;
+direction:ltr;
+margin:15px 0;
+}
+.note{
+color:#a9adb7;
+font-size:13px;
+line-height:1.7;
 }
 button,a{
 display:block;
@@ -37,21 +51,43 @@ width:100%;
 padding:15px;
 margin-top:15px;
 border:0;
-border-radius:10px;
-background:#d4af37;
+border-radius:12px;
+background:linear-gradient(135deg,#f0d478,#b89027);
 color:#111;
 font-size:17px;
+font-weight:bold;
 text-decoration:none;
 cursor:pointer;
 }
 button:disabled{
-opacity:.5;
+background:#292f39;
+color:#8bc9a1;
 cursor:default;
 }
-.gold{color:#d4af37}
+.gold{
+color:#d4af37;
+font-size:23px;
+font-weight:bold;
+direction:ltr;
+}
 .history{
-border-bottom:1px solid #444;
+border-bottom:1px solid #343944;
 padding:15px;
+}
+.history:last-child{
+border-bottom:0;
+}
+#message{
+color:#d4af37;
+line-height:1.6;
+}
+.demo{
+display:inline-block;
+background:#302b1c;
+color:#d4af37;
+border-radius:20px;
+padding:7px 15px;
+font-size:12px;
 }
 </style>
 </head>
@@ -59,12 +95,15 @@ padding:15px;
 <body>
 
 <h1>PROFIT PLUS</h1>
+<span class="demo">النسخة التجريبية</span>
 <h2>مركز المهام</h2>
 
-<div class="card">
-<p>رصيد النقاط التجريبية</p>
+<div class="card balance-card">
+<p>رصيد مكافآت المهام</p>
 <div class="points" id="balance">...</div>
-<p>النقاط التجريبية ليست أموالاً قابلة للسحب</p>
+<p class="note">
+رصيد بالدولار التجريبي غير قابل للسحب
+</p>
 </div>
 
 <h2>المهام المتاحة</h2>
@@ -84,8 +123,11 @@ padding:15px;
 
 <script>
 
-  const SUPABASE_URL = "https://nrhmdcxcrextgderorqr.supabase.co";
-const SUPABASE_KEY = "sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI";
+const SUPABASE_URL =
+"https://nrhmdcxcrextgderorqr.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI";
 
 const client = supabase.createClient(
 SUPABASE_URL,
@@ -98,6 +140,10 @@ const message = document.getElementById("message");
 
 let currentUser;
 let busy = false;
+
+function formatUSD(points){
+return "$" + (Number(points || 0) / 100).toFixed(2);
+}
 
 async function start(){
 
@@ -144,7 +190,7 @@ const total = completed.reduce(
 );
 
 document.getElementById("balance")
-.textContent=total;
+.textContent=formatUSD(total);
 
 tasksBox.replaceChildren();
 
@@ -165,19 +211,23 @@ description.textContent=task.description || "";
 
 const reward=document.createElement("p");
 reward.className="gold";
-reward.textContent="+"+task.reward_points+" نقاط تجريبية";
+reward.textContent="+"+formatUSD(task.reward_points);
+
+const note=document.createElement("p");
+note.className="note";
+note.textContent="مكافأة تجريبية";
 
 const btn=document.createElement("button");
 
 btn.disabled=done.has(task.id);
 
 btn.textContent=btn.disabled
-? "تم إكمال المهمة"
-: "إكمال المهمة التجريبية";
+? "✓ تم إكمال المهمة"
+: "إكمال المهمة";
 
 btn.onclick=()=>completeTask(task.id,btn);
 
-card.append(title,description,reward,btn);
+card.append(title,description,reward,note,btn);
 tasksBox.appendChild(card);
 
 });
@@ -202,9 +252,10 @@ name.textContent=task?.title || "مهمة مكتملة";
 
 const points=document.createElement("p");
 points.className="gold";
-points.textContent="+"+item.points+" نقاط تجريبية";
+points.textContent="+"+formatUSD(item.points);
 
 const date=document.createElement("p");
+date.className="note";
 date.textContent=new Date(item.completed_at)
 .toLocaleString("ar-IQ");
 
@@ -215,39 +266,50 @@ historyBox.appendChild(row);
 
 }catch(error){
 
-message.textContent="تعذر تحميل المهام: "+error.message;
+message.textContent=
+"تعذر تحميل المهام: "+error.message;
 
 }
 
 }
+
 async function watchDemoAd(btn){
-  const {error:startError} =
-    await client.rpc("start_demo_ad");
 
-  if(startError) throw startError;
+const {error:startError} =
+await client.rpc("start_demo_ad");
 
-  const originalText = btn.textContent;
+if(startError) throw startError;
 
-  try{
-    for(let seconds=30; seconds>0; seconds--){
-      btn.textContent =
-        "إعلان تجريبي - " + seconds + " ثانية";
+const originalText=btn.textContent;
 
-      await new Promise(resolve =>
-        setTimeout(resolve,1000)
-      );
-    }
+try{
 
-    const {data,error} =
-      await client.rpc("finish_demo_ad");
+for(let seconds=30;seconds>0;seconds--){
 
-    if(error) throw error;
+btn.textContent=
+"إعلان تجريبي - "+seconds+" ثانية";
 
-    return data;
-  }finally{
-    btn.textContent = originalText;
-  }
+await new Promise(resolve=>
+setTimeout(resolve,1000)
+);
+
 }
+
+const {data,error} =
+await client.rpc("finish_demo_ad");
+
+if(error) throw error;
+
+return data;
+
+}finally{
+
+btn.textContent=originalText;
+
+}
+
+}
+
 async function completeTask(id,btn){
 
 if(busy) return;
@@ -258,24 +320,30 @@ message.textContent="جاري تسجيل المهمة...";
 
 try{
 
-if(id === "a19e53bd-621c-4ca1-b949-d83364906453"){
-  await watchDemoAd(btn);
-}else{
-  const {error} = await client.rpc(
-    "complete_demo_task",
-    {p_task_id:id}
-  );
+if(id==="a19e53bd-621c-4ca1-b949-d83364906453"){
 
-  if(error) throw error;
+await watchDemoAd(btn);
+
+}else{
+
+const {error}=await client.rpc(
+"complete_demo_task",
+{p_task_id:id}
+);
+
+if(error) throw error;
+
 }
 
-message.textContent="تم تسجيل المهمة بنجاح";
+message.textContent="✓ تم تسجيل المكافأة بنجاح";
 
 await loadTasks();
 
 }catch(error){
 
-message.textContent="تعذر إكمال المهمة: "+error.message;
+message.textContent=
+"تعذر إكمال المهمة: "+error.message;
+
 btn.disabled=false;
 
 }finally{
