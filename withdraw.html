@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -15,461 +14,483 @@ body{
 background:#0b1018;
 color:white;
 font-family:Arial,sans-serif;
-text-align:center;
 margin:0;
-padding:20px;
+padding:18px;
 }
 
-h1,h2,h3{color:#d4af37}
+.container{
+max-width:500px;
+margin:auto;
+}
 
-h1{letter-spacing:2px}
+.logo{
+color:#d4af37;
+font-size:29px;
+font-weight:bold;
+text-align:center;
+margin:20px 0 8px;
+}
+
+.subtitle{
+text-align:center;
+color:#a5acb8;
+margin-bottom:22px;
+}
 
 .card{
 background:#171c26;
-border:1px solid #343944;
-border-radius:22px;
-padding:22px;
-margin:18px auto;
-max-width:550px;
-box-shadow:0 5px 20px #0003;
-}
-
-.wallet{
-background:linear-gradient(135deg,#292820,#171c26);
-border:1px solid #d4af37;
+border:1px solid #29303c;
+border-radius:18px;
+padding:20px;
+margin-bottom:16px;
 }
 
 .balance{
-font-size:44px;
-font-weight:bold;
-color:#d4af37;
-direction:ltr;
-margin:18px 0;
+text-align:center;
 }
 
-.real-balance{
-font-size:32px;
+.amount{
+font-size:40px;
+color:#d4af37;
 font-weight:bold;
-direction:ltr;
 margin:15px 0;
 }
 
-.big-icon{
-font-size:45px;
-margin:10px;
-}
-
-.note{
+.muted{
 color:#a5acb8;
 font-size:13px;
 line-height:1.8;
 }
 
-.demo{
-display:inline-block;
-background:#302b1c;
-color:#d4af37;
-padding:7px 15px;
-border-radius:20px;
-font-size:12px;
-}
-
-.line{
-height:1px;
-background:#51452a;
-margin:22px 0;
-}
-
-.method{
-display:flex;
-align-items:center;
-gap:15px;
-background:#0b1018;
-border:1px solid #343944;
-border-radius:15px;
-padding:18px;
-text-align:right;
-}
-
-.usdt{
-background:#26a17b;
-color:white;
-width:45px;
-height:45px;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:28px;
-font-weight:bold;
-}
-
-.method strong{
-color:white;
-font-size:20px;
+label{
+display:block;
+margin:18px 0 8px;
+font-size:14px;
 }
 
 input{
 width:100%;
-padding:17px;
-margin:12px 0;
 background:#0b1018;
-color:#e7c765;
-border:1px solid #51452a;
-border-radius:12px;
-font-size:20px;
-text-align:center;
+border:1px solid #353c48;
+border-radius:10px;
+color:white;
+padding:15px;
+font-size:16px;
+direction:ltr;
 }
 
-button,a{
-display:block;
+button{
 width:100%;
-padding:15px;
-margin-top:14px;
-background:linear-gradient(135deg,#f0d478,#b89027);
-color:#111;
 border:0;
 border-radius:12px;
+padding:15px;
 font-size:16px;
 font-weight:bold;
-text-decoration:none;
 cursor:pointer;
+background:linear-gradient(135deg,#f0d478,#b89027);
+color:#111;
+margin-top:20px;
 }
 
 button:disabled{
-opacity:.5;
-cursor:default;
-}
-
-.secondary{
-background:#252b36;
-color:#d4af37;
-border:1px solid #51452a;
+opacity:.45;
+cursor:not-allowed;
 }
 
 .notice{
-background:#302b1c;
-color:#e7c765;
-border:1px solid #51452a;
+background:#252319;
+border:1px solid #665627;
+color:#e9cf78;
 border-radius:12px;
-padding:15px;
+padding:13px;
+font-size:13px;
+line-height:1.8;
+margin-bottom:16px;
+}
+
+.status{
+text-align:center;
+line-height:1.8;
 font-size:14px;
+margin-top:12px;
+}
+
+.record{
+border-bottom:1px solid #303641;
+padding:14px 0;
 line-height:1.8;
 }
 
-.history-item{
-background:#202632;
-border-radius:12px;
-padding:15px;
-margin:12px 0;
-border-right:3px solid #d4af37;
+.record:last-child{
+border-bottom:0;
 }
 
-.history-item strong{
+.pending{color:#f0c65c}
+.completed{color:#40d990}
+.rejected{color:#ff7777}
+
+a{
+display:block;
+text-align:center;
+text-decoration:none;
 color:#d4af37;
-font-size:22px;
+padding:15px;
 }
 
-#message{
-color:#e7c765;
-font-size:14px;
-line-height:1.8;
-}
-
-footer{
-color:#9299a5;
-font-size:12px;
-padding:20px;
-}
+h3{margin-top:0}
 </style>
 </head>
 
 <body>
+<div class="container">
 
-<h1>PROFIT PLUS</h1>
-
-<span class="demo">النسخة التجريبية</span>
-
-<h2>مركز السحب</h2>
-
-<div class="card wallet">
-
-<div class="big-icon">💳</div>
-
-<p>إجمالي الرصيد التجريبي</p>
-
-<div class="balance"
-id="demoBalance">...</div>
-
-<p class="note">
-رصيد تجريبي غير قابل للسحب
-</p>
-
-<div class="line"></div>
-
-<p>الرصيد الحقيقي القابل للسحب</p>
-
-<div class="real-balance">$0.00</div>
-
-<p class="note">
-المدفوعات الحقيقية غير مفعلة
-</p>
-
-</div>
-
-<div class="card">
-
-<h2>محاكاة طلب السحب</h2>
-
-<p class="note">طريقة السحب المقترحة</p>
-
-<div class="method">
-
-<div class="usdt">₮</div>
-
-<div>
-<strong>USDT</strong>
-<div class="note">TRON - TRC20</div>
-</div>
-
-</div>
-
-<p>المبلغ التجريبي بالدولار</p>
-
-<input id="amount"
-type="number"
-min="0.01"
-step="0.01"
-inputmode="decimal"
-placeholder="0.00">
-
-<button id="testBtn"
-onclick="testWithdrawal()" disabled>
-اختبار طلب السحب
-</button>
-
-<p id="message" role="status"></p>
+<div class="logo">PROFIT PLUS</div>
+<div class="subtitle">مركز السحب التجريبي</div>
 
 <div class="notice">
 هذه محاكاة تعليمية فقط.
-لن يتم خصم رصيدك أو إرسال أي أموال.
+النقاط والدولارات المعروضة ليست أموالاً حقيقية،
+ولا يمكن تحويلها إلى USDT.
+لا تستخدم عنوان محفظتك الحقيقي.
 </div>
 
-</div>
-
-<div class="card">
-
-<h2>سجل محاكاة السحب</h2>
-
-<div id="history">
-<p class="note">
-لا توجد اختبارات سحب في هذه الجلسة
-</p>
-</div>
-
-<p class="note">
-سجل الاختبارات مؤقت ويختفي عند تحديث الصفحة
-</p>
-
+<div class="card balance">
+<div class="muted">الرصيد المتاح التجريبي</div>
+<div class="amount" id="balance">...</div>
+<div class="muted" id="points">جاري التحميل</div>
 </div>
 
 <div class="card">
 
-<h2>🔒 حالة السحب</h2>
+<h3>طلب سحب تجريبي</h3>
 
-<div class="notice">
-السحب الحقيقي غير متاح حالياً.
-جميع الأرصدة المعروضة تجريبية.
+<div class="muted">
+شبكة المحاكاة: USDT - TRC20
 </div>
 
-<button class="secondary"
-onclick="loadBalance()">
-تحديث الرصيد
+<form id="withdrawForm">
+
+<label for="wallet">عنوان المحفظة التجريبي</label>
+
+<input
+id="wallet"
+type="text"
+maxlength="34"
+autocomplete="off"
+placeholder="عنوان اختبار يبدأ بحرف T"
+required>
+
+<label for="amount">المبلغ بالدولار التجريبي</label>
+
+<input
+id="amount"
+type="number"
+min="40"
+step="0.01"
+placeholder="40.00"
+required>
+
+<div class="muted">
+الحد الأدنى: 40 دولاراً تجريبياً
+(4000 نقطة).
+</div>
+
+<button id="submitBtn" disabled>
+إرسال طلب تجريبي
 </button>
 
-<a class="secondary" href="rewards.html">
-💳 المحفظة والمكافآت
-</a>
+</form>
+
+<div class="status" id="message"
+role="status"></div>
+
+</div>
+
+<div class="card">
+<h3>سجل طلبات السحب</h3>
+<div id="history" class="muted">
+جاري التحميل...
+</div>
+</div>
 
 <a href="dashboard.html">
-🏠 العودة إلى الرئيسية
+العودة إلى لوحة التحكم
 </a>
 
 </div>
 
-<footer>
-© 2026 PROFIT PLUS
-<br>
-منصة تجريبية للمهام والمكافآت
-</footer>
-
 <script>
-
 const client = supabase.createClient(
 "https://nrhmdcxcrextgderorqr.supabase.co",
 "sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
 );
 
-let demoPoints=0;
-let ready=false;
-let loading=false;
+let currentUser = null;
+let availablePoints = 0;
+let ready = false;
+let busy = false;
 
-function show(id,value){
-document.getElementById(id)
-.textContent=value;
+const balanceEl =
+document.getElementById("balance");
+
+const pointsEl =
+document.getElementById("points");
+
+const historyEl =
+document.getElementById("history");
+
+const messageEl =
+document.getElementById("message");
+
+const submitBtn =
+document.getElementById("submitBtn");
+
+function usd(points){
+return "$" + (Number(points)/100).toFixed(2);
 }
 
-function formatUSD(points){
-return "$"+
-(Number(points || 0)/100).toFixed(2);
+function message(text,success=false){
+messageEl.textContent = text;
+messageEl.style.color =
+success ? "#40d990" : "#ff7777";
+}
+
+function updateButton(){
+submitBtn.disabled =
+!ready || busy || availablePoints < 4000;
 }
 
 async function loadBalance(){
 
-if(loading) return;
+ready = false;
+updateButton();
 
-loading=true;
-ready=false;
+const {data,error} = await client.rpc(
+"get_demo_available_points"
+);
 
-const btn=document.getElementById("testBtn");
+if(error){
+balanceEl.textContent = "—";
+pointsEl.textContent = "تعذر تحميل الرصيد";
+throw error;
+}
 
-btn.disabled=true;
+availablePoints = Number(data);
 
-show("message","");
-show("demoBalance","...");
+if(!Number.isSafeInteger(availablePoints)
+|| availablePoints < 0){
+throw new Error("Invalid balance");
+}
+
+balanceEl.textContent = usd(availablePoints);
+
+pointsEl.textContent =
+availablePoints + " نقطة تجريبية";
+
+ready = true;
+updateButton();
+
+}
+
+async function loadHistory(){
+
+const {data,error} = await client
+.from("demo_withdrawals")
+.select("id,amount_points,status,created_at")
+.eq("user_id",currentUser.id)
+.order("created_at",{ascending:false})
+.limit(50);
+
+historyEl.replaceChildren();
+
+if(error){
+historyEl.textContent =
+"تعذر تحميل سجل الطلبات";
+return;
+}
+
+if(!data || data.length === 0){
+historyEl.textContent =
+"لا توجد طلبات سحب تجريبية";
+return;
+}
+
+for(const item of data){
+
+const row = document.createElement("div");
+row.className = "record";
+
+const amount = document.createElement("strong");
+amount.textContent =
+usd(item.amount_points) + " تجريبي";
+
+const status = document.createElement("div");
+
+if(item.status === "pending"){
+status.textContent = "قيد المراجعة التجريبية";
+status.className = "pending";
+}else if(item.status === "completed"){
+status.textContent = "اكتملت المحاكاة";
+status.className = "completed";
+}else if(item.status === "rejected"){
+status.textContent = "مرفوض";
+status.className = "rejected";
+}else{
+status.textContent = item.status;
+}
+
+const date = document.createElement("div");
+date.className = "muted";
+
+date.textContent =
+new Date(item.created_at).toLocaleString(
+"ar-IQ",
+{timeZone:"Asia/Baghdad"}
+);
+
+row.append(amount,status,date);
+historyEl.appendChild(row);
+
+}
+
+}
+
+document.getElementById("withdrawForm")
+.addEventListener("submit",async function(e){
+
+e.preventDefault();
+
+if(!ready || busy || !currentUser){
+return;
+}
+
+const wallet = document
+.getElementById("wallet").value.trim();
+
+const raw = document
+.getElementById("amount").value.trim();
+
+if(!/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(wallet)){
+message("صيغة عنوان الاختبار غير صحيحة");
+return;
+}
+
+if(!/^\d+(\.\d{1,2})?$/.test(raw)){
+message("أدخل مبلغاً صحيحاً");
+return;
+}
+
+const amountPoints =
+Math.round(Number(raw)*100);
+
+if(!Number.isSafeInteger(amountPoints)
+|| amountPoints < 4000){
+message("الحد الأدنى 40 دولاراً تجريبياً");
+return;
+}
+
+if(amountPoints > availablePoints){
+message("الرصيد التجريبي غير كافٍ");
+return;
+}
+
+busy = true;
+updateButton();
+
+submitBtn.textContent = "جاري التسجيل...";
 
 try{
 
-const {data:{user},error:authError} =
-await client.auth.getUser();
+const {error} = await client.rpc(
+"request_demo_withdrawal",
+{
+p_amount_points:amountPoints,
+p_wallet_address:wallet
+}
+);
 
-if(authError) throw authError;
-
-if(!user){
-location.href="index.html";
-return;
+if(error){
+throw error;
 }
 
-const {data,error} =
-await client.rpc("get_total_demo_points");
+message(
+"تم تسجيل طلب المحاكاة بنجاح. لا يوجد تحويل مالي.",
+true
+);
 
-if(error) throw error;
+document.getElementById("withdrawForm").reset();
 
-demoPoints=Number(data ?? 0);
-
-if(!Number.isSafeInteger(demoPoints)
-|| demoPoints<0){
-throw new Error("Invalid demo balance");
+try{
+await loadBalance();
+await loadHistory();
+}catch(error){
+ready = false;
+message(
+"تم تسجيل الطلب، لكن تعذر تحديث الرصيد. أعد تحميل الصفحة."
+);
 }
-
-show("demoBalance",formatUSD(demoPoints));
-
-ready=true;
-btn.disabled=false;
 
 }catch(error){
 
-show("demoBalance","—");
+const details = String(error.message || "");
 
-show("message",
-"تعذر تحميل الرصيد، حاول التحديث");
+if(details.includes("Insufficient")){
+message("الرصيد التجريبي غير كافٍ");
+}else if(details.includes("Minimum")){
+message("الحد الأدنى 4000 نقطة");
+}else if(details.includes("Invalid address")){
+message("عنوان الاختبار غير صحيح");
+}else{
+message("تعذر تسجيل الطلب. تحقق من السجل قبل المحاولة مجدداً.");
+}
 
-console.error(error);
+try{
+await loadBalance();
+await loadHistory();
+}catch(error){
+ready = false;
+}
 
 }finally{
-
-loading=false;
-
+busy = false;
+submitBtn.textContent = "إرسال طلب تجريبي";
+updateButton();
 }
 
-}
+});
 
-function testWithdrawal(){
+async function init(){
 
-if(!ready){
-show("message","انتظر تحميل الرصيد");
+try{
+
+const {data,error} =
+await client.auth.getUser();
+
+if(error || !data.user){
+location.replace("index.html");
 return;
 }
 
-const input=document.getElementById("amount");
+currentUser = data.user;
 
-const raw=input.value.trim();
+await loadBalance();
+await loadHistory();
 
-if(!/^\d+(\.\d{1,2})?$/.test(raw)){
+if(availablePoints < 4000){
+message(
+"لم تصل إلى الحد الأدنى للسحب التجريبي"
+);
+}
 
-show("message",
-"أدخل مبلغاً صحيحاً بمنزلتين عشريتين كحد أقصى");
-
-return;
+}catch(error){
+ready = false;
+updateButton();
+message("تعذر الاتصال بقاعدة البيانات");
+}
 
 }
 
-const amount=Number(raw);
-
-const cents=Math.round(amount*100);
-
-if(!Number.isSafeInteger(cents)
-|| cents<=0){
-
-show("message","أدخل مبلغاً أكبر من صفر");
-
-return;
-
-}
-
-if(cents>demoPoints){
-
-show("message",
-"المبلغ يتجاوز رصيدك التجريبي");
-
-return;
-
-}
-
-const history=document.getElementById("history");
-
-if(!history.querySelector(".history-item")){
-history.replaceChildren();
-}
-
-const item=document.createElement("div");
-item.className="history-item";
-
-const title=document.createElement("strong");
-
-title.textContent=formatUSD(cents);
-
-const method=document.createElement("p");
-
-method.textContent="USDT - TRC20";
-
-const status=document.createElement("p");
-
-status.className="note";
-
-status.textContent=
-"محاكاة ناجحة - لم يتم تحويل أموال";
-
-const date=document.createElement("p");
-
-date.className="note";
-
-date.textContent=
-new Date().toLocaleString("ar-IQ");
-
-item.append(title,method,status,date);
-
-history.prepend(item);
-
-show("message",
-"✓ نجحت المحاكاة دون خصم الرصيد أو تحويل الأموال");
-
-input.value="";
-
-}
-
-loadBalance();
-
+init();
 </script>
 
 </body>
