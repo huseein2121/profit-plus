@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -15,7 +14,7 @@ margin:0;
 background:#0b1018;
 color:white;
 font-family:Arial,sans-serif;
-padding-bottom:90px;
+padding-bottom:100px;
 }
 header{
 background:#171c26;
@@ -98,30 +97,30 @@ margin:18px 0;
 }
 .wallet-details{
 display:grid;
-grid-template-columns:1fr 1fr;
+grid-template-columns:repeat(3,minmax(0,1fr));
 border-top:1px solid #51452a;
 margin-top:20px;
 padding-top:18px;
-gap:10px;
+gap:8px;
 }
 .money{
 color:#e7c765;
-font-size:24px;
+font-size:21px;
 font-weight:bold;
 direction:ltr;
 margin:10px 0;
 }
 .stats{
 display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:8px;
 margin:15px 0;
 }
 .stat{
 background:#171c26;
 border:1px solid #303642;
 border-radius:16px;
-padding:18px 8px;
+padding:18px 5px;
 text-align:center;
 }
 .stat strong{
@@ -154,6 +153,21 @@ transform:translateY(-3px);
 display:block;
 font-size:29px;
 margin-bottom:12px;
+}
+.ad-banner{
+background:linear-gradient(135deg,#302719,#171c26);
+border:1px solid #d4af37;
+border-radius:20px;
+padding:20px;
+margin:20px 0;
+text-align:center;
+}
+.ad-banner h3{
+margin:8px 0;
+font-size:22px;
+}
+.ad-banner .emoji{
+font-size:40px;
 }
 .invite{
 background:linear-gradient(135deg,#27251e,#171c26);
@@ -190,11 +204,12 @@ z-index:100;
 color:#a5acb8;
 text-decoration:none;
 text-align:center;
-font-size:11px;
+font-size:10px;
+flex:1;
 }
 .bottom-nav span{
 display:block;
-font-size:23px;
+font-size:22px;
 margin-bottom:5px;
 }
 .bottom-nav .active{
@@ -210,6 +225,12 @@ font-size:12px;
 color:#e7c765;
 text-align:center;
 font-size:13px;
+}
+@media(max-width:360px){
+.money{font-size:18px}
+.note{font-size:12px}
+.wallet{padding:20px 10px}
+.bottom-nav a{font-size:9px}
 }
 </style>
 </head>
@@ -229,6 +250,7 @@ style="font-size:25px;text-decoration:none">
 <a href="dashboard.html">🏠 الرئيسية</a>
 <a href="profile.html">👤 حسابي</a>
 <a href="tasks.html">📋 المهام</a>
+<a href="ads.html">📢 مركز الإعلانات</a>
 <a href="packages.html">💎 الباقات</a>
 <a href="rewards.html">🎁 المكافآت</a>
 <a href="withdraw.html">💳 السحب</a>
@@ -273,6 +295,12 @@ id="taskBalance">...</div>
 id="dashboardReferralPoints">...</div>
 </div>
 
+<div>
+<div class="note">مكافآت الإعلانات</div>
+<div class="money"
+id="adBalance">...</div>
+</div>
+
 </div>
 </div>
 
@@ -290,9 +318,36 @@ id="dashboardReferralPoints">...</div>
 <div class="note">المهام المكتملة</div>
 </div>
 
+<div class="stat">
+📢
+<strong id="completedAds">...</strong>
+<div class="note">الإعلانات المكتملة</div>
+</div>
+
 </div>
 
 <p id="status" role="status"></p>
+
+<div class="ad-banner">
+
+<div class="emoji">📢</div>
+
+<h3>مركز الإعلانات</h3>
+
+<p class="note">
+شاهد صور المنتجات واضغط إعجاب
+واحصل على مكافآت تجريبية
+</p>
+
+<p class="note">
+مدة مشاهدة الإعلان: 10 ثوانٍ
+</p>
+
+<a class="action" href="ads.html">
+دخول مركز الإعلانات
+</a>
+
+</div>
 
 <h3>خدمات المنصة</h3>
 
@@ -300,6 +355,10 @@ id="dashboardReferralPoints">...</div>
 
 <a class="service" href="tasks.html">
 <span>📋</span>المهام
+</a>
+
+<a class="service" href="ads.html">
+<span>📢</span>الإعلانات
 </a>
 
 <a class="service" href="packages.html">
@@ -330,10 +389,6 @@ id="dashboardReferralPoints">...</div>
 <span>🎧</span>الدعم الفني
 </a>
 
-<a class="service" href="tasks.html">
-<span>📢</span>مهام الإعلانات
-</a>
-
 </div>
 
 <div class="invite">
@@ -362,6 +417,10 @@ id="dashboardReferralPoints">...</div>
 
 <a href="tasks.html">
 <span>📋</span>المهام
+</a>
+
+<a href="ads.html">
+<span>📢</span>الإعلانات
 </a>
 
 <a href="rewards.html">
@@ -404,6 +463,8 @@ async function loadDashboard(){
 
 try{
 
+show("status","");
+
 const {data:{user},error:authError} =
 await client.auth.getUser();
 
@@ -412,7 +473,7 @@ location.href="index.html";
 return;
 }
 
-const [count,referral,total,tasks] =
+const [count,referral,total,tasks,ads] =
 await Promise.all([
 
 client.rpc("get_referral_count"),
@@ -423,6 +484,10 @@ client.rpc("get_total_demo_points"),
 
 client.from("task_completions")
 .select("points")
+.eq("user_id",user.id),
+
+client.from("ad_views")
+.select("reward_points")
 .eq("user_id",user.id)
 
 ]);
@@ -474,6 +539,30 @@ completed.length);
 
 }
 
+if(ads.error){
+
+show("adBalance","—");
+show("completedAds","—");
+failed=true;
+
+}else{
+
+const completedAds=ads.data || [];
+
+const adPoints=completedAds.reduce(
+(sum,item)=>
+sum+Number(item.reward_points || 0),
+0
+);
+
+show("adBalance",
+formatUSD(adPoints));
+
+show("completedAds",
+completedAds.length);
+
+}
+
 if(failed){
 show("status",
 "تعذر تحميل بعض البيانات، حاول تحديث الصفحة");
@@ -491,6 +580,12 @@ console.error(error);
 }
 
 loadDashboard();
+
+window.addEventListener("pageshow",event=>{
+if(event.persisted){
+loadDashboard();
+}
+});
 
 </script>
 
