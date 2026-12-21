@@ -16,7 +16,7 @@ color:white;
 font-family:Arial,sans-serif;
 text-align:center;
 margin:0;
-padding:20px;
+padding:16px;
 }
 
 h1,h2,h3{color:#d4af37}
@@ -26,7 +26,7 @@ h1{letter-spacing:2px}
 background:#171c26;
 border:1px solid #343944;
 border-radius:22px;
-padding:22px;
+padding:20px;
 margin:18px auto;
 max-width:600px;
 box-shadow:0 5px 20px #0003;
@@ -62,8 +62,15 @@ line-height:1.8;
 
 .grid{
 display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:8px;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+}
+
+.stat{
+background:#202632;
+border:1px solid #343944;
+border-radius:15px;
+padding:15px 5px;
 }
 
 .details{
@@ -81,8 +88,8 @@ margin:10px;
 
 .filters{
 display:grid;
-grid-template-columns:repeat(4,minmax(0,1fr));
-gap:6px;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:8px;
 max-width:600px;
 margin:20px auto;
 }
@@ -203,9 +210,7 @@ body{padding:12px}
 .card{padding:15px}
 .note{font-size:12px}
 .amount{font-size:14px}
-.filters button{font-size:11px}
 }
-
 </style>
 </head>
 
@@ -229,23 +234,31 @@ body{padding:12px}
 
 <div class="grid details">
 
-<div>
+<div class="stat">
+📋
 <div class="number" id="taskCount">...</div>
 <p class="note">المهام المكتملة</p>
 </div>
 
-<div>
+<div class="stat">
+👥
 <div class="number" id="referralCount">...</div>
 <p class="note">الإحالات المسجلة</p>
 </div>
 
-<div>
+<div class="stat">
+📢
 <div class="number" id="adCount">...</div>
 <p class="note">الإعلانات المكتملة</p>
 </div>
 
+<div class="stat">
+📅
+<div class="number" id="dailyCount">...</div>
+<p class="note">أيام الحضور المسجلة</p>
 </div>
 
+</div>
 </div>
 
 <div class="filters">
@@ -271,6 +284,11 @@ onclick="setFilter('ads')">
 الإعلانات
 </button>
 
+<button data-filter="daily"
+onclick="setFilter('daily')">
+الحضور اليومي
+</button>
+
 </div>
 
 <div class="card">
@@ -287,6 +305,20 @@ onclick="setFilter('ads')">
 onclick="loadHistory()">
 🔄 تحديث العمليات
 </button>
+
+</div>
+
+<div class="card">
+
+<h2>📅 الحضور اليومي</h2>
+
+<p class="note">
+سجل حضورك يومياً واجمع المكافآت التجريبية
+</p>
+
+<a href="daily.html">
+تسجيل الحضور اليومي
+</a>
 
 </div>
 
@@ -353,14 +385,20 @@ let currentFilter="all";
 let loading=false;
 let loadFailed=false;
 
+const fields=[
+"balance",
+"taskCount",
+"referralCount",
+"adCount",
+"dailyCount"
+];
+
 function show(id,value){
-document.getElementById(id)
-.textContent=value;
+document.getElementById(id).textContent=value;
 }
 
 function formatUSD(points){
-return "$"+
-(Number(points || 0)/100).toFixed(2);
+return "$"+(Number(points || 0)/100).toFixed(2);
 }
 
 function setFilter(type){
@@ -418,7 +456,8 @@ icon.className="item-icon";
 const icons={
 tasks:"📋",
 referrals:"👥",
-ads:"📢"
+ads:"📢",
+daily:"📅"
 };
 
 icon.textContent=icons[record.type] || "📜";
@@ -447,13 +486,10 @@ status.textContent=record.status;
 
 const amount=document.createElement("div");
 amount.className="amount";
-
 amount.textContent=record.amount;
 
 info.append(title,date,status);
-
 row.append(icon,info,amount);
-
 box.appendChild(row);
 
 });
@@ -475,15 +511,16 @@ btn.disabled=true;
 show("message","");
 show("history","جاري تحميل العمليات...");
 
-["balance","taskCount","referralCount","adCount"]
-.forEach(id=>show(id,"..."));
+fields.forEach(id=>show(id,"..."));
 
 try{
 
 const {data:{user},error:authError}=
 await client.auth.getUser();
 
-if(authError || !user){
+if(authError) throw authError;
+
+if(!user){
 location.href="index.html";
 return;
 }
@@ -495,7 +532,8 @@ referrals,
 total,
 count,
 adViews,
-ads
+ads,
+daily
 ]=await Promise.all([
 
 client.from("task_completions")
@@ -518,7 +556,12 @@ client.from("ad_views")
 .order("viewed_at",{ascending:false}),
 
 client.from("ads")
-.select("id,title")
+.select("id,title"),
+
+client.from("daily_checkins")
+.select("checkin_date,streak_day,reward_points,created_at")
+.eq("user_id",user.id)
+.order("created_at",{ascending:false})
 
 ]);
 
@@ -538,6 +581,11 @@ count.error ? "—" : count.data ?? 0
 show("adCount",
 adViews.error ? "—" :
 (adViews.data || []).length
+);
+
+show("dailyCount",
+daily.error ? "—" :
+(daily.data || []).length
 );
 
 const names=new Map(
@@ -621,6 +669,29 @@ status:"مكافأة مشاهدة إعلان تجريبية"
 
 }
 
+if(!daily.error){
+
+(daily.data || []).forEach(item=>{
+
+records.push({
+
+type:"daily",
+
+title:"مكافأة الحضور اليومي",
+
+date:item.created_at,
+
+amount:"+"+formatUSD(item.reward_points),
+
+status:"اليوم "+item.streak_day+
+" من سلسلة الحضور - مكافأة تجريبية"
+
+});
+
+});
+
+}
+
 records.sort((a,b)=>
 (Date.parse(b.date)||0)-
 (Date.parse(a.date)||0)
@@ -633,7 +704,8 @@ referrals,
 total,
 count,
 adViews,
-ads
+ads,
+daily
 ].some(result=>Boolean(result.error));
 
 if(loadFailed){
@@ -644,7 +716,7 @@ show("message",
 }else{
 
 show("message",
-"✓ تم تحديث سجل العمليات");
+"✓ تم تحديث سجل العمليات بنجاح");
 
 }
 
@@ -653,8 +725,7 @@ show("message",
 loadFailed=true;
 records=[];
 
-["balance","taskCount","referralCount","adCount"]
-.forEach(id=>show(id,"—"));
+fields.forEach(id=>show(id,"—"));
 
 show("message","تعذر تحميل البيانات");
 
