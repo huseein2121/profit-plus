@@ -73,7 +73,11 @@ font-size:14px;
 <h2>💎 باقات العضوية</h2>
 
 <p>اكتشف مزايا العضويات المتاحة</p>
-
+<div class="card">
+  <h2>عضويتك الحالية</h2>
+  <h3 id="currentMembership">جاري التحميل...</h3>
+  <p>مزايا عضويتك في PROFIT PLUS</p>
+</div>
 <div class="card">
 <h2>🥉 الباقة الأساسية</h2>
 <div class="price">مجانية</div>
@@ -117,6 +121,51 @@ font-size:14px;
 العودة إلى الرئيسية
 </a>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+const client = supabase.createClient(
+  "YOUR_SUPABASE_URL",
+  "YOUR_SUPABASE_KEY"
+);
+
+async function loadMembership(){
+  const box = document.getElementById("currentMembership");
+
+  try {
+    const {data:{user}, error:authError} =
+      await client.auth.getUser();
+
+    if(authError || !user){
+      location.href = "index.html";
+      return;
+    }
+
+    const {data, error} = await client
+      .from("profiles")
+      .select("membership")
+      .eq("id", user.id)
+      .single();
+
+    if(error) throw error;
+
+    const names = {
+      basic: "🥉 الباقة الأساسية",
+      silver: "🥈 الباقة الفضية",
+      gold: "🥇 الباقة الذهبية",
+      diamond: "💎 الباقة الماسية"
+    };
+
+    box.textContent =
+      names[data.membership] || "عضوية غير معروفة";
+
+  } catch(error){
+    box.textContent = "تعذر تحميل العضوية";
+    console.error(error);
+  }
+}
+
+loadMembership();
+</script>
 </body>
 </html>
