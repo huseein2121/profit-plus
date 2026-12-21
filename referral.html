@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -5,8 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PROFIT PLUS - دعوة الأصدقاء</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
+
 body{
 background:#0b1018;
 color:white;
@@ -15,218 +19,499 @@ text-align:center;
 margin:0;
 padding:20px;
 }
+
 h1,h2,h3{color:#d4af37}
+
+h1{letter-spacing:1px}
+
 .card{
 background:#171c26;
-border:1px solid #d4af37;
-border-radius:20px;
-padding:25px;
-margin:20px auto;
-max-width:500px;
+border:1px solid #343944;
+border-radius:22px;
+padding:22px;
+margin:18px auto;
+max-width:550px;
+box-shadow:0 5px 20px #0003;
 }
+
+.balance-card{
+background:linear-gradient(135deg,#292820,#171c26);
+border:1px solid #d4af37;
+}
+
+.balance{
+font-size:44px;
+font-weight:bold;
+color:#d4af37;
+direction:ltr;
+margin:18px 0;
+}
+
+.big-icon{
+font-size:45px;
+margin:10px;
+}
+
+.count{
+font-size:34px;
+color:#d4af37;
+font-weight:bold;
+margin:12px;
+}
+
+.note{
+color:#a5acb8;
+font-size:13px;
+line-height:1.8;
+}
+
+.demo{
+display:inline-block;
+background:#302b1c;
+color:#d4af37;
+padding:7px 15px;
+border-radius:20px;
+font-size:12px;
+}
+
 input{
 width:100%;
 padding:15px;
 background:#0b1018;
-color:white;
-border:1px solid #555;
-border-radius:10px;
-font-size:15px;
+color:#e7c765;
+border:1px solid #51452a;
+border-radius:12px;
+font-size:14px;
 text-align:center;
 }
+
 button,a{
 display:block;
 width:100%;
 padding:15px;
-margin-top:15px;
-background:#d4af37;
+margin-top:14px;
+background:linear-gradient(135deg,#f0d478,#b89027);
 color:#111;
 border:0;
-border-radius:10px;
-font-size:17px;
+border-radius:12px;
+font-size:16px;
 font-weight:bold;
 text-decoration:none;
+cursor:pointer;
 }
+
+button:disabled{
+opacity:.5;
+cursor:default;
+}
+
+.social{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.whatsapp{
+background:#16854b;
+color:white;
+}
+
+.telegram{
+background:#237dab;
+color:white;
+}
+
+.secondary{
+background:#252b36;
+color:#d4af37;
+border:1px solid #51452a;
+}
+
+.history-row{
+background:#202632;
+border-radius:12px;
+padding:15px;
+margin:10px 0;
+text-align:right;
+border-right:3px solid #d4af37;
+}
+
+.history-row strong{
+color:#d4af37;
+}
+
+.line{
+height:1px;
+background:#51452a;
+margin:20px 0;
+}
+
 p{line-height:1.8}
-#message{color:#d4af37}
+
+#message{
+color:#d4af37;
+font-size:14px;
+}
+
+footer{
+color:#9299a5;
+font-size:12px;
+padding:20px;
+}
 </style>
 </head>
 
 <body>
 
 <h1>PROFIT PLUS</h1>
-<h2>👥 دعوة الأصدقاء</h2>
+<span class="demo">النسخة التجريبية</span>
+
+<h2>مركز دعوة الأصدقاء</h2>
+
+<div class="card balance-card">
+
+<div class="big-icon">👥</div>
+
+<p>إجمالي مكافآت الإحالات</p>
+
+<div class="balance"
+id="referralPoints">...</div>
+
+<p class="note">
+رصيد تجريبي غير قابل للسحب
+</p>
+
+<div class="line"></div>
+
+<div class="count"
+id="referralCount">...</div>
+
+<p class="note">الأصدقاء المسجلون</p>
+
+</div>
 
 <div class="card">
-<h2>شارك المنصة مع أصدقائك</h2>
-<p>انسخ رابط الموقع وأرسله إلى أصدقائك</p>
 
-<input id="inviteLink" readonly dir="ltr">
+<h2>🔗 رابط الدعوة الخاص بك</h2>
 
-<button onclick="copyLink()">
-نسخ رابط الدعوة
+<p class="note">
+شارك رابطك مع أصدقائك للتعرف على المنصة التجريبية
+</p>
+
+<input id="inviteLink" readonly dir="ltr"
+placeholder="جاري تحميل الرابط...">
+
+<button id="copyBtn"
+onclick="copyLink()" disabled>
+📋 نسخ رابط الدعوة
 </button>
 
-<button onclick="shareLink()">
+<div class="social">
+
+<button id="whatsappBtn"
+class="whatsapp"
+onclick="shareWhatsApp()" disabled>
+واتساب
+</button>
+
+<button id="telegramBtn"
+class="telegram"
+onclick="shareTelegram()" disabled>
+تليجرام
+</button>
+
+</div>
+
+<button id="shareBtn"
+class="secondary"
+onclick="shareLink()" disabled>
 مشاركة الرابط
 </button>
 
-<p id="message"></p>
+<p id="message" role="status"></p>
+
 </div>
 
 <div class="card">
-<h3>عدد الإحالات التجريبية</h3>
-  <h1 id="referralCount">0</h1>
-</div>
 
-<div class="card">
-<h3>مكافآت الإحالات التجريبية</h3>
-<h1 id="referralPoints">0 نقطة</h1>
-<p>نقاط تجريبية غير قابلة للسحب</p>
-</div>
+<h2>📜 سجل الإحالات</h2>
 
-<div class="card">
-<h2>سجل الدعوات</h2>
 <div id="referralHistory">
 جاري تحميل سجل الدعوات...
 </div>
+
 </div>
 
 <div class="card">
+
 <a href="dashboard.html">
-العودة إلى الرئيسية
+🏠 العودة إلى الرئيسية
 </a>
+
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<footer>
+© 2026 PROFIT PLUS
+<br>
+منصة تجريبية للمهام والمكافآت
+</footer>
 
 <script>
-const SUPABASE_URL = "https://nrhmdcxcrextgderorqr.supabase.co";
-const SUPABASE_KEY = "sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI";
+
+const SUPABASE_URL =
+"https://nrhmdcxcrextgderorqr.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI";
+
+const client = supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
 
 let link = "";
 
+function formatUSD(points){
+return "$" +
+(Number(points || 0)/100).toFixed(2);
+}
+
+function show(id,value){
+document.getElementById(id)
+.textContent=value;
+}
+
 async function loadReferral(){
-  try{
-    const client = supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
 
-    const {data:{user},error:authError} =
-    await client.auth.getUser();
+try{
 
-    if(authError || !user){
-      location.href="index.html";
-      return;
-    }
+const {data:{user},error:authError} =
+await client.auth.getUser();
 
-    const {data,error} = await client
-    .from("profiles")
-    .select("referral_code")
-    .eq("id",user.id)
-    .single();
+if(authError || !user){
+location.href="index.html";
+return;
+}
 
-    if(error) throw error;
-    if(!data.referral_code)
-      throw new Error("رمز الدعوة غير موجود");
+const {data,error} =
+await client
+.from("profiles")
+.select("referral_code")
+.eq("id",user.id)
+.single();
 
-    const url = new URL(
-      "index.html",location.href
-    );
+if(error) throw error;
 
-    url.searchParams.set(
-      "ref",data.referral_code
-    );
+if(!data.referral_code){
+throw new Error("رمز الدعوة غير موجود");
+}
 
-    link = url.href;
+const url=new URL(
+"index.html",location.href
+);
 
-    document.getElementById(
-      "inviteLink"
-    ).value = link;
-    const {data: count, error: countError} =
-await client.rpc("get_referral_count");
+url.searchParams.set(
+"ref",data.referral_code
+);
 
-if(countError) throw countError;
+link=url.href;
 
-document.getElementById("referralCount")
-.textContent = count ?? 0;
-    const {data: points, error: pointsError} =
-await client.rpc("get_referral_points");
+document.getElementById(
+"inviteLink"
+).value=link;
 
-if(pointsError) throw pointsError;
+["copyBtn","shareBtn",
+"whatsappBtn","telegramBtn"]
+.forEach(id=>{
+document.getElementById(id)
+.disabled=false;
+});
 
-document.getElementById("referralPoints")
-.textContent = (points ?? 0) + " نقطة";
-    const {data: history, error: historyError} =
-await client.rpc("get_referral_history");
+const [count,points,history] =
+await Promise.all([
+
+client.rpc("get_referral_count"),
+
+client.rpc("get_referral_points"),
+
+client.rpc("get_referral_history")
+
+]);
+
+show("referralCount",
+count.error ? "—" : count.data ?? 0
+);
+
+show("referralPoints",
+points.error ? "—" : formatUSD(points.data)
+);
 
 const historyBox =
-document.getElementById("referralHistory");
+document.getElementById(
+"referralHistory"
+);
 
-if(historyError){
-  historyBox.textContent = historyError.message;
-}else if(!history || history.length === 0){
-  historyBox.textContent = "لا توجد إحالات مسجلة حالياً";
+historyBox.replaceChildren();
+
+if(history.error){
+
+historyBox.textContent=
+"تعذر تحميل سجل الإحالات";
+
+}else if(!history.data ||
+history.data.length===0){
+
+historyBox.textContent=
+"لا توجد إحالات مسجلة حالياً";
+
 }else{
-  historyBox.textContent = "";
 
-  history.forEach((item, index) => {
-    const row = document.createElement("p");
+history.data.forEach((item,index)=>{
 
-    row.textContent =
-      "دعوة " + (index + 1) +
-      " | " +
-      new Date(item.registered_at).toLocaleDateString("ar-IQ") +
-      " | " + item.status;
+const row=document.createElement("div");
+row.className="history-row";
 
-    historyBox.appendChild(row);
-  });
+const title=document.createElement("strong");
+
+title.textContent=
+"👤 دعوة رقم "+(index+1);
+
+const date=document.createElement("p");
+date.className="note";
+
+date.textContent=
+new Date(item.registered_at)
+.toLocaleDateString("ar-IQ");
+
+const status=document.createElement("p");
+
+status.textContent=
+"الحالة: "+(item.status ?? "غير محددة");
+
+row.append(title,date,status);
+
+historyBox.appendChild(row);
+
+});
+
 }
-  }catch(error){
-    document.getElementById(
-      "message"
-    ).textContent = error.message;
-  }
+
+if(count.error || points.error || history.error){
+show("message",
+"تعذر تحميل بعض البيانات، حاول تحديث الصفحة");
+}
+
+}catch(error){
+
+show("message",
+"تعذر تحميل بيانات الإحالات");
+
+show("referralCount","—");
+show("referralPoints","—");
+
+show("referralHistory",
+"تعذر تحميل السجل");
+
+console.error(error);
+
+}
+
 }
 
 async function copyLink(){
-  if(!link) return;
 
-  try{
-    await navigator.clipboard.writeText(link);
+if(!link) return;
 
-    document.getElementById(
-      "message"
-    ).textContent="تم نسخ الرابط بنجاح";
-  }catch{
-    document.getElementById(
-      "inviteLink"
-    ).select();
+try{
 
-    document.getElementById(
-      "message"
-    ).textContent="انسخ الرابط يدوياً";
-  }
+await navigator.clipboard.writeText(link);
+
+show("message","✓ تم نسخ الرابط بنجاح");
+
+}catch{
+
+const input=document.getElementById(
+"inviteLink"
+);
+
+input.focus();
+input.select();
+input.setSelectionRange(0,input.value.length);
+
+show("message","انسخ الرابط يدوياً");
+
+}
+
+}
+
+function shareWhatsApp(){
+
+if(!link) return;
+
+const text=
+"تعرف على منصة PROFIT PLUS التجريبية للمهام والمكافآت\n"+
+"المكافآت التجريبية غير قابلة للسحب.\n"+link;
+
+window.open(
+"https://wa.me/?text="+
+encodeURIComponent(text),
+"_blank","noopener,noreferrer"
+);
+
+}
+
+function shareTelegram(){
+
+if(!link) return;
+
+const text=
+"تعرف على منصة PROFIT PLUS التجريبية. المكافآت غير قابلة للسحب.";
+
+window.open(
+"https://t.me/share/url?url="+
+encodeURIComponent(link)+
+"&text="+encodeURIComponent(text),
+"_blank","noopener,noreferrer"
+);
+
 }
 
 async function shareLink(){
-  if(!link) return;
 
-  if(navigator.share){
-    try{
-      await navigator.share({
-        title:"PROFIT PLUS",
-        text:"تعرف على منصة PROFIT PLUS",
-        url:link
-      });
-    }catch{}
-  }else{
-    await copyLink();
-  }
+if(!link) return;
+
+if(navigator.share){
+
+try{
+
+await navigator.share({
+
+title:"PROFIT PLUS",
+
+text:"منصة تجريبية للمهام والمكافآت غير القابلة للسحب",
+
+url:link
+
+});
+
+}catch(error){
+
+if(error.name!=="AbortError"){
+await copyLink();
+}
+
+}
+
+}else{
+
+await copyLink();
+
+}
+
 }
 
 loadReferral();
+
 </script>
 
 </body>
