@@ -87,28 +87,10 @@ font-size:14px;
 <a href="tasks.html">عرض المهام</a>
 </div>
 
-<div class="card">
-<h2>🥈 الباقة الفضية</h2>
-<p>مهام متنوعة</p>
-<p>مزايا إضافية للحساب</p>
-<p>إحصائيات النشاط</p>
-<button disabled>قريباً</button>
-</div>
-
-<div class="card">
-<h2>🥇 الباقة الذهبية</h2>
-<p>مزايا العضوية الفضية</p>
-<p>إحصائيات متقدمة</p>
-<p>دعم فني مميز</p>
-<button disabled>قريباً</button>
-</div>
-
-<div class="card">
-<h2>💎 الباقة الماسية</h2>
-<p>مزايا العضويات السابقة</p>
-<p>أدوات إضافية للحساب</p>
-<p>أولوية الدعم الفني</p>
-<button disabled>قريباً</button>
+<div id="plansList">
+  <div class="card">
+    <p>جاري تحميل الباقات...</p>
+  </div>
 </div>
 
 <div class="card">
@@ -149,12 +131,17 @@ async function loadMembership(){
 
     if(error) throw error;
 
-    const names = {
-      basic: "🥉 الباقة الأساسية",
-      silver: "🥈 الباقة الفضية",
-      gold: "🥇 الباقة الذهبية",
-      diamond: "💎 الباقة الماسية"
-    };
+   const names = {
+  basic: "🥉 الباقة الأساسية",
+  starter: "🚀 باقة البداية",
+  silver: "🥈 الباقة الفضية",
+  gold: "🥇 الباقة الذهبية",
+  platinum: "🏅 الباقة البلاتينية",
+  diamond: "💎 الباقة الماسية",
+  vip: "👑 باقة VIP",
+  premium: "⭐ باقة PREMIUM",
+  ultimate: "🏆 باقة ULTIMATE"
+};
 
     box.textContent =
       names[data.membership] || "عضوية غير معروفة";
@@ -166,6 +153,48 @@ async function loadMembership(){
 }
 
 loadMembership();
+ async function loadPlans(){
+  const box = document.getElementById("plansList");
+
+  try {
+    const {data, error} = await client
+      .from("plans")
+      .select("id,name,active")
+      .order("id");
+
+    if(error) throw error;
+
+    box.replaceChildren();
+
+    if(!data.length){
+      box.textContent = "لا توجد باقات متاحة للعرض";
+      return;
+    }
+
+    for(const plan of data){
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const title = document.createElement("h2");
+      title.textContent = plan.name;
+
+      const info = document.createElement("p");
+      info.textContent = "باقة تجريبية قيد التطوير";
+
+      const button = document.createElement("button");
+      button.disabled = true;
+      button.textContent = "قريباً";
+
+      card.append(title, info, button);
+      box.appendChild(card);
+    }
+  } catch(error){
+    box.textContent = "تعذر تحميل الباقات";
+    console.error(error);
+  }
+}
+
+loadPlans();
 </script>
 </body>
 </html>
