@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -61,12 +62,8 @@ max-width:900px;
 margin:auto;
 }
 h1,h2,h3{color:#d4af37}
-.welcome{
-margin:15px 0 25px;
-}
-.welcome h2{
-margin-bottom:8px;
-}
+.welcome{margin:15px 0 25px}
+.welcome h2{margin-bottom:8px}
 .note{
 color:#a5acb8;
 font-size:13px;
@@ -97,30 +94,30 @@ margin:18px 0;
 }
 .wallet-details{
 display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
+grid-template-columns:repeat(2,minmax(0,1fr));
 border-top:1px solid #51452a;
 margin-top:20px;
 padding-top:18px;
-gap:8px;
+gap:15px;
 }
 .money{
 color:#e7c765;
-font-size:21px;
+font-size:23px;
 font-weight:bold;
 direction:ltr;
 margin:10px 0;
 }
 .stats{
 display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:8px;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
 margin:15px 0;
 }
 .stat{
 background:#171c26;
 border:1px solid #303642;
 border-radius:16px;
-padding:18px 5px;
+padding:18px 8px;
 text-align:center;
 }
 .stat strong{
@@ -154,7 +151,7 @@ display:block;
 font-size:29px;
 margin-bottom:12px;
 }
-.ad-banner{
+.ad-banner,.daily-banner{
 background:linear-gradient(135deg,#302719,#171c26);
 border:1px solid #d4af37;
 border-radius:20px;
@@ -162,12 +159,32 @@ padding:20px;
 margin:20px 0;
 text-align:center;
 }
-.ad-banner h3{
+.ad-banner h3,.daily-banner h3{
 margin:8px 0;
 font-size:22px;
 }
-.ad-banner .emoji{
-font-size:40px;
+.emoji{font-size:40px}
+.daily-banner{
+background:linear-gradient(135deg,#292820,#171c26);
+}
+.week{
+display:grid;
+grid-template-columns:repeat(7,minmax(0,1fr));
+gap:5px;
+margin:18px 0;
+}
+.day{
+background:#252b36;
+border:1px solid #414550;
+border-radius:10px;
+padding:12px 2px;
+font-size:12px;
+color:#d4af37;
+}
+.day span{
+display:block;
+font-size:19px;
+margin-bottom:6px;
 }
 .invite{
 background:linear-gradient(135deg,#27251e,#171c26);
@@ -212,9 +229,7 @@ display:block;
 font-size:22px;
 margin-bottom:5px;
 }
-.bottom-nav .active{
-color:#d4af37;
-}
+.bottom-nav .active{color:#d4af37}
 footer{
 text-align:center;
 color:#9299a5;
@@ -231,6 +246,7 @@ font-size:13px;
 .note{font-size:12px}
 .wallet{padding:20px 10px}
 .bottom-nav a{font-size:9px}
+.day{font-size:10px}
 }
 </style>
 </head>
@@ -241,9 +257,7 @@ font-size:13px;
 <button onclick="toggleMenu()">☰</button>
 <div class="logo">PROFIT PLUS</div>
 <a href="profile.html"
-style="font-size:25px;text-decoration:none">
-👤
-</a>
+style="font-size:25px;text-decoration:none">👤</a>
 </header>
 
 <nav id="menu">
@@ -251,6 +265,7 @@ style="font-size:25px;text-decoration:none">
 <a href="profile.html">👤 حسابي</a>
 <a href="tasks.html">📋 المهام</a>
 <a href="ads.html">📢 مركز الإعلانات</a>
+<a href="daily.html">📅 الحضور اليومي</a>
 <a href="packages.html">💎 الباقات</a>
 <a href="rewards.html">🎁 المكافآت</a>
 <a href="withdraw.html">💳 السحب</a>
@@ -285,20 +300,22 @@ id="dashboardBalance">...</div>
 
 <div>
 <div class="note">مكافآت المهام</div>
-<div class="money"
-id="taskBalance">...</div>
+<div class="money" id="taskBalance">...</div>
 </div>
 
 <div>
 <div class="note">مكافآت الإحالات</div>
-<div class="money"
-id="dashboardReferralPoints">...</div>
+<div class="money" id="dashboardReferralPoints">...</div>
 </div>
 
 <div>
 <div class="note">مكافآت الإعلانات</div>
-<div class="money"
-id="adBalance">...</div>
+<div class="money" id="adBalance">...</div>
+</div>
+
+<div>
+<div class="note">مكافآت الحضور</div>
+<div class="money" id="dailyBalance">...</div>
 </div>
 
 </div>
@@ -324,9 +341,47 @@ id="adBalance">...</div>
 <div class="note">الإعلانات المكتملة</div>
 </div>
 
+<div class="stat">
+📅
+<strong id="dailyCount">...</strong>
+<div class="note">أيام الحضور المسجلة</div>
+</div>
+
 </div>
 
 <p id="status" role="status"></p>
+
+<div class="daily-banner">
+
+<div class="emoji">🎁</div>
+
+<h3>مكافآت الحضور اليومي</h3>
+
+<p class="note">
+سجّل حضورك يومياً واجمع المكافآت التجريبية
+</p>
+
+<div class="money">$0.40</div>
+
+<p class="note">
+إجمالي مكافآت سلسلة 7 أيام
+</p>
+
+<div class="week">
+<div class="day"><span>🎁</span>1<br>$0.02</div>
+<div class="day"><span>🎁</span>2<br>$0.03</div>
+<div class="day"><span>🎁</span>3<br>$0.04</div>
+<div class="day"><span>🎁</span>4<br>$0.05</div>
+<div class="day"><span>🎁</span>5<br>$0.06</div>
+<div class="day"><span>🎁</span>6<br>$0.08</div>
+<div class="day"><span>🏆</span>7<br>$0.12</div>
+</div>
+
+<a class="action" href="daily.html">
+📅 دخول مركز الحضور اليومي
+</a>
+
+</div>
 
 <div class="ad-banner">
 
@@ -359,6 +414,10 @@ id="adBalance">...</div>
 
 <a class="service" href="ads.html">
 <span>📢</span>الإعلانات
+</a>
+
+<a class="service" href="daily.html">
+<span>📅</span>الحضور اليومي
 </a>
 
 <a class="service" href="packages.html">
@@ -450,22 +509,26 @@ const client = supabase.createClient(
 );
 
 function formatUSD(points){
-return "$" +
+return "$"+
 (Number(points || 0)/100).toFixed(2);
 }
 
 function show(id,value){
-document.getElementById(id)
-.textContent=value;
+document.getElementById(id).textContent=value;
 }
 
+let loading=false;
+
 async function loadDashboard(){
+
+if(loading) return;
+loading=true;
 
 try{
 
 show("status","");
 
-const {data:{user},error:authError} =
+const {data:{user},error:authError}=
 await client.auth.getUser();
 
 if(authError || !user){
@@ -473,7 +536,7 @@ location.href="index.html";
 return;
 }
 
-const [count,referral,total,tasks,ads] =
+const [count,referral,total,tasks,ads,daily]=
 await Promise.all([
 
 client.rpc("get_referral_count"),
@@ -488,6 +551,10 @@ client.from("task_completions")
 
 client.from("ad_views")
 .select("reward_points")
+.eq("user_id",user.id),
+
+client.from("daily_checkins")
+.select("reward_points", {count:"exact"})
 .eq("user_id",user.id)
 
 ]);
@@ -498,8 +565,7 @@ if(count.error){
 show("dashboardReferralCount","—");
 failed=true;
 }else{
-show("dashboardReferralCount",
-count.data ?? 0);
+show("dashboardReferralCount",count.data ?? 0);
 }
 
 if(referral.error){
@@ -519,23 +585,21 @@ formatUSD(total.data));
 }
 
 if(tasks.error){
+
 show("taskBalance","—");
 show("completedTasks","—");
 failed=true;
+
 }else{
 
 const completed=tasks.data || [];
 
 const taskPoints=completed.reduce(
-(sum,item)=>sum+Number(item.points || 0),
-0
+(sum,item)=>sum+Number(item.points || 0),0
 );
 
-show("taskBalance",
-formatUSD(taskPoints));
-
-show("completedTasks",
-completed.length);
+show("taskBalance",formatUSD(taskPoints));
+show("completedTasks",completed.length);
 
 }
 
@@ -550,16 +614,40 @@ failed=true;
 const completedAds=ads.data || [];
 
 const adPoints=completedAds.reduce(
-(sum,item)=>
-sum+Number(item.reward_points || 0),
-0
+(sum,item)=>sum+Number(item.reward_points || 0),0
 );
 
-show("adBalance",
-formatUSD(adPoints));
+show("adBalance",formatUSD(adPoints));
+show("completedAds",completedAds.length);
 
-show("completedAds",
-completedAds.length);
+}
+
+if(daily.error){
+
+show("dailyBalance","—");
+show("dailyCount","—");
+failed=true;
+
+}else{
+
+const checkins=daily.data || [];
+
+const dailyPoints=checkins.reduce(
+(sum,item)=>sum+Number(item.reward_points || 0),0
+);
+
+show("dailyBalance",
+daily.count===checkins.length
+? formatUSD(dailyPoints)
+: "—");
+
+show("dailyCount",
+daily.count ?? checkins.length);
+
+if(daily.count!==null &&
+daily.count!==checkins.length){
+failed=true;
+}
 
 }
 
@@ -570,11 +658,11 @@ show("status",
 
 }catch(error){
 
-show("status",
-"تعذر تحميل بيانات الحساب");
-
+show("status","تعذر تحميل بيانات الحساب");
 console.error(error);
 
+}finally{
+loading=false;
 }
 
 }
