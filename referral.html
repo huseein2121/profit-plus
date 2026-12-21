@@ -81,8 +81,8 @@ p{line-height:1.8}
 
 <div class="card">
 <h3>مكافآت الإحالات التجريبية</h3>
-<h1>0 نقطة</h1>
-<p>نظام الإحالات غير مفعل حالياً</p>
+<h1 id="referralPoints">0 نقطة</h1>
+<p>نقاط تجريبية غير قابلة للسحب</p>
 </div>
 
 <div class="card">
@@ -151,6 +151,13 @@ if(countError) throw countError;
 
 document.getElementById("referralCount")
 .textContent = count ?? 0;
+    const {data: points, error: pointsError} =
+await client.rpc("get_referral_points");
+
+if(pointsError) throw pointsError;
+
+document.getElementById("referralPoints")
+.textContent = (points ?? 0) + " نقطة";
     const {data: history, error: historyError} =
 await client.rpc("get_referral_history");
 
