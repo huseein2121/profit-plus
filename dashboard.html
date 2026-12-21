@@ -6,87 +6,210 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PROFIT PLUS</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#0b1018;
- color:white;
- font-family:Arial,sans-serif;
+margin:0;
+background:#0b1018;
+color:white;
+font-family:Arial,sans-serif;
+padding-bottom:90px;
 }
 header{
- background:#171c26;
- padding:20px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- border-bottom:1px solid #d4af37;
+background:#171c26;
+padding:18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid #d4af37;
 }
 .logo{
- color:#d4af37;
- font-size:23px;
- font-weight:bold;
+color:#d4af37;
+font-size:23px;
+font-weight:bold;
+letter-spacing:1px;
 }
 button{
- background:#d4af37;
- color:#111;
- border:0;
- padding:12px 18px;
- border-radius:8px;
- font-size:18px;
- cursor:pointer;
+background:#d4af37;
+color:#111;
+border:0;
+padding:10px 16px;
+border-radius:10px;
+font-size:20px;
+cursor:pointer;
 }
 nav{
- display:none;
- background:#171c26;
- padding:15px;
+display:none;
+background:#171c26;
+padding:15px;
 }
 nav.open{display:block}
 nav a{
- display:block;
- padding:16px;
- margin:7px 0;
- color:white;
- text-decoration:none;
- background:#202632;
- border-radius:10px;
- border-right:3px solid #d4af37;
-}
-nav a:hover{
- background:#40351e;
+display:block;
+padding:14px;
+margin:7px 0;
+color:white;
+text-decoration:none;
+background:#202632;
+border-radius:10px;
+border-right:3px solid #d4af37;
 }
 main{
- padding:20px;
- max-width:900px;
- margin:auto;
+padding:18px;
+max-width:900px;
+margin:auto;
 }
-h2,h3{color:#d4af37}
-.card{
- background:#171c26;
- border:1px solid #a88d36;
- border-radius:18px;
- padding:22px;
- margin-bottom:15px;
- text-align:center;
+h1,h2,h3{color:#d4af37}
+.welcome{
+margin:15px 0 25px;
+}
+.welcome h2{
+margin-bottom:8px;
+}
+.note{
+color:#a5acb8;
+font-size:13px;
+line-height:1.8;
+}
+.demo{
+display:inline-block;
+background:#302b1c;
+color:#d4af37;
+padding:7px 14px;
+border-radius:20px;
+font-size:12px;
+}
+.wallet{
+background:linear-gradient(135deg,#292820,#171c26);
+border:1px solid #d4af37;
+border-radius:24px;
+padding:24px 18px;
+box-shadow:0 8px 30px #0004;
+text-align:center;
+}
+.balance{
+font-size:43px;
+font-weight:bold;
+color:#d4af37;
+direction:ltr;
+margin:18px 0;
+}
+.wallet-details{
+display:grid;
+grid-template-columns:1fr 1fr;
+border-top:1px solid #51452a;
+margin-top:20px;
+padding-top:18px;
+gap:10px;
+}
+.money{
+color:#e7c765;
+font-size:24px;
+font-weight:bold;
+direction:ltr;
+margin:10px 0;
+}
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin:15px 0;
+}
+.stat{
+background:#171c26;
+border:1px solid #303642;
+border-radius:16px;
+padding:18px 8px;
+text-align:center;
+}
+.stat strong{
+display:block;
+color:#d4af37;
+font-size:28px;
+margin:10px 0;
 }
 .grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:10px;
 }
-.grid a{
- color:#d4af37;
- text-decoration:none;
+.service{
+background:#171c26;
+border:1px solid #343944;
+border-radius:17px;
+padding:20px 5px;
+text-align:center;
+color:#d4af37;
+text-decoration:none;
+font-size:14px;
+transition:.2s;
 }
-.grid .card{
- margin:0;
- min-height:115px;
+.service:hover{
+border-color:#d4af37;
+transform:translateY(-3px);
+}
+.service span{
+display:block;
+font-size:29px;
+margin-bottom:12px;
+}
+.invite{
+background:linear-gradient(135deg,#27251e,#171c26);
+border:1px solid #8d7534;
+border-radius:18px;
+padding:20px;
+margin-top:22px;
+text-align:center;
+}
+.action{
+display:block;
+background:linear-gradient(135deg,#f0d478,#b89027);
+color:#111;
+padding:14px;
+border-radius:12px;
+text-decoration:none;
+font-weight:bold;
+margin-top:15px;
+}
+.bottom-nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#171c26;
+border-top:1px solid #51452a;
+display:flex;
+justify-content:space-around;
+padding:12px 3px;
+padding-bottom:calc(12px + env(safe-area-inset-bottom));
+z-index:100;
+}
+.bottom-nav a{
+color:#a5acb8;
+text-decoration:none;
+text-align:center;
+font-size:11px;
+}
+.bottom-nav span{
+display:block;
+font-size:23px;
+margin-bottom:5px;
+}
+.bottom-nav .active{
+color:#d4af37;
 }
 footer{
- text-align:center;
- color:#9299a5;
- padding:25px;
- font-size:13px;
+text-align:center;
+color:#9299a5;
+padding:25px;
+font-size:12px;
+}
+#status{
+color:#e7c765;
+text-align:center;
+font-size:13px;
 }
 </style>
 </head>
@@ -96,14 +219,18 @@ footer{
 <header>
 <button onclick="toggleMenu()">☰</button>
 <div class="logo">PROFIT PLUS</div>
+<a href="profile.html"
+style="font-size:25px;text-decoration:none">
+👤
+</a>
 </header>
 
 <nav id="menu">
 <a href="dashboard.html">🏠 الرئيسية</a>
-<a href="profile.html">👤 البيانات الشخصية</a>
-<a href="tasks.html">📋 المهام اليومية</a>
+<a href="profile.html">👤 حسابي</a>
+<a href="tasks.html">📋 المهام</a>
 <a href="packages.html">💎 الباقات</a>
-<a href="rewards.html">📊 المكافآت</a>
+<a href="rewards.html">🎁 المكافآت</a>
 <a href="withdraw.html">💳 السحب</a>
 <a href="referral.html">👥 دعوة الأصدقاء</a>
 <a href="history.html">📜 سجل العمليات</a>
@@ -112,130 +239,260 @@ footer{
 </nav>
 
 <main>
-<div class="card">
-  <h2>👥 الإحالات التجريبية</h2>
 
-  <p>عدد الأصدقاء المسجلين</p>
-  <h2 id="dashboardReferralCount">0</h2>
-
-  <p>مكافآت الإحالات التجريبية</p>
-  <h2 id="dashboardReferralPoints">0 نقطة</h2>
-
-  <p>نقاط تجريبية غير قابلة للسحب</p>
-
-  <a href="referral.html" style="display:inline-block;background:#d4af37;color:#111;padding:12px 25px;border-radius:10px;text-decoration:none;font-weight:bold;">دعوة الأصدقاء</a>
-</div>
-<div class="card">
-<h2>مرحباً بك في PROFIT PLUS</h2>
-<p>منصة الإعلانات والمهام والمكافآت</p>
+<div class="welcome">
+<span class="demo">النسخة التجريبية</span>
+<h2>مرحباً بك 👋</h2>
+<p class="note">
+منصة PROFIT PLUS للمهام والمكافآت
+</p>
 </div>
 
-<div class="card">
-<h3>رصيد النقاط التجريبية</h3>
- <h2 id="dashboardBalance">0 نقطة</h2>
+<div class="wallet">
+
+<p>إجمالي الرصيد التجريبي</p>
+
+<div class="balance"
+id="dashboardBalance">...</div>
+
+<p class="note">
+رصيد تجريبي غير قابل للسحب
+</p>
+
+<div class="wallet-details">
+
+<div>
+<div class="note">مكافآت المهام</div>
+<div class="money"
+id="taskBalance">...</div>
 </div>
 
-<h3>الخدمات</h3>
+<div>
+<div class="note">مكافآت الإحالات</div>
+<div class="money"
+id="dashboardReferralPoints">...</div>
+</div>
+
+</div>
+</div>
+
+<div class="stats">
+
+<div class="stat">
+👥
+<strong id="dashboardReferralCount">...</strong>
+<div class="note">الأصدقاء المسجلون</div>
+</div>
+
+<div class="stat">
+✅
+<strong id="completedTasks">...</strong>
+<div class="note">المهام المكتملة</div>
+</div>
+
+</div>
+
+<p id="status" role="status"></p>
+
+<h3>خدمات المنصة</h3>
 
 <div class="grid">
 
-<a href="profile.html">
-<div class="card">👤<h3>حسابي</h3></div>
+<a class="service" href="tasks.html">
+<span>📋</span>المهام
 </a>
 
-<a href="tasks.html">
-<div class="card">📋<h3>المهام</h3></div>
+<a class="service" href="packages.html">
+<span>💎</span>الباقات
 </a>
 
-<a href="packages.html">
-<div class="card">💎<h3>الباقات</h3></div>
+<a class="service" href="rewards.html">
+<span>🎁</span>المكافآت
 </a>
 
-<a href="rewards.html">
-<div class="card">📊<h3>المكافآت</h3></div>
+<a class="service" href="withdraw.html">
+<span>💳</span>السحب
 </a>
 
-<a href="withdraw.html">
-<div class="card">💳<h3>السحب</h3></div>
+<a class="service" href="referral.html">
+<span>👥</span>الإحالات
 </a>
 
-<a href="referral.html">
-<div class="card">👥<h3>دعوة الأصدقاء</h3></div>
+<a class="service" href="history.html">
+<span>📜</span>سجل العمليات
 </a>
 
-<a href="history.html">
-<div class="card">📜<h3>سجل العمليات</h3></div>
+<a class="service" href="profile.html">
+<span>👤</span>حسابي
 </a>
 
-<a href="support.html">
-<div class="card">🎧<h3>الدعم الفني</h3></div>
+<a class="service" href="support.html">
+<span>🎧</span>الدعم الفني
+</a>
+
+<a class="service" href="tasks.html">
+<span>📢</span>مهام الإعلانات
 </a>
 
 </div>
+
+<div class="invite">
+<h3>👥 ادعُ أصدقاءك</h3>
+<p class="note">
+شارك رابط دعوتك واحصل على مكافآت تجريبية
+</p>
+<a class="action" href="referral.html">
+دعوة الأصدقاء
+</a>
+</div>
+
 </main>
 
 <footer>
 © 2026 PROFIT PLUS
+<br>
+منصة تجريبية للمهام والمكافآت
 </footer>
 
+<div class="bottom-nav">
+
+<a class="active" href="dashboard.html">
+<span>🏠</span>الرئيسية
+</a>
+
+<a href="tasks.html">
+<span>📋</span>المهام
+</a>
+
+<a href="rewards.html">
+<span>🎁</span>المكافآت
+</a>
+
+<a href="referral.html">
+<span>👥</span>الإحالات
+</a>
+
+<a href="profile.html">
+<span>👤</span>حسابي
+</a>
+
+</div>
+
 <script>
+
 function toggleMenu(){
- document.getElementById("menu")
- .classList.toggle("open");
+document.getElementById("menu")
+.classList.toggle("open");
 }
+
+const client = supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+);
+
+function formatUSD(points){
+return "$" +
+(Number(points || 0)/100).toFixed(2);
+}
+
+function show(id,value){
+document.getElementById(id)
+.textContent=value;
+}
+
+async function loadDashboard(){
+
+try{
+
+const {data:{user},error:authError} =
+await client.auth.getUser();
+
+if(authError || !user){
+location.href="index.html";
+return;
+}
+
+const [count,referral,total,tasks] =
+await Promise.all([
+
+client.rpc("get_referral_count"),
+
+client.rpc("get_referral_points"),
+
+client.rpc("get_total_demo_points"),
+
+client.from("task_completions")
+.select("points")
+.eq("user_id",user.id)
+
+]);
+
+let failed=false;
+
+if(count.error){
+show("dashboardReferralCount","—");
+failed=true;
+}else{
+show("dashboardReferralCount",
+count.data ?? 0);
+}
+
+if(referral.error){
+show("dashboardReferralPoints","—");
+failed=true;
+}else{
+show("dashboardReferralPoints",
+formatUSD(referral.data));
+}
+
+if(total.error){
+show("dashboardBalance","—");
+failed=true;
+}else{
+show("dashboardBalance",
+formatUSD(total.data));
+}
+
+if(tasks.error){
+show("taskBalance","—");
+show("completedTasks","—");
+failed=true;
+}else{
+
+const completed=tasks.data || [];
+
+const taskPoints=completed.reduce(
+(sum,item)=>sum+Number(item.points || 0),
+0
+);
+
+show("taskBalance",
+formatUSD(taskPoints));
+
+show("completedTasks",
+completed.length);
+
+}
+
+if(failed){
+show("status",
+"تعذر تحميل بعض البيانات، حاول تحديث الصفحة");
+}
+
+}catch(error){
+
+show("status",
+"تعذر تحميل بيانات الحساب");
+
+console.error(error);
+
+}
+
+}
+
+loadDashboard();
+
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-async function loadDashboardReferrals(){
-  const countBox = document.getElementById(
-    "dashboardReferralCount"
-  );
 
-  const pointsBox = document.getElementById(
-    "dashboardReferralPoints"
-  );
-
-  try{
-    const client = supabase.createClient(
-      "https://nrhmdcxcrextgderorqr.supabase.co",
-      "sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
-    );
-
-    const {data:{user}, error:authError} =
-      await client.auth.getUser();
-
-    if(authError || !user){
-      location.href = "index.html";
-      return;
-    }
-
-    const {data:count, error:countError} =
-      await client.rpc("get_referral_count");
-
-    if(countError) throw countError;
-
-    const {data:points, error:pointsError} =
-      await client.rpc("get_referral_points");
-
-    if(pointsError) throw pointsError;
-
-    countBox.textContent = count ?? 0;
-    pointsBox.textContent =
-      (points ?? 0) + " نقطة";
-   const {data:total, error:totalError} =
-  await client.rpc("get_total_demo_points");
-
-if(totalError) throw totalError;
-
-document.getElementById("dashboardBalance")
-  .textContent = (total ?? 0) + " نقطة";
-  }catch(error){
-    countBox.textContent = "تعذر التحميل";
-    pointsBox.textContent = "تعذر التحميل";
-    console.error(error);document.getElementById("dashboardBalance").textContent = "تعذر التحميل";
-  }
-}
-
-loadDashboardReferrals();
-     </script></body>
+</body>
 </html>
