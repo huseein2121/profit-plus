@@ -220,7 +220,34 @@ message.textContent="تعذر تحميل المهام: "+error.message;
 }
 
 }
+async function watchDemoAd(btn){
+  const {error:startError} =
+    await client.rpc("start_demo_ad");
 
+  if(startError) throw startError;
+
+  const originalText = btn.textContent;
+
+  try{
+    for(let seconds=30; seconds>0; seconds--){
+      btn.textContent =
+        "إعلان تجريبي - " + seconds + " ثانية";
+
+      await new Promise(resolve =>
+        setTimeout(resolve,1000)
+      );
+    }
+
+    const {data,error} =
+      await client.rpc("finish_demo_ad");
+
+    if(error) throw error;
+
+    return data;
+  }finally{
+    btn.textContent = originalText;
+  }
+}
 async function completeTask(id,btn){
 
 if(busy) return;
@@ -231,12 +258,16 @@ message.textContent="جاري تسجيل المهمة...";
 
 try{
 
-const {error}=await client.rpc(
-"complete_demo_task",
-{p_task_id:id}
-);
+if(id === "a19e53bd-621c-4ca1-b949-d83364906453"){
+  await watchDemoAd(btn);
+}else{
+  const {error} = await client.rpc(
+    "complete_demo_task",
+    {p_task_id:id}
+  );
 
-if(error) throw error;
+  if(error) throw error;
+}
 
 message.textContent="تم تسجيل المهمة بنجاح";
 
