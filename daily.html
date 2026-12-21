@@ -1,0 +1,507 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROFIT PLUS - الحضور اليومي</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+padding:16px;
+background:#0b1018;
+color:white;
+font-family:Arial,sans-serif;
+text-align:center;
+}
+
+h1,h2,h3{color:#d4af37}
+
+.card{
+background:#171c26;
+border:1px solid #343944;
+border-radius:22px;
+padding:20px;
+max-width:600px;
+margin:18px auto;
+}
+
+.gold{
+background:linear-gradient(135deg,#292820,#171c26);
+border-color:#d4af37;
+}
+
+.demo{
+display:inline-block;
+background:#302b1c;
+color:#d4af37;
+padding:8px 16px;
+border-radius:20px;
+font-size:12px;
+}
+
+.note{
+color:#a5acb8;
+font-size:13px;
+line-height:1.8;
+}
+
+.money{
+color:#d4af37;
+font-size:44px;
+font-weight:bold;
+direction:ltr;
+margin:18px 0;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:8px;
+}
+
+.day{
+background:#252b36;
+border:1px solid #343944;
+border-radius:14px;
+padding:14px 3px;
+font-size:12px;
+}
+
+.day.active{
+border:2px solid #d4af37;
+background:#302b1c;
+}
+
+.day.done{
+border-color:#49b981;
+background:#18352b;
+}
+
+.icon{
+font-size:27px;
+margin:12px 0;
+}
+
+.reward{
+color:#d4af37;
+font-weight:bold;
+font-size:16px;
+direction:ltr;
+}
+
+.progress{
+background:#343944;
+height:9px;
+border-radius:20px;
+overflow:hidden;
+margin:18px 0;
+}
+
+#bar{
+height:100%;
+width:0;
+background:#d4af37;
+transition:.4s;
+}
+
+button,a{
+display:block;
+width:100%;
+border:0;
+border-radius:12px;
+padding:16px;
+margin-top:14px;
+background:linear-gradient(135deg,#f0d478,#b89027);
+color:#111;
+font-weight:bold;
+font-size:16px;
+text-decoration:none;
+cursor:pointer;
+}
+
+button:disabled{
+background:#303946;
+color:#a5acb8;
+cursor:default;
+}
+
+.secondary{
+background:#252b36;
+color:#d4af37;
+border:1px solid #51452a;
+}
+
+.notice{
+background:#302b1c;
+color:#e7c765;
+padding:15px;
+border-radius:12px;
+font-size:13px;
+line-height:1.8;
+}
+
+#message{
+color:#e7c765;
+line-height:1.8;
+}
+
+footer{
+color:#9299a5;
+font-size:12px;
+padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>PROFIT PLUS</h1>
+
+<span class="demo">النسخة التجريبية</span>
+
+<h2>🎁 الحضور اليومي</h2>
+
+<div class="card gold">
+
+<p id="rewardLabel">مكافأة اليوم</p>
+
+<div class="money" id="todayReward">...</div>
+
+<p class="note">
+سجّل حضورك يومياً واجمع المكافآت التجريبية
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🏆 سلسلة الحضور الأسبوعية</h3>
+
+<p id="progressText">جاري التحميل...</p>
+
+<div class="progress">
+<div id="bar"></div>
+</div>
+
+<div class="grid" id="days"></div>
+
+<button id="claimBtn"
+onclick="claimReward()" disabled>
+جاري التحميل...
+</button>
+
+<p id="message" role="status"></p>
+
+<p class="note">
+يتجدد الحضور عند منتصف الليل بتوقيت بغداد.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>إجمالي مكافآت الحضور</h3>
+
+<div class="money" id="dailyTotal">...</div>
+
+<p class="note">مجموع مكافآت حضورك المسجلة</p>
+
+</div>
+
+<div class="card">
+
+<div class="notice">
+جميع المكافآت تجريبية وغير قابلة للسحب.
+عند تفويت يوم تبدأ سلسلة الحضور من جديد.
+</div>
+
+<a href="rewards.html">
+💳 المحفظة والمكافآت
+</a>
+
+<a class="secondary" href="history.html">
+📜 سجل العمليات
+</a>
+
+<a class="secondary" href="dashboard.html">
+🏠 العودة إلى الرئيسية
+</a>
+
+</div>
+
+<footer>
+© 2026 PROFIT PLUS
+</footer>
+
+<script>
+
+const client=supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+);
+
+const rewards=[2,3,4,5,6,8,12];
+
+let busy=false;
+let userId=null;
+
+function show(id,value){
+document.getElementById(id).textContent=value;
+}
+
+function money(points){
+return "$"+(Number(points)/100).toFixed(2);
+}
+
+function baghdadDate(){
+
+const parts=new Intl.DateTimeFormat("en-GB",{
+timeZone:"Asia/Baghdad",
+year:"numeric",
+month:"2-digit",
+day:"2-digit"
+}).formatToParts(new Date());
+
+const get=type=>parts.find(
+p=>p.type===type
+).value;
+
+return get("year")+"-"+get("month")+"-"+get("day");
+
+}
+
+function yesterday(date){
+
+const d=new Date(date+"T00:00:00Z");
+
+d.setUTCDate(d.getUTCDate()-1);
+
+return d.toISOString().slice(0,10);
+
+}
+
+function renderDays(completed,next,claimed){
+
+const box=document.getElementById("days");
+
+box.replaceChildren();
+
+rewards.forEach((points,index)=>{
+
+const day=index+1;
+
+const card=document.createElement("div");
+
+card.className="day";
+
+if(day<=completed){
+card.classList.add("done");
+}else if(!claimed && day===next){
+card.classList.add("active");
+}
+
+const label=document.createElement("div");
+label.textContent="اليوم "+day;
+
+const icon=document.createElement("div");
+icon.className="icon";
+
+icon.textContent=day<=completed
+? "✅"
+: day===7 ? "🏆" : "🎁";
+
+const amount=document.createElement("div");
+amount.className="reward";
+amount.textContent=money(points);
+
+card.append(label,icon,amount);
+box.appendChild(card);
+
+});
+
+show("progressText",
+completed+" من 7 أيام"
+);
+
+document.getElementById("bar").style.width=
+(completed/7*100)+"%";
+
+}
+
+async function loadDaily(){
+
+const btn=document.getElementById("claimBtn");
+
+btn.disabled=true;
+
+try{
+
+const {data:{user},error:authError}=
+await client.auth.getUser();
+
+if(authError) throw authError;
+
+if(!user){
+location.href="index.html";
+return;
+}
+
+userId=user.id;
+
+const today=baghdadDate();
+
+const {data,error}=await client
+.from("daily_checkins")
+.select("checkin_date,streak_day,reward_points")
+.eq("user_id",userId)
+.order("checkin_date",{ascending:false});
+
+if(error) throw error;
+
+const rows=data || [];
+
+const current=rows.find(
+r=>r.checkin_date===today
+);
+
+const previous=rows.find(
+r=>r.checkin_date===yesterday(today)
+);
+
+const claimed=Boolean(current);
+
+let completed=0;
+let next=1;
+
+if(current){
+
+completed=Number(current.streak_day);
+next=completed;
+
+}else if(previous){
+
+completed=Number(previous.streak_day);
+
+if(completed===7){
+completed=0;
+}
+
+next=completed+1;
+
+}
+
+show("todayReward",
+money(rewards[next-1])
+);
+
+show("rewardLabel",
+claimed ? "مكافأة اليوم المستلمة" : "مكافأة اليوم"
+);
+
+show("dailyTotal",
+money(rows.reduce(
+(sum,r)=>sum+Number(r.reward_points),0
+))
+);
+
+renderDays(completed,next,claimed);
+
+btn.disabled=claimed;
+
+btn.textContent=claimed
+? "✓ تم تسجيل حضورك اليوم"
+: "🎁 استلام مكافأة اليوم";
+
+return true;
+
+}catch(error){
+
+btn.disabled=true;
+
+btn.textContent="تعذر تحميل الحضور";
+
+show("message","حدّث الصفحة وحاول مجدداً");
+
+console.error(error);
+
+return false;
+
+}
+
+}
+
+async function claimReward(){
+
+if(busy || !userId) return;
+
+busy=true;
+
+const btn=document.getElementById("claimBtn");
+
+btn.disabled=true;
+btn.textContent="جاري تسجيل الحضور...";
+
+show("message","");
+
+try{
+
+const {data,error}=await client.rpc(
+"claim_daily_checkin"
+);
+
+if(error) throw error;
+
+if(data && data.success){
+
+show("message",
+"✓ تم تسجيل حضورك واستلام "+
+money(data.reward_points)+
+" تجريبي"
+);
+
+}else if(data && data.message==="already_claimed"){
+
+show("message",
+"لقد سجلت حضورك اليوم بالفعل"
+);
+
+}else{
+
+show("message",
+"تعذر تسجيل الحضور"
+);
+
+}
+
+await loadDaily();
+
+}catch(error){
+
+console.error(error);
+
+await loadDaily();
+
+show("message",
+"تعذر تأكيد الطلب، تحقق من حالة حضورك"
+);
+
+}finally{
+
+busy=false;
+
+}
+
+}
+
+loadDaily();
+
+</script>
+
+</body>
+</html>
