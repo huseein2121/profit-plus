@@ -16,19 +16,18 @@ background:#0b1018;
 color:white;
 font-family:Arial,sans-serif;
 margin:0;
-padding:20px;
+padding:16px;
 text-align:center;
 }
 
 h1,h2,h3{color:#d4af37}
-
 h1{letter-spacing:2px}
 
 .card{
 background:#171c26;
 border:1px solid #343944;
 border-radius:22px;
-padding:22px;
+padding:20px;
 margin:18px auto;
 max-width:600px;
 box-shadow:0 5px 20px #0003;
@@ -63,14 +62,14 @@ font-size:12px;
 
 .note{
 color:#a5acb8;
-font-size:13px;
+font-size:12px;
 line-height:1.8;
 }
 
 .grid{
 display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:8px;
 max-width:600px;
 margin:auto;
 }
@@ -83,7 +82,7 @@ margin-top:20px;
 
 .money{
 color:#d4af37;
-font-size:25px;
+font-size:21px;
 font-weight:bold;
 direction:ltr;
 margin:10px 0;
@@ -91,7 +90,12 @@ margin:10px 0;
 
 .grid .card{
 margin:0;
-padding:15px;
+padding:15px 5px;
+}
+
+.grid .card h2{
+font-size:27px;
+margin:12px 0;
 }
 
 .item{
@@ -117,9 +121,15 @@ margin:5px 0;
 margin:5px 0;
 }
 
+.info{
+flex:1;
+min-width:0;
+overflow-wrap:anywhere;
+}
+
 .amount{
 color:#79d6a0;
-font-size:20px;
+font-size:18px;
 font-weight:bold;
 direction:ltr;
 white-space:nowrap;
@@ -149,6 +159,15 @@ cursor:default;
 background:#252b36;
 color:#d4af37;
 border:1px solid #51452a;
+}
+
+.notice{
+background:#302b1c;
+color:#e7c765;
+border-radius:12px;
+padding:14px;
+font-size:13px;
+line-height:1.8;
 }
 
 p{line-height:1.8}
@@ -198,14 +217,18 @@ padding:20px;
 <div class="money" id="referralTotal">...</div>
 </div>
 
+<div>
+<div class="note">مكافآت الإعلانات</div>
+<div class="money" id="adTotal">...</div>
 </div>
 
+</div>
 </div>
 
 <div class="grid">
 
 <div class="card">
-<div>✅</div>
+<div>📋</div>
 <h2 id="count">...</h2>
 <p class="note">المهام المكتملة</p>
 </div>
@@ -216,36 +239,66 @@ padding:20px;
 <p class="note">الأصدقاء المسجلون</p>
 </div>
 
+<div class="card">
+<div>📢</div>
+<h2 id="adCount">...</h2>
+<p class="note">الإعلانات المكتملة</p>
+</div>
+
 </div>
 
 <div class="card">
 
-<h2>📜 سجل مكافآت المهام</h2>
+<h3>💰 زيادة المكافآت</h3>
+
+<p class="note">
+أكمل المهام وشاهد الإعلانات
+واجمع المكافآت التجريبية
+</p>
+
+<a href="ads.html">
+📢 مركز الإعلانات
+</a>
+
+<a class="secondary" href="tasks.html">
+📋 مركز المهام
+</a>
+
+<a class="secondary" href="referral.html">
+👥 دعوة الأصدقاء
+</a>
+
+</div>
+
+<div class="card">
+
+<h2>📜 أحدث المكافآت</h2>
 
 <div id="history">
 جاري التحميل...
 </div>
 
+<a class="secondary" href="history.html">
+عرض جميع العمليات
+</a>
+
 </div>
 
 <div class="card">
 
-<h3>إدارة المكافآت</h3>
+<h3>💳 إدارة المحفظة</h3>
+
+<div class="notice">
+جميع المكافآت تجريبية وليست أموالاً
+حقيقية ولا يمكن تحويلها أو سحبها.
+</div>
 
 <button id="refreshBtn" onclick="loadRewards()">
 🔄 تحديث المحفظة
 </button>
 
-<a href="tasks.html">
-📋 الانتقال إلى المهام
-</a>
-
-<a class="secondary" href="referral.html">
-👥 سجل الإحالات
-</a>
-
 <a class="secondary" href="withdraw.html">
-💳 معلومات السحب التجريبي
+💳 محاكاة السحب
 </a>
 
 <a class="secondary" href="dashboard.html">
@@ -264,27 +317,78 @@ padding:20px;
 
 <script>
 
-const SUPABASE_URL =
-"https://nrhmdcxcrextgderorqr.supabase.co";
-
-const SUPABASE_KEY =
-"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI";
-
-const client = supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
+const client=supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
 );
 
 let loading=false;
 
 function formatUSD(points){
-return "$"+
-(Number(points || 0)/100).toFixed(2);
+return "$"+(Number(points || 0)/100).toFixed(2);
 }
 
 function show(id,value){
-document.getElementById(id)
-.textContent=value;
+document.getElementById(id).textContent=value;
+}
+
+function sumPoints(rows,column){
+return rows.reduce(
+(sum,row)=>sum+Number(row[column] || 0),0
+);
+}
+
+function renderHistory(records){
+
+const box=document.getElementById("history");
+
+box.replaceChildren();
+
+if(!records.length){
+box.textContent="لا توجد مكافآت متاحة للعرض";
+return;
+}
+
+records.sort((a,b)=>
+(Date.parse(b.date)||0)-
+(Date.parse(a.date)||0)
+);
+
+records.slice(0,10).forEach(record=>{
+
+const item=document.createElement("div");
+item.className="item";
+
+const info=document.createElement("div");
+info.className="info";
+
+const title=document.createElement("h3");
+title.textContent=record.title;
+
+const date=document.createElement("p");
+date.className="note";
+
+const time=new Date(record.date);
+
+date.textContent=
+record.date && !isNaN(time.getTime())
+? time.toLocaleString("ar-IQ")
+: "التاريخ غير متاح";
+
+const note=document.createElement("p");
+note.className="note";
+note.textContent=record.type;
+
+const amount=document.createElement("div");
+amount.className="amount";
+amount.textContent="+"+formatUSD(record.points);
+
+info.append(title,date,note);
+item.append(info,amount);
+box.appendChild(item);
+
+});
+
 }
 
 async function loadRewards(){
@@ -293,20 +397,24 @@ if(loading) return;
 
 loading=true;
 
-const historyBox=
-document.getElementById("history");
-
 const refreshBtn=
 document.getElementById("refreshBtn");
 
 refreshBtn.disabled=true;
 
 show("message","");
-historyBox.textContent="جاري التحميل...";
+show("history","جاري التحميل...");
+
+const fields=[
+"balance","taskTotal","referralTotal",
+"adTotal","count","referralCount","adCount"
+];
+
+fields.forEach(id=>show(id,"..."));
 
 try{
 
-const {data:{user},error:authError} =
+const {data:{user},error:authError}=
 await client.auth.getUser();
 
 if(authError) throw authError;
@@ -316,13 +424,19 @@ location.href="index.html";
 return;
 }
 
-const [completed,tasks,total,referral,count] =
-await Promise.all([
+const [
+completed,
+tasks,
+total,
+referral,
+count,
+adViews,
+ads
+]=await Promise.all([
 
 client.from("task_completions")
 .select("task_id,points,completed_at")
-.eq("user_id",user.id)
-.order("completed_at",{ascending:false}),
+.eq("user_id",user.id),
 
 client.from("tasks")
 .select("id,title"),
@@ -331,7 +445,14 @@ client.rpc("get_total_demo_points"),
 
 client.rpc("get_referral_points"),
 
-client.rpc("get_referral_count")
+client.rpc("get_referral_count"),
+
+client.from("ad_views")
+.select("ad_id,reward_points,viewed_at")
+.eq("user_id",user.id),
+
+client.from("ads")
+.select("id,title")
 
 ]);
 
@@ -347,110 +468,100 @@ show("referralCount",
 count.error ? "—" : count.data ?? 0
 );
 
-historyBox.replaceChildren();
+const records=[];
 
 if(completed.error){
 
 show("taskTotal","—");
 show("count","—");
 
-historyBox.textContent=
-"تعذر تحميل سجل المكافآت";
-
 }else{
 
-const records=completed.data || [];
+const rows=completed.data || [];
 
-const taskPoints=records.reduce(
-(sum,t)=>sum+Number(t.points || 0),0
+show("taskTotal",
+formatUSD(sumPoints(rows,"points"))
 );
 
-show("taskTotal",formatUSD(taskPoints));
-
-show("count",records.length);
+show("count",rows.length);
 
 const names=new Map(
-(tasks.data || []).map(
-t=>[t.id,t.title]
-)
+(tasks.data || []).map(t=>[t.id,t.title])
 );
 
-if(!records.length){
+rows.forEach(row=>{
 
-historyBox.textContent=
-"لا توجد مكافآت حتى الآن";
-
-}
-
-records.forEach(task=>{
-
-const item=document.createElement("div");
-item.className="item";
-
-const info=document.createElement("div");
-
-const title=document.createElement("h3");
-
-title.textContent=
-names.get(task.task_id) || "مهمة مكتملة";
-
-const date=document.createElement("p");
-date.className="note";
-
-date.textContent=
-new Date(task.completed_at)
-.toLocaleString("ar-IQ");
-
-const note=document.createElement("p");
-note.className="note";
-note.textContent="مكافأة تجريبية";
-
-const amount=document.createElement("div");
-amount.className="amount";
-
-amount.textContent=
-"+"+formatUSD(task.points);
-
-info.append(title,date,note);
-
-item.append(info,amount);
-
-historyBox.appendChild(item);
+records.push({
+title:names.get(row.task_id) || "مهمة مكتملة",
+date:row.completed_at,
+points:row.points,
+type:"مكافأة مهمة تجريبية"
+});
 
 });
 
 }
 
-if(
-completed.error ||
-tasks.error ||
-total.error ||
-referral.error ||
-count.error
-){
+if(adViews.error){
+
+show("adTotal","—");
+show("adCount","—");
+
+}else{
+
+const rows=adViews.data || [];
+
+show("adTotal",
+formatUSD(sumPoints(rows,"reward_points"))
+);
+
+show("adCount",rows.length);
+
+const names=new Map(
+(ads.data || []).map(a=>[a.id,a.title])
+);
+
+rows.forEach(row=>{
+
+records.push({
+title:names.get(row.ad_id) || "إعلان مكتمل",
+date:row.viewed_at,
+points:row.reward_points,
+type:"مكافأة إعلان تجريبية"
+});
+
+});
+
+}
+
+renderHistory(records);
+
+const failed=[
+completed,tasks,total,referral,
+count,adViews,ads
+].some(result=>Boolean(result.error));
+
+if(failed){
 
 show("message",
-"تعذر تحميل بعض البيانات، حاول التحديث");
+"تعذر تحميل بعض البيانات، حاول التحديث"
+);
 
 }else{
 
 show("message",
-"✓ تم تحديث المحفظة بنجاح");
+"✓ تم تحديث المحفظة بنجاح"
+);
 
 }
 
 }catch(error){
 
-["balance","taskTotal","referralTotal",
-"count","referralCount"].forEach(id=>{
-show(id,"—");
-});
+fields.forEach(id=>show(id,"—"));
 
-historyBox.textContent=
-"تعذر تحميل المكافآت";
+show("history","تعذر تحميل المكافآت");
 
-show("message",
-"تعذر تحميل بيانات المحفظة");
+show("message","تعذر تحميل بيانات المحفظة");
 
 console.error(error);
 
