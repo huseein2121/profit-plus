@@ -222,7 +222,13 @@ async function loadDashboardReferrals(){
     countBox.textContent = count ?? 0;
     pointsBox.textContent =
       (points ?? 0) + " نقطة";
-document.getElementById("dashboardBalance").textContent = (points ?? 0) + " نقطة";
+   const {data:total, error:totalError} =
+  await client.rpc("get_total_demo_points");
+
+if(totalError) throw totalError;
+
+document.getElementById("dashboardBalance")
+  .textContent = (total ?? 0) + " نقطة";
   }catch(error){
     countBox.textContent = "تعذر التحميل";
     pointsBox.textContent = "تعذر التحميل";
