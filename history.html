@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -5,8 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PROFIT PLUS - سجل العمليات</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
+
 body{
 background:#0b1018;
 color:white;
@@ -15,62 +19,569 @@ text-align:center;
 margin:0;
 padding:20px;
 }
+
 h1,h2,h3{color:#d4af37}
+
+h1{letter-spacing:2px}
+
 .card{
 background:#171c26;
-border:1px solid #d4af37;
-border-radius:20px;
-padding:25px;
-margin:20px auto;
-max-width:500px;
+border:1px solid #343944;
+border-radius:22px;
+padding:22px;
+margin:18px auto;
+max-width:600px;
+box-shadow:0 5px 20px #0003;
 }
-a{
-display:block;
-padding:15px;
-margin-top:15px;
+
+.wallet{
+background:linear-gradient(135deg,#292820,#171c26);
+border:1px solid #d4af37;
+}
+
+.balance{
+font-size:45px;
+font-weight:bold;
+color:#d4af37;
+direction:ltr;
+margin:18px 0;
+}
+
+.demo{
+display:inline-block;
+background:#302b1c;
+color:#d4af37;
+padding:7px 15px;
+border-radius:20px;
+font-size:12px;
+}
+
+.note{
+color:#a5acb8;
+font-size:13px;
+line-height:1.8;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+.details{
+border-top:1px solid #51452a;
+padding-top:20px;
+margin-top:20px;
+}
+
+.number{
+color:#d4af37;
+font-size:30px;
+font-weight:bold;
+margin:10px;
+}
+
+.filters{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+max-width:600px;
+margin:20px auto;
+}
+
+.filters button{
+background:#202632;
+color:#a5acb8;
+font-size:14px;
+padding:14px 5px;
+margin:0;
+border:1px solid #343944;
+}
+
+.filters button.active{
 background:#d4af37;
 color:#111;
-border-radius:10px;
+border-color:#d4af37;
+}
+
+.item{
+display:flex;
+align-items:center;
+gap:12px;
+padding:18px 0;
+border-bottom:1px solid #343944;
+text-align:right;
+}
+
+.item:last-child{
+border-bottom:0;
+}
+
+.item-icon{
+background:#302b1c;
+border-radius:12px;
+width:45px;
+height:45px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:23px;
+flex-shrink:0;
+}
+
+.info{
+flex:1;
+min-width:0;
+overflow-wrap:anywhere;
+}
+
+.info h3{
+font-size:15px;
+margin:5px 0;
+}
+
+.info p{
+margin:5px 0;
+}
+
+.amount{
+color:#79d6a0;
+font-size:18px;
+font-weight:bold;
+direction:ltr;
+white-space:nowrap;
+}
+
+button,a{
+display:block;
+width:100%;
+background:linear-gradient(135deg,#f0d478,#b89027);
+color:#111;
+padding:15px;
+border:0;
+border-radius:12px;
+font-size:16px;
 font-weight:bold;
 text-decoration:none;
+margin-top:14px;
+cursor:pointer;
 }
-p{line-height:1.8}
+
+button:disabled{
+opacity:.5;
+cursor:default;
+}
+
+.secondary{
+background:#252b36;
+color:#d4af37;
+border:1px solid #51452a;
+}
+
+.notice{
+background:#302b1c;
+color:#e7c765;
+padding:15px;
+border-radius:12px;
+font-size:13px;
+line-height:1.8;
+margin:15px 0;
+}
+
+#message{
+color:#e7c765;
+font-size:14px;
+line-height:1.8;
+}
+
+footer{
+color:#9299a5;
+font-size:12px;
+padding:20px;
+}
+
 </style>
 </head>
 
 <body>
 
 <h1>PROFIT PLUS</h1>
+
+<span class="demo">النسخة التجريبية</span>
+
 <h2>📜 سجل العمليات</h2>
 
-<div class="card">
-<h3>سجل المهام والمكافآت</h3>
-<p>يمكنك الاطلاع على مهامك المكتملة ونقاطك التجريبية من مركز المهام.</p>
-<a href="tasks.html">عرض سجل المهام</a>
+<div class="card wallet">
+
+<p>إجمالي المكافآت التجريبية</p>
+
+<div class="balance" id="balance">...</div>
+
+<p class="note">
+رصيد تجريبي غير قابل للسحب
+</p>
+
+<div class="grid details">
+
+<div>
+<div class="number" id="taskCount">...</div>
+<p class="note">المهام المكتملة</p>
+</div>
+
+<div>
+<div class="number" id="referralCount">...</div>
+<p class="note">الإحالات المسجلة</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="filters">
+
+<button class="active"
+data-filter="all"
+onclick="setFilter('all')">
+الكل
+</button>
+
+<button data-filter="tasks"
+onclick="setFilter('tasks')">
+المهام
+</button>
+
+<button data-filter="referrals"
+onclick="setFilter('referrals')">
+الإحالات
+</button>
+
 </div>
 
 <div class="card">
-<h3>سجل الإيداعات</h3>
-<p>خدمة الإيداع غير مفعلة حالياً</p>
+
+<h2>العمليات المسجلة</h2>
+
+<div id="history">
+جاري تحميل العمليات...
+</div>
+
+<p id="message" role="status"></p>
+
+<button id="refreshBtn"
+onclick="loadHistory()">
+🔄 تحديث العمليات
+</button>
+
 </div>
 
 <div class="card">
-<h3>سجل السحوبات</h3>
-<p>خدمة السحب الحقيقي غير مفعلة حالياً</p>
-<a href="withdraw.html">مركز السحب التجريبي</a>
+
+<h2>💳 الإيداعات والسحوبات</h2>
+
+<div class="notice">
+لا توجد تحويلات مالية حقيقية.
+خدمات الإيداع والسحب الحقيقي غير مفعلة.
 </div>
 
-<div class="card">
-<h3>سجل الإحالات</h3>
-<p>نظام الإحالات غير مفعل حالياً</p>
-<a href="referral.html">دعوة الأصدقاء</a>
-</div>
-
-<div class="card">
-<a href="dashboard.html">
-العودة إلى الرئيسية
+<a class="secondary" href="withdraw.html">
+مركز محاكاة السحب
 </a>
+
+<p class="note">
+اختبارات السحب المؤقتة لا تحفظ في سجل العمليات.
+</p>
+
 </div>
+
+<div class="card">
+
+<a href="rewards.html">
+💳 المحفظة والمكافآت
+</a>
+
+<a class="secondary" href="dashboard.html">
+🏠 العودة إلى الرئيسية
+</a>
+
+</div>
+
+<footer>
+© 2026 PROFIT PLUS
+<br>
+منصة تجريبية للمهام والمكافآت
+</footer>
+
+<script>
+
+const client=supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+);
+
+let records=[];
+let currentFilter="all";
+let loading=false;
+let loadFailed=false;
+
+function show(id,value){
+document.getElementById(id)
+.textContent=value;
+}
+
+function formatUSD(points){
+return "$"+
+(Number(points || 0)/100).toFixed(2);
+}
+
+function setFilter(type){
+
+currentFilter=type;
+
+document.querySelectorAll("[data-filter]")
+.forEach(btn=>{
+
+btn.classList.toggle(
+"active",
+btn.dataset.filter===type
+);
+
+});
+
+renderHistory();
+
+}
+
+function renderHistory(){
+
+const box=document.getElementById("history");
+
+if(loading){
+box.textContent="جاري تحميل العمليات...";
+return;
+}
+
+box.replaceChildren();
+
+const filtered=records.filter(item=>
+currentFilter==="all" ||
+item.type===currentFilter
+);
+
+if(!filtered.length){
+
+box.textContent=loadFailed
+? "تعذر تحميل بعض العمليات"
+: "لا توجد عمليات مسجلة من هذا النوع";
+
+return;
+
+}
+
+filtered.forEach(record=>{
+
+const row=document.createElement("div");
+row.className="item";
+
+const icon=document.createElement("div");
+icon.className="item-icon";
+
+icon.textContent=
+record.type==="tasks" ? "📋" : "👥";
+
+const info=document.createElement("div");
+info.className="info";
+
+const title=document.createElement("h3");
+title.textContent=record.title;
+
+const date=document.createElement("p");
+date.className="note";
+
+const time=new Date(record.date);
+
+date.textContent=
+record.date && !isNaN(time.getTime())
+? time.toLocaleString("ar-IQ")
+: "التاريخ غير متاح";
+
+const status=document.createElement("p");
+status.className="note";
+status.textContent=record.status;
+
+const amount=document.createElement("div");
+amount.className="amount";
+
+amount.textContent=record.amount;
+
+info.append(title,date,status);
+
+row.append(icon,info,amount);
+
+box.appendChild(row);
+
+});
+
+}
+
+async function loadHistory(){
+
+if(loading) return;
+
+loading=true;
+loadFailed=false;
+
+records=[];
+
+const btn=document.getElementById("refreshBtn");
+
+btn.disabled=true;
+
+show("message","");
+show("history","جاري تحميل العمليات...");
+
+["balance","taskCount","referralCount"]
+.forEach(id=>show(id,"..."));
+
+try{
+
+const {data:{user},error:authError}=
+await client.auth.getUser();
+
+if(authError) throw authError;
+
+if(!user){
+location.href="index.html";
+return;
+}
+
+const [completed,tasks,referrals,total,count]=
+await Promise.all([
+
+client.from("task_completions")
+.select("task_id,points,completed_at")
+.eq("user_id",user.id)
+.order("completed_at",{ascending:false}),
+
+client.from("tasks")
+.select("id,title"),
+
+client.rpc("get_referral_history"),
+
+client.rpc("get_total_demo_points"),
+
+client.rpc("get_referral_count")
+
+]);
+
+show("balance",
+total.error ? "—" : formatUSD(total.data)
+);
+
+show("taskCount",
+completed.error ? "—" :
+(completed.data || []).length
+);
+
+show("referralCount",
+count.error ? "—" : count.data ?? 0
+);
+
+const names=new Map(
+(tasks.data || []).map(t=>[t.id,t.title])
+);
+
+if(!completed.error){
+
+(completed.data || []).forEach(item=>{
+
+records.push({
+
+type:"tasks",
+
+title:names.get(item.task_id)
+|| "مهمة مكتملة",
+
+date:item.completed_at,
+
+amount:"+"+formatUSD(item.points),
+
+status:"مكافأة مهمة تجريبية"
+
+});
+
+});
+
+}
+
+if(!referrals.error){
+
+(referrals.data || []).forEach(item=>{
+
+records.push({
+
+type:"referrals",
+
+title:"إحالة صديق",
+
+date:item.registered_at,
+
+amount:"مسجلة",
+
+status:"الحالة: "+
+(item.status ?? "غير محددة")
+
+});
+
+});
+
+}
+
+records.sort((a,b)=>
+(Date.parse(b.date)||0)-
+(Date.parse(a.date)||0)
+);
+
+loadFailed=[
+completed,tasks,referrals,total,count
+].some(result=>Boolean(result.error));
+
+if(loadFailed){
+
+show("message",
+"تعذر تحميل بعض البيانات، حاول التحديث");
+
+}else{
+
+show("message",
+"✓ تم تحديث سجل العمليات");
+
+}
+
+}catch(error){
+
+loadFailed=true;
+records=[];
+
+["balance","taskCount","referralCount"]
+.forEach(id=>show(id,"—"));
+
+show("message","تعذر تحميل البيانات");
+
+console.error(error);
+
+}finally{
+
+loading=false;
+btn.disabled=false;
+renderHistory();
+
+}
+
+}
+
+loadHistory();
+
+</script>
 
 </body>
 </html>
