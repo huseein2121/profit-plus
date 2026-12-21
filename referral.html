@@ -151,6 +151,31 @@ if(countError) throw countError;
 
 document.getElementById("referralCount")
 .textContent = count ?? 0;
+    const {data: history, error: historyError} =
+await client.rpc("get_referral_history");
+
+const historyBox =
+document.getElementById("referralHistory");
+
+if(historyError){
+  historyBox.textContent = historyError.message;
+}else if(!history || history.length === 0){
+  historyBox.textContent = "لا توجد إحالات مسجلة حالياً";
+}else{
+  historyBox.textContent = "";
+
+  history.forEach((item, index) => {
+    const row = document.createElement("p");
+
+    row.textContent =
+      "دعوة " + (index + 1) +
+      " | " +
+      new Date(item.registered_at).toLocaleDateString("ar-IQ") +
+      " | " + item.status;
+
+    historyBox.appendChild(row);
+  });
+}
   }catch(error){
     document.getElementById(
       "message"
