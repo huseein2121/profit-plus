@@ -1,11 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PROFIT PLUS - السحب</title>
+<title>PROFIT PLUS - مركز السحب</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
+
 body{
 background:#0b1018;
 color:white;
@@ -14,100 +19,457 @@ text-align:center;
 margin:0;
 padding:20px;
 }
+
 h1,h2,h3{color:#d4af37}
+
+h1{letter-spacing:2px}
+
 .card{
 background:#171c26;
+border:1px solid #343944;
+border-radius:22px;
+padding:22px;
+margin:18px auto;
+max-width:550px;
+box-shadow:0 5px 20px #0003;
+}
+
+.wallet{
+background:linear-gradient(135deg,#292820,#171c26);
 border:1px solid #d4af37;
+}
+
+.balance{
+font-size:44px;
+font-weight:bold;
+color:#d4af37;
+direction:ltr;
+margin:18px 0;
+}
+
+.real-balance{
+font-size:32px;
+font-weight:bold;
+direction:ltr;
+margin:15px 0;
+}
+
+.big-icon{
+font-size:45px;
+margin:10px;
+}
+
+.note{
+color:#a5acb8;
+font-size:13px;
+line-height:1.8;
+}
+
+.demo{
+display:inline-block;
+background:#302b1c;
+color:#d4af37;
+padding:7px 15px;
 border-radius:20px;
-padding:25px;
-margin:20px auto;
-max-width:500px;
+font-size:12px;
 }
-input,select{
-width:100%;
-padding:15px;
-margin:10px 0;
+
+.line{
+height:1px;
+background:#51452a;
+margin:22px 0;
+}
+
+.method{
+display:flex;
+align-items:center;
+gap:15px;
 background:#0b1018;
-color:white;
-border:1px solid #555;
-border-radius:10px;
-font-size:16px;
+border:1px solid #343944;
+border-radius:15px;
+padding:18px;
+text-align:right;
 }
+
+.usdt{
+background:#26a17b;
+color:white;
+width:45px;
+height:45px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+font-weight:bold;
+}
+
+.method strong{
+color:white;
+font-size:20px;
+}
+
+input{
+width:100%;
+padding:17px;
+margin:12px 0;
+background:#0b1018;
+color:#e7c765;
+border:1px solid #51452a;
+border-radius:12px;
+font-size:20px;
+text-align:center;
+}
+
 button,a{
 display:block;
 width:100%;
 padding:15px;
-margin-top:15px;
-background:#d4af37;
+margin-top:14px;
+background:linear-gradient(135deg,#f0d478,#b89027);
 color:#111;
 border:0;
-border-radius:10px;
-font-size:17px;
+border-radius:12px;
+font-size:16px;
 font-weight:bold;
 text-decoration:none;
+cursor:pointer;
 }
-p{line-height:1.8}
-#message{color:#d4af37}
+
+button:disabled{
+opacity:.5;
+cursor:default;
+}
+
+.secondary{
+background:#252b36;
+color:#d4af37;
+border:1px solid #51452a;
+}
+
+.notice{
+background:#302b1c;
+color:#e7c765;
+border:1px solid #51452a;
+border-radius:12px;
+padding:15px;
+font-size:14px;
+line-height:1.8;
+}
+
+.history-item{
+background:#202632;
+border-radius:12px;
+padding:15px;
+margin:12px 0;
+border-right:3px solid #d4af37;
+}
+
+.history-item strong{
+color:#d4af37;
+font-size:22px;
+}
+
+#message{
+color:#e7c765;
+font-size:14px;
+line-height:1.8;
+}
+
+footer{
+color:#9299a5;
+font-size:12px;
+padding:20px;
+}
 </style>
 </head>
+
 <body>
 
 <h1>PROFIT PLUS</h1>
+
+<span class="demo">النسخة التجريبية</span>
+
 <h2>مركز السحب</h2>
 
-<div class="card">
-<h3>الرصيد القابل للسحب</h3>
-<h1>$0.00</h1>
-<p>النقاط التجريبية غير قابلة للسحب</p>
+<div class="card wallet">
+
+<div class="big-icon">💳</div>
+
+<p>إجمالي الرصيد التجريبي</p>
+
+<div class="balance"
+id="demoBalance">...</div>
+
+<p class="note">
+رصيد تجريبي غير قابل للسحب
+</p>
+
+<div class="line"></div>
+
+<p>الرصيد الحقيقي القابل للسحب</p>
+
+<div class="real-balance">$0.00</div>
+
+<p class="note">
+المدفوعات الحقيقية غير مفعلة
+</p>
+
 </div>
 
 <div class="card">
-<h2>طلب سحب تجريبي</h2>
 
-<p>طريقة السحب</p>
-<select>
-<option>USDT - TRC20</option>
-</select>
+<h2>محاكاة طلب السحب</h2>
 
-<p>المبلغ التجريبي</p>
-<input id="amount" type="number"
-min="0.01" step="0.01"
-placeholder="أدخل المبلغ التجريبي">
+<p class="note">طريقة السحب المقترحة</p>
 
-<button onclick="withdraw()">
+<div class="method">
+
+<div class="usdt">₮</div>
+
+<div>
+<strong>USDT</strong>
+<div class="note">TRON - TRC20</div>
+</div>
+
+</div>
+
+<p>المبلغ التجريبي بالدولار</p>
+
+<input id="amount"
+type="number"
+min="0.01"
+step="0.01"
+inputmode="decimal"
+placeholder="0.00">
+
+<button id="testBtn"
+onclick="testWithdrawal()" disabled>
 اختبار طلب السحب
 </button>
 
-<p id="message"></p>
+<p id="message" role="status"></p>
+
+<div class="notice">
+هذه محاكاة تعليمية فقط.
+لن يتم خصم رصيدك أو إرسال أي أموال.
+</div>
+
 </div>
 
 <div class="card">
-<h2>سجل السحب</h2>
-<p>لا توجد عمليات سحب حقيقية</p>
+
+<h2>سجل محاكاة السحب</h2>
+
+<div id="history">
+<p class="note">
+لا توجد اختبارات سحب في هذه الجلسة
+</p>
+</div>
+
+<p class="note">
+سجل الاختبارات مؤقت ويختفي عند تحديث الصفحة
+</p>
+
 </div>
 
 <div class="card">
-<a href="dashboard.html">
-العودة إلى الرئيسية
+
+<h2>🔒 حالة السحب</h2>
+
+<div class="notice">
+السحب الحقيقي غير متاح حالياً.
+جميع الأرصدة المعروضة تجريبية.
+</div>
+
+<button class="secondary"
+onclick="loadBalance()">
+تحديث الرصيد
+</button>
+
+<a class="secondary" href="rewards.html">
+💳 المحفظة والمكافآت
 </a>
+
+<a href="dashboard.html">
+🏠 العودة إلى الرئيسية
+</a>
+
 </div>
+
+<footer>
+© 2026 PROFIT PLUS
+<br>
+منصة تجريبية للمهام والمكافآت
+</footer>
 
 <script>
-function withdraw(){
-const amount = Number(
-document.getElementById("amount").value
-);
-const message =
-document.getElementById("message");
 
-if(!Number.isFinite(amount) || amount<=0){
-message.textContent="أدخل مبلغاً صحيحاً";
+const client = supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+);
+
+let demoPoints=0;
+let ready=false;
+let loading=false;
+
+function show(id,value){
+document.getElementById(id)
+.textContent=value;
+}
+
+function formatUSD(points){
+return "$"+
+(Number(points || 0)/100).toFixed(2);
+}
+
+async function loadBalance(){
+
+if(loading) return;
+
+loading=true;
+ready=false;
+
+const btn=document.getElementById("testBtn");
+
+btn.disabled=true;
+
+show("message","");
+show("demoBalance","...");
+
+try{
+
+const {data:{user},error:authError} =
+await client.auth.getUser();
+
+if(authError) throw authError;
+
+if(!user){
+location.href="index.html";
 return;
 }
 
-message.textContent=
-"هذا اختبار فقط. السحب الحقيقي غير متاح حالياً.";
+const {data,error} =
+await client.rpc("get_total_demo_points");
+
+if(error) throw error;
+
+demoPoints=Number(data ?? 0);
+
+if(!Number.isSafeInteger(demoPoints)
+|| demoPoints<0){
+throw new Error("Invalid demo balance");
 }
+
+show("demoBalance",formatUSD(demoPoints));
+
+ready=true;
+btn.disabled=false;
+
+}catch(error){
+
+show("demoBalance","—");
+
+show("message",
+"تعذر تحميل الرصيد، حاول التحديث");
+
+console.error(error);
+
+}finally{
+
+loading=false;
+
+}
+
+}
+
+function testWithdrawal(){
+
+if(!ready){
+show("message","انتظر تحميل الرصيد");
+return;
+}
+
+const input=document.getElementById("amount");
+
+const raw=input.value.trim();
+
+if(!/^\d+(\.\d{1,2})?$/.test(raw)){
+
+show("message",
+"أدخل مبلغاً صحيحاً بمنزلتين عشريتين كحد أقصى");
+
+return;
+
+}
+
+const amount=Number(raw);
+
+const cents=Math.round(amount*100);
+
+if(!Number.isSafeInteger(cents)
+|| cents<=0){
+
+show("message","أدخل مبلغاً أكبر من صفر");
+
+return;
+
+}
+
+if(cents>demoPoints){
+
+show("message",
+"المبلغ يتجاوز رصيدك التجريبي");
+
+return;
+
+}
+
+const history=document.getElementById("history");
+
+if(!history.querySelector(".history-item")){
+history.replaceChildren();
+}
+
+const item=document.createElement("div");
+item.className="history-item";
+
+const title=document.createElement("strong");
+
+title.textContent=formatUSD(cents);
+
+const method=document.createElement("p");
+
+method.textContent="USDT - TRC20";
+
+const status=document.createElement("p");
+
+status.className="note";
+
+status.textContent=
+"محاكاة ناجحة - لم يتم تحويل أموال";
+
+const date=document.createElement("p");
+
+date.className="note";
+
+date.textContent=
+new Date().toLocaleString("ar-IQ");
+
+item.append(title,method,status,date);
+
+history.prepend(item);
+
+show("message",
+"✓ نجحت المحاكاة دون خصم الرصيد أو تحويل الأموال");
+
+input.value="";
+
+}
+
+loadBalance();
+
 </script>
 
 </body>
