@@ -1,4 +1,617 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المهام اليومية</title><style>body{background:#0b1018;color:#fff;font:16px Arial;margin:0;padding:20px;line-height:1.7}main{max-width:650px;margin:auto}h1,h2,a{color:#d4af37}section,article{background:#171c26;border:1px solid #66552b;border-radius:18px;padding:20px;margin:15px 0}input,button,select{box-sizing:border-box;width:100%;padding:13px;margin:8px 0;border-radius:10px;border:1px solid #66552b;font:inherit}input,select{background:#0b1018;color:white}button{background:#d4af37;color:#111}button:disabled{opacity:.5}small{color:#b9bfca}a{display:inline-block;margin:8px}</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><main><a href="dashboard.html">رجوع</a><h1>المهام اليومية التدريبية</h1><p>تتجدد عند منتصف الليل بتوقيت بغداد. لا أموال أو مكافآت قابلة للسحب.</p><p id="status" role="status"></p><section id="items"></section></main><script>const client = supabase.createClient(
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS | المهام اليومية</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+background:#0b1018;
+color:#fff;
+font-family:Arial,sans-serif;
+margin:0;
+padding:18px;
+line-height:1.7;
+}
+
+main{
+max-width:650px;
+margin:auto;
+}
+
+h1,h2,a{
+color:#d4af37;
+}
+
+h1{
+text-align:center;
+font-size:27px;
+}
+
+.logo{
+text-align:center;
+font-size:30px;
+font-weight:bold;
+color:#d4af37;
+letter-spacing:2px;
+}
+
+section,article{
+background:#171c26;
+border:1px solid #66552b;
+border-radius:18px;
+padding:18px;
+margin:15px 0;
+}
+
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.stat{
+background:#0b1018;
+border:1px solid #303744;
+border-radius:14px;
+padding:15px 8px;
+text-align:center;
+}
+
+.label{
+font-size:13px;
+color:#b9bfca;
+}
+
+.amount{
+font-size:25px;
+font-weight:bold;
+color:#d4af37;
+direction:ltr;
+}
+
+.green{
+color:#51dc91;
+}
+
+.line{
+display:flex;
+justify-content:space-between;
+gap:10px;
+padding:12px 0;
+border-bottom:1px solid #303744;
+}
+
+.progress{
+height:12px;
+background:#343944;
+border-radius:20px;
+overflow:hidden;
+margin:15px 0;
+}
+
+.fill{
+width:0%;
+height:100%;
+background:linear-gradient(90deg,#b89027,#f0d478);
+transition:width .4s;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:12px;
+border:0;
+border-radius:12px;
+font-size:15px;
+font-weight:bold;
+background:linear-gradient(135deg,#f0d478,#b89027);
+color:#111;
+cursor:pointer;
+}
+
+button:disabled{
+background:#303744;
+color:#a5acb8;
+cursor:default;
+}
+
+img{
+width:100%;
+border-radius:14px;
+display:block;
+}
+
+small{
+color:#b9bfca;
+}
+
+.notice{
+font-size:12px;
+color:#f0d478;
+text-align:center;
+padding:12px;
+border:1px solid #66552b;
+border-radius:12px;
+}
+
+#status{
+text-align:center;
+color:#b9bfca;
+}
+
+#countdown{
+text-align:center;
+color:#d4af37;
+font-size:22px;
+font-weight:bold;
+direction:ltr;
+}
+
+.back{
+display:inline-block;
+text-decoration:none;
+margin-bottom:15px;
+}
+
+.task-reward{
+text-align:center;
+color:#51dc91;
+font-size:18px;
+font-weight:bold;
+margin-top:12px;
+}
+
+</style>
+</head>
+
+<body>
+<main>
+
+<a class="back" href="dashboard.html">← رجوع</a>
+
+<div class="logo">PROFIT PLUS</div>
+
+<h1>المهام اليومية</h1>
+
+<div class="notice">
+جميع المكافآت المعروضة افتراضية لأغراض الاختبار،
+وغير قابلة للسحب المالي.
+</div>
+
+<section>
+
+<div class="stats">
+
+<div class="stat">
+<div class="label">مكافأة اليوم التجريبية</div>
+<div class="amount green" id="daily">—</div>
+</div>
+
+<div class="stat">
+<div class="label">المكافأة المكتسبة اليوم</div>
+<div class="amount" id="earned">—</div>
+</div>
+
+<div class="stat">
+<div class="label">المكافأة المتبقية نظرياً</div>
+<div class="amount" id="remaining">—</div>
+</div>
+
+<div class="stat">
+<div class="label">المهام المكتملة</div>
+<div class="amount" id="completed">—</div>
+</div>
+
+</div>
+
+<div class="progress">
+<div class="fill" id="fill"></div>
+</div>
+
+<div class="line">
+<span>مكافأة المهمة التالية</span>
+<strong class="green" id="nextReward">—</strong>
+</div>
+
+<p id="membershipStatus"></p>
+
+<p style="text-align:center">
+الوقت المتبقي لتجديد المهام
+</p>
+
+<div id="countdown">00:00:00</div>
+
+<p style="text-align:center">
+<small>توقيت بغداد</small>
+</p>
+
+</section>
+
+<p id="status" role="status">
+جاري تحميل المهام...
+</p>
+
+<div id="items"></div>
+
+<a class="back" href="dashboard.html">
+العودة إلى لوحة التحكم
+</a>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const client = supabase.createClient(
 "https://nrhmdcxcrextgderorqr.supabase.co",
 "sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
-);const statusEl=document.getElementById('status');async function load(){const {data:{user}}=await client.auth.getUser();if(!user){location.replace('index.html');return;}const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Baghdad',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const [a,b]=await Promise.all([client.from('ads').select('id,title,image_url').eq('active',true).order('id').limit(10),client.from('pp_daily_practice').select('ad_id').eq('practice_date',date)]);if(a.error||b.error){statusEl.textContent='تعذر تحميل المهام';return;}const done=new Set(b.data.map(x=>x.ad_id));statusEl.textContent=done.size+' / '+a.data.length;const list=document.getElementById('items');list.replaceChildren();for(const ad of a.data){const card=document.createElement('article');const h=document.createElement('h2');h.textContent=ad.title;const btn=document.createElement('button');btn.textContent=done.has(ad.id)?'مكتملة':'بدء مشاهدة الصورة';btn.disabled=done.has(ad.id);let started=false;btn.onclick=async()=>{btn.disabled=true;if(!started){const start=await client.rpc('pp_start_practice',{p_ad_id:ad.id});if(start.error||!start.data){statusEl.textContent='تعذر بدء المهمة';btn.disabled=false;return;}let n=10;btn.textContent='انتظر '+n+' ثانية';const timer=setInterval(()=>{n--;btn.textContent='انتظر '+n+' ثانية';if(n<=0){clearInterval(timer);started=true;btn.textContent='إعجاب وإكمال التدريب';btn.disabled=false;}},1000);return;}const r=await client.rpc('pp_complete_practice',{p_ad_id:ad.id});if(r.error){statusEl.textContent='تعذر الحفظ';btn.disabled=false;return;}await load();};const img=document.createElement('img');img.alt=ad.title;img.style.cssText='width:100%;border-radius:12px';const files={'ROYAL GOLD':'royal-gold.jpg','ROYAL TIME':'royal-time.jpg','SONIC PRO':'sonic-pro.jpg','NOVA X':'nova-x.jpg','SPEED X':'speed-x.jpg','VELOCITY':'velocity.jpg','BLACK VISION':'black-vision.jpg','GOLD COFFEE':'gold-coffee.jpg','ELITE STYLE':'elite-style.jpg','SMART FIT':'smart-fit.jpg'};img.src=files[ad.title]||'royal-gold.jpg';card.append(h,img,btn);list.append(card);}}load().catch(()=>statusEl.textContent='تعذر الاتصال');</script></html>
+);
+
+const statusEl=document.getElementById("status");
+
+const files={
+"ROYAL GOLD":"royal-gold.jpg",
+"ROYAL TIME":"royal-time.jpg",
+"SONIC PRO":"sonic-pro.jpg",
+"NOVA X":"nova-x.jpg",
+"SPEED X":"speed-x.jpg",
+"VELOCITY":"velocity.jpg",
+"BLACK VISION":"black-vision.jpg",
+"GOLD COFFEE":"gold-coffee.jpg",
+"ELITE STYLE":"elite-style.jpg",
+"SMART FIT":"smart-fit.jpg"
+};
+
+function money(points){
+return "$"+(Number(points)/100).toFixed(2);
+}
+
+function setText(id,value){
+document.getElementById(id).textContent=value;
+}
+
+function baghdadDate(){
+
+const parts=new Intl.DateTimeFormat("en-CA",{
+timeZone:"Asia/Baghdad",
+year:"numeric",
+month:"2-digit",
+day:"2-digit"
+}).formatToParts(new Date());
+
+const values={};
+
+for(const part of parts){
+values[part.type]=part.value;
+}
+
+return values.year+"-"+values.month+"-"+values.day;
+
+}
+
+let currentDate=baghdadDate();
+let busy=false;
+let loading=false;
+
+function updateCountdown(){
+
+const now=new Date();
+
+const local=new Date(
+now.getTime()+3*60*60*1000
+);
+
+const next=Date.UTC(
+local.getUTCFullYear(),
+local.getUTCMonth(),
+local.getUTCDate()+1
+)-3*60*60*1000;
+
+const seconds=Math.max(
+0,Math.floor((next-now.getTime())/1000)
+);
+
+const h=String(Math.floor(seconds/3600)).padStart(2,"0");
+
+const m=String(
+Math.floor(seconds%3600/60)
+).padStart(2,"0");
+
+const s=String(seconds%60).padStart(2,"0");
+
+setText("countdown",h+":"+m+":"+s);
+
+if(baghdadDate()!==currentDate){
+location.reload();
+}
+
+}
+
+updateCountdown();
+
+setInterval(updateCountdown,1000);
+
+async function load(){
+
+if(loading) return;
+
+loading=true;
+
+try{
+
+const {data:auth,error:authError}
+=await client.auth.getUser();
+
+if(authError || !auth.user){
+location.replace("index.html");
+return;
+}
+
+const user=auth.user;
+
+const date=baghdadDate();
+
+currentDate=date;
+
+const rewardResult=await client.rpc(
+"pp_get_daily_demo_reward"
+);
+
+if(rewardResult.error){
+throw rewardResult.error;
+}
+
+const daily=Number(rewardResult.data||0);
+
+const [adsResult,doneResult,rewardsResult]
+=await Promise.all([
+
+client.from("ads")
+.select("id,title,image_url")
+.eq("active",true)
+.order("id")
+.limit(10),
+
+client.from("pp_daily_practice")
+.select("ad_id")
+.eq("user_id",user.id)
+.eq("practice_date",date),
+
+client.from("pp_practice_rewards")
+.select("ad_id,reward_points")
+.eq("user_id",user.id)
+.eq("reward_date",date)
+
+]);
+
+if(adsResult.error) throw adsResult.error;
+
+if(doneResult.error) throw doneResult.error;
+
+if(rewardsResult.error) throw rewardsResult.error;
+
+const ads=adsResult.data||[];
+
+const done=new Set(
+doneResult.data.map(x=>String(x.ad_id))
+);
+
+const rewards=new Map(
+rewardsResult.data.map(x=>[
+String(x.ad_id),
+Number(x.reward_points)
+])
+);
+
+const earned=rewardsResult.data.reduce(
+(sum,x)=>sum+Number(x.reward_points),0
+);
+
+const count=done.size;
+
+const remaining=Math.max(0,daily-earned);
+
+const nextReward=count<10 && daily>0
+?Math.floor((count+1)*daily/10)
+-Math.floor(count*daily/10)
+:0;
+
+setText("daily",money(daily));
+
+setText("earned",money(earned));
+
+setText("remaining",money(remaining));
+
+setText("completed",count+" / 10");
+
+setText("nextReward",money(nextReward));
+
+document.getElementById("fill").style.width=
+Math.min(100,count*10)+"%";
+
+setText(
+"membershipStatus",
+daily>0
+?"عضويتك التجريبية مؤهلة للمكافآت اليومية"
+:"لا توجد عضوية تجريبية مؤهلة للمكافآت حالياً"
+);
+
+statusEl.textContent=
+count>=10
+?"✓ اكتملت مهام اليوم"
+:"اختر مهمة للبدء";
+
+const list=document.getElementById("items");
+
+list.replaceChildren();
+
+for(const ad of ads){
+
+const id=String(ad.id);
+
+const card=document.createElement("article");
+
+const h=document.createElement("h2");
+
+h.textContent=ad.title;
+
+const img=document.createElement("img");
+
+img.alt=ad.title;
+
+img.loading="lazy";
+
+img.src=files[ad.title]||"royal-gold.jpg";
+
+const reward=document.createElement("div");
+
+reward.className="task-reward";
+
+if(done.has(id)){
+
+reward.textContent=rewards.has(id)
+?"المكافأة التجريبية: "+money(rewards.get(id))
+:"مكتملة دون مكافأة";
+
+}else{
+
+reward.textContent=daily>0 && count<10
+?"المكافأة التالية المقدرة: "+money(nextReward)
+:"مهمة تدريبية";
+
+}
+
+const btn=document.createElement("button");
+
+btn.textContent=done.has(id)
+?"✓ مكتملة"
+:count>=10
+?"اكتمل الحد اليومي"
+:"بدء مشاهدة الصورة";
+
+btn.disabled=done.has(id)||count>=10;
+
+let started=false;
+
+btn.onclick=async()=>{
+
+if(busy && !started) return;
+
+btn.disabled=true;
+
+try{
+
+if(!started){
+
+busy=true;
+
+const result=await client.rpc(
+"pp_start_practice",
+{p_ad_id:ad.id}
+);
+
+if(result.error){
+throw result.error;
+}
+
+if(!result.data){
+busy=false;
+await load();
+return;
+}
+
+const finishTime=Date.now()+10000;
+
+btn.textContent="انتظر 10 ثوانٍ";
+
+const timer=setInterval(()=>{
+
+const seconds=Math.max(
+0,
+Math.ceil((finishTime-Date.now())/1000)
+);
+
+btn.textContent="انتظر "+seconds+" ثانية";
+
+if(seconds<=0){
+
+clearInterval(timer);
+
+started=true;
+
+btn.textContent="👍 إعجاب وإكمال المهمة";
+
+btn.disabled=false;
+
+}
+
+},200);
+
+return;
+
+}
+
+const result=await client.rpc(
+"pp_complete_practice",
+{p_ad_id:ad.id}
+);
+
+if(result.error){
+throw result.error;
+}
+
+busy=false;
+
+await load();
+
+}catch(error){
+
+busy=false;
+
+started=false;
+
+btn.disabled=false;
+
+btn.textContent="إعادة المحاولة";
+
+statusEl.textContent=
+"تعذر إكمال المهمة. حاول مجدداً.";
+
+console.error(error);
+
+}
+
+};
+
+card.append(h,img,reward,btn);
+
+list.append(card);
+
+}
+
+}catch(error){
+
+statusEl.textContent=
+"تعذر تحميل المهام والمكافآت.";
+
+console.error(error);
+
+}finally{
+
+loading=false;
+
+}
+
+}
+
+load();
+
+</script>
+</body>
+</html>
