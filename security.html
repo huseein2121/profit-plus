@@ -1,4 +1,297 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PROFIT PLUS | أمان الحساب</title><style>body{background:#0b1018;color:#fff;font:16px Arial;margin:0;padding:20px;line-height:1.7}main{max-width:650px;margin:auto}h1,h2,a{color:#d4af37}section,article{background:#171c26;border:1px solid #66552b;border-radius:18px;padding:20px;margin:15px 0}input,button,select{box-sizing:border-box;width:100%;padding:13px;margin:8px 0;border-radius:10px;border:1px solid #66552b;font:inherit}input,select{background:#0b1018;color:white}button{background:#d4af37;color:#111}button:disabled{opacity:.5}small{color:#b9bfca}a{display:inline-block;margin:8px}</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><main><a href="dashboard.html">← رجوع</a><h1>أمان الحساب</h1><small>نسخة اختبار — لا أموال حقيقية</small><section><form id="f"><label>كلمة المرور الحالية<input id="old" type="password" autocomplete="current-password" required></label><label>كلمة المرور الجديدة<input id="newpass" type="password" minlength="8" autocomplete="new-password" required></label><button>تغيير كلمة المرور</button></form></section><p id="msg" role="status"></p></main><script>const client = supabase.createClient(
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS | أمان الحساب</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{background:#0b1018;color:#fff;font-family:Arial,sans-serif;margin:0;padding:16px;line-height:1.7}
+main{max-width:650px;margin:auto}
+.header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}
+.logo{color:#d4af37;font-size:24px;font-weight:bold}
+.top-back{color:#d4af37;border:1px solid #66552b;border-radius:10px;padding:8px 14px;text-decoration:none;font-size:14px}
+h1,h2{color:#d4af37;text-align:center}
+h1{font-size:23px}
+h2{font-size:20px}
+.card{background:linear-gradient(145deg,#1c2230,#171c26);border:1px solid #66552b;border-radius:20px;padding:20px;margin:16px 0}
+.shield{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#f0d478,#b89027);display:grid;place-items:center;font-size:42px;margin:10px auto}
+.center{text-align:center}
+.note{color:#a5acb8;font-size:13px}
+.notice{background:#252319;border:1px solid #66552b;border-radius:12px;padding:14px;color:#f0d478;font-size:13px;margin:16px 0}
+label{display:block;color:#d4af37;font-size:14px;margin-top:18px}
+.password-box{position:relative;margin-top:8px}
+input{width:100%;padding:15px 15px 15px 65px;background:#0b1018;color:#fff;border:1px solid #444;border-radius:12px;font-size:16px;outline:none;direction:ltr}
+input:focus{border-color:#d4af37}
+.toggle{position:absolute;left:8px;top:50%;transform:translateY(-50%);background:#252b36;color:#d4af37;border:0;border-radius:7px;padding:7px;font-size:12px;cursor:pointer}
+.action{display:block;width:100%;padding:15px;background:linear-gradient(135deg,#f0d478,#b89027);color:#111;border:0;border-radius:12px;font-size:15px;font-weight:bold;margin-top:20px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.track{height:8px;background:#343944;border-radius:10px;overflow:hidden;margin-top:14px}
+#strengthBar{height:100%;width:0;transition:width .2s}
+.status{text-align:center;color:#a5acb8;font-size:14px;overflow-wrap:anywhere}
+.success,.green{color:#51dc91}
+.error{color:#ff7777}
+.line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #343944;font-size:14px}
+.line strong{overflow-wrap:anywhere;text-align:left}
+.back{display:block;text-align:center;background:#171c26;color:#d4af37;border:1px solid #66552b;border-radius:12px;padding:15px;text-decoration:none;margin:20px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header class="header">
+<a class="top-back" href="dashboard.html">→ رجوع</a>
+<div class="logo">PROFIT PLUS</div>
+</header>
+<h1>🔐 أمان الحساب</h1>
+<p id="msg" class="status" role="status">جاري التحقق من الحساب...</p>
+<button id="retry" class="action" hidden>إعادة المحاولة</button>
+<div id="content" hidden>
+<section class="card center">
+<div class="shield">🔒</div>
+<h2>حماية حسابك</h2>
+<p class="note">إدارة كلمة المرور ومعلومات الأمان</p>
+<div class="line">
+<span>البريد الإلكتروني</span>
+<strong id="email" dir="ltr">—</strong>
+</div>
+<div class="line">
+<span>حالة البريد</span>
+<strong id="emailStatus">—</strong>
+</div>
+</section>
+<section class="card">
+<h2>تغيير كلمة المرور</h2>
+<form id="form">
+<label for="old">كلمة المرور الحالية</label>
+<div class="password-box">
+<input id="old" type="password" autocomplete="current-password" required>
+<button type="button" class="toggle" data-target="old">إظهار</button>
+</div>
+<label for="newpass">كلمة المرور الجديدة</label>
+<div class="password-box">
+<input id="newpass" type="password" minlength="12" autocomplete="new-password" required>
+<button type="button" class="toggle" data-target="newpass">إظهار</button>
+</div>
+<div class="track">
+<div id="strengthBar"></div>
+</div>
+<p id="strengthText" class="note">قوة كلمة المرور: —</p>
+<label for="confirmPass">تأكيد كلمة المرور الجديدة</label>
+<div class="password-box">
+<input id="confirmPass" type="password" autocomplete="new-password" required>
+<button type="button" class="toggle" data-target="confirmPass">إظهار</button>
+</div>
+<p id="matchText" class="note"></p>
+<p class="note">استخدم 12 حرفاً على الأقل، ويفضل كلمة مرور طويلة وفريدة يصعب تخمينها.</p>
+<button id="saveBtn" class="action" type="submit" disabled>✓ تغيير كلمة المرور</button>
+<p id="actionMsg" class="status" role="status"></p>
+</form>
+</section>
+<section class="card">
+<h2>نصائح الأمان</h2>
+<p class="note">🔐 لا تشارك كلمة المرور مع أي شخص.</p>
+<p class="note">📧 حافظ على أمان بريدك الإلكتروني.</p>
+<p class="note">🛡️ لا تستخدم كلمة المرور نفسها في مواقع أخرى.</p>
+<p class="note">⚠️ لا تشارك رموز التحقق مع أي شخص يدّعي أنه من الإدارة.</p>
+</section>
+<div class="notice">
+كلمات المرور تُدار بواسطة نظام المصادقة في Supabase، ولا تحفظ هذه الصفحة كلمات المرور في جداول المنصة. الموقع نسخة تجريبية ولا يتعامل مع أموال حقيقية.
+</div>
+</div>
+<a class="back" href="dashboard.html">العودة إلى لوحة التحكم</a>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let client=null;
+let currentUser=null;
+let busy=false;
+let ready=false;
+function message(text,type=""){
+$("msg").textContent=text;
+$("msg").className="status "+type;
+}
+function actionMessage(text,type=""){
+$("actionMsg").textContent=text;
+$("actionMsg").className="status "+type;
+}
+function updateControls(){
+const old=$("old").value;
+const pass=$("newpass").value;
+const confirm=$("confirmPass").value;
+$("saveBtn").disabled=busy||!ready||!old||pass.length<12||pass!==confirm||pass===old;
+$("saveBtn").textContent=busy?"جاري التحقق والتغيير...":"✓ تغيير كلمة المرور";
+document.querySelectorAll("#form input,.toggle").forEach(el=>{
+el.disabled=busy||!ready;
+});
+$("retry").disabled=busy;
+}
+function checkStrength(){
+const pass=$("newpass").value;
+let score=0;
+if(pass.length>=12)score++;
+if(pass.length>=16)score++;
+if(/[a-z]/.test(pass)&&/[A-Z]/.test(pass))score++;
+if(/[0-9]/.test(pass))score++;
+if(/[^a-zA-Z0-9\s]/.test(pass))score++;
+let label="ضعيفة";
+let color="#ff7777";
+let width=20;
+if(!pass){
+label="—";
+width=0;
+}else if(pass.length>=12&&score>=4){
+label="قوية تقديرياً";
+color="#51dc91";
+width=100;
+}else if(pass.length>=12&&score>=2){
+label="متوسطة";
+color="#d4af37";
+width=60;
+}else if(pass.length>=12){
+width=40;
+}
+$("strengthBar").style.width=width+"%";
+$("strengthBar").style.background=color;
+$("strengthText").textContent="قوة كلمة المرور: "+label;
+$("strengthText").style.color=color;
+const confirm=$("confirmPass").value;
+$("matchText").textContent=confirm?(confirm===pass?"✓ كلمتا المرور متطابقتان":"كلمتا المرور غير متطابقتين"):"";
+$("matchText").className="note "+(confirm&&confirm===pass?"green":"error");
+updateControls();
+}
+function clearPasswords(){
+$("form").reset();
+document.querySelectorAll(".toggle").forEach(btn=>{
+$(btn.dataset.target).type="password";
+btn.textContent="إظهار";
+});
+checkStrength();
+}
+async function loadSecurity(){
+if(busy)return;
+busy=true;
+ready=false;
+currentUser=null;
+$("content").hidden=true;
+$("retry").hidden=true;
+clearPasswords();
+message("جاري التحقق من الحساب...");
+try{
+if(!window.supabase){
+throw new Error("Library unavailable");
+}
+if(!client){
+client=window.supabase.createClient(
 "https://nrhmdcxcrextgderorqr.supabase.co",
 "sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
-); const msg=document.getElementById('msg'); async function run(){try{ const {data:{user}}=await client.auth.getUser();if(!user){location.replace("index.html");return;} document.getElementById('f').onsubmit=async e=>{e.preventDefault();const f=e.target;const r=await client.auth.signInWithPassword({email:user.email,password:document.getElementById('old').value});if(r.error){msg.textContent='تعذر التحقق';return;}const q=await client.auth.updateUser({password:document.getElementById('newpass').value});f.reset();msg.textContent=q.error?'تعذر التغيير':'تم تغيير كلمة المرور';}; }catch(e){msg.textContent='تعذر إكمال العملية. تحقق من الإعدادات.';}} run();</script></html>
+);
+}
+const r=await client.auth.getUser();
+if(r.error){
+if(r.error.status===401||r.error.name==="AuthSessionMissingError"){
+location.replace("index.html");
+return;
+}
+throw r.error;
+}
+if(!r.data.user){
+location.replace("index.html");
+return;
+}
+currentUser=r.data.user;
+if(!currentUser.email){
+throw new Error("Email unavailable");
+}
+$("email").textContent=currentUser.email;
+const verified=Boolean(currentUser.email_confirmed_at);
+$("emailStatus").textContent=verified?"✓ مؤكد":"غير مؤكد";
+$("emailStatus").className=verified?"green":"";
+ready=true;
+$("content").hidden=false;
+message("✓ تم تحميل معلومات الحساب","success");
+}catch(e){
+message("تعذر تحميل معلومات الأمان. تحقق من الاتصال وحاول مجدداً.","error");
+$("retry").hidden=false;
+}finally{
+busy=false;
+updateControls();
+}
+}
+$("form").addEventListener("submit",async event=>{
+event.preventDefault();
+if(busy||!ready||!currentUser)return;
+const old=$("old").value;
+const pass=$("newpass").value;
+const confirm=$("confirmPass").value;
+if(!old||pass.length<12||pass!==confirm||pass===old){
+actionMessage("تحقق من كلمات المرور المدخلة.","error");
+return;
+}
+if(!window.confirm("هل تؤكد تغيير كلمة مرور حسابك؟"))return;
+busy=true;
+updateControls();
+actionMessage("جاري التحقق من كلمة المرور الحالية...");
+try{
+const auth=await client.auth.getUser();
+if(auth.error||!auth.data.user||auth.data.user.id!==currentUser.id){
+ready=false;
+actionMessage("تعذر التحقق من الحساب. أعد تحميل الصفحة.","error");
+return;
+}
+const verified=await client.auth.signInWithPassword({
+email:auth.data.user.email,
+password:old
+});
+if(verified.error){
+actionMessage("تعذر التحقق من كلمة المرور الحالية. تحقق منها وحاول مجدداً.","error");
+return;
+}
+if(!verified.data.user||verified.data.user.id!==currentUser.id){
+ready=false;
+await client.auth.signOut({scope:"local"});
+location.replace("index.html");
+return;
+}
+actionMessage("جاري تحديث كلمة المرور...");
+const result=await client.auth.updateUser({password:pass});
+if(result.error){
+actionMessage("تعذر تغيير كلمة المرور. قد تتطلب إعدادات الأمان تحققاً إضافياً.","error");
+return;
+}
+clearPasswords();
+actionMessage("✓ تم تغيير كلمة المرور بنجاح","success");
+}catch(e){
+actionMessage("تعذر تأكيد نتيجة العملية. تحقق من الاتصال قبل إعادة المحاولة.","error");
+}finally{
+$("old").value="";
+busy=false;
+checkStrength();
+}
+});
+document.querySelectorAll(".toggle").forEach(btn=>{
+btn.addEventListener("click",()=>{
+const input=$(btn.dataset.target);
+const hidden=input.type==="password";
+input.type=hidden?"text":"password";
+btn.textContent=hidden?"إخفاء":"إظهار";
+});
+});
+document.querySelectorAll("#form input").forEach(input=>{
+input.addEventListener("input",()=>{
+actionMessage("");
+checkStrength();
+});
+});
+$("retry").onclick=()=>location.reload();
+window.addEventListener("pageshow",event=>{
+if(event.persisted&&!busy){
+actionMessage("");
+loadSecurity();
+}
+});
+loadSecurity();
+</script>
+</body>
+</html>
