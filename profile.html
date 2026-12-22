@@ -85,8 +85,8 @@ button:disabled{opacity:.5}
 <label>رقم العضوية</label>
 <input id="memberId" readonly>
 
-<label>رمز الدعوة</label>
-<input id="referralCode" readonly>
+<label>رابط الدعوة</label>
+<input id="referralCode" readonly dir="ltr"><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('referralCode').value).then(()=>message.textContent='تم نسخ الرابط').catch(()=>message.textContent='انسخ الرابط يدوياً')">نسخ رابط الدعوة</button>
 
 <button id="saveBtn" disabled>
 حفظ البيانات
@@ -144,7 +144,7 @@ document.getElementById("memberId").value =
 data.member_number || "";
 
 document.getElementById("referralCode").value =
-data.referral_code || "";
+new URL("./?ref="+encodeURIComponent(data.member_number),location.href).href;
 
 saveBtn.disabled=false;
 

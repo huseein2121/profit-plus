@@ -296,13 +296,13 @@ return;
 const {data,error} =
 await client
 .from("profiles")
-.select("referral_code")
+.select("member_number")
 .eq("id",user.id)
 .single();
 
 if(error) throw error;
 
-if(!data.referral_code){
+if(!data.member_number){
 throw new Error("رمز الدعوة غير موجود");
 }
 
@@ -311,7 +311,7 @@ const url=new URL(
 );
 
 url.searchParams.set(
-"ref",data.referral_code
+"ref",data.member_number
 );
 
 link=url.href;
