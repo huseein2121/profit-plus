@@ -1,4 +1,570 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PROFIT PLUS | الإيداع</title><style>body{background:#0b1018;color:#fff;font:16px Arial;margin:0;padding:20px;line-height:1.7}main{max-width:650px;margin:auto}h1,h2,a{color:#d4af37}section,article{background:#171c26;border:1px solid #66552b;border-radius:18px;padding:20px;margin:15px 0}input,button,select{box-sizing:border-box;width:100%;padding:13px;margin:8px 0;border-radius:10px;border:1px solid #66552b;font:inherit}input,select{background:#0b1018;color:white}button{background:#d4af37;color:#111}button:disabled{opacity:.5}small{color:#b9bfca}a{display:inline-block;margin:8px}</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><main><a href="dashboard.html">← رجوع</a><h1>الإيداع</h1><small>نسخة اختبار — لا أموال حقيقية</small><section><h2>الإيداع غير متاح</h2>لا ترسل USDT أو مستندات دفع أو بيانات مالية. هذه النسخة لا تستقبل أموالاً.</section><p id="msg" role="status"></p></main><script>const client = supabase.createClient(
-"https://nrhmdcxcrextgderorqr.supabase.co",
-"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
-); const msg=document.getElementById('msg'); async function run(){try{ const {data:{user}}=await client.auth.getUser();if(!user){location.replace("index.html");return;}  }catch(e){msg.textContent='تعذر إكمال العملية. تحقق من الإعدادات.';}} run();</script></html>
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS | الإيداع التجريبي</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+background:#0b1018;
+color:#fff;
+font:16px Arial;
+margin:0;
+padding:18px;
+line-height:1.7
+}
+main{max-width:650px;margin:auto}
+h1,h2,h3{color:#d4af37}
+header{text-align:center}
+section,article{
+background:#171c26;
+border:1px solid #66552b;
+border-radius:18px;
+padding:18px;
+margin:14px 0
+}
+button,a{
+display:block;
+width:100%;
+padding:14px;
+margin:12px 0;
+border:0;
+border-radius:12px;
+background:linear-gradient(135deg,#f0d478,#b89027);
+color:#111;
+font:bold 16px Arial;
+text-align:center;
+text-decoration:none;
+cursor:pointer
+}
+select{
+width:100%;
+padding:15px;
+background:#0b1018;
+color:white;
+border:1px solid #66552b;
+border-radius:12px;
+font:inherit
+}
+button:disabled{opacity:.45;cursor:default}
+small{color:#a5acb8}
+.amount{
+font-size:32px;
+font-weight:bold;
+color:#d4af37
+}
+.preview{
+background:#10141e;
+border-radius:12px;
+padding:15px;
+margin:15px 0;
+text-align:center
+}
+.notice{
+background:#211e15;
+border:1px solid #66552b;
+padding:14px;
+border-radius:12px;
+color:#f0d478
+}
+.pending{color:#f0d478}
+.approved{color:#54d69b}
+.rejected,.error{color:#ff7777}
+.cancelled{color:#a5acb8}
+.success{color:#54d69b}
+.secondary{
+background:#171c26;
+color:#d4af37;
+border:1px solid #66552b
+}
+p{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+<main>
+
+<header>
+<h1>PROFIT PLUS</h1>
+<h2>الإيداع التجريبي</h2>
+</header>
+
+<div class="notice">
+هذه الصفحة للمحاكاة فقط.
+لا ترسل أموالاً أو USDT أو مستندات دفع.
+</div>
+
+<p id="msg" role="status">
+جاري تحميل البيانات...
+</p>
+
+<div id="panel" hidden>
+
+<section>
+
+<h2>طلب تفعيل باقة</h2>
+
+<label for="planSelect">
+اختر الباقة التجريبية
+</label>
+
+<select id="planSelect" disabled>
+<option value="">اختر الباقة</option>
+</select>
+
+<div id="preview" class="preview" hidden>
+
+<small>قيمة الباقة الافتراضية</small>
+
+<div id="amount" class="amount">—</div>
+
+<p id="planName"></p>
+<p id="duration"></p>
+
+</div>
+
+<button id="submit" disabled>
+إرسال طلب التفعيل التجريبي
+</button>
+
+<p id="actionMsg" role="status"></p>
+
+<small>
+يتم تفعيل الباقة بعد مراجعة الإدارة.
+لا توجد عملية دفع حقيقية.
+</small>
+
+</section>
+
+<section>
+
+<h2>سجل طلباتي</h2>
+
+<div id="history">
+جاري تحميل الطلبات...
+</div>
+
+<button id="refresh" class="secondary">
+↻ تحديث حالة الطلبات
+</button>
+
+<small>آخر 100 طلب.</small>
+
+</section>
+
+</div>
+
+<a href="packages.html">عرض الباقات</a>
+<a href="dashboard.html" class="secondary">
+العودة للرئيسية
+</a>
+
+</main>
+
+<script>
+
+const client=supabase.createClient(
+'https://nrhmdcxcrextgderorqr.supabase.co',
+'sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI'
+);
+
+const $=id=>document.getElementById(id);
+
+let user=null;
+let plans=[];
+let requests=[];
+let busy=false;
+let ready=false;
+let activeMembership=false;
+
+const money=v=>v==null?
+'—':'$'+Number(v).toFixed(2);
+
+const date=v=>v?
+new Date(v).toLocaleString(
+'ar-IQ',
+{timeZone:'Asia/Baghdad'}
+):'—';
+
+const statuses={
+pending:'قيد المراجعة',
+approved:'مقبول — تم تفعيل الباقة التجريبية',
+rejected:'مرفوض',
+cancelled:'ملغى'
+};
+
+function selectedPlan(){
+
+return plans.find(
+p=>String(p.id)===$('planSelect').value
+);
+
+}
+
+function hasPending(){
+
+return requests.some(
+r=>r.status==='pending'
+);
+
+}
+
+function updateButtons(){
+
+$('planSelect').disabled=
+busy||!ready||activeMembership||hasPending();
+
+$('submit').disabled=
+busy||!ready||!selectedPlan()||
+activeMembership||hasPending();
+
+$('refresh').disabled=busy;
+
+if(activeMembership){
+
+$('submit').textContent='لديك عضوية تجريبية سارية';
+
+}else if(hasPending()){
+
+$('submit').textContent='لديك طلب قيد المراجعة';
+
+}else{
+
+$('submit').textContent=
+'إرسال طلب التفعيل التجريبي';
+
+}
+
+}
+
+function showPreview(){
+
+const p=selectedPlan();
+
+$('preview').hidden=!p;
+
+if(p){
+
+$('amount').textContent=money(p.price);
+
+$('planName').textContent=p.name;
+
+$('duration').textContent=
+'مدة العضوية: '+p.duration_days+' يوم';
+
+}
+
+updateButtons();
+
+}
+
+function message(text,success=false){
+
+$('actionMsg').textContent=text;
+
+$('actionMsg').className=
+success?'success':'error';
+
+}
+
+function addField(container,label,value){
+
+const p=document.createElement('p');
+
+p.textContent=label+': '+(value??'—');
+
+container.append(p);
+
+}
+
+async function loadPlans(){
+
+const r=await client.from('plans')
+.select('id,name,price,duration_days')
+.order('price',{ascending:true});
+
+if(r.error)throw r.error;
+
+plans=r.data||[];
+
+$('planSelect').replaceChildren();
+
+const placeholder=document.createElement('option');
+
+placeholder.value='';
+placeholder.textContent='اختر الباقة';
+
+$('planSelect').append(placeholder);
+
+for(const p of plans){
+
+const option=document.createElement('option');
+
+option.value=String(p.id);
+
+option.textContent=
+p.name+' — '+money(p.price);
+
+$('planSelect').append(option);
+
+}
+
+showPreview();
+
+}
+
+async function loadMembership(){
+
+const r=await client.from('profiles')
+.select('demo_plan_id,demo_started_at,demo_expires_at')
+.eq('id',user.id)
+.single();
+
+if(r.error)throw r.error;
+
+const p=r.data;
+
+activeMembership=Boolean(
+p.demo_plan_id!=null&&
+p.demo_started_at&&
+p.demo_expires_at&&
+new Date(p.demo_started_at).getTime()<=Date.now()&&
+new Date(p.demo_expires_at).getTime()>Date.now()
+);
+
+}
+
+async function loadHistory(){
+
+const r=await client.from('pp_demo_deposits')
+.select('id,plan_id,amount,status,created_at,processed_at,review_note')
+.eq('user_id',user.id)
+.order('created_at',{ascending:false})
+.order('id',{ascending:false})
+.limit(100);
+
+if(r.error)throw r.error;
+
+requests=r.data||[];
+
+$('history').replaceChildren();
+
+if(!requests.length){
+
+$('history').textContent='لا توجد طلبات حتى الآن';
+
+return;
+
+}
+
+for(const item of requests){
+
+const card=document.createElement('article');
+
+const title=document.createElement('h3');
+
+title.textContent='طلب #'+item.id;
+
+const status=document.createElement('strong');
+
+status.textContent=
+statuses[item.status]||'حالة غير معروفة';
+
+status.className=
+Object.hasOwn(statuses,item.status)?
+item.status:'';
+
+card.append(title,status);
+
+const plan=plans.find(
+p=>String(p.id)===String(item.plan_id)
+);
+
+addField(card,'الباقة',plan?.name||item.plan_id);
+
+addField(card,'القيمة الافتراضية',money(item.amount));
+
+addField(card,'تاريخ الطلب',date(item.created_at));
+
+addField(card,'تاريخ المعالجة',date(item.processed_at));
+
+if(item.review_note){
+
+addField(card,'ملاحظة الإدارة',item.review_note);
+
+}
+
+$('history').append(card);
+
+}
+
+}
+
+async function refresh(){
+
+if(busy)return;
+
+busy=true;
+ready=false;
+
+updateButtons();
+
+try{
+
+await Promise.all([
+loadMembership(),
+loadHistory()
+]);
+
+ready=true;
+
+$('msg').textContent='تم تحديث البيانات';
+
+$('msg').className='success';
+
+}catch(e){
+
+$('msg').textContent='تعذر تحديث البيانات';
+
+$('msg').className='error';
+
+}finally{
+
+busy=false;
+updateButtons();
+
+}
+
+}
+
+async function submitRequest(){
+
+if(busy||!ready||activeMembership||hasPending())return;
+
+const p=selectedPlan();
+
+if(!p)return;
+
+if(!window.confirm(
+'هل تؤكد إرسال طلب تفعيل باقة '+p.name+
+' التجريبية دون دفع أموال؟'
+))return;
+
+busy=true;
+
+updateButtons();
+
+$('actionMsg').textContent='جاري إرسال الطلب...';
+
+$('actionMsg').className='';
+
+try{
+
+const r=await client.rpc(
+'pp_request_demo_deposit',
+{p_plan_id:String(p.id)}
+);
+
+if(r.error){
+
+const errors={
+'Pending request exists':'لديك طلب قيد المراجعة',
+'Membership already active':'لديك عضوية سارية',
+'Invalid plan':'الباقة غير صالحة',
+'Login required':'يجب تسجيل الدخول'
+};
+
+message(
+errors[r.error.message]||
+'تعذر إرسال الطلب'
+);
+
+}else if(r.data!=null){
+
+message(
+'تم إرسال الطلب التجريبي رقم #'+r.data+
+' بنجاح. بانتظار مراجعة الإدارة.',
+true
+);
+
+$('planSelect').value='';
+
+showPreview();
+
+}else{
+
+message('تعذر تأكيد نتيجة الطلب');
+
+}
+
+}catch(e){
+
+message(
+'تعذر تأكيد نتيجة العملية. تحقق من سجل الطلبات.'
+);
+
+}finally{
+
+busy=false;
+await refresh();
+
+}
+
+}
+
+$('planSelect').addEventListener(
+'change',showPreview
+);
+
+$('submit').addEventListener(
+'click',submitRequest
+);
+
+$('refresh').addEventListener(
+'click',refresh
+);
+
+async function run(){
+
+try{
+
+const r=await client.auth.getUser();
+
+if(r.error||!r.data.user){
+
+location.replace('index.html');
+
+return;
+
+}
+
+user=r.data.user;
+
+await loadPlans();
+
+$('panel').hidden=false;
+
+await refresh();
+
+}catch(e){
+
+$('msg').textContent=
+'تعذر تحميل الصفحة. حاول مجدداً.';
+
+$('msg').className='error';
+
+}
+
+}
+
+run();
+
+</script>
+</body>
+</html>
