@@ -1,0 +1,583 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS | إدارة الإيداعات</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+background:#0b1018;
+color:#fff;
+font:16px Arial;
+margin:0;
+padding:18px;
+line-height:1.7
+}
+main{max-width:850px;margin:auto}
+h1,h2,h3{color:#d4af37}
+header{text-align:center}
+section,article{
+background:#171c26;
+border:1px solid #66552b;
+border-radius:18px;
+padding:18px;
+margin:15px 0
+}
+button,select,textarea,a{
+box-sizing:border-box;
+width:100%;
+padding:13px;
+margin:8px 0;
+border-radius:12px;
+font:inherit
+}
+button,a{
+background:#d4af37;
+color:#111;
+border:0;
+font-weight:bold;
+cursor:pointer
+}
+a{
+display:block;
+text-decoration:none;
+text-align:center
+}
+select,textarea{
+background:#0b1018;
+color:#fff;
+border:1px solid #66552b
+}
+textarea{resize:vertical}
+button:disabled{opacity:.45}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px
+}
+.stat{
+background:#171c26;
+border:1px solid #66552b;
+border-radius:14px;
+padding:16px;
+text-align:center
+}
+.number{
+color:#d4af37;
+font-size:28px;
+font-weight:bold
+}
+.approve{
+background:#153d29;
+color:#54d69b;
+border:1px solid #54d69b
+}
+.reject{
+background:#391c22;
+color:#ff7777;
+border:1px solid #ff7777
+}
+.secondary{
+background:#171c26;
+color:#d4af37;
+border:1px solid #66552b
+}
+.pending{color:#f0d478}
+.approved,.success{color:#54d69b}
+.rejected,.error{color:#ff7777}
+.cancelled,small{color:#a5acb8}
+.notice{
+background:#211e15;
+color:#f0d478;
+border:1px solid #66552b;
+padding:14px;
+border-radius:12px
+}
+p{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+<main>
+
+<header>
+<h1>PROFIT PLUS</h1>
+<h2>إدارة الإيداعات التجريبية</h2>
+</header>
+
+<div class="notice">
+لوحة خاصة بالإدارة — جميع الطلبات افتراضية
+ولا تمثل تحويلات مالية حقيقية.
+</div>
+
+<p id="msg" role="status">
+جاري التحقق من الصلاحيات...
+</p>
+
+<div id="panel" hidden>
+
+<h2>إحصائيات الصفحة الحالية</h2>
+
+<div class="grid">
+
+<div class="stat">
+<small>الطلبات المعروضة</small>
+<div id="total" class="number">—</div>
+</div>
+
+<div class="stat">
+<small>قيد المراجعة</small>
+<div id="pending" class="number">—</div>
+</div>
+
+<div class="stat">
+<small>المقبولة</small>
+<div id="approved" class="number">—</div>
+</div>
+
+<div class="stat">
+<small>المرفوضة</small>
+<div id="rejected" class="number">—</div>
+</div>
+
+</div>
+
+<section>
+
+<h2>طلبات الأعضاء</h2>
+
+<select id="filter">
+<option value="all">جميع الطلبات</option>
+<option value="pending">قيد المراجعة</option>
+<option value="approved">المقبولة</option>
+<option value="rejected">المرفوضة</option>
+<option value="cancelled">الملغاة</option>
+</select>
+
+<button id="refresh">
+↻ تحديث الطلبات
+</button>
+
+<p id="actionMsg" role="status"></p>
+
+<div id="requests"></div>
+
+<p id="pageInfo"></p>
+
+<div class="grid">
+
+<button id="prev" class="secondary">
+الصفحة السابقة
+</button>
+
+<button id="next" class="secondary">
+الصفحة التالية
+</button>
+
+</div>
+
+</section>
+
+</div>
+
+<a href="admin.html" class="secondary">
+العودة إلى لوحة الإدارة
+</a>
+
+<a href="dashboard.html" class="secondary">
+العودة للرئيسية
+</a>
+
+</main>
+
+<script>
+
+const client=supabase.createClient(
+'https://nrhmdcxcrextgderorqr.supabase.co',
+'sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI'
+);
+
+const $=id=>document.getElementById(id);
+
+let authorized=false;
+let busy=false;
+let offset=0;
+let rows=[];
+
+const statuses={
+pending:'قيد المراجعة',
+approved:'مقبول',
+rejected:'مرفوض',
+cancelled:'ملغى'
+};
+
+const money=v=>v==null?
+'—':'$'+Number(v).toFixed(2);
+
+const date=v=>v?
+new Date(v).toLocaleString(
+'ar-IQ',
+{timeZone:'Asia/Baghdad'}
+):'—';
+
+function field(card,label,value){
+
+const p=document.createElement('p');
+
+p.textContent=label+': '+(value??'—');
+
+card.append(p);
+
+}
+
+function message(value,success=false){
+
+$('actionMsg').textContent=value;
+
+$('actionMsg').className=
+success?'success':'error';
+
+}
+
+function controls(){
+
+$('filter').disabled=busy;
+
+$('refresh').disabled=busy;
+
+$('prev').disabled=busy||offset===0;
+
+$('next').disabled=busy||rows.length<100;
+
+document.querySelectorAll('.decision')
+.forEach(b=>b.disabled=busy);
+
+}
+
+function stats(){
+
+$('total').textContent=rows.length;
+
+for(const s of ['pending','approved','rejected']){
+
+$(s).textContent=
+rows.filter(r=>r.status===s).length;
+
+}
+
+$('pageInfo').textContent=
+'الصفحة '+(Math.floor(offset/100)+1);
+
+}
+
+function render(){
+
+$('requests').replaceChildren();
+
+stats();
+
+if(!rows.length){
+
+$('requests').textContent=
+'لا توجد طلبات ضمن هذه القائمة';
+
+controls();
+
+return;
+
+}
+
+for(const r of rows){
+
+const card=document.createElement('article');
+
+const title=document.createElement('h3');
+
+title.textContent='طلب #'+r.request_id;
+
+const status=document.createElement('strong');
+
+status.textContent=
+statuses[r.status]||'حالة غير معروفة';
+
+status.className=
+Object.hasOwn(statuses,r.status)?r.status:'';
+
+card.append(title,status);
+
+field(card,'رقم العضو',r.member_number);
+
+field(card,'اسم العضو',r.full_name||'بدون اسم');
+
+field(card,'الباقة المطلوبة',r.plan_name);
+
+field(card,'القيمة الافتراضية',money(r.amount));
+
+field(card,'تاريخ الطلب',date(r.created_at));
+
+field(card,'تاريخ المعالجة',date(r.processed_at));
+
+if(r.review_note){
+
+field(card,'ملاحظة الإدارة',r.review_note);
+
+}
+
+if(r.status==='pending'){
+
+const note=document.createElement('textarea');
+
+note.placeholder=
+'ملاحظة الإدارة — إلزامية عند الرفض';
+
+note.maxLength=500;
+
+note.rows=3;
+
+const approve=document.createElement('button');
+
+approve.textContent='✓ قبول وتفعيل الباقة';
+
+approve.className='approve decision';
+
+approve.onclick=()=>review(r,true,note.value);
+
+const reject=document.createElement('button');
+
+reject.textContent='✕ رفض الطلب';
+
+reject.className='reject decision';
+
+reject.onclick=()=>review(r,false,note.value);
+
+card.append(note,approve,reject);
+
+}
+
+$('requests').append(card);
+
+}
+
+controls();
+
+}
+
+async function load(){
+
+if(!authorized||busy)return;
+
+busy=true;
+
+controls();
+
+$('msg').textContent='جاري تحميل الطلبات...';
+
+try{
+
+const r=await client.rpc(
+'pp_admin_deposits',
+{
+p_status:$('filter').value,
+p_offset:offset
+}
+);
+
+if(r.error)throw r.error;
+
+rows=r.data||[];
+
+render();
+
+$('msg').textContent='تم تحديث الطلبات';
+
+$('msg').className='success';
+
+}catch(e){
+
+rows=[];
+
+render();
+
+$('msg').textContent='تعذر تحميل الطلبات';
+
+$('msg').className='error';
+
+}finally{
+
+busy=false;
+
+controls();
+
+}
+
+}
+
+async function review(r,approve,note){
+
+if(!authorized||busy)return;
+
+note=note.trim();
+
+if(!approve&&!note){
+
+message('يجب كتابة سبب رفض الطلب');
+
+return;
+
+}
+
+const confirmation=approve?
+'هل تؤكد قبول الطلب وتفعيل الباقة التجريبية للعضو؟':
+'هل تؤكد رفض الطلب؟';
+
+if(!window.confirm(confirmation))return;
+
+busy=true;
+
+controls();
+
+$('actionMsg').textContent=
+'جاري معالجة الطلب...';
+
+try{
+
+const result=await client.rpc(
+'pp_admin_review_deposit',
+{
+p_request_id:String(r.request_id),
+p_approve:approve,
+p_note:note||null
+}
+);
+
+if(result.error){
+
+const errors={
+'Access denied':'غير مصرح لك',
+'Request already processed':'تمت معالجة الطلب مسبقاً',
+'Membership already active':'العضو لديه عضوية سارية',
+'Rejection reason required':'يجب كتابة سبب الرفض',
+'Request not found':'الطلب غير موجود'
+};
+
+message(
+errors[result.error.message]||
+'تعذر معالجة الطلب'
+);
+
+}else if(result.data?.success===true){
+
+message(
+approve?
+'تم قبول الطلب وتفعيل الباقة التجريبية':
+'تم رفض الطلب بنجاح',
+true
+);
+
+}else{
+
+message('تعذر تأكيد نتيجة العملية');
+
+}
+
+}catch(e){
+
+message(
+'تعذر تأكيد العملية. تحقق من حالة الطلب.'
+);
+
+}finally{
+
+busy=false;
+
+await load();
+
+}
+
+}
+
+$('filter').onchange=()=>{
+
+offset=0;
+
+load();
+
+};
+
+$('refresh').onclick=()=>load();
+
+$('prev').onclick=()=>{
+
+if(busy||offset===0)return;
+
+offset=Math.max(0,offset-100);
+
+load();
+
+};
+
+$('next').onclick=()=>{
+
+if(busy||rows.length<100)return;
+
+offset+=100;
+
+load();
+
+};
+
+async function run(){
+
+try{
+
+const u=await client.auth.getUser();
+
+if(u.error||!u.data.user){
+
+location.replace('index.html');
+
+return;
+
+}
+
+const admin=await client.rpc('is_admin');
+
+if(admin.error||admin.data!==true){
+
+$('msg').textContent=
+'غير مصرح لك بالدخول إلى هذه الصفحة';
+
+$('msg').className='error';
+
+return;
+
+}
+
+authorized=true;
+
+$('panel').hidden=false;
+
+await load();
+
+}catch(e){
+
+$('msg').textContent=
+'تعذر التحقق من صلاحيات الإدارة';
+
+$('msg').className='error';
+
+}
+
+}
+
+run();
+
+</script>
+</body>
+</html>
