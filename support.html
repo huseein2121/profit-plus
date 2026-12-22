@@ -1,126 +1,387 @@
- 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PROFIT PLUS - الدعم الفني</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS | الدعم الفني</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{
-background:#0b1018;
-color:white;
-font-family:Arial,sans-serif;
-margin:0;
-padding:20px;
-text-align:center;
-}
-h1,h2,h3{
-color:#d4af37;
-}
-.card{
-background:#171c26;
-border:1px solid #d4af37;
-border-radius:20px;
-padding:25px;
-margin:20px auto;
-max-width:450px;
-}
-input,textarea,select{
-width:100%;
-padding:15px;
-margin:10px 0;
-background:#0b1018;
-color:white;
-border:1px solid #555;
-border-radius:10px;
-font-size:16px;
-}
-textarea{
-min-height:120px;
-}
-button,a{
-display:block;
-width:100%;
-padding:15px;
-margin-top:15px;
-background:#d4af37;
-color:#111;
-border:0;
-border-radius:10px;
-font-size:17px;
-font-weight:bold;
-text-decoration:none;
-}
-p{
-line-height:1.8;
-}
+body{background:#0b1018;color:#fff;font:16px Arial;margin:0;padding:16px;line-height:1.7}
+main{max-width:650px;margin:auto}
+.header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}
+.logo{color:#d4af37;font-size:24px;font-weight:bold}
+.top-back{color:#d4af37;border:1px solid #66552b;border-radius:10px;padding:8px 14px;text-decoration:none;font-size:14px}
+h1,h2,h3{color:#d4af37}
+h1,h2{text-align:center}
+h1{font-size:24px}
+h2{font-size:20px}
+.card{background:linear-gradient(145deg,#1c2230,#171c26);border:1px solid #66552b;border-radius:20px;padding:18px;margin:16px 0}
+.center{text-align:center}
+.note{color:#a5acb8;font-size:13px}
+.notice{background:#252319;border:1px solid #66552b;border-radius:12px;padding:14px;color:#f0d478;font-size:13px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:#171c26;border:1px solid #343944;border-radius:16px;padding:16px;text-align:center}
+.number{color:#d4af37;font-size:30px;font-weight:bold}
+label{display:block;color:#d4af37;font-size:14px;margin-top:14px}
+input,select,textarea{width:100%;padding:14px;background:#0b1018;color:#fff;border:1px solid #444;border-radius:12px;font:16px Arial;margin-top:8px}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:1px solid #d4af37}
+button{display:block;width:100%;padding:14px;background:linear-gradient(135deg,#f0d478,#b89027);color:#111;border:0;border-radius:12px;font:bold 15px Arial;cursor:pointer;margin:14px 0}
+button:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:#252b36;color:#d4af37;border:1px solid #66552b}
+.ticket{background:#10141e;border:1px solid #343944;border-radius:15px;padding:15px;margin:12px 0;overflow-wrap:anywhere}
+.ticket h3{margin:8px 0;font-size:17px}
+.ticket-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.reply{background:#192b25;border:1px solid #355c48;border-radius:12px;padding:12px;margin-top:12px}
+.reply strong{color:#51dc91}
+.body-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.pending{color:#f0d478}
+.answered,.success{color:#51dc91}
+.closed{color:#a5acb8}
+.error{color:#ff7777}
+.status{text-align:center;font-size:14px}
+details{border-bottom:1px solid #343944;padding:14px 0}
+details:last-child{border:0}
+summary{color:#d4af37;cursor:pointer}
+.back{display:block;text-align:center;background:#171c26;color:#d4af37;border:1px solid #66552b;border-radius:12px;padding:15px;text-decoration:none;margin:20px 0}
+[hidden]{display:none!important}
 </style>
 </head>
-
 <body>
-
-<h1>PROFIT PLUS</h1>
-<h2>🎧 الدعم الفني</h2>
-
-<div class="card">
-<h3>كيف يمكننا مساعدتك؟</h3>
-<p>مركز المساعدة والاستفسارات</p>
-
+<main>
+<header class="header">
+<a class="top-back" href="dashboard.html">→ رجوع</a>
+<div class="logo">PROFIT PLUS</div>
+</header>
+<div class="center">
+<div style="font-size:50px">🎧</div>
+<h1>مركز الدعم الفني</h1>
+<p class="note">كيف يمكننا مساعدتك؟</p>
+</div>
+<p id="msg" class="status" role="status">جاري تحميل الدعم الفني...</p>
+<button id="refresh" class="secondary">↻ تحديث التذاكر</button>
+<div id="content" hidden>
+<div class="grid">
+<div class="stat">
+<div id="openCount" class="number">—</div>
+<div class="note">التذاكر المفتوحة</div>
+</div>
+<div class="stat">
+<div id="closedCount" class="number">—</div>
+<div class="note">التذاكر المغلقة</div>
+</div>
+</div>
+<section class="card">
+<h2>إنشاء تذكرة جديدة</h2>
+<p class="note">رقم العضوية: <strong id="memberNumber">—</strong></p>
 <form id="supportForm">
-
-<input type="text" placeholder="الاسم الكامل" required>
-
-<input type="email" placeholder="البريد الإلكتروني" required>
-
-<select required>
+<label for="category">نوع المشكلة</label>
+<select id="category" required>
 <option value="">اختر نوع المشكلة</option>
-<option>تسجيل الدخول</option>
-<option>المهام والمكافآت</option>
-<option>الباقات</option>
-<option>السحب</option>
-<option>دعوة الأصدقاء</option>
-<option>مشكلة أخرى</option>
+<option value="account">الحساب وتسجيل الدخول</option>
+<option value="tasks">المهام والمكافآت</option>
+<option value="plans">الباقات</option>
+<option value="deposit">الإيداع التجريبي</option>
+<option value="withdrawal">السحب التجريبي</option>
+<option value="referrals">دعوة الأصدقاء</option>
+<option value="security">أمان الحساب</option>
+<option value="other">مشكلة أخرى</option>
 </select>
-
-<textarea placeholder="اكتب تفاصيل المشكلة" required></textarea>
-
-<button type="submit">اختبار الطلب</button>
-
+<label for="subject">عنوان المشكلة</label>
+<input id="subject" minlength="3" maxlength="120" placeholder="اكتب عنوان المشكلة" required>
+<label for="message">تفاصيل المشكلة</label>
+<textarea id="message" minlength="10" maxlength="2000" placeholder="اشرح المشكلة التي تواجهك..." required></textarea>
+<p id="charCount" class="note">0 / 2000</p>
+<div class="notice">لا ترسل كلمة المرور أو رموز التحقق أو مفاتيح المحافظ أو معلومات الدفع.</div>
+<button id="submit" type="submit" disabled>إرسال طلب الدعم</button>
+<p id="actionMsg" class="status" role="status"></p>
+<p class="note">يمكنك فتح 3 تذاكر في الوقت نفسه، وإرسال 5 طلبات خلال 24 ساعة.</p>
 </form>
-
-<p id="message" role="status"></p>
-
-<p>هذه واجهة تجريبية، إرسال الطلبات غير مفعل حالياً.</p>
-
+</section>
+<section class="card">
+<h2>📩 تذاكر الدعم الخاصة بي</h2>
+<div id="tickets">جاري التحميل...</div>
+</section>
+<section class="card">
+<h2>الأسئلة الشائعة</h2>
+<details>
+<summary>كيف أحصل على المكافآت؟</summary>
+<p class="note">من خلال إكمال المهام التجريبية المتاحة في حسابك.</p>
+</details>
+<details>
+<summary>لماذا لم تظهر مكافأة المهمة؟</summary>
+<p class="note">تأكد من إكمال المهمة ثم حدث الصفحة. إذا استمرت المشكلة أرسل تذكرة دعم.</p>
+</details>
+<details>
+<summary>كيف أغير كلمة المرور؟</summary>
+<p class="note">من قسم أمان الحساب في لوحة التحكم.</p>
+</details>
+<details>
+<summary>كيف أتابع طلب الدعم؟</summary>
+<p class="note">تظهر حالة التذكرة ورد الإدارة في هذه الصفحة. اضغط تحديث التذاكر لعرض آخر البيانات.</p>
+</details>
+<details>
+<summary>هل يمكن سحب المكافآت كأموال حقيقية؟</summary>
+<p class="note">لا. جميع الأرصدة والباقات والإيداعات والسحوبات محاكاة تجريبية فقط.</p>
+</details>
+</section>
 </div>
-
-<div class="card">
-<h3>الأسئلة الشائعة</h3>
-
-<p>كيف أحصل على النقاط؟</p>
-<p>من خلال إكمال المهام التجريبية المتاحة.</p>
-
-<hr>
-
-<p>هل يمكن سحب النقاط التجريبية؟</p>
-<p>لا، النقاط التجريبية ليست أموالاً قابلة للسحب.</p>
-
-</div>
-
-<div class="card">
-<a href="dashboard.html">العودة إلى الرئيسية</a>
-</div>
-
+<a class="back" href="dashboard.html">العودة إلى لوحة التحكم</a>
+<p class="note center">© 2026 PROFIT PLUS</p>
+</main>
 <script>
-document.getElementById("supportForm")
-.addEventListener("submit",function(e){
-e.preventDefault();
-document.getElementById("message").textContent=
-"تم اختبار النموذج بنجاح، لم يتم إرسال أي بيانات.";
+const $=id=>document.getElementById(id);
+let client=null,user=null,busy=false,ready=false;
+let tickets=[];
+const categories={
+account:"الحساب وتسجيل الدخول",
+tasks:"المهام والمكافآت",
+plans:"الباقات",
+deposit:"الإيداع التجريبي",
+withdrawal:"السحب التجريبي",
+referrals:"دعوة الأصدقاء",
+security:"أمان الحساب",
+other:"مشكلة أخرى"
+};
+const statuses={
+pending:"قيد المراجعة",
+answered:"تم الرد",
+closed:"مغلقة"
+};
+function show(id,value){
+$(id).textContent=value;
+}
+function status(text,type=""){
+show("msg",text);
+$("msg").className="status "+type;
+}
+function action(text,type=""){
+show("actionMsg",text);
+$("actionMsg").className="status "+type;
+}
+function date(value){
+if(!value)return "—";
+const d=new Date(value);
+return Number.isFinite(d.getTime())?
+d.toLocaleString("ar-IQ",{timeZone:"Asia/Baghdad"}):"—";
+}
+function openCount(){
+return tickets.filter(t=>t.status==="pending"||t.status==="answered").length;
+}
+function controls(){
+$("refresh").disabled=busy;
+$("submit").disabled=busy||!ready||openCount()>=3;
+$("submit").textContent=openCount()>=3?
+"وصلت إلى الحد الأقصى للتذاكر المفتوحة":
+"إرسال طلب الدعم";
+document.querySelectorAll("#supportForm input,#supportForm select,#supportForm textarea,#tickets button")
+.forEach(el=>el.disabled=busy||!ready);
+}
+function paragraph(parent,text,className="note"){
+const p=document.createElement("p");
+p.className=className;
+p.textContent=text;
+parent.append(p);
+}
+function render(){
+show("openCount",openCount());
+show("closedCount",tickets.filter(t=>t.status==="closed").length);
+const box=$("tickets");
+box.replaceChildren();
+if(!tickets.length){
+box.textContent="لا توجد تذاكر دعم مسجلة حتى الآن.";
+return;
+}
+for(const t of tickets){
+const card=document.createElement("article");
+card.className="ticket";
+const head=document.createElement("div");
+head.className="ticket-head";
+const number=document.createElement("strong");
+number.textContent="تذكرة #"+t.id;
+const state=document.createElement("strong");
+state.textContent=statuses[t.status]||"غير معروفة";
+state.className=Object.prototype.hasOwnProperty.call(statuses,t.status)?t.status:"note";
+head.append(number,state);
+card.append(head);
+const title=document.createElement("h3");
+title.textContent=t.subject;
+card.append(title);
+paragraph(card,categories[t.category]||"أخرى");
+paragraph(card,"تاريخ الإرسال: "+date(t.created_at));
+paragraph(card,t.message,"body-text");
+if(t.admin_reply){
+const reply=document.createElement("div");
+reply.className="reply";
+const label=document.createElement("strong");
+label.textContent="رد الإدارة";
+reply.append(label);
+paragraph(reply,t.admin_reply,"body-text");
+paragraph(reply,date(t.replied_at));
+card.append(reply);
+}else{
+paragraph(card,t.status==="closed"?
+"أغلقت التذكرة دون رد.":
+"بانتظار رد الإدارة.");
+}
+if(t.status==="pending"||t.status==="answered"){
+const button=document.createElement("button");
+button.type="button";
+button.className="secondary";
+button.textContent="إغلاق التذكرة";
+button.onclick=()=>closeTicket(t.id);
+card.append(button);
+}
+box.append(card);
+}
+}
+async function readTickets(){
+const rows=[];
+const size=500;
+let offset=0;
+while(true){
+const r=await client.from("pp_support_tickets")
+.select("id,category,subject,message,status,admin_reply,replied_at,created_at,updated_at")
+.eq("user_id",user.id)
+.order("id",{ascending:false})
+.range(offset,offset+size-1);
+if(r.error)throw r.error;
+if(!Array.isArray(r.data))throw new Error("Invalid response");
+rows.push(...r.data);
+if(r.data.length<size)break;
+offset+=size;
+}
+return rows;
+}
+async function loadSupport(){
+if(busy)return;
+busy=true;
+ready=false;
+$("content").hidden=true;
+controls();
+status("جاري تحميل الدعم الفني...");
+try{
+if(!window.supabase)throw new Error("Library unavailable");
+if(!client){
+client=window.supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+);
+}
+const auth=await client.auth.getUser();
+if(auth.error){
+if(auth.error.status===401||auth.error.name==="AuthSessionMissingError"){
+location.replace("index.html");
+return;
+}
+throw auth.error;
+}
+if(!auth.data.user){
+location.replace("index.html");
+return;
+}
+if(user&&user.id!==auth.data.user.id){
+location.reload();
+return;
+}
+user=auth.data.user;
+const profile=await client.from("profiles")
+.select("member_number")
+.eq("id",user.id)
+.single();
+if(profile.error)throw profile.error;
+show("memberNumber",profile.data.member_number??"—");
+tickets=await readTickets();
+render();
+ready=true;
+$("content").hidden=false;
+status("✓ تم تحديث تذاكر الدعم","success");
+}catch(e){
+status("تعذر تحميل الدعم الفني. حاول التحديث.","error");
+}finally{
+busy=false;
+controls();
+}
+}
+$("message").addEventListener("input",()=>{
+show("charCount",$("message").value.length+" / 2000");
 });
+$("supportForm").addEventListener("submit",async e=>{
+e.preventDefault();
+if(busy||!ready||!user||openCount()>=3)return;
+const category=$("category").value;
+const subject=$("subject").value.trim();
+const message=$("message").value.trim();
+if(!Object.prototype.hasOwnProperty.call(categories,category)||
+subject.length<3||subject.length>120||
+message.length<10||message.length>2000){
+action("يرجى التحقق من البيانات المدخلة.","error");
+return;
+}
+if(!confirm("هل تؤكد إرسال طلب الدعم؟"))return;
+busy=true;
+controls();
+action("جاري إرسال التذكرة...");
+try{
+const r=await client.rpc("pp_create_support_ticket",{
+p_category:category,
+p_subject:subject,
+p_message:message
+});
+if(r.error){
+const errors={
+"Too many open tickets":"لديك 3 تذاكر مفتوحة بالفعل.",
+"Daily limit reached":"وصلت إلى الحد اليومي للطلبات.",
+"Login required":"يرجى تسجيل الدخول مجدداً."
+};
+action(errors[r.error.message]||"تعذر إرسال الطلب.","error");
+}else if(r.data!=null){
+$("supportForm").reset();
+show("charCount","0 / 2000");
+action("✓ تم إرسال التذكرة رقم #"+r.data,"success");
+}else{
+action("تعذر تأكيد نتيجة الإرسال. تحقق من سجل التذاكر.","error");
+}
+}catch(e){
+action("تعذر تأكيد الإرسال. تحقق من السجل قبل إعادة المحاولة.","error");
+}finally{
+busy=false;
+await loadSupport();
+}
+});
+async function closeTicket(id){
+if(busy||!ready||!user)return;
+if(!confirm("هل تريد إغلاق هذه التذكرة؟ لا يمكن إعادة فتحها."))return;
+busy=true;
+controls();
+let resultMessage="";
+let resultType="";
+try{
+const r=await client.rpc("pp_close_support_ticket",{
+p_ticket_id:String(id)
+});
+if(r.error||r.data!==true){
+resultMessage="تعذر تأكيد إغلاق التذكرة.";
+resultType="error";
+}else{
+resultMessage="✓ تم إغلاق التذكرة بنجاح.";
+resultType="success";
+}
+}catch(e){
+resultMessage="تعذر تأكيد العملية. تحقق من حالة التذكرة.";
+resultType="error";
+}finally{
+busy=false;
+await loadSupport();
+action(resultMessage,resultType);
+}
+}
+$("refresh").onclick=loadSupport;
+window.addEventListener("pageshow",e=>{
+if(e.persisted&&!busy)loadSupport();
+});
+loadSupport();
 </script>
-
 </body>
 </html>
