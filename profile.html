@@ -1,105 +1,246 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PROFIT PLUS - الملف الشخصي</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS | البيانات الشخصية</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+
 *{box-sizing:border-box}
 
 body{
 background:#0b1018;
-color:white;
+color:#fff;
 font-family:Arial,sans-serif;
 margin:0;
-padding:20px;
+padding:16px;
+line-height:1.7;
+}
+
+main{
+max-width:650px;
+margin:auto;
+}
+
+.header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+margin-bottom:22px;
+}
+
+.logo{
+color:#d4af37;
+font-size:24px;
+font-weight:bold;
+}
+
+.top-back{
+color:#d4af37;
+border:1px solid #66552b;
+border-radius:10px;
+padding:8px 14px;
+text-decoration:none;
+font-size:14px;
+}
+
+h1,h2,h3{
+color:#d4af37;
 text-align:center;
 }
 
-h1,h2{
-color:#d4af37;
+h1{
+font-size:23px;
+}
+
+h2{
+font-size:20px;
 }
 
 .card{
-background:#171c26;
-border:1px solid #d4af37;
+background:linear-gradient(145deg,#1c2230,#171c26);
+border:1px solid #66552b;
 border-radius:20px;
 padding:20px;
-max-width:500px;
-margin:20px auto;
+margin:16px 0;
 }
 
 .avatar{
-width:90px;
-height:90px;
-background:#d4af37;
+width:95px;
+height:95px;
+background:linear-gradient(135deg,#f0d478,#b89027);
 color:#111;
 border-radius:50%;
-margin:20px auto;
-font-size:45px;
+margin:10px auto 20px;
+font-size:42px;
 display:grid;
 place-items:center;
+box-shadow:0 0 20px #d4af3725;
+}
+
+.center{
+text-align:center;
+}
+
+.member-name{
+font-size:23px;
+font-weight:bold;
+overflow-wrap:anywhere;
+}
+
+.member-number{
+color:#d4af37;
+font-size:15px;
+margin-top:8px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+margin-top:20px;
+}
+
+.stat{
+background:#0b1018;
+border:1px solid #343944;
+border-radius:14px;
+padding:15px 8px;
+text-align:center;
+}
+
+.stat-value{
+color:#d4af37;
+font-size:17px;
+font-weight:bold;
+margin-top:8px;
+overflow-wrap:anywhere;
 }
 
 label{
 display:block;
-text-align:right;
-margin-top:15px;
 color:#d4af37;
+font-size:14px;
+margin-top:18px;
 }
 
 input{
 width:100%;
 padding:15px;
-margin:10px 0;
+margin-top:8px;
 border:1px solid #444;
-border-radius:10px;
+border-radius:12px;
 background:#0b1018;
 color:white;
 font-size:16px;
+outline:none;
 }
 
-button,a{
+input:focus{
+border-color:#d4af37;
+}
+
+input[readonly]{
+color:#b9bfca;
+background:#10141e;
+}
+
+input:disabled{
+opacity:.6;
+}
+
+button{
 display:block;
 width:100%;
 padding:15px;
 margin-top:15px;
-background:#d4af37;
+background:linear-gradient(135deg,#f0d478,#b89027);
 color:#111;
 border:0;
-border-radius:10px;
-font-size:17px;
+border-radius:12px;
+font-size:15px;
 font-weight:bold;
-text-decoration:none;
 cursor:pointer;
 }
 
 button:disabled{
-opacity:.5;
-cursor:default;
+background:#303744;
+color:#a5acb8;
+cursor:not-allowed;
 }
 
-.logout{
-background:linear-gradient(135deg,#c62828,#8e1616);
-color:white;
-border:1px solid #ef5350;
-margin-top:25px;
-}
-
-.separator{
-border:0;
-border-top:1px solid #343944;
-margin:25px 0;
-}
-
-#message{
+.secondary{
+background:#171c26;
 color:#d4af37;
+border:1px solid #66552b;
+}
+
+.back{
+display:block;
+text-align:center;
+background:#171c26;
+color:#d4af37;
+border:1px solid #66552b;
+border-radius:12px;
+padding:15px;
+text-decoration:none;
+margin:20px 0;
+}
+
+.line{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+padding:14px 0;
+border-bottom:1px solid #343944;
 font-size:14px;
-line-height:1.7;
+}
+
+.line:last-child{
+border-bottom:0;
+}
+
+.line strong{
+text-align:left;
+overflow-wrap:anywhere;
+}
+
+.notice{
+background:#252319;
+border:1px solid #66552b;
+border-radius:12px;
+padding:14px;
+color:#f0d478;
+font-size:13px;
+margin:16px 0;
+}
+
+.note{
+color:#a5acb8;
+font-size:13px;
+}
+
+.status{
+text-align:center;
+font-size:14px;
+color:#a5acb8;
+}
+
+.success,.green{
+color:#51dc91;
+}
+
+.error{
+color:#ff7777;
+}
+
+[hidden]{
+display:none!important;
 }
 
 </style>
@@ -107,229 +248,878 @@ line-height:1.7;
 
 <body>
 
-<h1>PROFIT PLUS</h1>
+<main>
 
-<div class="card">
+<header class="header">
 
-<div class="avatar">👤</div>
-
-<h2>الملف الشخصي</h2>
-
-<label for="fullName">الاسم الكامل</label>
-<input id="fullName" maxlength="100">
-
-<label for="email">البريد الإلكتروني</label>
-<input id="email" readonly>
-
-<label for="memberId">رقم العضوية</label>
-<input id="memberId" readonly>
-
-<label for="referralCode">رابط الدعوة</label>
-<input id="referralCode" readonly dir="ltr">
-
-<button id="copyBtn" type="button" disabled>
-نسخ رابط الدعوة
-</button>
-
-<button id="saveBtn" type="button" disabled>
-حفظ البيانات
-</button>
-
-<a href="security.html">
-🔐 تغيير كلمة المرور
+<a class="top-back" href="dashboard.html">
+→ رجوع
 </a>
 
-<a href="dashboard.html">
-العودة إلى الرئيسية
-</a>
+<div class="logo">
+PROFIT PLUS
+</div>
 
-<hr class="separator">
+</header>
 
-<button id="logoutBtn" class="logout" type="button" disabled>
-🚪 تسجيل الخروج
+<h1>
+البيانات الشخصية
+</h1>
+
+<p id="message" class="status" role="status">
+جاري تحميل بيانات الحساب...
+</p>
+
+<button id="refreshBtn" class="secondary" hidden>
+↻ تحديث البيانات
 </button>
 
-<p id="message" role="status"></p>
+<div id="content" hidden>
+
+<section class="card center">
+
+<div class="avatar">
+👤
+</div>
+
+<div class="member-name" id="displayName">
+—
+</div>
+
+<div class="member-number" id="displayNumber">
+—
+</div>
+
+<div class="grid">
+
+<div class="stat">
+
+<div class="note">
+نوع العضوية
+</div>
+
+<div class="stat-value" id="membershipType">
+—
+</div>
 
 </div>
 
+<div class="stat">
+
+<div class="note">
+حالة العضوية
+</div>
+
+<div class="stat-value" id="membershipState">
+—
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>
+معلومات الحساب
+</h2>
+
+<label for="fullName">
+الاسم الكامل
+</label>
+
+<input
+id="fullName"
+type="text"
+maxlength="100"
+autocomplete="name"
+placeholder="اكتب اسمك الكامل"
+disabled
+>
+
+<label for="email">
+البريد الإلكتروني
+</label>
+
+<input
+id="email"
+type="email"
+readonly
+dir="ltr"
+>
+
+<label for="memberId">
+رقم العضوية
+</label>
+
+<input
+id="memberId"
+readonly
+dir="ltr"
+>
+
+<label for="registeredAt">
+تاريخ التسجيل
+</label>
+
+<input
+id="registeredAt"
+readonly
+>
+
+<div class="line">
+
+<span>
+حالة البريد الإلكتروني
+</span>
+
+<strong id="emailStatus">
+—
+</strong>
+
+</div>
+
+<button id="saveBtn" type="button" disabled>
+✓ حفظ البيانات الشخصية
+</button>
+
+<p id="saveMessage" class="status" role="status">
+</p>
+
+<p class="note center">
+يمكنك تعديل اسمك الكامل فقط من هذه الصفحة.
+</p>
+
+</section>
+
+<section class="card">
+
+<h2>
+معلومات العضوية التجريبية
+</h2>
+
+<div class="line">
+
+<span>
+الباقة الحالية
+</span>
+
+<strong id="planName">
+—
+</strong>
+
+</div>
+
+<div class="line">
+
+<span>
+تاريخ التفعيل
+</span>
+
+<strong id="startedAt">
+—
+</strong>
+
+</div>
+
+<div class="line">
+
+<span>
+تاريخ الانتهاء
+</span>
+
+<strong id="expiresAt">
+—
+</strong>
+
+</div>
+
+<div class="line">
+
+<span>
+الأيام المتبقية
+</span>
+
+<strong id="remainingDays">
+—
+</strong>
+
+</div>
+
+</section>
+
+<div class="notice">
+حافظ على خصوصية معلومات حسابك،
+ولا تشارك كلمة المرور أو رموز التحقق مع أي شخص.
+جميع العضويات والمكافآت في المنصة تجريبية.
+</div>
+
+</div>
+
+<a class="back" href="dashboard.html">
+العودة إلى لوحة التحكم
+</a>
+
+</main>
+
 <script>
 
-const SUPABASE_URL =
-"https://nrhmdcxcrextgderorqr.supabase.co";
-
-const SUPABASE_KEY =
-"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI";
-
-const client = supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
+const client=supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
 );
 
-const message=document.getElementById("message");
-const saveBtn=document.getElementById("saveBtn");
-const logoutBtn=document.getElementById("logoutBtn");
-const copyBtn=document.getElementById("copyBtn");
-const fullName=document.getElementById("fullName");
+const $=id=>document.getElementById(id);
 
 let currentUser=null;
 
+let loading=false;
+
+let saving=false;
+
+let ready=false;
+
+let originalName="";
+
+function show(id,value){
+
+$(id).textContent=value;
+
+}
+
+function message(text,type=""){
+
+show("message",text);
+
+$("message").className=
+"status "+type;
+
+}
+
+function saveMessage(text,type=""){
+
+show("saveMessage",text);
+
+$("saveMessage").className=
+"status "+type;
+
+}
+
+function dateFormat(value){
+
+if(!value)return "—";
+
+const date=new Date(value);
+
+if(!Number.isFinite(date.getTime())){
+
+return "—";
+
+}
+
+return date.toLocaleDateString(
+
+"ar-IQ",
+
+{
+
+timeZone:"Asia/Baghdad",
+
+year:"numeric",
+
+month:"long",
+
+day:"numeric"
+
+}
+
+);
+
+}
+
+function controls(){
+
+const name=$("fullName").value.trim();
+
+$("refreshBtn").disabled=
+
+loading||saving;
+
+$("fullName").disabled=
+
+loading||saving||!ready;
+
+$("saveBtn").disabled=
+
+loading||
+
+saving||
+
+!ready||
+
+!name||
+
+name===originalName||
+
+name.length>100;
+
+$("saveBtn").textContent=
+
+saving
+
+?"جاري حفظ البيانات..."
+
+:"✓ حفظ البيانات الشخصية";
+
+}
+
+function renderMembership(profile,plan){
+
+const start=new Date(
+
+profile.demo_started_at
+
+).getTime();
+
+const expiry=new Date(
+
+profile.demo_expires_at
+
+).getTime();
+
+const now=Date.now();
+
+const active=Boolean(
+
+plan&&
+
+profile.demo_started_at&&
+
+profile.demo_expires_at&&
+
+Number.isFinite(start)&&
+
+Number.isFinite(expiry)&&
+
+start<=now&&
+
+expiry>now
+
+);
+
+show(
+
+"membershipType",
+
+active?plan.name:"العضوية الأساسية"
+
+);
+
+show(
+
+"membershipState",
+
+active
+
+?"فعالة تجريبياً"
+
+:plan
+
+?"غير فعالة"
+
+:"عضوية مجانية"
+
+);
+
+$("membershipState").className=
+
+"stat-value "+(active?"green":"");
+
+show(
+
+"planName",
+
+plan?plan.name:"لا توجد باقة مفعلة"
+
+);
+
+show(
+
+"startedAt",
+
+dateFormat(profile.demo_started_at)
+
+);
+
+show(
+
+"expiresAt",
+
+dateFormat(profile.demo_expires_at)
+
+);
+
+const remaining=active
+
+?Math.max(
+
+0,
+
+Math.ceil((expiry-now)/86400000)
+
+)
+
+:0;
+
+show(
+
+"remainingDays",
+
+remaining+" يوم"
+
+);
+
+}
+
 async function loadProfile(){
 
-try{
+if(loading||saving)return;
 
-const {data:{user},error:authError}
-=await client.auth.getUser();
+loading=true;
 
-if(authError || !user){
-
-location.replace("index.html");
-
-return;
-
-}
-
-currentUser=user;
-
-logoutBtn.disabled=false;
-
-document.getElementById("email").value=
-user.email || "";
-
-const {data,error}=await client
-.from("profiles")
-.select("full_name,member_number,referral_code")
-.eq("id",user.id)
-.single();
-
-if(error) throw error;
-
-fullName.value=data.full_name || "";
-
-document.getElementById("memberId").value=
-data.member_number ?? "";
-
-if(data.member_number!=null){
-
-document.getElementById("referralCode").value=
-new URL(
-"./?ref="+encodeURIComponent(data.member_number),
-location.href
-).href;
-
-copyBtn.disabled=false;
-
-}
-
-saveBtn.disabled=false;
-
-}catch(error){
-
-message.textContent="تعذر تحميل بيانات الحساب";
-
-console.error(error);
-
-}
-
-}
-
-copyBtn.onclick=async function(){
-
-try{
-
-await navigator.clipboard.writeText(
-document.getElementById("referralCode").value
-);
-
-message.textContent="✓ تم نسخ رابط الدعوة";
-
-}catch(error){
-
-message.textContent="يرجى نسخ الرابط يدوياً";
-
-}
-
-};
-
-saveBtn.onclick=async function(){
-
-if(!currentUser) return;
-
-const name=fullName.value.trim();
-
-if(!name){
-
-message.textContent="يرجى كتابة الاسم";
-
-return;
-
-}
-
-saveBtn.disabled=true;
-
-try{
-
-const {error}=await client
-.from("profiles")
-.update({full_name:name})
-.eq("id",currentUser.id)
-.select("id")
-.single();
-
-if(error) throw error;
-
-message.textContent="✓ تم حفظ البيانات بنجاح";
-
-}catch(error){
-
-message.textContent="تعذر حفظ البيانات";
-
-}finally{
-
-saveBtn.disabled=false;
-
-}
-
-};
-
-logoutBtn.onclick=async function(){
-
-const confirmed=confirm(
-"هل أنت متأكد من تسجيل الخروج؟"
-);
-
-if(!confirmed) return;
-
-logoutBtn.disabled=true;
-
-logoutBtn.textContent="جاري تسجيل الخروج...";
-
-try{
-
-const {error}=await client.auth.signOut({
-scope:"local"
-});
-
-if(error) throw error;
+ready=false;
 
 currentUser=null;
 
+$("content").hidden=true;
+
+message("جاري تحميل بيانات الحساب...");
+
+saveMessage("");
+
+controls();
+
+try{
+
+const {
+
+data:auth,
+
+error:authError
+
+}=await client.auth.getUser();
+
+if(authError){
+
+if(
+
+authError.status===401||
+
+authError.name==="AuthSessionMissingError"
+
+){
+
 location.replace("index.html");
 
-}catch(error){
-
-message.textContent=
-"تعذر تسجيل الخروج، حاول مجدداً.";
-
-logoutBtn.disabled=false;
-
-logoutBtn.textContent="🚪 تسجيل الخروج";
-
-console.error(error);
+return;
 
 }
 
+throw authError;
+
+}
+
+if(!auth.user){
+
+location.replace("index.html");
+
+return;
+
+}
+
+currentUser=auth.user;
+
+$("refreshBtn").hidden=false;
+
+const result=await client
+
+.from("profiles")
+
+.select(`
+
+full_name,
+
+member_number,
+
+created_at,
+
+demo_plan_id,
+
+demo_started_at,
+
+demo_expires_at
+
+`)
+
+.eq("id",currentUser.id)
+
+.single();
+
+if(result.error){
+
+throw result.error;
+
+}
+
+const profile=result.data;
+
+if(!profile){
+
+throw new Error("Profile missing");
+
+}
+
+let plan=null;
+
+if(profile.demo_plan_id!=null){
+
+const planResult=await client
+
+.from("plans")
+
+.select("id,name")
+
+.eq("id",profile.demo_plan_id)
+
+.maybeSingle();
+
+if(planResult.error){
+
+throw planResult.error;
+
+}
+
+plan=planResult.data;
+
+if(!plan){
+
+throw new Error("Plan missing");
+
+}
+
+}
+
+originalName=
+
+String(profile.full_name||"").trim();
+
+$("fullName").value=originalName;
+
+show(
+
+"displayName",
+
+originalName||"عضو PROFIT PLUS"
+
+);
+
+$("email").value=
+
+currentUser.email||"";
+
+$("memberId").value=
+
+profile.member_number??"";
+
+show(
+
+"displayNumber",
+
+profile.member_number!=null
+
+?"رقم العضوية: #"+profile.member_number
+
+:"رقم العضوية غير متاح"
+
+);
+
+$("registeredAt").value=dateFormat(
+
+profile.created_at||
+
+currentUser.created_at
+
+);
+
+const verified=Boolean(
+
+currentUser.email_confirmed_at
+
+);
+
+show(
+
+"emailStatus",
+
+verified
+
+?"✓ البريد مؤكد"
+
+:"البريد غير مؤكد"
+
+);
+
+$("emailStatus").className=
+
+verified?"green":"";
+
+renderMembership(profile,plan);
+
+ready=true;
+
+$("content").hidden=false;
+
+message(
+
+"✓ تم تحميل بيانات الحساب بنجاح",
+
+"success"
+
+);
+
+}catch(error){
+
+currentUser=null;
+
+ready=false;
+
+$("content").hidden=true;
+
+$("refreshBtn").hidden=false;
+
+message(
+
+"تعذر تحميل بيانات الحساب. حاول التحديث.",
+
+"error"
+
+);
+
+console.error(error);
+
+}finally{
+
+loading=false;
+
+controls();
+
+}
+
+}
+
+async function saveProfile(){
+
+if(
+
+loading||
+
+saving||
+
+!ready||
+
+!currentUser
+
+){
+
+return;
+
+}
+
+const name=$("fullName").value.trim();
+
+if(!name||name.length>100){
+
+saveMessage(
+
+"يرجى كتابة اسم صالح لا يتجاوز 100 حرف.",
+
+"error"
+
+);
+
+return;
+
+}
+
+if(name===originalName){
+
+return;
+
+}
+
+saving=true;
+
+controls();
+
+saveMessage("جاري حفظ الاسم...");
+
+try{
+
+const auth=await client.auth.getUser();
+
+if(
+
+auth.error||
+
+!auth.data.user||
+
+auth.data.user.id!==currentUser.id
+
+){
+
+ready=false;
+
+currentUser=null;
+
+$("content").hidden=true;
+
+message(
+
+"تعذر التحقق من الحساب. يرجى تحديث الصفحة.",
+
+"error"
+
+);
+
+return;
+
+}
+
+const result=await client
+
+.from("profiles")
+
+.update({
+
+full_name:name
+
+})
+
+.eq("id",currentUser.id)
+
+.select("id,full_name")
+
+.single();
+
+if(result.error){
+
+throw result.error;
+
+}
+
+originalName=String(
+
+result.data.full_name||""
+
+).trim();
+
+$("fullName").value=originalName;
+
+show(
+
+"displayName",
+
+originalName||"عضو PROFIT PLUS"
+
+);
+
+saveMessage(
+
+"✓ تم حفظ البيانات الشخصية بنجاح",
+
+"success"
+
+);
+
+}catch(error){
+
+saveMessage(
+
+"تعذر تأكيد حفظ البيانات. حدّث الصفحة للتحقق.",
+
+"error"
+
+);
+
+console.error(error);
+
+}finally{
+
+saving=false;
+
+controls();
+
+}
+
+}
+
+$("fullName").addEventListener(
+
+"input",
+
+()=>{
+
+saveMessage("");
+
+controls();
+
+}
+
+);
+
+$("saveBtn").onclick=saveProfile;
+
+$("refreshBtn").onclick=()=>{
+
+const changed=
+
+$("fullName").value.trim()!==originalName;
+
+if(ready&&changed){
+
+if(!window.confirm(
+
+"لديك تعديلات غير محفوظة. هل تريد تحديث الصفحة؟"
+
+)){
+
+return;
+
+}
+
+}
+
+loadProfile();
+
 };
+
+window.addEventListener(
+
+"pageshow",
+
+event=>{
+
+if(event.persisted&&!saving){
+
+loadProfile();
+
+}
+
+}
+
+);
 
 loadProfile();
 
