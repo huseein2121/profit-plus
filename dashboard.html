@@ -857,3 +857,307 @@ for(const id of [
 ])show(id,"—");
 
 $("practiceProgress").style.width="0%";
+show("practiceStatus","تعذر تحميل بيانات العضوية");
+console.error(error);
+}
+}
+
+async function loadDashboard(){
+if(loading)return;
+loading=true;
+$("refreshBtn").disabled=true;
+show("status","جاري تحديث البيانات...");
+
+try{
+const {data,error}=await client.auth.getUser();
+
+if(error)throw error;
+
+if(!data.user){
+location.replace("index.html");
+return;
+}
+
+currentUser=data.user;
+const user=currentUser;
+
+async function loadRPC(name,id,money){
+try{
+const result=await client.rpc(name);
+if(result.error)throw result.error;
+show(id,money?usd(result.data):result.data??0);
+return result.data;
+}catch(error){
+show(id,"—");
+console.error(name,error);
+throw error;
+}
+}
+
+async function loadStats(table,column,balanceId,countId){
+try{
+const [points,count]=await Promise.all([
+sumRows(table,column,user.id,["id"]),
+client.from(table)
+.select("id",{count:"exact",head:true})
+.eq("user_id",user.id)
+]);
+
+if(count.error)throw count.error;
+
+show(balanceId,usd(points));
+show(countId,count.count??0);
+
+}catch(error){
+show(balanceId,"—");
+show(countId,"—");
+throw error;
+}
+}
+
+$("adminSection").hidden=true;
+
+const results=await Promise.allSettled([
+
+loadMembership(user),
+
+loadRPC("get_total_demo_points",
+"dashboardBalance",true).then(points=>{
+totalPoints=Number(points??0);
+renderLevel();
+}).catch(error=>{
+totalPoints=null;
+renderLevel();
+throw error;
+}),
+
+loadRPC("get_demo_available_points",
+"availableBalance",true),
+
+loadRPC("get_referral_count",
+"dashboardReferralCount",false),
+
+loadRPC("get_referral_points",
+"dashboardReferralPoints",true),
+
+loadStats("task_completions","points",
+"taskBalance","completedTasks"),
+
+loadStats("ad_views","reward_points",
+"adBalance","completedAds"),
+
+loadStats("daily_checkins","reward_points",
+"dailyBalance","dailyCount"),
+
+(async()=>{
+const result=await client.rpc("is_admin");
+if(result.error)throw result.error;
+$("adminSection").hidden=result.data!==true;
+})()
+
+]);
+
+const failed=results.some(
+result=>result.status==="rejected"
+);
+
+show("status",failed?
+"تعذر تحميل بعض البيانات، حاول التحديث":
+"تم تحديث بيانات الحساب");
+
+}catch(error){
+
+show("status","تعذر الاتصال بالحساب، حاول مجدداً");
+console.error(error);
+
+}finally{
+
+loading=false;
+$("refreshBtn").disabled=false;
+
+}
+}
+
+function addRecord(title,message){
+const record=document.createElement("div");
+record.className="record";
+
+const heading=document.createElement("strong");
+heading.textContent=title;
+
+const body=document.createElement("p");
+body.textContent=message;
+
+record.append(heading,body);
+$("panelContent").appendChild(record);
+}
+
+async function openPanel(type){
+
+const version=++panelVersion;
+menuOpen(false);
+
+const titles={
+notifications:"🔔 الإشعارات",
+levels:"🏆 مستويات العضوية",
+terms:"الشروط والأحكام",
+privacy:"سياسة الخصوصية",
+faq:"الأسئلة الشائعة"
+};
+
+show("panelTitle",titles[type]||"PROFIT PLUS");
+$("panelContent").replaceChildren();
+
+if(!$("panel").open){
+$("panel").showModal();
+}
+
+if(["terms","privacy","faq"].includes(type)){
+
+$("panelContent").appendChild(
+$(type+"Template").content.cloneNode(true)
+);
+
+return;
+}
+
+if(type==="levels"){
+
+addRecord("مستواك الحالي",
+$("currentLevel").textContent);
+
+for(const level of levels){
+addRecord(level.name,
+"يبدأ من "+level.min+" نقطة تجريبية");
+}
+
+return;
+}
+
+if(type==="notifications"){
+
+addRecord("مرحباً بك في PROFIT PLUS",
+"هذه النسخة مخصصة للمهام والمكافآت التجريبية.");
+
+if(!currentUser)return;
+
+const statuses={
+pending:"قيد المراجعة",
+approved:"تمت الموافقة",
+completed:"مكتمل تجريبياً",
+rejected:"مرفوض",
+cancelled:"ملغى"
+};
+
+const results=await Promise.allSettled([
+
+client.from("pp_demo_deposits")
+.select("status,created_at,review_note")
+.eq("user_id",currentUser.id)
+.order("created_at",{ascending:false})
+.limit(5),
+
+client.from("demo_withdrawals")
+.select("status,created_at,approved_at,review_note")
+.eq("user_id",currentUser.id)
+.order("created_at",{ascending:false})
+.limit(5)
+
+]);
+
+if(version!==panelVersion||!$("panel").open)return;
+
+let failed=false;
+
+results.forEach((result,index)=>{
+
+if(result.status!=="fulfilled"||result.value.error){
+failed=true;
+return;
+}
+
+for(const row of result.value.data||[]){
+
+const status=row.status==="pending"&&row.approved_at
+?"approved":row.status;
+
+addRecord(
+(index===0?"طلب إيداع تجريبي":"طلب سحب تجريبي"),
+(statuses[status]||status)+" — "+
+dateText(row.created_at)+
+(row.review_note?" — "+row.review_note:"")
+);
+
+}
+
+});
+
+if(failed){
+addRecord("تنبيه","تعذر تحميل بعض الإشعارات");
+}
+
+}
+
+}
+
+document.querySelectorAll("[data-panel]")
+.forEach(button=>{
+button.onclick=()=>openPanel(button.dataset.panel);
+});
+
+$("bellBtn").onclick=()=>openPanel("notifications");
+
+$("closePanel").onclick=()=>{
+panelVersion++;
+$("panel").close();
+};
+
+$("refreshBtn").onclick=loadDashboard;
+
+$("logoutBtn").onclick=async()=>{
+
+if(!confirm("هل تريد تسجيل الخروج؟"))return;
+
+$("logoutBtn").disabled=true;
+
+try{
+
+const {error}=await client.auth.signOut({
+scope:"local"
+});
+
+if(error)throw error;
+
+location.replace("index.html");
+
+}catch(error){
+
+alert("تعذر تسجيل الخروج");
+$("logoutBtn").disabled=false;
+
+}
+
+};
+
+window.addEventListener("pageshow",event=>{
+if(event.persisted)loadDashboard();
+});
+
+let dashboardDate=baghdadDate();
+
+setInterval(()=>{
+
+const date=baghdadDate();
+
+if(date!==dashboardDate&&!loading){
+dashboardDate=date;
+loadDashboard();
+}
+
+},15000);
+
+loadDashboard();
+
+</script>
+</body>
+</html>
