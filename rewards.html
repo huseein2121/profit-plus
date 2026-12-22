@@ -2,97 +2,156 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PROFIT PLUS - المحفظة</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS | الأرباح والمكافآت</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+
 *{box-sizing:border-box}
+
 body{
 background:#0b1018;
-color:white;
+color:#fff;
 font-family:Arial,sans-serif;
 margin:0;
 padding:16px;
+line-height:1.7;
+}
+
+main{
+max-width:650px;
+margin:auto;
+}
+
+.header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+margin-bottom:22px;
+}
+
+.logo{
+color:#d4af37;
+font-size:24px;
+font-weight:bold;
+}
+
+.top-back{
+color:#d4af37;
+border:1px solid #66552b;
+border-radius:10px;
+padding:8px 14px;
+text-decoration:none;
+font-size:14px;
+}
+
+h1,h2,h3{
+color:#d4af37;
+}
+
+h1{
 text-align:center;
+font-size:23px;
 }
-h1,h2,h3{color:#d4af37}
+
+h2{
+text-align:center;
+font-size:20px;
+}
+
 .card{
-background:#171c26;
+background:linear-gradient(145deg,#1c2230,#171c26);
 border:1px solid #343944;
-border-radius:22px;
+border-radius:20px;
 padding:20px;
-margin:18px auto;
-max-width:600px;
+margin:16px 0;
 }
+
 .wallet{
 background:linear-gradient(135deg,#292820,#171c26);
 border:1px solid #d4af37;
+text-align:center;
 }
+
 .balance{
-font-size:45px;
+font-size:clamp(30px,10vw,45px);
 color:#d4af37;
 font-weight:bold;
 direction:ltr;
-margin:20px 0;
+margin:15px 0;
+overflow-wrap:anywhere;
 }
-.demo{
-display:inline-block;
-background:#302b1c;
-color:#d4af37;
-padding:8px 16px;
-border-radius:20px;
-font-size:12px;
-}
+
 .note{
 color:#a5acb8;
 font-size:13px;
 line-height:1.8;
 }
+
 .grid{
 display:grid;
 grid-template-columns:repeat(2,minmax(0,1fr));
-gap:12px;
-max-width:600px;
-margin:auto;
+gap:10px;
 }
-.details{
-border-top:1px solid #51452a;
-padding-top:20px;
-margin-top:20px;
+
+.stat{
+background:#171c26;
+border:1px solid #343944;
+border-radius:15px;
+padding:16px 8px;
+text-align:center;
 }
+
 .money{
 color:#d4af37;
 font-size:24px;
 font-weight:bold;
 direction:ltr;
-margin:12px 0;
+margin:8px 0;
+overflow-wrap:anywhere;
 }
-.grid .card{
-margin:0;
-padding:18px 8px;
+
+.green{
+color:#51dc91;
 }
-.icon{font-size:28px}
-.item{
+
+.icon{
+font-size:28px;
+}
+
+.notice{
+background:#252319;
+border:1px solid #66552b;
+color:#f0d478;
+padding:14px;
+border-radius:12px;
+font-size:13px;
+line-height:1.8;
+margin:16px 0;
+}
+
+.line{
 display:flex;
 align-items:center;
 justify-content:space-between;
 gap:10px;
-padding:18px 5px;
+padding:14px 0;
 border-bottom:1px solid #343944;
-text-align:right;
 }
-.item:last-child{border-bottom:0}
-.item h3{font-size:16px;margin:5px 0}
-.info{flex:1;min-width:0;overflow-wrap:anywhere}
-.amount{
-color:#79d6a0;
-font-size:18px;
-font-weight:bold;
+
+.line:last-child{
+border-bottom:0;
+}
+
+.line strong{
 direction:ltr;
-white-space:nowrap;
+color:#51dc91;
 }
-button,a{
+
+button{
 display:block;
 width:100%;
 background:linear-gradient(135deg,#f0d478,#b89027);
@@ -100,173 +159,332 @@ color:#111;
 padding:15px;
 border:0;
 border-radius:12px;
-font-size:16px;
+font-size:15px;
 font-weight:bold;
-text-decoration:none;
-margin-top:14px;
+margin:14px 0;
 cursor:pointer;
 }
-button:disabled{opacity:.5}
-.secondary{
-background:#252b36;
+
+button:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+
+.back{
+display:block;
+text-align:center;
+background:#171c26;
 color:#d4af37;
-border:1px solid #51452a;
-}
-.notice{
-background:#302b1c;
-color:#e7c765;
-padding:14px;
+border:1px solid #66552b;
 border-radius:12px;
-font-size:13px;
-line-height:1.8;
+padding:15px;
+text-decoration:none;
+margin:20px 0;
 }
-#message{color:#e7c765;font-size:13px}
-footer{color:#9299a5;font-size:12px;padding:20px}
+
+.status{
+text-align:center;
+color:#a5acb8;
+font-size:13px;
+padding:10px;
+}
+
+.success{
+color:#51dc91;
+}
+
+.error{
+color:#ff7777;
+}
+
+.center{
+text-align:center;
+}
+
+[hidden]{
+display:none!important;
+}
+
 </style>
 </head>
 
 <body>
 
-<h1>PROFIT PLUS</h1>
-<span class="demo">النسخة التجريبية</span>
-<h2>المحفظة والمكافآت</h2>
+<main>
+
+<header class="header">
+
+<a class="top-back" href="dashboard.html">
+→ رجوع
+</a>
+
+<div class="logo">
+PROFIT PLUS
+</div>
+
+</header>
+
+<h1>
+الأرباح والمكافآت
+</h1>
+
+<div class="notice">
+جميع الأرصدة والمكافآت المعروضة افتراضية
+لأغراض الاختبار فقط، وليست أموالاً حقيقية
+قابلة للسحب أو التحويل.
+</div>
+
+<p id="message" class="status" role="status">
+جاري تحميل المكافآت...
+</p>
+
+<button id="refreshBtn" hidden>
+↻ تحديث المكافآت
+</button>
+
+<div id="content" hidden>
 
 <div class="card wallet">
 
-<div style="font-size:45px">💳</div>
-
-<p>إجمالي الرصيد التجريبي</p>
-
-<div class="balance" id="balance">...</div>
-
-<p class="note">رصيد تجريبي غير قابل للسحب</p>
-
-<div class="grid details">
-
-<div>
-<div class="note">مكافآت المهام</div>
-<div class="money" id="taskTotal">...</div>
+<div style="font-size:42px">
+💰
 </div>
 
-<div>
-<div class="note">مكافآت الإحالات</div>
-<div class="money" id="referralTotal">...</div>
+<p>
+إجمالي المكافآت التجريبية المكتسبة
+</p>
+
+<div class="balance" id="grandTotal">
+—
 </div>
 
-<div>
-<div class="note">مكافآت الإعلانات</div>
-<div class="money" id="adTotal">...</div>
+<p class="note">
+مجموع المكافآت العامة ومكافآت الباقات،
+وليس رصيداً متاحاً للسحب.
+</p>
+
+<div class="line">
+
+<span>إجمالي المكافآت العامة</span>
+
+<strong id="balance">—</strong>
+
 </div>
 
-<div>
-<div class="note">مكافآت الحضور</div>
-<div class="money" id="dailyTotal">...</div>
+<div class="line">
+
+<span>إجمالي مكافآت الباقات</span>
+
+<strong id="packageTotal">—</strong>
+
 </div>
 
 </div>
-</div>
+
+<h2>
+تفاصيل المكافآت العامة
+</h2>
 
 <div class="grid">
 
-<div class="card">
+<div class="stat">
+
 <div class="icon">📋</div>
-<h2 id="count">...</h2>
-<p class="note">المهام المكتملة</p>
+
+<div class="note">
+مكافآت المهام
 </div>
 
-<div class="card">
+<div class="money" id="taskTotal">
+—
+</div>
+
+</div>
+
+<div class="stat">
+
 <div class="icon">👥</div>
-<h2 id="referralCount">...</h2>
-<p class="note">الأصدقاء المسجلون</p>
+
+<div class="note">
+مكافآت الإحالات
 </div>
 
-<div class="card">
+<div class="money" id="referralTotal">
+—
+</div>
+
+</div>
+
+<div class="stat">
+
 <div class="icon">📢</div>
-<h2 id="adCount">...</h2>
-<p class="note">الإعلانات المكتملة</p>
+
+<div class="note">
+مكافآت الإعلانات
+</div>
+
+<div class="money" id="adTotal">
+—
+</div>
+
+</div>
+
+<div class="stat">
+
+<div class="icon">🎁</div>
+
+<div class="note">
+مكافآت الحضور
+</div>
+
+<div class="money" id="dailyTotal">
+—
+</div>
+
+</div>
+
 </div>
 
 <div class="card">
-<div class="icon">📅</div>
-<h2 id="dailyCount">...</h2>
-<p class="note">أيام الحضور المسجلة</p>
+
+<h2>
+💎 مكافآت الباقات
+</h2>
+
+<div class="grid">
+
+<div class="stat">
+
+<div class="note">
+مكافآت الباقة المكتسبة اليوم
+</div>
+
+<div class="money green" id="packageToday">
+—
 </div>
 
 </div>
 
-<div class="card wallet">
+<div class="stat">
 
-<div style="font-size:42px">🎁</div>
+<div class="note">
+مكافآت الباقات طوال المدة
+</div>
 
-<h2>الحضور اليومي</h2>
+<div class="money green" id="packageAll">
+—
+</div>
 
-<p class="note">
-سجل حضورك يومياً واجمع المكافآت التجريبية
+</div>
+
+<div class="stat">
+
+<div class="note">
+مهام الباقة اليوم
+</div>
+
+<div class="money" id="practiceToday">
+—
+</div>
+
+</div>
+
+<div class="stat">
+
+<div class="note">
+إجمالي مهام الباقات
+</div>
+
+<div class="money" id="practiceAll">
+—
+</div>
+
+</div>
+
+</div>
+
+<p class="note center">
+مكافآت الباقات التجريبية مستقلة عن
+الرصيد العام ونظام محاكاة السحب.
 </p>
 
-<a href="daily.html">
-🎁 مركز الحضور اليومي
-</a>
-
 </div>
 
 <div class="card">
 
-<h3>💰 زيادة المكافآت</h3>
+<h2>
+إحصائيات المكافآت
+</h2>
 
-<a href="ads.html">📢 مركز الإعلانات</a>
+<div class="grid">
 
-<a class="secondary" href="tasks.html">
-📋 مركز المهام
-</a>
+<div class="stat">
 
-<a class="secondary" href="referral.html">
-👥 دعوة الأصدقاء
-</a>
+<div class="icon">📋</div>
+
+<div class="money" id="count">
+—
+</div>
+
+<div class="note">
+المهام العامة المكتملة
+</div>
 
 </div>
 
-<div class="card">
+<div class="stat">
 
-<h2>📜 أحدث المكافآت</h2>
+<div class="icon">👥</div>
 
-<div id="history">جاري التحميل...</div>
+<div class="money" id="referralCount">
+—
+</div>
 
-<a class="secondary" href="history.html">
-عرض جميع العمليات
-</a>
+<div class="note">
+الأصدقاء المسجلون
+</div>
 
 </div>
 
-<div class="card">
+<div class="stat">
 
-<h3>💳 إدارة المحفظة</h3>
+<div class="icon">📢</div>
 
-<div class="notice">
-جميع المكافآت تجريبية وليست أموالاً حقيقية ولا يمكن سحبها أو تحويلها.
+<div class="money" id="adCount">
+—
 </div>
 
-<button id="refreshBtn" onclick="loadRewards()">
-🔄 تحديث المحفظة
-</button>
-
-<a class="secondary" href="withdraw.html">
-💳 محاكاة السحب
-</a>
-
-<a class="secondary" href="dashboard.html">
-🏠 العودة إلى الرئيسية
-</a>
-
-<p id="message" role="status"></p>
+<div class="note">
+الإعلانات العامة المكتملة
+</div>
 
 </div>
 
-<footer>
-© 2026 PROFIT PLUS
-<br>
-منصة تجريبية للمهام والمكافآت
-</footer>
+<div class="stat">
+
+<div class="icon">📅</div>
+
+<div class="money" id="dailyCount">
+—
+</div>
+
+<div class="note">
+أيام الحضور المسجلة
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<a class="back" href="dashboard.html">
+العودة إلى لوحة التحكم
+</a>
+
+</main>
 
 <script>
 
@@ -275,72 +493,295 @@ const client=supabase.createClient(
 "sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
 );
 
+const $=id=>document.getElementById(id);
+
 let loading=false;
 
+const fields=[
+
+"grandTotal",
+"balance",
+"packageTotal",
+"taskTotal",
+"referralTotal",
+"adTotal",
+"dailyTotal",
+"packageToday",
+"packageAll",
+"practiceToday",
+"practiceAll",
+"count",
+"referralCount",
+"adCount",
+"dailyCount"
+
+];
+
 function show(id,value){
-document.getElementById(id).textContent=value;
+
+$(id).textContent=value;
+
 }
 
 function money(points){
-return "$"+(Number(points||0)/100).toFixed(2);
+
+if(points==null)return "—";
+
+const n=Number(points);
+
+if(!Number.isSafeInteger(n)||n<0){
+
+return "—";
+
+}
+
+return "$"+(n/100).toLocaleString(
+
+"en-US",
+
+{
+
+minimumFractionDigits:2,
+
+maximumFractionDigits:2
+
+}
+
+);
+
+}
+
+function validPoints(value){
+
+if(value==null){
+
+throw new Error("Missing points");
+
+}
+
+const n=Number(value);
+
+if(!Number.isSafeInteger(n)||n<0){
+
+throw new Error("Invalid points");
+
+}
+
+return n;
+
 }
 
 function sum(rows,key){
-return rows.reduce(
-(s,r)=>s+Number(r[key]||0),0
-);
+
+let total=0;
+
+for(const row of rows){
+
+total+=validPoints(row[key]);
+
+if(!Number.isSafeInteger(total)){
+
+throw new Error("Invalid total");
+
 }
 
-function renderHistory(records,failed){
-
-const box=document.getElementById("history");
-
-box.replaceChildren();
-
-records.sort((a,b)=>
-(Date.parse(b.date)||0)-(Date.parse(a.date)||0)
-);
-
-if(!records.length){
-box.textContent=failed
-? "تعذر تحميل بعض المكافآت"
-: "لا توجد مكافآت مسجلة";
-return;
 }
 
-records.slice(0,10).forEach(r=>{
+return total;
 
-const item=document.createElement("div");
-item.className="item";
+}
 
-const info=document.createElement("div");
-info.className="info";
+function baghdadDate(){
 
-const title=document.createElement("h3");
-title.textContent=r.title;
+const parts=new Intl.DateTimeFormat(
 
-const date=document.createElement("p");
-date.className="note";
+"en-CA",
 
-const time=new Date(r.date);
+{
 
-date.textContent=r.date && !isNaN(time.getTime())
-? time.toLocaleString("ar-IQ")
-: "التاريخ غير متاح";
+timeZone:"Asia/Baghdad",
 
-const type=document.createElement("p");
-type.className="note";
-type.textContent=r.type;
+year:"numeric",
 
-const amount=document.createElement("div");
-amount.className="amount";
-amount.textContent="+"+money(r.points);
+month:"2-digit",
 
-info.append(title,date,type);
-item.append(info,amount);
-box.appendChild(item);
+day:"2-digit"
 
-});
+}
+
+).formatToParts(new Date());
+
+const values={};
+
+for(const part of parts){
+
+values[part.type]=part.value;
+
+}
+
+return values.year+"-"+
+
+values.month+"-"+
+
+values.day;
+
+}
+
+function message(text,type=""){
+
+show("message",text);
+
+$("message").className=
+
+"status "+type;
+
+}
+
+async function readAll(
+
+table,
+
+columns,
+
+userId,
+
+orders
+
+){
+
+const rows=[];
+
+const pageSize=500;
+
+let offset=0;
+
+while(true){
+
+let query=client.from(table)
+
+.select(columns)
+
+.eq("user_id",userId);
+
+for(const column of orders){
+
+query=query.order(
+
+column,
+
+{ascending:true}
+
+);
+
+}
+
+const result=await query.range(
+
+offset,
+
+offset+pageSize-1
+
+);
+
+if(result.error){
+
+throw result.error;
+
+}
+
+if(!Array.isArray(result.data)){
+
+throw new Error("Invalid rows");
+
+}
+
+rows.push(...result.data);
+
+if(result.data.length<pageSize){
+
+break;
+
+}
+
+offset+=pageSize;
+
+}
+
+return rows;
+
+}
+
+async function countRows(
+
+table,
+
+userId,
+
+dateColumn=null,
+
+dateValue=null
+
+){
+
+let query=client.from(table)
+
+.select("*",{
+
+count:"exact",
+
+head:true
+
+})
+
+.eq("user_id",userId);
+
+if(dateColumn!==null){
+
+query=query.eq(
+
+dateColumn,
+
+dateValue
+
+);
+
+}
+
+const result=await query;
+
+if(result.error){
+
+throw result.error;
+
+}
+
+if(
+
+!Number.isSafeInteger(result.count)||
+
+result.count<0
+
+){
+
+throw new Error("Invalid count");
+
+}
+
+return result.count;
+
+}
+
+async function rpcPoints(name){
+
+const result=await client.rpc(name);
+
+if(result.error){
+
+throw result.error;
+
+}
+
+return validPoints(result.data);
 
 }
 
@@ -350,194 +791,419 @@ if(loading)return;
 
 loading=true;
 
-const btn=document.getElementById("refreshBtn");
-btn.disabled=true;
+$("refreshBtn").disabled=true;
 
-const fields=[
-"balance","taskTotal","referralTotal",
-"adTotal","dailyTotal","count",
-"referralCount","adCount","dailyCount"
-];
+$("content").hidden=true;
 
-fields.forEach(id=>show(id,"..."));
+fields.forEach(id=>show(id,"—"));
 
-show("message","");
-show("history","جاري التحميل...");
+message(
+
+"جاري تحميل بيانات المكافآت..."
+
+);
 
 try{
 
-const {data:{user},error}=await client.auth.getUser();
+const {
 
-if(error)throw error;
+data:auth,
 
-if(!user){
-location.href="index.html";
+error:authError
+
+}=await client.auth.getUser();
+
+if(authError||!auth.user){
+
+location.replace("index.html");
+
 return;
+
 }
 
-const [
-tasksDone,tasks,total,referral,
-refCount,adViews,ads,daily
-]=await Promise.all([
+$("refreshBtn").hidden=false;
 
-client.from("task_completions")
-.select("task_id,points,completed_at")
-.eq("user_id",user.id),
+const userId=auth.user.id;
 
-client.from("tasks")
-.select("id,title"),
+const today=baghdadDate();
 
-client.rpc("get_total_demo_points"),
+const results=await Promise.allSettled([
 
-client.rpc("get_referral_points"),
+rpcPoints("get_total_demo_points"),
 
-client.rpc("get_referral_count"),
+rpcPoints("get_referral_points"),
 
-client.from("ad_views")
-.select("ad_id,reward_points,viewed_at")
-.eq("user_id",user.id),
+rpcPoints("get_referral_count"),
 
-client.from("ads")
-.select("id,title"),
+readAll(
 
-client.from("daily_checkins")
-.select("*")
-.eq("user_id",user.id)
+"task_completions",
+
+"id,points",
+
+userId,
+
+["id"]
+
+),
+
+readAll(
+
+"ad_views",
+
+"id,reward_points",
+
+userId,
+
+["id"]
+
+),
+
+readAll(
+
+"daily_checkins",
+
+"id,reward_points",
+
+userId,
+
+["id"]
+
+),
+
+readAll(
+
+"pp_practice_rewards",
+
+"reward_date,ad_id,reward_points",
+
+userId,
+
+["reward_date","ad_id"]
+
+),
+
+countRows(
+
+"pp_daily_practice",
+
+userId,
+
+"practice_date",
+
+today
+
+),
+
+countRows(
+
+"pp_daily_practice",
+
+userId
+
+)
 
 ]);
 
-show("balance",
-total.error?"—":money(total.data));
+let failed=false;
 
-show("referralTotal",
-referral.error?"—":money(referral.data));
+function value(index){
 
-show("referralCount",
-refCount.error?"—":refCount.data??0);
+const result=results[index];
 
-const records=[];
+if(result.status==="rejected"){
 
-if(tasksDone.error){
+failed=true;
 
-show("taskTotal","—");
-show("count","—");
+console.error(result.reason);
 
-}else{
-
-const rows=tasksDone.data||[];
-
-show("taskTotal",money(sum(rows,"points")));
-show("count",rows.length);
-
-const names=new Map(
-(tasks.data||[]).map(r=>[r.id,r.title])
-);
-
-rows.forEach(r=>records.push({
-title:names.get(r.task_id)||"مهمة مكتملة",
-date:r.completed_at,
-points:r.points,
-type:"مكافأة مهمة تجريبية"
-}));
+return null;
 
 }
 
-if(adViews.error){
-
-show("adTotal","—");
-show("adCount","—");
-
-}else{
-
-const rows=adViews.data||[];
-
-show("adTotal",money(sum(rows,"reward_points")));
-show("adCount",rows.length);
-
-const names=new Map(
-(ads.data||[]).map(r=>[r.id,r.title])
-);
-
-rows.forEach(r=>records.push({
-title:names.get(r.ad_id)||"إعلان مكتمل",
-date:r.viewed_at,
-points:r.reward_points,
-type:"مكافأة إعلان تجريبية"
-}));
+return result.value;
 
 }
 
-let dailyInvalid=false;
+const total=value(0);
 
-if(daily.error){
+const referral=value(1);
 
-show("dailyTotal","—");
-show("dailyCount","—");
+const referralCount=value(2);
 
-}else{
+const tasks=value(3);
 
-const rows=daily.data||[];
+const ads=value(4);
 
-show("dailyCount",rows.length);
+const daily=value(5);
 
-dailyInvalid=rows.some(
-r=>r.reward_points==null
+const packageRows=value(6);
+
+const practiceToday=value(7);
+
+const practiceAll=value(8);
+
+show(
+
+"balance",
+
+money(total)
+
 );
 
-show("dailyTotal",dailyInvalid
-?"—":money(sum(rows,"reward_points")));
+show(
 
-rows.filter(r=>r.reward_points!=null)
-.forEach(r=>records.push({
+"referralTotal",
 
-title:"🎁 الحضور اليومي"+
-(r.streak_day!=null
-?" - اليوم "+r.streak_day:""),
+money(referral)
 
-date:r.created_at||r.checkin_date,
+);
 
-points:r.reward_points,
+show(
 
-type:"مكافأة حضور تجريبية"
+"referralCount",
 
-}));
+referralCount??"—"
+
+);
+
+if(tasks!==null){
+
+show(
+
+"count",
+
+tasks.length
+
+);
+
+show(
+
+"taskTotal",
+
+money(sum(tasks,"points"))
+
+);
 
 }
 
-const failed=dailyInvalid||[
-tasksDone,tasks,total,referral,
-refCount,adViews,ads,daily
-].some(r=>Boolean(r.error));
+if(ads!==null){
 
-renderHistory(records,failed);
+show(
 
-show("message",failed
-?"تعذر تحميل بعض البيانات"
-:"✓ تم تحديث المحفظة بنجاح");
+"adCount",
+
+ads.length
+
+);
+
+show(
+
+"adTotal",
+
+money(sum(ads,"reward_points"))
+
+);
+
+}
+
+if(daily!==null){
+
+show(
+
+"dailyCount",
+
+daily.length
+
+);
+
+show(
+
+"dailyTotal",
+
+money(sum(daily,"reward_points"))
+
+);
+
+}
+
+let packageTotal=null;
+
+if(packageRows!==null){
+
+packageTotal=sum(
+
+packageRows,
+
+"reward_points"
+
+);
+
+const packageToday=sum(
+
+packageRows.filter(
+
+row=>row.reward_date===today
+
+),
+
+"reward_points"
+
+);
+
+show(
+
+"packageToday",
+
+money(packageToday)
+
+);
+
+show(
+
+"packageAll",
+
+money(packageTotal)
+
+);
+
+show(
+
+"packageTotal",
+
+money(packageTotal)
+
+);
+
+}
+
+show(
+
+"practiceToday",
+
+practiceToday===null
+
+?"—"
+
+:practiceToday+" / 10"
+
+);
+
+show(
+
+"practiceAll",
+
+practiceAll??"—"
+
+);
+
+if(total!==null&&packageTotal!==null){
+
+const grand=total+packageTotal;
+
+show(
+
+"grandTotal",
+
+money(grand)
+
+);
+
+}
+
+if(baghdadDate()!==today){
+
+throw new Error("Date changed");
+
+}
+
+$("content").hidden=false;
+
+if(failed){
+
+message(
+
+"تم تحميل بعض البيانات. حاول التحديث لاستكمال البقية.",
+
+"error"
+
+);
+
+}else{
+
+message(
+
+"✓ تم تحديث المكافآت بنجاح",
+
+"success"
+
+);
+
+}
 
 }catch(error){
 
 fields.forEach(id=>show(id,"—"));
 
-show("history","تعذر تحميل المكافآت");
-show("message","تعذر تحميل بيانات المحفظة");
+$("content").hidden=true;
+
+$("refreshBtn").hidden=false;
+
+message(
+
+"تعذر تحميل المكافآت. حاول التحديث مجدداً.",
+
+"error"
+
+);
 
 console.error(error);
 
 }finally{
 
 loading=false;
-btn.disabled=false;
+
+$("refreshBtn").disabled=false;
 
 }
 
 }
+
+$("refreshBtn").onclick=()=>loadRewards();
+
+window.addEventListener(
+
+"pageshow",
+
+event=>{
+
+if(event.persisted){
 
 loadRewards();
 
-window.addEventListener("pageshow",event=>{
-if(event.persisted)loadRewards();
-});
+}
+
+}
+
+);
+
+let displayedDate=baghdadDate();
+
+setInterval(()=>{
+
+const today=baghdadDate();
+
+if(today!==displayedDate&&!loading){
+
+displayedDate=today;
+
+loadRewards();
+
+}
+
+},1000);
+
+loadRewards();
 
 </script>
 
