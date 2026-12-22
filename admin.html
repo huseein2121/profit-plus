@@ -115,7 +115,7 @@ justify-content:space-between
 font-size:16px;
 margin:8px 0
 }
-.menu-card a,.menu-card button{
+.menu-card a{
 font-size:14px;
 padding:11px 5px;
 margin-bottom:0
@@ -175,7 +175,7 @@ cursor:default
 <div class="menu-card">
 <div class="menu-icon">📥</div>
 <h3>إدارة الإيداعات</h3>
-<small>مراجعة طلبات التفعيل التجريبية</small>
+<small>طلبات تفعيل الباقات التجريبية</small>
 <a href="admin-deposits.html">
 إدارة الطلبات
 </a>
@@ -184,10 +184,10 @@ cursor:default
 <div class="menu-card">
 <div class="menu-icon">📤</div>
 <h3>إدارة السحوبات</h3>
-<small>طلبات السحب التجريبية</small>
-<button disabled>
-قريباً
-</button>
+<small>مراجعة السحوبات التجريبية</small>
+<a href="admin-withdrawals.html">
+إدارة الطلبات
+</a>
 </div>
 
 </div>
@@ -232,11 +232,25 @@ cursor:default
 </section>
 
 <section>
-<h2>💳 طلبات السحب التجريبية</h2>
+<h2>📤 طلبات السحب التجريبية</h2>
+
 <div class="grid" id="withdrawStats"></div>
-<button disabled>
-إدارة السحوبات — قريباً
-</button>
+
+<p>
+مراجعة الطلبات والموافقة عليها أو رفضها
+وإكمال المحاكاة.
+</p>
+
+<a href="admin-withdrawals.html">
+فتح إدارة السحوبات
+</a>
+
+<small>
+رسوم افتراضية 5% — مدة معالجة مستهدفة
+72 إلى 80 ساعة بعد الموافقة.
+لا توجد تحويلات مالية حقيقية.
+</small>
+
 </section>
 
 <section>
@@ -312,6 +326,7 @@ const {data,error}=await client.auth.getUser();
 if(error||!data.user){
 
 location.replace('index.html');
+
 return false;
 
 }
@@ -321,7 +336,10 @@ const a=await client.rpc('is_admin');
 if(a.error||a.data!==true){
 
 $('panel').hidden=true;
-$('msg').textContent='غير مصرح';
+
+$('msg').textContent=
+'غير مصرح لك بالدخول إلى لوحة الإدارة';
+
 $('msg').className='error';
 
 return false;
@@ -341,25 +359,33 @@ container.replaceChildren();
 for(const item of items){
 
 const box=document.createElement('div');
+
 box.className='stat';
 
 const icon=document.createElement('span');
+
 icon.className='symbol';
+
 icon.textContent=item[0];
 
 const label=document.createElement('span');
+
 label.textContent=item[1];
 
 const value=document.createElement('span');
+
 value.className='num';
 
 if(item[3]){
+
 value.classList.add('green');
+
 }
 
 value.textContent=item[2];
 
 box.append(icon,label,value);
+
 container.append(box);
 
 }
@@ -375,6 +401,7 @@ container.replaceChildren();
 if(!plans.length){
 
 container.textContent='لا توجد باقات';
+
 return;
 
 }
@@ -382,30 +409,39 @@ return;
 for(const p of plans){
 
 const row=document.createElement('div');
+
 row.className='plan-row';
 
 const name=document.createElement('div');
 
 const title=document.createElement('strong');
+
 title.textContent=p.name;
 
 const price=document.createElement('small');
+
 price.style.display='block';
-price.textContent=money(p.price)+' — قيمة افتراضية';
+
+price.textContent=
+money(p.price)+' — قيمة افتراضية';
 
 name.append(title,price);
 
 const count=document.createElement('span');
+
 count.className='plan-count';
 
-count.textContent=number(p.subscribers)+' مشترك';
+count.textContent=
+number(p.subscribers)+' مشترك';
 
 row.append(name,count);
 
 const track=document.createElement('div');
+
 track.className='track';
 
 const fill=document.createElement('div');
+
 fill.className='fill';
 
 const percent=total>0?
@@ -415,6 +451,7 @@ fill.style.width=
 Math.max(0,Math.min(100,percent))+'%';
 
 track.append(fill);
+
 container.append(row,track);
 
 }
@@ -428,8 +465,11 @@ if(busy)return;
 busy=true;
 
 $('refresh').disabled=true;
+
 $('msg').className='status';
-$('msg').textContent='جاري تحديث الإحصائيات...';
+
+$('msg').textContent=
+'جاري تحديث الإحصائيات...';
 
 try{
 
@@ -486,10 +526,10 @@ number(d.total_referrals)]
 
 renderStats('withdrawStats',[
 
-['📤','إجمالي الطلبات',
+['📤','إجمالي طلبات السحب',
 number(d.total_withdrawals)],
 
-['⏳','قيد المراجعة',
+['⏳','الطلبات غير المكتملة والمعلقة',
 number(d.pending_withdrawals)]
 
 ]);
@@ -536,6 +576,7 @@ $('msg').textContent=
 }finally{
 
 busy=false;
+
 $('refresh').disabled=false;
 
 }
