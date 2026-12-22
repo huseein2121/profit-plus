@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PROFIT PLUS - سجل العمليات</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS | سجل العمليات</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -14,52 +13,76 @@
 
 body{
 background:#0b1018;
-color:white;
+color:#fff;
 font-family:Arial,sans-serif;
-text-align:center;
 margin:0;
 padding:16px;
+line-height:1.7;
 }
 
-h1,h2,h3{color:#d4af37}
-h1{letter-spacing:2px}
+main{
+max-width:650px;
+margin:auto;
+}
+
+.header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+margin-bottom:22px;
+}
+
+.logo{
+color:#d4af37;
+font-size:24px;
+font-weight:bold;
+}
+
+.top-back{
+color:#d4af37;
+border:1px solid #66552b;
+border-radius:10px;
+padding:8px 14px;
+text-decoration:none;
+font-size:14px;
+}
+
+h1,h2,h3{
+color:#d4af37;
+}
+
+h1{
+font-size:23px;
+text-align:center;
+}
+
+h2{
+font-size:20px;
+text-align:center;
+}
 
 .card{
-background:#171c26;
+background:linear-gradient(145deg,#1c2230,#171c26);
 border:1px solid #343944;
-border-radius:22px;
-padding:20px;
-margin:18px auto;
-max-width:600px;
-box-shadow:0 5px 20px #0003;
+border-radius:20px;
+padding:18px;
+margin:16px 0;
 }
 
-.wallet,.plan-card{
+.wallet{
 background:linear-gradient(135deg,#292820,#171c26);
-border:1px solid #d4af37;
+border-color:#d4af37;
+text-align:center;
 }
 
 .balance{
-font-size:45px;
+font-size:clamp(30px,10vw,45px);
 font-weight:bold;
 color:#d4af37;
 direction:ltr;
-margin:18px 0;
-}
-
-.demo{
-display:inline-block;
-background:#302b1c;
-color:#d4af37;
-padding:7px 15px;
-border-radius:20px;
-font-size:12px;
-}
-
-.note{
-color:#a5acb8;
-font-size:13px;
-line-height:1.8;
+margin:16px 0;
+overflow-wrap:anywhere;
 }
 
 .grid{
@@ -69,45 +92,70 @@ gap:10px;
 }
 
 .stat{
-background:#202632;
+background:#10141e;
 border:1px solid #343944;
-border-radius:15px;
-padding:15px 5px;
-}
-
-.details{
-border-top:1px solid #51452a;
-padding-top:20px;
-margin-top:20px;
+border-radius:14px;
+padding:15px 8px;
+text-align:center;
 }
 
 .number{
-color:#d4af37;
-font-size:28px;
+font-size:25px;
 font-weight:bold;
-margin:10px 0;
+color:#d4af37;
 direction:ltr;
+margin-top:8px;
+overflow-wrap:anywhere;
 }
 
-.green{
-color:#51dc91;
+.note{
+color:#a5acb8;
+font-size:13px;
+line-height:1.8;
+}
+
+.notice{
+background:#252319;
+border:1px solid #66552b;
+border-radius:12px;
+padding:14px;
+color:#f0d478;
+font-size:13px;
+margin:16px 0;
 }
 
 .filters{
 display:grid;
 grid-template-columns:repeat(3,minmax(0,1fr));
 gap:8px;
-max-width:600px;
-margin:20px auto;
+margin:16px 0;
+}
+
+button{
+display:block;
+width:100%;
+padding:14px;
+border:0;
+border-radius:12px;
+background:linear-gradient(135deg,#f0d478,#b89027);
+color:#111;
+font:bold 15px Arial;
+cursor:pointer;
+margin:12px 0;
+}
+
+button:disabled{
+opacity:.5;
+cursor:not-allowed;
 }
 
 .filters button{
 background:#202632;
 color:#a5acb8;
-font-size:13px;
-padding:14px 3px;
-margin:0;
 border:1px solid #343944;
+font-size:12px;
+padding:13px 3px;
+margin:0;
 }
 
 .filters button.active{
@@ -117,16 +165,17 @@ border-color:#d4af37;
 }
 
 .item{
-display:flex;
-align-items:center;
-gap:10px;
-padding:18px 0;
-border-bottom:1px solid #343944;
-text-align:right;
+background:#10141e;
+border:1px solid #343944;
+border-radius:15px;
+padding:14px;
+margin:12px 0;
 }
 
-.item:last-child{
-border-bottom:0;
+.item-header{
+display:flex;
+align-items:flex-start;
+gap:10px;
 }
 
 .item-icon{
@@ -134,10 +183,9 @@ background:#302b1c;
 border-radius:12px;
 width:42px;
 height:42px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:23px;
+display:grid;
+place-items:center;
+font-size:22px;
 flex-shrink:0;
 }
 
@@ -149,75 +197,101 @@ overflow-wrap:anywhere;
 
 .info h3{
 font-size:15px;
-margin:5px 0;
+margin:0 0 5px;
 }
 
 .info p{
-margin:5px 0;
+margin:4px 0;
 }
 
 .amount{
-color:#79d6a0;
 font-size:17px;
 font-weight:bold;
 direction:ltr;
-white-space:nowrap;
+overflow-wrap:anywhere;
+text-align:left;
 }
 
-button,a{
-display:block;
-width:100%;
-background:linear-gradient(135deg,#f0d478,#b89027);
-color:#111;
-padding:15px;
-border:0;
-border-radius:12px;
-font-size:16px;
-font-weight:bold;
-text-decoration:none;
-margin-top:14px;
-cursor:pointer;
+.line{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+border-bottom:1px solid #343944;
+padding:10px 0;
+font-size:13px;
 }
 
-button:disabled{
-opacity:.5;
-cursor:default;
+.line:last-child{
+border-bottom:0;
+}
+
+.line strong{
+text-align:left;
+overflow-wrap:anywhere;
+}
+
+.green,.success{
+color:#51dc91;
+}
+
+.pending{
+color:#f0d478;
+}
+
+.approved{
+color:#79b9ff;
+}
+
+.error,.rejected{
+color:#ff7777;
+}
+
+.muted,.cancelled{
+color:#a5acb8;
+}
+
+.status{
+text-align:center;
+font-size:13px;
 }
 
 .secondary{
-background:#252b36;
+background:#171c26;
 color:#d4af37;
-border:1px solid #51452a;
+border:1px solid #66552b;
 }
 
-.notice{
-background:#302b1c;
-color:#e7c765;
-padding:15px;
+.back{
+display:block;
+text-align:center;
+background:#171c26;
+color:#d4af37;
+border:1px solid #66552b;
 border-radius:12px;
-font-size:13px;
-line-height:1.8;
-margin:15px 0;
+padding:15px;
+text-decoration:none;
+margin:20px 0;
 }
 
-#message{
-color:#e7c765;
-font-size:14px;
-line-height:1.8;
+.center{
+text-align:center;
 }
 
-footer{
-color:#9299a5;
-font-size:12px;
-padding:20px;
+[hidden]{
+display:none!important;
 }
 
 @media(max-width:360px){
+
 body{padding:12px}
-.card{padding:15px}
-.note{font-size:12px}
+
+.card{padding:12px}
+
+.number{font-size:21px}
+
 .amount{font-size:14px}
-.number{font-size:23px}
+
 }
 
 </style>
@@ -225,215 +299,273 @@ body{padding:12px}
 
 <body>
 
-<h1>PROFIT PLUS</h1>
+<main>
 
-<span class="demo">النسخة التجريبية</span>
+<header class="header">
 
-<h2>📜 سجل العمليات</h2>
+<a class="top-back" href="dashboard.html">
+→ رجوع
+</a>
 
-<div class="card wallet">
+<div class="logo">
+PROFIT PLUS
+</div>
 
-<p>إجمالي المكافآت العامة التجريبية</p>
+</header>
 
-<div class="balance" id="balance">...</div>
+<h1>
+📜 سجل العمليات
+</h1>
 
-<p class="note">
-رصيد افتراضي غير قابل للسحب المالي
-ولا يشمل مكافآت الباقات
+<div class="notice">
+جميع العمليات والأرصدة المعروضة تجريبية.
+لا توجد تحويلات مالية حقيقية.
+هذا السجل ليس كشف حساب مصرفياً.
+</div>
+
+<p id="message" class="status" role="status">
+جاري تحميل العمليات...
 </p>
 
-<div class="grid details">
+<button id="refreshBtn" class="secondary" hidden>
+↻ تحديث سجل العمليات
+</button>
 
-<div class="stat">
-📋
-<div class="number" id="taskCount">...</div>
-<p class="note">المهام العامة المكتملة</p>
+<div id="content" hidden>
+
+<section class="card wallet">
+
+<p>
+إجمالي المكافآت العامة المكتسبة
+</p>
+
+<div id="balance" class="balance">
+—
 </div>
 
-<div class="stat">
-👥
-<div class="number" id="referralCount">...</div>
-<p class="note">الإحالات المسجلة</p>
-</div>
-
-<div class="stat">
-📢
-<div class="number" id="adCount">...</div>
-<p class="note">الإعلانات المكتملة</p>
-</div>
-
-<div class="stat">
-📅
-<div class="number" id="dailyCount">...</div>
-<p class="note">أيام الحضور المسجلة</p>
-</div>
-
-</div>
-</div>
-
-<div class="card plan-card">
-
-<h2>💎 مكافآت الباقات</h2>
+<p class="note">
+إجمالي المكافآت العامة قبل خصم طلبات محاكاة السحب،
+ولا يشمل مكافآت الباقات.
+</p>
 
 <div class="grid">
 
 <div class="stat">
-<div class="note">إجمالي مكافآت الباقات</div>
-<div class="number green" id="planTotal">...</div>
+
+📋
+
+<div id="taskCount" class="number">—</div>
+
+<div class="note">المهام العامة</div>
+
 </div>
 
 <div class="stat">
-<div class="note">المهام التي حصلت على مكافأة</div>
-<div class="number" id="planCount">...</div>
+
+👥
+
+<div id="referralCount" class="number">—</div>
+
+<div class="note">الإحالات المسجلة</div>
+
 </div>
 
 <div class="stat">
-<div class="note">المكافآت المكتسبة اليوم</div>
-<div class="number green" id="planToday">...</div>
+
+📢
+
+<div id="adCount" class="number">—</div>
+
+<div class="note">الإعلانات المكتملة</div>
+
 </div>
 
 <div class="stat">
-<div class="note">مهام اليوم المكتملة</div>
-<div class="number" id="planTodayCount">...</div>
-</div>
+
+📅
+
+<div id="dailyCount" class="number">—</div>
+
+<div class="note">أيام الحضور</div>
 
 </div>
 
-<div class="notice">
-مكافآت الباقات افتراضية لأغراض الاختبار،
-ومنفصلة عن الرصيد العام وغير قابلة للسحب المالي.
 </div>
 
-<a href="practice.html">
-دخول المهام اليومية
-</a>
+</section>
+
+<section class="card">
+
+<h2>
+💎 سجل مكافآت الباقات
+</h2>
+
+<div class="grid">
+
+<div class="stat">
+
+<div class="note">
+إجمالي مكافآت الباقات
+</div>
+
+<div id="planTotal" class="number green">—</div>
 
 </div>
+
+<div class="stat">
+
+<div class="note">
+مكافآت الباقات اليوم
+</div>
+
+<div id="planToday" class="number green">—</div>
+
+</div>
+
+<div class="stat">
+
+<div class="note">
+المهام التي حصلت على مكافأة
+</div>
+
+<div id="planCount" class="number">—</div>
+
+</div>
+
+<div class="stat">
+
+<div class="note">
+مهام اليوم المكتملة
+</div>
+
+<div id="planTodayCount" class="number">—</div>
+
+</div>
+
+</div>
+
+<p class="note center">
+مكافآت الباقات منفصلة عن الرصيد العام
+ونظام محاكاة السحب.
+</p>
+
+</section>
+
+<section class="card">
+
+<h2>
+الإيداعات والسحوبات التجريبية
+</h2>
+
+<div class="grid">
+
+<div class="stat">
+
+<div class="note">
+طلبات الإيداع
+</div>
+
+<div id="depositCount" class="number">—</div>
+
+</div>
+
+<div class="stat">
+
+<div class="note">
+طلبات السحب
+</div>
+
+<div id="withdrawCount" class="number">—</div>
+
+</div>
+
+<div class="stat">
+
+<div class="note">
+إيداعات قيد المراجعة
+</div>
+
+<div id="depositPending" class="number pending">—</div>
+
+</div>
+
+<div class="stat">
+
+<div class="note">
+سحوبات غير منتهية
+</div>
+
+<div id="withdrawPending" class="number pending">—</div>
+
+</div>
+
+</div>
+
+</section>
+
+<h2>
+تصفية العمليات
+</h2>
 
 <div class="filters">
 
-<button class="active"
-data-filter="all"
-onclick="setFilter('all')">
-الكل
+<button class="active" data-filter="all" aria-pressed="true">
+جميع العمليات
 </button>
 
-<button data-filter="plans"
-onclick="setFilter('plans')">
+<button data-filter="plans" aria-pressed="false">
 💎 الباقات
 </button>
 
-<button data-filter="tasks"
-onclick="setFilter('tasks')">
-المهام العامة
+<button data-filter="tasks" aria-pressed="false">
+📋 المهام
 </button>
 
-<button data-filter="referrals"
-onclick="setFilter('referrals')">
-الإحالات
+<button data-filter="referrals" aria-pressed="false">
+👥 الإحالات
 </button>
 
-<button data-filter="ads"
-onclick="setFilter('ads')">
-الإعلانات
+<button data-filter="ads" aria-pressed="false">
+📢 الإعلانات
 </button>
 
-<button data-filter="daily"
-onclick="setFilter('daily')">
-الحضور اليومي
+<button data-filter="daily" aria-pressed="false">
+📅 الحضور
+</button>
+
+<button data-filter="deposits" aria-pressed="false">
+💳 الإيداعات
+</button>
+
+<button data-filter="withdrawals" aria-pressed="false">
+💵 السحوبات
 </button>
 
 </div>
 
-<div class="card">
+<section class="card">
 
-<h2>العمليات المسجلة</h2>
+<h2>
+العمليات المسجلة
+</h2>
 
-<div id="history">
-جاري تحميل العمليات...
-</div>
+<p id="resultCount" class="note center"></p>
 
-<button class="secondary"
-id="moreBtn"
-onclick="showMore()"
-hidden>
+<div id="history"></div>
+
+<button id="moreBtn" class="secondary" hidden>
 عرض المزيد
 </button>
 
-<p id="message" role="status"></p>
-
-<button id="refreshBtn"
-onclick="loadHistory()">
-🔄 تحديث العمليات
-</button>
+</section>
 
 </div>
 
-<div class="card">
-
-<h2>📅 الحضور اليومي</h2>
-
-<p class="note">
-سجل حضورك يومياً واجمع المكافآت التجريبية
-</p>
-
-<a href="daily.html">
-تسجيل الحضور اليومي
+<a href="dashboard.html" class="back">
+العودة إلى لوحة التحكم
 </a>
 
-</div>
-
-<div class="card">
-
-<h2>📢 مركز الإعلانات</h2>
-
-<p class="note">
-شاهد صور المنتجات التجريبية وأكمل المهام
-</p>
-
-<a href="ads.html">
-دخول مركز الإعلانات
-</a>
-
-</div>
-
-<div class="card">
-
-<h2>💳 الإيداعات والسحوبات</h2>
-
-<div class="notice">
-لا توجد تحويلات مالية حقيقية.
-خدمات الإيداع والسحب الحقيقي غير مفعلة.
-</div>
-
-<a class="secondary" href="withdraw.html">
-مركز محاكاة السحب
-</a>
-
-<p class="note">
-هذه الصفحة تعرض سجلات المكافآت التجريبية،
-وليست كشف حساب مالي.
-</p>
-
-</div>
-
-<div class="card">
-
-<a href="rewards.html">
-🎁 المحفظة والمكافآت
-</a>
-
-<a class="secondary" href="dashboard.html">
-🏠 العودة إلى الرئيسية
-</a>
-
-</div>
-
-<footer>
-© 2026 PROFIT PLUS
-<br>
-منصة تجريبية للمهام والمكافآت
-</footer>
+</main>
 
 <script>
 
@@ -442,13 +574,22 @@ const client=supabase.createClient(
 "sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
 );
 
+const $=id=>document.getElementById(id);
+
 let records=[];
+
 let currentFilter="all";
+
 let loading=false;
+
 let loadFailed=false;
+
 let visibleLimit=30;
 
+let displayedDate=null;
+
 const fields=[
+
 "balance",
 "taskCount",
 "referralCount",
@@ -457,111 +598,421 @@ const fields=[
 "planTotal",
 "planCount",
 "planToday",
-"planTodayCount"
+"planTodayCount",
+"depositCount",
+"withdrawCount",
+"depositPending",
+"withdrawPending"
+
 ];
 
+const icons={
+
+tasks:"📋",
+
+referrals:"👥",
+
+ads:"📢",
+
+daily:"📅",
+
+plans:"💎",
+
+deposits:"💳",
+
+withdrawals:"💵"
+
+};
+
+const statusNames={
+
+pending:"قيد المراجعة",
+
+approved:"تمت الموافقة",
+
+completed:"مكتمل تجريبياً",
+
+rejected:"مرفوض",
+
+cancelled:"ملغى"
+
+};
+
 function show(id,value){
-document.getElementById(id).textContent=value;
+
+$(id).textContent=value;
+
 }
 
-function formatUSD(points){
-return "$"+(Number(points||0)/100).toFixed(2);
+function message(text,type=""){
+
+show("message",text);
+
+$("message").className=
+
+"status "+type;
+
+}
+
+function money(value){
+
+if(value==null)return "—";
+
+const n=Number(value);
+
+if(!Number.isFinite(n)||n<0){
+
+return "—";
+
+}
+
+return "$"+n.toLocaleString(
+
+"en-US",
+
+{
+
+minimumFractionDigits:2,
+
+maximumFractionDigits:2
+
+}
+
+);
+
+}
+
+function pointsMoney(value){
+
+if(value==null)return "—";
+
+const n=Number(value);
+
+if(!Number.isSafeInteger(n)||n<0){
+
+return "—";
+
+}
+
+return money(n/100);
+
+}
+
+function rewardAmount(value){
+
+const result=pointsMoney(value);
+
+return result==="—"?"—":"+"+result;
+
+}
+
+function sumPoints(rows,key){
+
+let total=0;
+
+for(const row of rows){
+
+if(row[key]==null){
+
+throw new Error("Missing reward points");
+
+}
+
+const n=Number(row[key]);
+
+if(!Number.isSafeInteger(n)||n<0){
+
+throw new Error("Invalid reward points");
+
+}
+
+total+=n;
+
+if(!Number.isSafeInteger(total)){
+
+throw new Error("Invalid total");
+
+}
+
+}
+
+return total;
+
+}
+
+function formatDate(value){
+
+if(!value)return "—";
+
+const date=new Date(value);
+
+if(!Number.isFinite(date.getTime())){
+
+return "—";
+
+}
+
+return date.toLocaleString(
+
+"ar-IQ",
+
+{
+
+timeZone:"Asia/Baghdad"
+
+}
+
+);
+
 }
 
 function baghdadDate(){
 
-const parts=new Intl.DateTimeFormat("en-CA",{
+const parts=new Intl.DateTimeFormat(
+
+"en-CA",
+
+{
+
 timeZone:"Asia/Baghdad",
+
 year:"numeric",
+
 month:"2-digit",
+
 day:"2-digit"
-}).formatToParts(new Date());
+
+}
+
+).formatToParts(new Date());
 
 const values={};
 
 for(const part of parts){
+
 values[part.type]=part.value;
-}
-
-return values.year+"-"+values.month+"-"+values.day;
 
 }
 
-async function readAll(table,columns,userId,orders){
+return values.year+"-"+
+
+values.month+"-"+
+
+values.day;
+
+}
+
+function feePercent(value){
+
+if(value==null)return "—";
+
+const n=Number(value);
+
+if(!Number.isFinite(n)||n<0||n>100){
+
+return "—";
+
+}
+
+return n.toLocaleString(
+
+"en-US",
+
+{maximumFractionDigits:2}
+
+)+"%";
+
+}
+
+function statusLabel(value){
+
+return Object.hasOwn(statusNames,value)
+
+?statusNames[value]
+
+:"حالة غير معروفة";
+
+}
+
+function statusColor(value){
+
+const colors={
+
+pending:"pending",
+
+approved:"approved",
+
+completed:"green",
+
+rejected:"rejected",
+
+cancelled:"cancelled"
+
+};
+
+return Object.hasOwn(colors,value)
+
+?colors[value]
+
+:"muted";
+
+}
+
+async function readAll(
+
+table,
+
+columns,
+
+userId,
+
+orders
+
+){
 
 const rows=[];
+
 const pageSize=500;
+
 let offset=0;
 
 while(true){
 
-let query=client.from(table).select(columns);
+let query=client.from(table)
 
-if(userId){
+.select(columns);
+
+if(userId!==null){
+
 query=query.eq("user_id",userId);
+
 }
 
 for(const column of orders){
-query=query.order(column,{ascending:true});
-}
 
-const {data,error}=await query.range(
-offset,offset+pageSize-1
+query=query.order(
+
+column,
+
+{ascending:true}
+
 );
 
-if(error){
-return {data:[],error};
 }
 
-const page=data||[];
+const result=await query.range(
 
-rows.push(...page);
+offset,
 
-if(page.length<pageSize) break;
+offset+pageSize-1
+
+);
+
+if(result.error){
+
+throw result.error;
+
+}
+
+if(!Array.isArray(result.data)){
+
+throw new Error("Invalid response");
+
+}
+
+rows.push(...result.data);
+
+if(result.data.length<pageSize){
+
+break;
+
+}
 
 offset+=pageSize;
 
 }
 
-return {data:rows,error:null};
+return rows;
 
 }
 
-function setFilter(type){
+async function rpc(name){
 
-currentFilter=type;
-visibleLimit=30;
+const result=await client.rpc(name);
 
-document.querySelectorAll("[data-filter]")
-.forEach(btn=>{
+if(result.error){
 
-btn.classList.toggle(
-"active",
-btn.dataset.filter===type
-);
-
-});
-
-renderHistory();
+throw result.error;
 
 }
 
-function showMore(){
+return result.data;
 
-visibleLimit+=30;
+}
 
-renderHistory();
+async function countPractice(userId,today){
+
+const result=await client
+
+.from("pp_daily_practice")
+
+.select("ad_id",{
+
+count:"exact",
+
+head:true
+
+})
+
+.eq("user_id",userId)
+
+.eq("practice_date",today);
+
+if(result.error){
+
+throw result.error;
+
+}
+
+if(!Number.isSafeInteger(result.count)){
+
+throw new Error("Invalid count");
+
+}
+
+return result.count;
+
+}
+
+function addField(container,label,value){
+
+const row=document.createElement("div");
+
+row.className="line";
+
+const name=document.createElement("span");
+
+name.textContent=label;
+
+const val=document.createElement("strong");
+
+val.textContent=value??"—";
+
+val.dir="auto";
+
+row.append(name,val);
+
+container.append(row);
 
 }
 
 function renderHistory(){
 
-const box=document.getElementById("history");
+const box=$("history");
 
-const moreBtn=document.getElementById("moreBtn");
+$("moreBtn").hidden=true;
 
-moreBtn.hidden=true;
-moreBtn.style.display="none";
+box.replaceChildren();
 
 if(loading){
 
@@ -571,42 +1022,54 @@ return;
 
 }
 
-box.replaceChildren();
+const filtered=records.filter(
 
-const filtered=records.filter(item=>
-currentFilter==="all" ||
+item=>currentFilter==="all"||
+
 item.type===currentFilter
+
+);
+
+show(
+
+"resultCount",
+
+"عدد السجلات المحملة: "+filtered.length+
+
+(loadFailed?" — قد تكون غير مكتملة":"")
+
 );
 
 if(!filtered.length){
 
 box.textContent=loadFailed
-?"تعذر تحميل بعض العمليات"
-:"لا توجد عمليات مسجلة من هذا النوع";
+
+?"لا توجد سجلات محملة أو تعذر تحميل بعض البيانات."
+
+:"لا توجد عمليات مسجلة من هذا النوع.";
 
 return;
 
 }
 
-filtered.slice(0,visibleLimit).forEach(record=>{
+for(const record of filtered.slice(0,visibleLimit)){
 
-const row=document.createElement("div");
-row.className="item";
+const item=document.createElement("article");
+
+item.className="item";
+
+const header=document.createElement("div");
+
+header.className="item-header";
 
 const icon=document.createElement("div");
-icon.className="item-icon";
 
-const icons={
-tasks:"📋",
-referrals:"👥",
-ads:"📢",
-daily:"📅",
-plans:"💎"
-};
+icon.className="item-icon";
 
 icon.textContent=icons[record.type]||"📜";
 
 const info=document.createElement("div");
+
 info.className="info";
 
 const title=document.createElement("h3");
@@ -614,73 +1077,128 @@ const title=document.createElement("h3");
 title.textContent=record.title;
 
 const date=document.createElement("p");
+
 date.className="note";
 
-const time=new Date(record.date);
-
-date.textContent=
-record.date&&!isNaN(time.getTime())
-?time.toLocaleString("ar-IQ",{
-timeZone:"Asia/Baghdad"
-})
-:"التاريخ غير متاح";
+date.textContent=formatDate(record.date);
 
 const status=document.createElement("p");
-status.className="note";
+
+status.className="note "+(record.color||"muted");
 
 status.textContent=record.status;
 
 const amount=document.createElement("div");
-amount.className="amount";
+
+amount.className="amount "+(record.color||"muted");
 
 amount.textContent=record.amount;
 
 info.append(title,date,status);
 
-row.append(icon,info,amount);
+header.append(icon,info,amount);
 
-box.appendChild(row);
+item.append(header);
 
-});
+for(const field of record.details||[]){
+
+addField(
+
+item,
+
+field[0],
+
+field[1]
+
+);
+
+}
+
+box.append(item);
+
+}
 
 if(filtered.length>visibleLimit){
 
-moreBtn.hidden=false;
-moreBtn.style.display="block";
+$("moreBtn").hidden=false;
 
-moreBtn.textContent=
+show(
+
+"moreBtn",
+
 "عرض المزيد ("+
+
 (filtered.length-visibleLimit)+
-")";
+
+")"
+
+);
 
 }
+
+}
+
+function setFilter(type){
+
+currentFilter=type;
+
+visibleLimit=30;
+
+document.querySelectorAll("[data-filter]")
+
+.forEach(button=>{
+
+const active=button.dataset.filter===type;
+
+button.classList.toggle("active",active);
+
+button.setAttribute(
+
+"aria-pressed",
+
+String(active)
+
+);
+
+});
+
+renderHistory();
 
 }
 
 async function loadHistory(){
 
-if(loading) return;
+if(loading)return;
 
 loading=true;
+
 loadFailed=false;
+
 records=[];
+
 visibleLimit=30;
 
-const btn=document.getElementById("refreshBtn");
+$("content").hidden=true;
 
-btn.disabled=true;
+$("refreshBtn").disabled=true;
 
-show("message","");
-show("history","جاري تحميل العمليات...");
+fields.forEach(id=>show(id,"—"));
 
-fields.forEach(id=>show(id,"..."));
+message("جاري تحميل سجل العمليات...");
 
 try{
 
-const {data:{user},error:authError}
-=await client.auth.getUser();
+const auth=await client.auth.getUser();
 
-if(authError||!user){
+if(auth.error){
+
+if(
+
+auth.error.status===401||
+
+auth.error.name==="AuthSessionMissingError"
+
+){
 
 location.replace("index.html");
 
@@ -688,143 +1206,271 @@ return;
 
 }
 
+throw auth.error;
+
+}
+
+if(!auth.data.user){
+
+location.replace("index.html");
+
+return;
+
+}
+
+const userId=auth.data.user.id;
+
+$("refreshBtn").hidden=false;
+
 const today=baghdadDate();
 
-const [
-completed,
-tasks,
-referrals,
-total,
-count,
-adViews,
-ads,
-daily,
-planRewards,
-practiceToday
-]=await Promise.all([
+const results=await Promise.allSettled([
 
 readAll(
+
 "task_completions",
-"task_id,points,completed_at",
-user.id,
-["task_id"]
+
+"id,task_id,points,completed_at",
+
+userId,
+
+["id"]
+
 ),
 
 readAll(
+
 "tasks",
+
 "id,title",
+
 null,
+
 ["id"]
+
 ),
 
-client.rpc("get_referral_history"),
+rpc("get_referral_history"),
 
-client.rpc("get_total_demo_points"),
+rpc("get_total_demo_points"),
 
-client.rpc("get_referral_count"),
+rpc("get_referral_count"),
 
 readAll(
+
 "ad_views",
-"ad_id,reward_points,viewed_at",
-user.id,
-["ad_id"]
-),
 
-readAll(
-"ads",
-"id,title",
-null,
+"id,ad_id,reward_points,viewed_at",
+
+userId,
+
 ["id"]
+
 ),
 
 readAll(
+
+"ads",
+
+"id,title",
+
+null,
+
+["id"]
+
+),
+
+readAll(
+
 "daily_checkins",
-"checkin_date,streak_day,reward_points,created_at",
-user.id,
-["checkin_date"]
+
+"id,checkin_date,streak_day,reward_points,created_at",
+
+userId,
+
+["id"]
+
 ),
 
 readAll(
+
 "pp_practice_rewards",
+
 "ad_id,reward_date,reward_points,created_at",
-user.id,
+
+userId,
+
 ["reward_date","ad_id"]
+
 ),
 
-client.from("pp_daily_practice")
-.select("ad_id",{count:"exact",head:true})
-.eq("user_id",user.id)
-.eq("practice_date",today)
+countPractice(userId,today),
+
+readAll(
+
+"pp_demo_deposits",
+
+"id,plan_id,amount,status,created_at,processed_at,review_note",
+
+userId,
+
+["id"]
+
+),
+
+readAll(
+
+"demo_withdrawals",
+
+"id,amount_points,fee_percent,fee_points,net_points,status,created_at,approved_at,processed_at,arrival_from,arrival_until,review_note",
+
+userId,
+
+["id"]
+
+),
+
+readAll(
+
+"plans",
+
+"id,name",
+
+null,
+
+["id"]
+
+)
 
 ]);
 
-show("balance",
-total.error?"—":formatUSD(total.data)
-);
+function value(index){
 
-show("taskCount",
-completed.error?"—":
-(completed.data||[]).length
-);
+const result=results[index];
 
-show("referralCount",
-count.error?"—":count.data??0
-);
+if(result.status==="rejected"){
 
-show("adCount",
-adViews.error?"—":
-(adViews.data||[]).length
-);
+loadFailed=true;
 
-show("dailyCount",
-daily.error?"—":
-(daily.data||[]).length
-);
+console.error(result.reason);
 
-show("planTodayCount",
-practiceToday.error
+return null;
+
+}
+
+return result.value;
+
+}
+
+const completed=value(0);
+
+const tasks=value(1);
+
+const referrals=value(2);
+
+const total=value(3);
+
+const referralCount=value(4);
+
+const adViews=value(5);
+
+const ads=value(6);
+
+const daily=value(7);
+
+const planRewards=value(8);
+
+const practiceToday=value(9);
+
+const deposits=value(10);
+
+const withdrawals=value(11);
+
+const plans=value(12);
+
+show("balance",pointsMoney(total));
+
+show("taskCount",completed?.length??"—");
+
+show("referralCount",referralCount??"—");
+
+show("adCount",adViews?.length??"—");
+
+show("dailyCount",daily?.length??"—");
+
+show(
+
+"planTodayCount",
+
+practiceToday===null
+
 ?"—"
-:(practiceToday.count??0)+" / 10"
+
+:practiceToday+" / 10"
+
 );
 
-const names=new Map(
-(tasks.data||[]).map(t=>[
-String(t.id),t.title
-])
+const taskNames=new Map(
+
+(tasks||[]).map(
+
+row=>[String(row.id),row.title]
+
+)
+
 );
 
 const adNames=new Map(
-(ads.data||[]).map(a=>[
-String(a.id),a.title
-])
+
+(ads||[]).map(
+
+row=>[String(row.id),row.title]
+
+)
+
 );
 
-if(!completed.error){
+const planNames=new Map(
 
-(completed.data||[]).forEach(item=>{
+(plans||[]).map(
+
+row=>[String(row.id),row.name]
+
+)
+
+);
+
+for(const item of completed||[]){
 
 records.push({
 
 type:"tasks",
 
-title:names.get(String(item.task_id))
-||"مهمة مكتملة",
+title:taskNames.get(String(item.task_id))
+
+||"مهمة عامة مكتملة",
 
 date:item.completed_at,
 
-amount:"+"+formatUSD(item.points),
+amount:rewardAmount(item.points),
 
-status:"مكافأة مهمة عامة تجريبية"
+status:"مكافأة مهمة عامة تجريبية",
 
-});
+color:"green"
 
 });
 
 }
 
-if(!referrals.error){
+if(referrals!==null){
 
-(referrals.data||[]).forEach(item=>{
+if(!Array.isArray(referrals)){
+
+loadFailed=true;
+
+}else{
+
+for(const item of referrals){
 
 records.push({
 
@@ -837,40 +1483,42 @@ date:item.registered_at,
 amount:"مسجلة",
 
 status:"الحالة: "+
-(item.status??"غير محددة")
 
-});
+(item.status??"غير محددة"),
+
+color:"muted"
 
 });
 
 }
 
-if(!adViews.error){
+}
 
-(adViews.data||[]).forEach(item=>{
+}
+
+for(const item of adViews||[]){
 
 records.push({
 
 type:"ads",
 
 title:adNames.get(String(item.ad_id))
+
 ||"إعلان مكتمل",
 
 date:item.viewed_at,
 
-amount:"+"+formatUSD(item.reward_points),
+amount:rewardAmount(item.reward_points),
 
-status:"مكافأة مشاهدة إعلان تجريبية"
+status:"مكافأة إعلان تجريبية",
 
-});
+color:"green"
 
 });
 
 }
 
-if(!daily.error){
-
-(daily.data||[]).forEach(item=>{
+for(const item of daily||[]){
 
 records.push({
 
@@ -878,151 +1526,343 @@ type:"daily",
 
 title:"مكافأة الحضور اليومي",
 
-date:item.created_at,
+date:item.created_at||item.checkin_date,
 
-amount:"+"+formatUSD(item.reward_points),
+amount:rewardAmount(item.reward_points),
 
-status:"اليوم "+item.streak_day+
-" من سلسلة الحضور - مكافأة تجريبية"
+status:"اليوم "+
 
-});
+(item.streak_day??"—")+
+
+" من سلسلة الحضور",
+
+color:"green"
 
 });
 
 }
 
-if(!planRewards.error){
+if(planRewards!==null){
 
-const rewards=planRewards.data||[];
+try{
 
-const totalPoints=rewards.reduce(
-(sum,item)=>sum+Number(item.reward_points||0),
-0
+show(
+
+"planTotal",
+
+pointsMoney(
+
+sumPoints(planRewards,"reward_points")
+
+)
+
 );
 
-const todayPoints=rewards
-.filter(item=>item.reward_date===today)
-.reduce(
-(sum,item)=>sum+Number(item.reward_points||0),
-0
+show(
+
+"planToday",
+
+pointsMoney(
+
+sumPoints(
+
+planRewards.filter(
+
+row=>row.reward_date===today
+
+),
+
+"reward_points"
+
+)
+
+)
+
 );
 
-show("planTotal",formatUSD(totalPoints));
+show("planCount",planRewards.length);
 
-show("planCount",rewards.length);
+}catch(error){
 
-show("planToday",formatUSD(todayPoints));
+loadFailed=true;
 
-rewards.forEach(item=>{
+console.error(error);
+
+}
+
+for(const item of planRewards){
 
 records.push({
 
 type:"plans",
 
 title:adNames.get(String(item.ad_id))
-||"مهمة يومية مكتملة",
+
+||"مهمة باقة مكتملة",
 
 date:item.created_at,
 
-amount:"+"+formatUSD(item.reward_points),
+amount:rewardAmount(item.reward_points),
 
-status:"مكافأة باقة تجريبية - مكتملة"
+status:"مكافأة باقة تجريبية مستقلة",
 
-});
-
-});
-
-}else{
-
-show("planTotal","—");
-show("planCount","—");
-show("planToday","—");
-
-}
-
-records.sort((a,b)=>
-(Date.parse(b.date)||0)-
-(Date.parse(a.date)||0)
-);
-
-loadFailed=[
-completed,
-tasks,
-referrals,
-total,
-count,
-adViews,
-ads,
-daily,
-planRewards,
-practiceToday
-].some(result=>Boolean(result.error));
-
-if(loadFailed){
-
-show("message",
-"تعذر تحميل بعض البيانات، حاول التحديث"
-);
-
-}else{
-
-show("message",
-"✓ تم تحديث سجل العمليات بنجاح"
-);
-
-}
-
-}catch(error){
-
-loadFailed=true;
-records=[];
-
-fields.forEach(id=>show(id,"—"));
-
-show("message","تعذر تحميل البيانات");
-
-console.error(error);
-
-}finally{
-
-loading=false;
-btn.disabled=false;
-
-renderHistory();
-
-}
-
-}
-
-loadHistory();
-
-window.addEventListener("pageshow",event=>{
-
-if(event.persisted){
-
-loadHistory();
-
-}
+color:"green"
 
 });
 
-let currentDate=baghdadDate();
-
-setInterval(()=>{
-
-const date=baghdadDate();
-
-if(date!==currentDate&&!loading){
-
-currentDate=date;
-
-loadHistory();
+}
 
 }
 
-},15000);
+if(deposits!==null){
 
-</script>
+show("depositCount",deposits.length);
 
-</body>
-</html>
+show(
+
+"depositPending",
+
+deposits.filter(
+
+row=>row.status==="pending"
+
+).length
+
+);
+
+for(const item of deposits){
+
+const details=[
+
+[
+
+"الباقة",
+
+planNames.get(String(item.plan_id))
+
+||String(item.plan_id)
+
+],
+
+[
+
+"القيمة الافتراضية",
+
+money(item.amount)
+
+],
+
+[
+
+"تاريخ الطلب",
+
+formatDate(item.created_at)
+
+],
+
+[
+
+"تاريخ المعالجة",
+
+formatDate(item.processed_at)
+
+]
+
+];
+
+if(item.review_note){
+
+details.push([
+
+"ملاحظة الإدارة",
+
+item.review_note
+
+]);
+
+}
+
+records.push({
+
+type:"deposits",
+
+title:"طلب إيداع تجريبي #"+item.id,
+
+date:item.created_at,
+
+amount:money(item.amount),
+
+status:statusLabel(item.status),
+
+color:statusColor(item.status),
+
+details
+
+});
+
+}
+
+}
+
+if(withdrawals!==null){
+
+show("withdrawCount",withdrawals.length);
+
+show(
+
+"withdrawPending",
+
+withdrawals.filter(
+
+row=>row.status==="pending"||
+
+row.status==="approved"
+
+).length
+
+);
+
+for(const item of withdrawals){
+
+const effectiveStatus=
+
+item.status==="pending"&&item.approved_at
+
+?"approved"
+
+:item.status;
+
+const released=
+
+effectiveStatus==="rejected"||
+
+effectiveStatus==="cancelled";
+
+const details=[
+
+[
+
+"رقم الطلب",
+
+item.id
+
+],
+
+[
+
+"المبلغ المطلوب",
+
+pointsMoney(item.amount_points)
+
+],
+
+[
+
+"نسبة الرسوم المسجلة",
+
+feePercent(item.fee_percent)
+
+],
+
+[
+
+"الرسوم المحتسبة للطلب",
+
+pointsMoney(item.fee_points)
+
+],
+
+[
+
+"صافي المبلغ الافتراضي",
+
+pointsMoney(item.net_points)
+
+],
+
+[
+
+"تاريخ الطلب",
+
+formatDate(item.created_at)
+
+]
+
+];
+
+if(item.approved_at){
+
+details.push([
+
+"تاريخ الموافقة",
+
+formatDate(item.approved_at)
+
+]);
+
+}
+
+if(
+
+effectiveStatus==="approved"&&
+
+item.arrival_from&&
+
+item.arrival_until
+
+){
+
+details.push([
+
+"بداية نافذة المعالجة المتوقعة",
+
+formatDate(item.arrival_from)
+
+]);
+
+details.push([
+
+"نهاية نافذة المعالجة المتوقعة",
+
+formatDate(item.arrival_until)
+
+]);
+
+}
+
+if(item.processed_at){
+
+details.push([
+
+"تاريخ المعالجة النهائية",
+
+formatDate(item.processed_at)
+
+]);
+
+}
+
+if(released){
+
+details.push([
+
+"الرسوم الفعلية للمحاكاة",
+
+"$0.00"
+
+]);
+
+details.push([
+
+"المبلغ المحرر من الحجز",
+
+pointsMoney(item.amount_points)
+
+]);
+
+details.push([
+
+"النتيجة",
+
+"تم تحرير كامل المبلغ الافتراضي دون رسوم"
+
