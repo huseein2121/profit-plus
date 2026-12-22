@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,6 +6,7 @@
 <title>PROFIT PLUS | المهام اليومية</title>
 
 <style>
+
 *{box-sizing:border-box}
 
 body{
@@ -14,7 +14,7 @@ background:#0b1018;
 color:#fff;
 font-family:Arial,sans-serif;
 margin:0;
-padding:18px;
+padding:16px;
 line-height:1.7;
 }
 
@@ -23,25 +23,46 @@ max-width:650px;
 margin:auto;
 }
 
-h1,h2,a{
+.header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+margin-bottom:22px;
+}
+
+.logo{
+color:#d4af37;
+font-size:24px;
+font-weight:bold;
+}
+
+.top-back{
+color:#d4af37;
+border:1px solid #66552b;
+border-radius:10px;
+padding:8px 14px;
+text-decoration:none;
+font-size:14px;
+}
+
+h1,h2{
 color:#d4af37;
 }
 
 h1{
 text-align:center;
-font-size:27px;
+font-size:23px;
+margin:20px 0;
 }
 
-.logo{
+h2{
+font-size:21px;
 text-align:center;
-font-size:30px;
-font-weight:bold;
-color:#d4af37;
-letter-spacing:2px;
 }
 
 section,article{
-background:#171c26;
+background:linear-gradient(145deg,#1c2230,#171c26);
 border:1px solid #66552b;
 border-radius:18px;
 padding:18px;
@@ -50,7 +71,7 @@ margin:15px 0;
 
 .stats{
 display:grid;
-grid-template-columns:1fr 1fr;
+grid-template-columns:repeat(2,minmax(0,1fr));
 gap:10px;
 }
 
@@ -72,15 +93,21 @@ font-size:25px;
 font-weight:bold;
 color:#d4af37;
 direction:ltr;
+overflow-wrap:anywhere;
 }
 
-.green{
+.green,.success{
 color:#51dc91;
+}
+
+.error{
+color:#ff7777;
 }
 
 .line{
 display:flex;
 justify-content:space-between;
+align-items:center;
 gap:10px;
 padding:12px 0;
 border-bottom:1px solid #303744;
@@ -117,13 +144,22 @@ cursor:pointer;
 button:disabled{
 background:#303744;
 color:#a5acb8;
-cursor:default;
+cursor:not-allowed;
+}
+
+.secondary{
+background:#171c26;
+border:1px solid #66552b;
+color:#d4af37;
 }
 
 img{
 width:100%;
 border-radius:14px;
 display:block;
+aspect-ratio:16/9;
+object-fit:contain;
+background:#0b1018;
 }
 
 small{
@@ -131,79 +167,178 @@ color:#b9bfca;
 }
 
 .notice{
-font-size:12px;
+background:#252319;
+font-size:13px;
 color:#f0d478;
-text-align:center;
-padding:12px;
+padding:14px;
 border:1px solid #66552b;
 border-radius:12px;
+margin-bottom:18px;
 }
 
-#status{
+.status{
 text-align:center;
 color:#b9bfca;
+padding:8px;
+}
+
+.status.success{
+color:#51dc91;
+}
+
+.status.error{
+color:#ff7777;
 }
 
 #countdown{
 text-align:center;
 color:#d4af37;
-font-size:22px;
+font-size:30px;
 font-weight:bold;
 direction:ltr;
+letter-spacing:2px;
+}
+
+.clock-box{
+background:#0b1018;
+border:1px solid #303744;
+border-radius:14px;
+padding:14px;
+margin-top:15px;
+text-align:center;
 }
 
 .back{
-display:inline-block;
+display:block;
 text-decoration:none;
-margin-bottom:15px;
+text-align:center;
+color:#d4af37;
+background:#171c26;
+border:1px solid #66552b;
+border-radius:12px;
+padding:15px;
+margin:20px 0;
 }
 
 .task-reward{
 text-align:center;
 color:#51dc91;
-font-size:18px;
+font-size:17px;
 font-weight:bold;
 margin-top:12px;
+}
+
+.task-number{
+color:#a5acb8;
+font-size:13px;
+text-align:center;
+}
+
+.task-done{
+border-color:#245d40;
+}
+
+.task-active{
+border-color:#d4af37;
+box-shadow:0 0 15px #d4af3720;
+}
+
+.task-progress{
+height:8px;
+background:#343944;
+border-radius:10px;
+overflow:hidden;
+margin-top:12px;
+}
+
+.task-fill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#b89027,#f0d478);
+}
+
+#membershipStatus{
+text-align:center;
+font-size:13px;
+color:#b9bfca;
+}
+
+.center{
+text-align:center;
+}
+
+[hidden]{
+display:none!important;
 }
 
 </style>
 </head>
 
 <body>
+
 <main>
 
-<a class="back" href="dashboard.html">← رجوع</a>
+<header class="header">
 
-<div class="logo">PROFIT PLUS</div>
+<a class="top-back" href="dashboard.html">
+→ رجوع
+</a>
+
+<div class="logo">
+PROFIT PLUS
+</div>
+
+</header>
 
 <h1>المهام اليومية</h1>
 
 <div class="notice">
 جميع المكافآت المعروضة افتراضية لأغراض الاختبار،
 وغير قابلة للسحب المالي.
+الصور المعروضة إعلانات تدريبية وليست حملات مدفوعة حقيقية.
 </div>
 
+<p id="status" class="status" role="status">
+جاري تحميل المهام...
+</p>
+
+<button id="refresh" class="secondary" hidden>
+↻ تحديث المهام
+</button>
+
+<div id="content" hidden>
+
 <section>
+
+<h2>إحصائيات مهام اليوم</h2>
 
 <div class="stats">
 
 <div class="stat">
-<div class="label">مكافأة اليوم التجريبية</div>
+<div class="label">
+مكافأة اليوم التجريبية
+</div>
 <div class="amount green" id="daily">—</div>
 </div>
 
 <div class="stat">
-<div class="label">المكافأة المكتسبة اليوم</div>
+<div class="label">
+المكافأة المكتسبة اليوم
+</div>
 <div class="amount" id="earned">—</div>
 </div>
 
 <div class="stat">
-<div class="label">المكافأة المتبقية نظرياً</div>
+<div class="label">
+المكافأة المتبقية نظرياً
+</div>
 <div class="amount" id="remaining">—</div>
 </div>
 
 <div class="stat">
-<div class="label">المهام المكتملة</div>
+<div class="label">
+المهام المكتملة
+</div>
 <div class="amount" id="completed">—</div>
 </div>
 
@@ -213,30 +348,45 @@ margin-top:12px;
 <div class="fill" id="fill"></div>
 </div>
 
+<p id="progressText" class="center">
+—
+</p>
+
 <div class="line">
+
 <span>مكافأة المهمة التالية</span>
-<strong class="green" id="nextReward">—</strong>
+
+<strong class="green" id="nextReward">
+—
+</strong>
+
 </div>
 
 <p id="membershipStatus"></p>
 
-<p style="text-align:center">
+<div class="clock-box">
+
+<small>
 الوقت المتبقي لتجديد المهام
-</p>
+</small>
 
-<div id="countdown">00:00:00</div>
+<div id="countdown">
+00:00:00
+</div>
 
-<p style="text-align:center">
-<small>توقيت بغداد</small>
-</p>
+<small>
+التجديد عند منتصف الليل بتوقيت بغداد
+</small>
+
+</div>
 
 </section>
 
-<p id="status" role="status">
-جاري تحميل المهام...
-</p>
+<h2>قائمة المهام اليومية</h2>
 
 <div id="items"></div>
+
+</div>
 
 <a class="back" href="dashboard.html">
 العودة إلى لوحة التحكم
@@ -248,47 +398,116 @@ margin-top:12px;
 
 <script>
 
-const client = supabase.createClient(
+const client=supabase.createClient(
 "https://nrhmdcxcrextgderorqr.supabase.co",
 "sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
 );
 
-const statusEl=document.getElementById("status");
+const $=id=>document.getElementById(id);
+
+const DAILY_TASKS=10;
+
+const WATCH_SECONDS=10;
 
 const files={
+
 "ROYAL GOLD":"royal-gold.jpg",
+
 "ROYAL TIME":"royal-time.jpg",
+
 "SONIC PRO":"sonic-pro.jpg",
+
 "NOVA X":"nova-x.jpg",
+
 "SPEED X":"speed-x.jpg",
+
 "VELOCITY":"velocity.jpg",
+
 "BLACK VISION":"black-vision.jpg",
+
 "GOLD COFFEE":"gold-coffee.jpg",
+
 "ELITE STYLE":"elite-style.jpg",
+
 "SMART FIT":"smart-fit.jpg"
+
 };
 
+let busy=false;
+
+let loading=false;
+
+let activeTask=null;
+
+let timer=null;
+
+let taskButtons=[];
+
 function money(points){
-return "$"+(Number(points)/100).toFixed(2);
+
+if(points==null)return "—";
+
+const n=Number(points);
+
+if(!Number.isFinite(n)||n<0){
+
+return "—";
+
+}
+
+return "$"+(n/100).toFixed(2);
+
 }
 
 function setText(id,value){
-document.getElementById(id).textContent=value;
+
+$(id).textContent=value;
+
+}
+
+function message(text,type=""){
+
+$("status").textContent=text;
+
+$("status").className=
+"status "+type;
+
+}
+
+function element(tag,cls,text){
+
+const el=document.createElement(tag);
+
+if(cls)el.className=cls;
+
+if(text!==undefined){
+
+el.textContent=text;
+
+}
+
+return el;
+
 }
 
 function baghdadDate(){
 
-const parts=new Intl.DateTimeFormat("en-CA",{
+const parts=new Intl.DateTimeFormat(
+"en-CA",
+{
 timeZone:"Asia/Baghdad",
 year:"numeric",
 month:"2-digit",
 day:"2-digit"
-}).formatToParts(new Date());
+}
+).formatToParts(new Date());
 
 const values={};
 
 for(const part of parts){
+
 values[part.type]=part.value;
+
 }
 
 return values.year+"-"+values.month+"-"+values.day;
@@ -296,62 +515,143 @@ return values.year+"-"+values.month+"-"+values.day;
 }
 
 let currentDate=baghdadDate();
-let busy=false;
-let loading=false;
 
 function updateCountdown(){
 
-const now=new Date();
+const now=Date.now();
 
 const local=new Date(
-now.getTime()+3*60*60*1000
+now+3*60*60*1000
 );
 
 const next=Date.UTC(
+
 local.getUTCFullYear(),
+
 local.getUTCMonth(),
+
 local.getUTCDate()+1
+
 )-3*60*60*1000;
 
 const seconds=Math.max(
-0,Math.floor((next-now.getTime())/1000)
+
+0,
+
+Math.ceil((next-now)/1000)
+
 );
 
-const h=String(Math.floor(seconds/3600)).padStart(2,"0");
+const h=String(
 
-const m=String(
-Math.floor(seconds%3600/60)
+Math.floor(seconds/3600)
+
 ).padStart(2,"0");
 
-const s=String(seconds%60).padStart(2,"0");
+const m=String(
+
+Math.floor(seconds%3600/60)
+
+).padStart(2,"0");
+
+const s=String(
+
+seconds%60
+
+).padStart(2,"0");
 
 setText("countdown",h+":"+m+":"+s);
 
 if(baghdadDate()!==currentDate){
+
+if(timer!==null){
+
+clearInterval(timer);
+
+}
+
 location.reload();
+
+}
+
+}
+
+function controls(){
+
+$("refresh").disabled=
+busy||loading;
+
+for(const item of taskButtons){
+
+item.button.disabled=
+
+loading ||
+
+item.locked ||
+
+(
+busy &&
+(
+activeTask!==item.id ||
+!item.ready
+)
+);
+
 }
 
 }
 
-updateCountdown();
+function resetTask(){
 
-setInterval(updateCountdown,1000);
+if(timer!==null){
+
+clearInterval(timer);
+
+timer=null;
+
+}
+
+activeTask=null;
+
+busy=false;
+
+}
 
 async function load(){
 
-if(loading) return;
+if(loading||busy)return;
 
 loading=true;
 
+$("content").hidden=true;
+
+message("جاري تحميل المهام والمكافآت...");
+
+$("items").replaceChildren();
+
+taskButtons=[];
+
+controls();
+
 try{
 
-const {data:auth,error:authError}
-=await client.auth.getUser();
+const {
 
-if(authError || !auth.user){
+data:auth,
+
+error:authError
+
+}=await client.auth.getUser();
+
+if(authError||!auth.user){
+
 location.replace("index.html");
+
 return;
+
 }
+
+$("refresh").hidden=false;
 
 const user=auth.user;
 
@@ -360,66 +660,153 @@ const date=baghdadDate();
 currentDate=date;
 
 const rewardResult=await client.rpc(
+
 "pp_get_daily_demo_reward"
+
 );
 
 if(rewardResult.error){
+
 throw rewardResult.error;
+
 }
 
-const daily=Number(rewardResult.data||0);
+const daily=Number(rewardResult.data);
 
-const [adsResult,doneResult,rewardsResult]
-=await Promise.all([
+if(
+
+rewardResult.data==null ||
+
+!Number.isSafeInteger(daily) ||
+
+daily<0
+
+){
+
+throw new Error("Invalid daily reward");
+
+}
+
+const [
+
+adsResult,
+
+doneResult,
+
+rewardsResult
+
+]=await Promise.all([
 
 client.from("ads")
+
 .select("id,title,image_url")
+
 .eq("active",true)
+
 .order("id")
-.limit(10),
+
+.limit(DAILY_TASKS),
 
 client.from("pp_daily_practice")
+
 .select("ad_id")
+
 .eq("user_id",user.id)
+
 .eq("practice_date",date),
 
 client.from("pp_practice_rewards")
+
 .select("ad_id,reward_points")
+
 .eq("user_id",user.id)
+
 .eq("reward_date",date)
 
 ]);
 
-if(adsResult.error) throw adsResult.error;
+if(adsResult.error){
 
-if(doneResult.error) throw doneResult.error;
+throw adsResult.error;
 
-if(rewardsResult.error) throw rewardsResult.error;
+}
+
+if(doneResult.error){
+
+throw doneResult.error;
+
+}
+
+if(rewardsResult.error){
+
+throw rewardsResult.error;
+
+}
 
 const ads=adsResult.data||[];
 
+const completedRows=doneResult.data||[];
+
+const rewardRows=rewardsResult.data||[];
+
 const done=new Set(
-doneResult.data.map(x=>String(x.ad_id))
+
+completedRows.map(
+
+x=>String(x.ad_id)
+
+)
+
 );
 
 const rewards=new Map(
-rewardsResult.data.map(x=>[
+
+rewardRows.map(
+
+x=>[
+
 String(x.ad_id),
+
 Number(x.reward_points)
-])
+
+]
+
+)
+
 );
 
-const earned=rewardsResult.data.reduce(
-(sum,x)=>sum+Number(x.reward_points),0
+const earned=rewardRows.reduce(
+
+(sum,x)=>sum+Number(x.reward_points),
+
+0
+
 );
 
 const count=done.size;
 
-const remaining=Math.max(0,daily-earned);
+const remaining=Math.max(
 
-const nextReward=count<10 && daily>0
-?Math.floor((count+1)*daily/10)
--Math.floor(count*daily/10)
+0,
+
+daily-earned
+
+);
+
+const nextReward=
+
+count<DAILY_TASKS&&daily>0
+
+?Math.floor(
+
+(count+1)*daily/DAILY_TASKS
+
+)-Math.floor(
+
+count*daily/DAILY_TASKS
+
+)
+
 :0;
 
 setText("daily",money(daily));
@@ -428,38 +815,109 @@ setText("earned",money(earned));
 
 setText("remaining",money(remaining));
 
-setText("completed",count+" / 10");
-
-setText("nextReward",money(nextReward));
-
-document.getElementById("fill").style.width=
-Math.min(100,count*10)+"%";
-
 setText(
-"membershipStatus",
-daily>0
-?"عضويتك التجريبية مؤهلة للمكافآت اليومية"
-:"لا توجد عضوية تجريبية مؤهلة للمكافآت حالياً"
+
+"completed",
+
+count+" / "+DAILY_TASKS
+
 );
 
-statusEl.textContent=
-count>=10
-?"✓ اكتملت مهام اليوم"
-:"اختر مهمة للبدء";
+setText(
 
-const list=document.getElementById("items");
+"nextReward",
 
-list.replaceChildren();
+money(nextReward)
 
-for(const ad of ads){
+);
+
+const progress=Math.min(
+
+100,
+
+Math.floor(count/DAILY_TASKS*100)
+
+);
+
+$("fill").style.width=progress+"%";
+
+setText(
+
+"progressText",
+
+"نسبة إنجاز مهام اليوم: "+progress+"%"
+
+);
+
+setText(
+
+"membershipStatus",
+
+daily>0
+
+?"عضويتك التجريبية مؤهلة للمكافآت اليومية"
+
+:"لا توجد عضوية تجريبية مؤهلة للمكافآت حالياً"
+
+);
+
+const list=$("items");
+
+if(ads.length===0){
+
+list.append(
+
+element(
+
+"article",
+
+"center",
+
+"لا توجد مهام متاحة حالياً"
+
+)
+
+);
+
+}
+
+for(const [index,ad] of ads.entries()){
 
 const id=String(ad.id);
 
-const card=document.createElement("article");
+const completed=done.has(id);
 
-const h=document.createElement("h2");
+const locked=
 
-h.textContent=ad.title;
+completed||count>=DAILY_TASKS;
+
+const card=element(
+
+"article",
+
+completed?"task-done":""
+
+);
+
+const number=element(
+
+"div",
+
+"task-number",
+
+"المهمة "+(index+1)+" من "+ads.length
+
+);
+
+const h=element(
+
+"h2",
+
+"",
+
+ad.title
+
+);
 
 const img=document.createElement("img");
 
@@ -469,85 +927,213 @@ img.loading="lazy";
 
 img.src=files[ad.title]||"royal-gold.jpg";
 
-const reward=document.createElement("div");
+img.onerror=()=>{
 
-reward.className="task-reward";
+img.onerror=null;
 
-if(done.has(id)){
+img.hidden=true;
 
-reward.textContent=rewards.has(id)
+};
+
+const reward=element(
+
+"div",
+
+"task-reward"
+
+);
+
+if(completed){
+
+reward.textContent=
+
+rewards.has(id)
+
 ?"المكافأة التجريبية: "+money(rewards.get(id))
+
 :"مكتملة دون مكافأة";
 
 }else{
 
-reward.textContent=daily>0 && count<10
+reward.textContent=
+
+daily>0&&count<DAILY_TASKS
+
 ?"المكافأة التالية المقدرة: "+money(nextReward)
+
 :"مهمة تدريبية";
 
 }
 
-const btn=document.createElement("button");
+const watchProgress=element(
 
-btn.textContent=done.has(id)
+"div",
+
+"task-progress"
+
+);
+
+watchProgress.hidden=true;
+
+const watchFill=element(
+
+"div",
+
+"task-fill"
+
+);
+
+watchProgress.append(watchFill);
+
+const btn=element(
+
+"button",
+
+"",
+
+completed
+
 ?"✓ مكتملة"
-:count>=10
+
+:count>=DAILY_TASKS
+
 ?"اكتمل الحد اليومي"
-:"بدء مشاهدة الصورة";
 
-btn.disabled=done.has(id)||count>=10;
+:"بدء مشاهدة الصورة"
 
-let started=false;
+);
+
+const item={
+
+id:id,
+
+button:btn,
+
+locked:locked,
+
+ready:false
+
+};
+
+taskButtons.push(item);
 
 btn.onclick=async()=>{
 
-if(busy && !started) return;
+if(loading||item.locked)return;
+
+if(busy&&activeTask!==id)return;
+
+if(busy&&!item.ready)return;
 
 btn.disabled=true;
 
 try{
 
-if(!started){
+if(!item.ready){
 
 busy=true;
 
+activeTask=id;
+
+controls();
+
+btn.textContent="جاري بدء المهمة...";
+
 const result=await client.rpc(
+
 "pp_start_practice",
-{p_ad_id:ad.id}
+
+{
+
+p_ad_id:ad.id
+
+}
+
 );
 
 if(result.error){
+
 throw result.error;
+
 }
 
-if(!result.data){
-busy=false;
+if(result.data!==true){
+
+resetTask();
+
 await load();
+
 return;
+
 }
 
-const finishTime=Date.now()+10000;
+card.classList.add("task-active");
 
-btn.textContent="انتظر 10 ثوانٍ";
+watchProgress.hidden=false;
 
-const timer=setInterval(()=>{
+const startTime=performance.now();
 
-const seconds=Math.max(
-0,
-Math.ceil((finishTime-Date.now())/1000)
+const finishTime=
+
+startTime+WATCH_SECONDS*1000;
+
+message(
+
+"انتظر انتهاء مدة مشاهدة الصورة"
+
 );
 
-btn.textContent="انتظر "+seconds+" ثانية";
+btn.textContent=
 
-if(seconds<=0){
+"انتظر "+WATCH_SECONDS+" ثوانٍ";
+
+timer=setInterval(()=>{
+
+const left=Math.max(
+
+0,
+
+finishTime-performance.now()
+
+);
+
+const seconds=Math.ceil(left/1000);
+
+const percent=Math.min(
+
+100,
+
+100-left/(WATCH_SECONDS*1000)*100
+
+);
+
+watchFill.style.width=percent+"%";
+
+btn.textContent=
+
+"انتظر "+seconds+" ثانية";
+
+if(left<=0){
 
 clearInterval(timer);
 
-started=true;
+timer=null;
 
-btn.textContent="👍 إعجاب وإكمال المهمة";
+item.ready=true;
 
-btn.disabled=false;
+watchFill.style.width="100%";
+
+btn.textContent=
+
+"👍 إعجاب وإكمال المهمة";
+
+message(
+
+"يمكنك الآن إكمال المهمة"
+
+);
+
+controls();
 
 }
 
@@ -557,31 +1143,81 @@ return;
 
 }
 
+item.ready=false;
+
+controls();
+
+btn.textContent=
+
+"جاري تسجيل إكمال المهمة...";
+
 const result=await client.rpc(
+
 "pp_complete_practice",
-{p_ad_id:ad.id}
+
+{
+
+p_ad_id:ad.id
+
+}
+
 );
 
 if(result.error){
+
 throw result.error;
+
 }
 
-busy=false;
+const success=result.data===true;
+
+resetTask();
 
 await load();
 
+if(success){
+
+message(
+
+"✓ تم تسجيل إكمال المهمة التجريبية",
+
+"success"
+
+);
+
+}else{
+
+message(
+
+"لم يتم تسجيل إكمال جديد. تحقق من حالة المهمة."
+
+);
+
+}
+
 }catch(error){
 
-busy=false;
+resetTask();
 
-started=false;
+item.ready=false;
 
-btn.disabled=false;
+card.classList.remove("task-active");
+
+watchProgress.hidden=true;
+
+watchFill.style.width="0%";
 
 btn.textContent="إعادة المحاولة";
 
-statusEl.textContent=
-"تعذر إكمال المهمة. حاول مجدداً.";
+message(
+
+"تعذر إكمال المهمة. حاول مجدداً.",
+
+"error"
+
+);
+
+controls();
 
 console.error(error);
 
@@ -589,16 +1225,73 @@ console.error(error);
 
 };
 
-card.append(h,img,reward,btn);
+card.append(
+
+number,
+
+h,
+
+img,
+
+reward,
+
+watchProgress,
+
+btn
+
+);
 
 list.append(card);
 
 }
 
+$("content").hidden=false;
+
+if(count>=DAILY_TASKS){
+
+message(
+
+"✓ اكتملت جميع مهام اليوم",
+
+"success"
+
+);
+
+}else if(ads.length===0){
+
+message(
+
+"لا توجد مهام متاحة حالياً"
+
+);
+
+}else{
+
+message(
+
+"اختر إحدى المهام المتاحة للبدء"
+
+);
+
+}
+
 }catch(error){
 
-statusEl.textContent=
-"تعذر تحميل المهام والمكافآت.";
+$("content").hidden=true;
+
+$("items").replaceChildren();
+
+taskButtons=[];
+
+$("refresh").hidden=false;
+
+message(
+
+"تعذر تحميل المهام والمكافآت. حاول التحديث.",
+
+"error"
+
+);
 
 console.error(error);
 
@@ -606,12 +1299,39 @@ console.error(error);
 
 loading=false;
 
+controls();
+
 }
 
 }
+
+$("refresh").onclick=()=>load();
+
+window.addEventListener(
+
+"pageshow",
+
+event=>{
+
+if(event.persisted){
+
+resetTask();
+
+load();
+
+}
+
+}
+
+);
+
+updateCountdown();
+
+setInterval(updateCountdown,1000);
 
 load();
 
 </script>
+
 </body>
 </html>
