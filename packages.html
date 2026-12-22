@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -38,38 +39,62 @@ line-height:1.8;
 margin-bottom:20px;
 }
 .card{
-background:#171c26;
+background:linear-gradient(145deg,#1c2230,#171c26);
 border:1px solid #303744;
-border-radius:18px;
-padding:20px;
-margin-bottom:15px;
+border-radius:20px;
+padding:22px;
+margin-bottom:18px;
 }
 .current{
-border:1px solid #d4af37;
+border:2px solid #d4af37;
+box-shadow:0 0 18px #d4af3720;
 }
 .gold{
 color:#d4af37;
 }
 .price{
-font-size:32px;
+font-size:36px;
 font-weight:bold;
 color:#d4af37;
-margin:12px 0;
+margin:15px 0;
 direction:ltr;
 text-align:center;
 }
 .name{
-font-size:23px;
+font-size:25px;
 font-weight:bold;
 text-align:center;
 }
 .line{
 display:flex;
 justify-content:space-between;
+align-items:center;
 gap:12px;
-padding:12px 0;
+padding:14px 0;
 border-bottom:1px solid #303744;
 font-size:14px;
+}
+.line strong{
+text-align:left;
+}
+.earning{
+background:#12291f;
+border:1px solid #245d40;
+border-radius:14px;
+padding:18px;
+text-align:center;
+margin:18px 0;
+}
+.earning-label{
+color:#b7d9c5;
+font-size:14px;
+}
+.earning-value{
+font-size:32px;
+font-weight:bold;
+color:#51dc91;
+direction:ltr;
+margin-top:8px;
 }
 .progress{
 background:#343944;
@@ -92,7 +117,7 @@ font-weight:bold;
 button,a.back{
 display:block;
 width:100%;
-padding:14px;
+padding:15px;
 border:0;
 border-radius:12px;
 font-size:15px;
@@ -108,6 +133,12 @@ a.back{
 background:linear-gradient(90deg,#b89027,#f0d478);
 color:#111;
 text-decoration:none;
+}
+.top-back{
+display:inline-block;
+color:#d4af37;
+text-decoration:none;
+padding:8px 0;
 }
 .status{
 text-align:center;
@@ -126,17 +157,21 @@ line-height:1.8;
 <body>
 <div class="container">
 
+<a class="top-back" href="dashboard.html">← رجوع</a>
+
 <h1>💎 PROFIT PLUS</h1>
 <p class="subtitle">باقات العضوية</p>
 
 <div class="notice">
-هذه نسخة تجريبية. الأسعار والمكافآت افتراضية،
-ولا توجد عمليات شراء أو سحب أموال حقيقية.
+الأسعار والأرباح المعروضة تجريبية وافتراضية،
+ولا تمثل أموالاً حقيقية قابلة للسحب.
 </div>
 
 <div id="status" class="status">
 جاري تحميل العضوية...
 </div>
+
+<h2 class="gold">عضويتي الحالية</h2>
 
 <div id="membership"></div>
 
@@ -158,6 +193,8 @@ const client = supabase.createClient(
 "sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
 );
 
+const DAILY_TASKS = 10;
+
 const icons = {
 "BRONZE":"🥉",
 "SILVER":"🥈",
@@ -167,7 +204,8 @@ const icons = {
 "ROYAL":"👑",
 "ELITE":"⚡",
 "VIP":"🏆",
-"VIP PLUS":"👑"
+"VIP PLUS":"👑",
+"VVIP":"💠"
 };
 
 function element(tag,cls,value){
@@ -177,27 +215,68 @@ if(value!==undefined) el.textContent=value;
 return el;
 }
 
-function money(value){
+function money(value,decimals=2){
 return "$"+Number(value).toLocaleString("en-US",{
-minimumFractionDigits:2,
-maximumFractionDigits:2
+minimumFractionDigits:decimals,
+maximumFractionDigits:decimals
 });
+}
+
+function dailyReward(plan){
+return Number(plan.daily_reward_points || 0)/100;
 }
 
 function line(parent,label,value){
 const row=element("div","line");
+
 row.append(
 element("span","",label),
 element("strong","",value)
 );
+
 parent.append(row);
 }
 
+function earningBox(parent,plan){
+
+const box=element("div","earning");
+
+box.append(
+element("div","earning-label","الربح اليومي التجريبي للباقة"),
+element("div","earning-value",money(dailyReward(plan)))
+);
+
+parent.append(box);
+
+}
+
+function rewardDetails(card,plan){
+
+earningBox(card,plan);
+
+line(card,"المهام اليومية",
+DAILY_TASKS+" مهام");
+
+line(card,"مكافأة المهمة المقترحة",
+money(dailyReward(plan)/DAILY_TASKS,3));
+
+line(card,"نسبة الدعوة التجريبية",
+plan.referral_percent+"%");
+
+}
+
 function dateFormat(value){
+
 if(!value) return "—";
-return new Date(value).toLocaleDateString("ar-IQ",{
+
+const date=new Date(value);
+
+if(!Number.isFinite(date.getTime())) return "—";
+
+return date.toLocaleDateString("ar-IQ",{
 timeZone:"Asia/Baghdad"
 });
+
 }
 
 async function load(){
@@ -245,6 +324,9 @@ const active=Boolean(
 current &&
 profile.demo_expires_at &&
 profile.demo_started_at &&
+Number.isFinite(expiry) &&
+Number.isFinite(start) &&
+start<=Date.now() &&
 expiry>Date.now()
 );
 
@@ -255,15 +337,18 @@ const card=element("div","card current");
 card.append(
 element("div","name",
 (icons[current.name]||"💎")+" "+current.name),
+
 element("div","price",money(current.price)),
+
 element("p","small","قيمة الباقة الافتراضية"),
+
 element("p","small",
-active?"العضوية التجريبية فعالة":"العضوية منتهية")
+active?"✓ العضوية التجريبية فعالة":"العضوية غير فعالة")
 );
 
-const days=Math.max(0,
-Math.ceil((expiry-Date.now())/86400000)
-);
+const days=active
+?Math.max(0,Math.ceil((expiry-Date.now())/86400000))
+:0;
 
 card.append(
 element("p","small","المدة المتبقية"),
@@ -273,12 +358,13 @@ element("div","days",days+" يوم")
 const progress=element("div","progress");
 const fill=element("div","progress-fill");
 
-const percent=expiry>start
+const percent=active && expiry>start
 ?Math.max(0,Math.min(100,
 (expiry-Date.now())/(expiry-start)*100))
 :0;
 
 fill.style.width=percent+"%";
+
 progress.append(fill);
 card.append(progress);
 
@@ -288,11 +374,7 @@ dateFormat(profile.demo_started_at));
 line(card,"تاريخ الانتهاء",
 dateFormat(profile.demo_expires_at));
 
-line(card,"مكافأة الحضور المقترحة",
-current.daily_reward_points+" نقطة");
-
-line(card,"نسبة الدعوة التجريبية",
-current.referral_percent+"%");
+rewardDetails(card,current);
 
 membership.append(card);
 
@@ -306,32 +388,36 @@ element("div","card","لا توجد عضوية تجريبية مفعلة")
 
 for(const plan of plans){
 
-const card=element("div","card");
-
-card.append(
-element("div","name",
-(icons[plan.name]||"💎")+" "+plan.name),
-element("div","price",money(plan.price))
+const isCurrent=Boolean(
+current && String(plan.id)===String(current.id)
 );
 
-line(card,"مدة الصلاحية",
+const card=element("div",
+isCurrent && active?"card current":"card");
+
+card.append(
+
+element("div","name",
+(icons[plan.name]||"💎")+" "+plan.name),
+
+element("div","price",money(plan.price)),
+
+element("p","small","سعر العضوية الافتراضي")
+
+);
+
+line(card,"مدة العضوية",
 plan.duration_days+" يوم");
 
-line(card,"نقاط الحضور المقترحة",
-plan.daily_reward_points+" نقطة");
-
-line(card,"نسبة الدعوة التجريبية",
-plan.referral_percent+"%");
+rewardDetails(card,plan);
 
 let label="الاشتراك غير متاح حالياً";
 
-if(current){
+if(current && active){
 
-if(String(plan.id)===String(current.id)){
+if(isCurrent){
 
-label=active
-?"✓ باقتك الحالية"
-:"عضوية منتهية";
+label="✓ باقتك الحالية";
 
 }else if(Number(plan.price)<Number(current.price)){
 
@@ -339,18 +425,25 @@ label="🔒 باقة أقل";
 
 }else{
 
-line(card,"فرق السعر الافتراضي",
+line(card,"فرق سعر الترقية الافتراضي",
 money(Number(plan.price)-Number(current.price)));
 
 label="الترقية التجريبية قريباً";
 
 }
 
+}else if(isCurrent){
+
+label="عضوية غير فعالة";
+
 }
 
 const button=element("button","",label);
+
 button.disabled=true;
+
 card.append(button);
+
 plansBox.append(card);
 
 }
@@ -360,6 +453,7 @@ status.textContent="تم تحميل الباقات";
 }catch(error){
 
 status.textContent="تعذر تحميل البيانات. حاول مجدداً.";
+
 console.error(error);
 
 }
