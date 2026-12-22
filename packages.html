@@ -76,12 +76,13 @@ font-size:14px;
 }
 .line strong{
 text-align:left;
+unicode-bidi:isolate;
 }
 .earning{
 background:#12291f;
 border:1px solid #245d40;
 border-radius:14px;
-padding:18px;
+padding:18px 10px;
 text-align:center;
 margin:18px 0;
 }
@@ -90,7 +91,7 @@ color:#b7d9c5;
 font-size:14px;
 }
 .earning-value{
-font-size:32px;
+font-size:clamp(20px,6vw,32px);
 font-weight:bold;
 color:#51dc91;
 direction:ltr;
@@ -163,7 +164,7 @@ line-height:1.8;
 <p class="subtitle">باقات العضوية</p>
 
 <div class="notice">
-الأسعار والأرباح المعروضة تجريبية وافتراضية،
+الأسعار والمكافآت المعروضة افتراضية لأغراض الاختبار،
 ولا تمثل أموالاً حقيقية قابلة للسحب.
 </div>
 
@@ -188,6 +189,7 @@ line-height:1.8;
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+
 const client = supabase.createClient(
 "https://nrhmdcxcrextgderorqr.supabase.co",
 "sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
@@ -222,19 +224,47 @@ maximumFractionDigits:decimals
 });
 }
 
-function dailyReward(plan){
-return Number(plan.daily_reward_points || 0)/100;
+function rewardRange(plan,divisor=1){
+
+if(
+plan.daily_min_points==null ||
+plan.daily_max_points==null
+){
+return "غير محدد";
+}
+
+const min=Number(plan.daily_min_points);
+const max=Number(plan.daily_max_points);
+
+if(
+!Number.isFinite(min) ||
+!Number.isFinite(max) ||
+min<0 ||
+max<min
+){
+return "غير محدد";
+}
+
+return money(min/100/divisor)
++" – "+
+money(max/100/divisor);
+
 }
 
 function line(parent,label,value){
+
 const row=element("div","line");
+const strong=element("strong","",value);
+
+strong.dir="auto";
 
 row.append(
 element("span","",label),
-element("strong","",value)
+strong
 );
 
 parent.append(row);
+
 }
 
 function earningBox(parent,plan){
@@ -242,8 +272,14 @@ function earningBox(parent,plan){
 const box=element("div","earning");
 
 box.append(
-element("div","earning-label","الربح اليومي التجريبي للباقة"),
-element("div","earning-value",money(dailyReward(plan)))
+element("div","earning-label",
+"الربح اليومي التجريبي للباقة"),
+
+element("div","earning-value",
+rewardRange(plan)),
+
+element("p","small",
+"مكافأة افتراضية متغيرة — غير قابلة للسحب المالي")
 );
 
 parent.append(box);
@@ -254,11 +290,11 @@ function rewardDetails(card,plan){
 
 earningBox(card,plan);
 
-line(card,"المهام اليومية",
+line(card,"المهام اليومية المقترحة",
 DAILY_TASKS+" مهام");
 
 line(card,"مكافأة المهمة المقترحة",
-money(dailyReward(plan)/DAILY_TASKS,3));
+rewardRange(plan,DAILY_TASKS));
 
 line(card,"نسبة الدعوة التجريبية",
 plan.referral_percent+"%");
@@ -305,7 +341,16 @@ if(profileError) throw profileError;
 
 const {data:plans,error:plansError}
 =await client.from("plans")
-.select("id,name,price,duration_days,daily_reward_points,referral_percent")
+.select(`
+id,
+name,
+price,
+duration_days,
+daily_min_points,
+daily_max_points,
+referral_percent,
+active
+`)
 .order("price",{ascending:true});
 
 if(plansError) throw plansError;
@@ -335,15 +380,21 @@ if(current){
 const card=element("div","card current");
 
 card.append(
+
 element("div","name",
 (icons[current.name]||"💎")+" "+current.name),
 
-element("div","price",money(current.price)),
-
-element("p","small","قيمة الباقة الافتراضية"),
+element("div","price",
+money(current.price)),
 
 element("p","small",
-active?"✓ العضوية التجريبية فعالة":"العضوية غير فعالة")
+"قيمة الباقة الافتراضية"),
+
+element("p","small",
+active
+?"✓ العضوية التجريبية فعالة"
+:"العضوية غير فعالة")
+
 );
 
 const days=active
@@ -381,7 +432,8 @@ membership.append(card);
 }else{
 
 membership.append(
-element("div","card","لا توجد عضوية تجريبية مفعلة")
+element("div","card",
+"لا توجد عضوية تجريبية مفعلة")
 );
 
 }
@@ -389,7 +441,8 @@ element("div","card","لا توجد عضوية تجريبية مفعلة")
 for(const plan of plans){
 
 const isCurrent=Boolean(
-current && String(plan.id)===String(current.id)
+current &&
+String(plan.id)===String(current.id)
 );
 
 const card=element("div",
@@ -400,9 +453,11 @@ card.append(
 element("div","name",
 (icons[plan.name]||"💎")+" "+plan.name),
 
-element("div","price",money(plan.price)),
+element("div","price",
+money(plan.price)),
 
-element("p","small","سعر العضوية الافتراضي")
+element("p","small",
+"سعر العضوية الافتراضي")
 
 );
 
@@ -448,11 +503,13 @@ plansBox.append(card);
 
 }
 
-status.textContent="تم تحميل الباقات";
+status.textContent=
+"تم تحميل "+plans.length+" باقات";
 
 }catch(error){
 
-status.textContent="تعذر تحميل البيانات. حاول مجدداً.";
+status.textContent=
+"تعذر تحميل البيانات. حاول مجدداً.";
 
 console.error(error);
 
@@ -461,6 +518,7 @@ console.error(error);
 }
 
 load();
+
 </script>
 
 </body>
