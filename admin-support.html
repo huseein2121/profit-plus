@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS | إدارة الدعم الفني</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{background:#0b1018;color:#fff;font:16px Arial;margin:0;padding:16px;line-height:1.7}
+main{max-width:700px;margin:auto}
+.header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{color:#d4af37;font-size:24px;font-weight:bold}
+.back{display:block;color:#d4af37;border:1px solid #66552b;border-radius:12px;padding:12px;text-decoration:none;text-align:center}
+h1,h2,h3{color:#d4af37}
+h1,h2{text-align:center}
+h1{font-size:24px}
+h2{font-size:20px}
+.card{background:#171c26;border:1px solid #66552b;border-radius:20px;padding:18px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:#171c26;border:1px solid #343944;border-radius:16px;padding:18px 8px;text-align:center}
+.number{font-size:32px;font-weight:bold;color:#d4af37}
+.note{color:#a5acb8;font-size:13px}
+.center{text-align:center}
+.notice{background:#252319;border:1px solid #66552b;border-radius:12px;padding:14px;color:#f0d478;font-size:13px;margin:16px 0}
+button,select,textarea{width:100%;padding:14px;border-radius:12px;font:15px Arial;margin:8px 0}
+button{background:linear-gradient(135deg,#f0d478,#b89027);color:#111;border:0;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+select,textarea{background:#0b1018;color:#fff;border:1px solid #444}
+textarea{min-height:120px;resize:vertical}
+.secondary{background:#252b36;color:#d4af37;border:1px solid #66552b}
+.ticket{background:#10141e;border:1px solid #343944;border-radius:15px;padding:15px;margin:14px 0;overflow-wrap:anywhere}
+.ticket-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ticket h3{font-size:18px}
+.ticket p{margin:8px 0}
+.body-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.reply{background:#192b25;border:1px solid #355c48;border-radius:12px;padding:12px;margin:12px 0}
+.pending{color:#f0d478}
+.answered,.success{color:#51dc91}
+.closed{color:#a5acb8}
+.error{color:#ff7777}
+.status{text-align:center;font-size:14px}
+.separator{border:0;border-top:1px solid #343944;margin:16px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header class="header">
+<a class="back" href="admin.html">→ رجوع</a>
+<div class="logo">PROFIT PLUS</div>
+</header>
+<div class="center">
+<div style="font-size:48px">🎧</div>
+<h1>إدارة الدعم الفني</h1>
+<p class="note">مركز استقبال طلبات الأعضاء</p>
+</div>
+<div class="notice">هذه الصفحة مخصصة للإدارة فقط. لا تطلب من الأعضاء كلمات المرور أو رموز التحقق أو مفاتيح المحافظ.</div>
+<p id="msg" class="status" role="status">جاري التحقق من صلاحيات الإدارة...</p>
+<button id="refresh" class="secondary" hidden>↻ تحديث التذاكر</button>
+<div id="content" hidden>
+<div class="grid">
+<div class="stat">
+<div id="total" class="number">—</div>
+<div class="note">تذاكر الصفحة الحالية</div>
+</div>
+<div class="stat">
+<div id="pending" class="number pending">—</div>
+<div class="note">قيد المراجعة</div>
+</div>
+<div class="stat">
+<div id="answered" class="number answered">—</div>
+<div class="note">تم الرد</div>
+</div>
+<div class="stat">
+<div id="closed" class="number closed">—</div>
+<div class="note">مغلقة</div>
+</div>
+</div>
+<section class="card">
+<h2>تصفية التذاكر</h2>
+<select id="filter" aria-label="حالة التذاكر">
+<option value="all">جميع التذاكر</option>
+<option value="pending">قيد المراجعة</option>
+<option value="answered">تم الرد</option>
+<option value="closed">مغلقة</option>
+</select>
+</section>
+<section class="card">
+<h2>📩 طلبات الدعم الفني</h2>
+<p id="pageInfo" class="note center"></p>
+<p id="actionMsg" class="status" role="status"></p>
+<div id="tickets"></div>
+<div class="grid">
+<button id="prev" class="secondary" disabled>الصفحة السابقة</button>
+<button id="next" class="secondary" disabled>الصفحة التالية</button>
+</div>
+<p class="note center">تعرض كل صفحة 100 تذكرة كحد أقصى.</p>
+</section>
+</div>
+<a class="back" href="admin.html">العودة إلى لوحة الإدارة</a>
+<p class="note center">© 2026 PROFIT PLUS</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let client=null;
+let busy=false;
+let ready=false;
+let adminId=null;
+let tickets=[];
+let offset=0;
+const pageSize=100;
+const categories={
+account:"الحساب وتسجيل الدخول",
+tasks:"المهام والمكافآت",
+plans:"الباقات",
+deposit:"الإيداع التجريبي",
+withdrawal:"السحب التجريبي",
+referrals:"دعوة الأصدقاء",
+security:"أمان الحساب",
+other:"مشكلة أخرى"
+};
+const statuses={
+pending:"قيد المراجعة",
+answered:"تم الرد",
+closed:"مغلقة"
+};
+function show(id,value){
+$(id).textContent=value;
+}
+function status(text,type=""){
+show("msg",text);
+$("msg").className="status "+type;
+}
+function action(text,type=""){
+show("actionMsg",text);
+$("actionMsg").className="status "+type;
+}
+function date(value){
+if(!value)return "—";
+const d=new Date(value);
+return Number.isFinite(d.getTime())?
+d.toLocaleString("ar-IQ",{timeZone:"Asia/Baghdad"}):"—";
+}
+function controls(){
+$("refresh").disabled=busy;
+$("filter").disabled=busy||!ready;
+$("prev").disabled=busy||!ready||offset===0;
+$("next").disabled=busy||!ready||tickets.length<pageSize;
+document.querySelectorAll("#tickets button,#tickets textarea")
+.forEach(el=>el.disabled=busy||!ready);
+}
+function paragraph(parent,text,className="note"){
+const p=document.createElement("p");
+p.className=className;
+p.textContent=text;
+parent.append(p);
+}
+function makeButton(text,className,handler){
+const b=document.createElement("button");
+b.type="button";
+b.textContent=text;
+b.className=className;
+b.onclick=handler;
+return b;
+}
+function render(){
+show("total",tickets.length);
+show("pending",tickets.filter(t=>t.status==="pending").length);
+show("answered",tickets.filter(t=>t.status==="answered").length);
+show("closed",tickets.filter(t=>t.status==="closed").length);
+show("pageInfo","الصفحة "+(Math.floor(offset/pageSize)+1));
+const box=$("tickets");
+box.replaceChildren();
+if(!tickets.length){
+box.textContent="لا توجد تذاكر في هذه الصفحة.";
+return;
+}
+for(const t of tickets){
+const card=document.createElement("article");
+card.className="ticket";
+const head=document.createElement("div");
+head.className="ticket-head";
+const number=document.createElement("strong");
+number.textContent="تذكرة #"+t.ticket_id;
+const state=document.createElement("strong");
+state.textContent=statuses[t.status]||"حالة غير معروفة";
+state.className=Object.prototype.hasOwnProperty.call(statuses,t.status)?t.status:"note";
+head.append(number,state);
+card.append(head);
+paragraph(card,"رقم العضوية: "+(t.member_number??"—"));
+paragraph(card,"اسم العضو: "+(t.full_name||"غير مسجل"));
+paragraph(card,"نوع المشكلة: "+(categories[t.category]||"أخرى"));
+paragraph(card,"تاريخ الإرسال: "+date(t.created_at));
+const title=document.createElement("h3");
+title.textContent=t.subject;
+card.append(title);
+paragraph(card,t.message,"body-text");
+if(t.admin_reply){
+const reply=document.createElement("div");
+reply.className="reply";
+const label=document.createElement("strong");
+label.textContent="آخر رد للإدارة";
+reply.append(label);
+paragraph(reply,t.admin_reply,"body-text");
+paragraph(reply,"تاريخ الرد: "+date(t.replied_at));
+card.append(reply);
+}
+if(t.status==="pending"||t.status==="answered"){
+const hr=document.createElement("hr");
+hr.className="separator";
+card.append(hr);
+const label=document.createElement("label");
+label.textContent="رد الإدارة";
+const input=document.createElement("textarea");
+input.id="reply-"+t.ticket_id;
+input.maxLength=2000;
+input.placeholder="اكتب ردك على العضو...";
+input.value=t.admin_reply||"";
+label.htmlFor=input.id;
+card.append(label,input);
+if(t.admin_reply){
+paragraph(card,"حفظ رد جديد يستبدل الرد السابق.");
+}
+const counter=document.createElement("p");
+counter.className="note";
+counter.textContent=input.value.length+" / 2000";
+input.oninput=()=>{
+counter.textContent=input.value.length+" / 2000";
+};
+card.append(counter);
+const localMsg=document.createElement("p");
+localMsg.className="status";
+localMsg.setAttribute("role","status");
+card.append(
+makeButton("إرسال الرد","",()=>{
+replyTicket(t,input,false,localMsg);
+}),
+makeButton("إرسال الرد وإغلاق التذكرة","secondary",()=>{
+replyTicket(t,input,true,localMsg);
+}),
+localMsg
+);
+}else if(t.status==="closed"){
+paragraph(card,"هذه التذكرة مغلقة ولا يمكن تعديلها.");
+}
+box.append(card);
+}
+}
+async function verifyAdmin(){
+const auth=await client.auth.getUser();
+if(auth.error){
+if(auth.error.status===401||
+auth.error.name==="AuthSessionMissingError"){
+location.replace("index.html");
+return false;
+}
+throw auth.error;
+}
+if(!auth.data.user){
+location.replace("index.html");
+return false;
+}
+const check=await client.rpc("is_admin");
+if(check.error)throw check.error;
+if(check.data!==true){
+adminId=null;
+$("content").hidden=true;
+$("tickets").replaceChildren();
+tickets=[];
+status("غير مصرح لك بالدخول إلى إدارة الدعم الفني.","error");
+return false;
+}
+if(adminId&&adminId!==auth.data.user.id){
+location.reload();
+return false;
+}
+adminId=auth.data.user.id;
+return true;
+}
+async function loadTickets(){
+if(busy)return;
+busy=true;
+ready=false;
+$("content").hidden=true;
+$("refresh").hidden=false;
+$("tickets").replaceChildren();
+tickets=[];
+controls();
+status("جاري التحقق وتحميل التذاكر...");
+try{
+if(!window.supabase)throw new Error("Library unavailable");
+if(!client){
+client=window.supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+);
+}
+if(!await verifyAdmin())return;
+const result=await client.rpc("pp_admin_support_tickets",{
+p_status:$("filter").value,
+p_offset:offset
+});
+if(result.error)throw result.error;
+if(!Array.isArray(result.data))throw new Error("Invalid response");
+tickets=result.data;
+render();
+ready=true;
+$("content").hidden=false;
+status("✓ تم تحديث تذاكر الدعم بنجاح","success");
+}catch(e){
+tickets=[];
+$("tickets").replaceChildren();
+$("content").hidden=true;
+status("تعذر تحميل التذاكر. تحقق من الاتصال والصلاحيات.","error");
+}finally{
+busy=false;
+controls();
+}
+}
+async function replyTicket(ticket,input,close,localMsg){
+if(busy||!ready||!adminId)return;
+const reply=input.value.trim();
+if(!reply||reply.length>2000){
+localMsg.textContent="اكتب رداً صالحاً قبل الإرسال.";
+localMsg.className="status error";
+return;
+}
+const question=close?
+"هل تؤكد إرسال الرد وإغلاق التذكرة نهائياً؟":
+"هل تؤكد إرسال الرد إلى العضو؟";
+if(!confirm(question))return;
+busy=true;
+controls();
+localMsg.textContent="جاري إرسال الرد...";
+localMsg.className="status";
+let resultMessage="";
+let resultType="";
+try{
+if(!await verifyAdmin()){
+ready=false;
+return;
+}
+const result=await client.rpc("pp_admin_reply_support",{
+p_ticket_id:String(ticket.ticket_id),
+p_reply:reply,
+p_close:close
+});
+if(result.error){
+resultMessage=result.error.message==="Ticket unavailable"?
+"التذكرة مغلقة أو غير متاحة.":
+"تعذر إرسال الرد.";
+resultType="error";
+}else if(result.data===true){
+resultMessage=close?
+"✓ تم إرسال الرد وإغلاق التذكرة #"+ticket.ticket_id:
+"✓ تم إرسال الرد على التذكرة #"+ticket.ticket_id;
+resultType="success";
+}else{
+resultMessage="تعذر تأكيد نتيجة العملية.";
+resultType="error";
+}
+}catch(e){
+resultMessage="تعذر تأكيد الإرسال. تحقق من التذكرة قبل إعادة المحاولة.";
+resultType="error";
+}finally{
+busy=false;
+await loadTickets();
+action(resultMessage,resultType);
+}
+}
+$("refresh").onclick=()=>{
+action("");
+loadTickets();
+};
+$("filter").onchange=()=>{
+if(busy)return;
+offset=0;
+action("");
+loadTickets();
+};
+$("prev").onclick=()=>{
+if(busy||offset===0)return;
+offset=Math.max(0,offset-pageSize);
+action("");
+loadTickets();
+};
+$("next").onclick=()=>{
+if(busy||tickets.length<pageSize)return;
+offset+=pageSize;
+action("");
+loadTickets();
+};
+window.addEventListener("pageshow",e=>{
+if(e.persisted&&!busy){
+action("");
+loadTickets();
+}
+});
+loadTickets();
+</script>
+</body>
+</html>
