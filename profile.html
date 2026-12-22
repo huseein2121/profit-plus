@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -9,6 +10,7 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
 background:#0b1018;
 color:white;
@@ -17,7 +19,11 @@ margin:0;
 padding:20px;
 text-align:center;
 }
-h1,h2{color:#d4af37}
+
+h1,h2{
+color:#d4af37;
+}
+
 .card{
 background:#171c26;
 border:1px solid #d4af37;
@@ -26,6 +32,7 @@ padding:20px;
 max-width:500px;
 margin:20px auto;
 }
+
 .avatar{
 width:90px;
 height:90px;
@@ -37,12 +44,14 @@ font-size:45px;
 display:grid;
 place-items:center;
 }
+
 label{
 display:block;
 text-align:right;
 margin-top:15px;
 color:#d4af37;
 }
+
 input{
 width:100%;
 padding:15px;
@@ -53,6 +62,7 @@ background:#0b1018;
 color:white;
 font-size:16px;
 }
+
 button,a{
 display:block;
 width:100%;
@@ -63,74 +73,130 @@ color:#111;
 border:0;
 border-radius:10px;
 font-size:17px;
+font-weight:bold;
 text-decoration:none;
+cursor:pointer;
 }
-button:disabled{opacity:.5}
+
+button:disabled{
+opacity:.5;
+cursor:default;
+}
+
+.logout{
+background:linear-gradient(135deg,#c62828,#8e1616);
+color:white;
+border:1px solid #ef5350;
+margin-top:25px;
+}
+
+.separator{
+border:0;
+border-top:1px solid #343944;
+margin:25px 0;
+}
+
+#message{
+color:#d4af37;
+font-size:14px;
+line-height:1.7;
+}
+
 </style>
 </head>
+
 <body>
 
 <h1>PROFIT PLUS</h1>
 
 <div class="card">
+
 <div class="avatar">👤</div>
+
 <h2>الملف الشخصي</h2>
 
-<label>الاسم الكامل</label>
+<label for="fullName">الاسم الكامل</label>
 <input id="fullName" maxlength="100">
 
-<label>البريد الإلكتروني</label>
+<label for="email">البريد الإلكتروني</label>
 <input id="email" readonly>
 
-<label>رقم العضوية</label>
+<label for="memberId">رقم العضوية</label>
 <input id="memberId" readonly>
 
-<label>رابط الدعوة</label>
-<input id="referralCode" readonly dir="ltr"><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('referralCode').value).then(()=>message.textContent='تم نسخ الرابط').catch(()=>message.textContent='انسخ الرابط يدوياً')">نسخ رابط الدعوة</button>
+<label for="referralCode">رابط الدعوة</label>
+<input id="referralCode" readonly dir="ltr">
 
-<button id="saveBtn" disabled>
+<button id="copyBtn" type="button" disabled>
+نسخ رابط الدعوة
+</button>
+
+<button id="saveBtn" type="button" disabled>
 حفظ البيانات
 </button>
 
-<a href="security.html">تغيير كلمة المرور</a><p id="message" role="status"></p>
+<a href="security.html">
+🔐 تغيير كلمة المرور
+</a>
 
 <a href="dashboard.html">
 العودة إلى الرئيسية
 </a>
+
+<hr class="separator">
+
+<button id="logoutBtn" class="logout" type="button" disabled>
+🚪 تسجيل الخروج
+</button>
+
+<p id="message" role="status"></p>
+
 </div>
 
 <script>
-const SUPABASE_URL = "https://nrhmdcxcrextgderorqr.supabase.co";
-const SUPABASE_KEY = "sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI";
 
-const message = document.getElementById("message");
-const saveBtn = document.getElementById("saveBtn");
-const fullName = document.getElementById("fullName");
+const SUPABASE_URL =
+"https://nrhmdcxcrextgderorqr.supabase.co";
 
-let client;
-let currentUser;
+const SUPABASE_KEY =
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI";
 
-async function loadProfile(){
-try{
-client = supabase.createClient(
+const client = supabase.createClient(
 SUPABASE_URL,
 SUPABASE_KEY
 );
 
-const {data:{user},error:authError} =
-await client.auth.getUser();
+const message=document.getElementById("message");
+const saveBtn=document.getElementById("saveBtn");
+const logoutBtn=document.getElementById("logoutBtn");
+const copyBtn=document.getElementById("copyBtn");
+const fullName=document.getElementById("fullName");
+
+let currentUser=null;
+
+async function loadProfile(){
+
+try{
+
+const {data:{user},error:authError}
+=await client.auth.getUser();
 
 if(authError || !user){
-location.href="index.html";
+
+location.replace("index.html");
+
 return;
+
 }
 
 currentUser=user;
 
-document.getElementById("email").value =
+logoutBtn.disabled=false;
+
+document.getElementById("email").value=
 user.email || "";
 
-const {data,error} = await client
+const {data,error}=await client
 .from("profiles")
 .select("full_name,member_number,referral_code")
 .eq("id",user.id)
@@ -140,31 +206,70 @@ if(error) throw error;
 
 fullName.value=data.full_name || "";
 
-document.getElementById("memberId").value =
-data.member_number || "";
+document.getElementById("memberId").value=
+data.member_number ?? "";
 
-document.getElementById("referralCode").value =
-new URL("./?ref="+encodeURIComponent(data.member_number),location.href).href;
+if(data.member_number!=null){
+
+document.getElementById("referralCode").value=
+new URL(
+"./?ref="+encodeURIComponent(data.member_number),
+location.href
+).href;
+
+copyBtn.disabled=false;
+
+}
 
 saveBtn.disabled=false;
 
 }catch(error){
-message.textContent = "Error: " + (error.message || String(error));
-}
+
+message.textContent="تعذر تحميل بيانات الحساب";
+
+console.error(error);
+
 }
 
+}
+
+copyBtn.onclick=async function(){
+
+try{
+
+await navigator.clipboard.writeText(
+document.getElementById("referralCode").value
+);
+
+message.textContent="✓ تم نسخ رابط الدعوة";
+
+}catch(error){
+
+message.textContent="يرجى نسخ الرابط يدوياً";
+
+}
+
+};
+
 saveBtn.onclick=async function(){
+
+if(!currentUser) return;
+
 const name=fullName.value.trim();
 
 if(!name){
+
 message.textContent="يرجى كتابة الاسم";
+
 return;
+
 }
 
 saveBtn.disabled=true;
 
 try{
-const {data,error}=await client
+
+const {error}=await client
 .from("profiles")
 .update({full_name:name})
 .eq("id",currentUser.id)
@@ -173,16 +278,61 @@ const {data,error}=await client
 
 if(error) throw error;
 
-message.textContent="تم حفظ البيانات بنجاح";
+message.textContent="✓ تم حفظ البيانات بنجاح";
 
 }catch(error){
+
 message.textContent="تعذر حفظ البيانات";
+
 }finally{
+
 saveBtn.disabled=false;
+
 }
+
+};
+
+logoutBtn.onclick=async function(){
+
+const confirmed=confirm(
+"هل أنت متأكد من تسجيل الخروج؟"
+);
+
+if(!confirmed) return;
+
+logoutBtn.disabled=true;
+
+logoutBtn.textContent="جاري تسجيل الخروج...";
+
+try{
+
+const {error}=await client.auth.signOut({
+scope:"local"
+});
+
+if(error) throw error;
+
+currentUser=null;
+
+location.replace("index.html");
+
+}catch(error){
+
+message.textContent=
+"تعذر تسجيل الخروج، حاول مجدداً.";
+
+logoutBtn.disabled=false;
+
+logoutBtn.textContent="🚪 تسجيل الخروج";
+
+console.error(error);
+
+}
+
 };
 
 loadProfile();
+
 </script>
 
 </body>
