@@ -101,7 +101,32 @@ background:#171c26;
 color:#d4af37;
 border:1px solid #66552b
 }
-button:disabled{opacity:.5}
+.menu-card{
+background:#10141e;
+border:1px solid #66552b;
+border-radius:15px;
+padding:14px 8px;
+text-align:center;
+display:flex;
+flex-direction:column;
+justify-content:space-between
+}
+.menu-card h3{
+font-size:16px;
+margin:8px 0
+}
+.menu-card a,.menu-card button{
+font-size:14px;
+padding:11px 5px;
+margin-bottom:0
+}
+.menu-icon{
+font-size:32px
+}
+button:disabled{
+opacity:.5;
+cursor:default
+}
 [hidden]{display:none!important}
 </style>
 
@@ -124,6 +149,52 @@ button:disabled{opacity:.5}
 <div id="panel" hidden>
 
 <section>
+
+<h2>⚙️ الإدارة السريعة</h2>
+
+<div class="grid">
+
+<div class="menu-card">
+<div class="menu-icon">👥</div>
+<h3>الأعضاء المسجلون</h3>
+<small>إدارة الأعضاء بدون باقات</small>
+<a href="admin-members.html">
+عرض الأعضاء
+</a>
+</div>
+
+<div class="menu-card">
+<div class="menu-icon">💎</div>
+<h3>الأعضاء المشتركون</h3>
+<small>إدارة الباقات والعضويات</small>
+<a href="admin-subscribers.html">
+عرض المشتركين
+</a>
+</div>
+
+<div class="menu-card">
+<div class="menu-icon">📥</div>
+<h3>إدارة الإيداعات</h3>
+<small>مراجعة طلبات التفعيل التجريبية</small>
+<a href="admin-deposits.html">
+إدارة الطلبات
+</a>
+</div>
+
+<div class="menu-card">
+<div class="menu-icon">📤</div>
+<h3>إدارة السحوبات</h3>
+<small>طلبات السحب التجريبية</small>
+<button disabled>
+قريباً
+</button>
+</div>
+
+</div>
+
+</section>
+
+<section>
 <h2>👥 إحصائيات الأعضاء</h2>
 <div class="grid" id="membersStats"></div>
 </section>
@@ -143,8 +214,29 @@ button:disabled{opacity:.5}
 </section>
 
 <section>
+<h2>📥 طلبات الإيداع التجريبية</h2>
+
+<p>
+مراجعة طلبات تفعيل الباقات وقبولها
+أو رفضها مع تسجيل ملاحظات الإدارة.
+</p>
+
+<a href="admin-deposits.html">
+فتح إدارة الإيداعات
+</a>
+
+<small>
+الطلبات افتراضية ولا تمثل إيداعات مالية حقيقية.
+</small>
+
+</section>
+
+<section>
 <h2>💳 طلبات السحب التجريبية</h2>
 <div class="grid" id="withdrawStats"></div>
+<button disabled>
+إدارة السحوبات — قريباً
+</button>
 </section>
 
 <section>
