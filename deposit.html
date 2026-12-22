@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,26 +6,91 @@
 <title>PROFIT PLUS | الإيداع التجريبي</title>
 
 <style>
+
 *{box-sizing:border-box}
+
 body{
 background:#0b1018;
 color:#fff;
-font:16px Arial;
+font-family:Arial,sans-serif;
 margin:0;
-padding:18px;
-line-height:1.7
+padding:16px;
+line-height:1.7;
 }
-main{max-width:650px;margin:auto}
-h1,h2,h3{color:#d4af37}
-header{text-align:center}
+
+main{
+max-width:650px;
+margin:auto;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+margin-bottom:22px;
+}
+
+.logo{
+color:#d4af37;
+font-size:24px;
+font-weight:bold;
+}
+
+.top-back{
+color:#d4af37;
+border:1px solid #66552b;
+border-radius:10px;
+padding:8px 14px;
+text-decoration:none;
+font-size:14px;
+}
+
+h1,h2,h3{
+color:#d4af37;
+}
+
+h1{
+text-align:center;
+font-size:23px;
+}
+
+h2{
+text-align:center;
+font-size:20px;
+}
+
 section,article{
-background:#171c26;
+background:linear-gradient(145deg,#1c2230,#171c26);
 border:1px solid #66552b;
 border-radius:18px;
 padding:18px;
-margin:14px 0
+margin:14px 0;
 }
-button,a{
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+}
+
+.stat{
+background:#171c26;
+border:1px solid #343944;
+border-radius:14px;
+padding:16px 8px;
+text-align:center;
+}
+
+.num{
+display:block;
+color:#d4af37;
+font-size:26px;
+font-weight:bold;
+margin-top:8px;
+}
+
+button{
 display:block;
 width:100%;
 padding:14px;
@@ -35,97 +99,273 @@ border:0;
 border-radius:12px;
 background:linear-gradient(135deg,#f0d478,#b89027);
 color:#111;
-font:bold 16px Arial;
+font:bold 15px Arial;
 text-align:center;
-text-decoration:none;
-cursor:pointer
+cursor:pointer;
 }
+
 select{
 width:100%;
 padding:15px;
+margin-top:10px;
 background:#0b1018;
 color:white;
 border:1px solid #66552b;
 border-radius:12px;
-font:inherit
+font:inherit;
 }
-button:disabled{opacity:.45;cursor:default}
-small{color:#a5acb8}
+
+button:disabled{
+background:#303744;
+color:#a5acb8;
+cursor:not-allowed;
+}
+
+select:disabled{
+opacity:.6;
+}
+
+small{
+color:#a5acb8;
+}
+
 .amount{
 font-size:32px;
 font-weight:bold;
-color:#d4af37
+color:#d4af37;
+direction:ltr;
+overflow-wrap:anywhere;
 }
+
 .preview{
 background:#10141e;
-border-radius:12px;
+border:1px solid #66552b;
+border-radius:14px;
 padding:15px;
 margin:15px 0;
-text-align:center
+text-align:center;
 }
+
+.plan-name{
+font-size:22px;
+font-weight:bold;
+color:#d4af37;
+}
+
 .notice{
-background:#211e15;
+background:#252319;
 border:1px solid #66552b;
 padding:14px;
 border-radius:12px;
-color:#f0d478
+color:#f0d478;
+font-size:13px;
+margin-bottom:18px;
 }
-.pending{color:#f0d478}
-.approved{color:#54d69b}
-.rejected,.error{color:#ff7777}
-.cancelled{color:#a5acb8}
-.success{color:#54d69b}
+
+.pending{
+color:#f0d478;
+}
+
+.approved,.success,.green{
+color:#54d69b;
+}
+
+.rejected,.error{
+color:#ff7777;
+}
+
+.cancelled,.muted{
+color:#a5acb8;
+}
+
 .secondary{
 background:#171c26;
 color:#d4af37;
-border:1px solid #66552b
+border:1px solid #66552b;
 }
-p{overflow-wrap:anywhere}
-[hidden]{display:none!important}
+
+.back{
+display:block;
+text-align:center;
+background:#171c26;
+color:#d4af37;
+border:1px solid #66552b;
+border-radius:12px;
+padding:15px;
+text-decoration:none;
+margin:20px 0;
+}
+
+.status{
+text-align:center;
+font-size:14px;
+}
+
+.line{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+padding:12px 0;
+border-bottom:1px solid #343944;
+}
+
+.line strong{
+text-align:left;
+overflow-wrap:anywhere;
+}
+
+.center{
+text-align:center;
+}
+
+.steps{
+background:#10141e;
+border:1px solid #343944;
+border-radius:12px;
+padding:14px;
+font-size:13px;
+color:#a5acb8;
+}
+
+p{
+overflow-wrap:anywhere;
+}
+
+[hidden]{
+display:none!important;
+}
+
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 </head>
 
 <body>
+
 <main>
 
-<header>
-<h1>PROFIT PLUS</h1>
-<h2>الإيداع التجريبي</h2>
+<header class="header">
+
+<a class="top-back" href="dashboard.html">
+→ رجوع
+</a>
+
+<div class="logo">
+PROFIT PLUS
+</div>
+
 </header>
+
+<h1>
+الإيداع التجريبي
+</h1>
 
 <div class="notice">
 هذه الصفحة للمحاكاة فقط.
 لا ترسل أموالاً أو USDT أو مستندات دفع.
+جميع الطلبات افتراضية ولا تتضمن معاملات مالية حقيقية.
 </div>
 
-<p id="msg" role="status">
+<p id="msg" class="status" role="status">
 جاري تحميل البيانات...
 </p>
 
+<button id="refresh" class="secondary" hidden>
+↻ تحديث البيانات والطلبات
+</button>
+
 <div id="panel" hidden>
+
+<h2>
+إحصائيات آخر 100 طلب
+</h2>
+
+<div class="grid">
+
+<div class="stat">
+
+<small>إجمالي الطلبات المعروضة</small>
+
+<span id="totalCount" class="num">
+—
+</span>
+
+</div>
+
+<div class="stat">
+
+<small>قيد المراجعة</small>
+
+<span id="pendingCount" class="num">
+—
+</span>
+
+</div>
+
+<div class="stat">
+
+<small>الطلبات المقبولة</small>
+
+<span id="approvedCount" class="num green">
+—
+</span>
+
+</div>
+
+<div class="stat">
+
+<small>الطلبات المرفوضة</small>
+
+<span id="rejectedCount" class="num rejected">
+—
+</span>
+
+</div>
+
+</div>
 
 <section>
 
-<h2>طلب تفعيل باقة</h2>
+<h2>
+طلب تفعيل باقة تجريبية
+</h2>
+
+<div id="membershipNotice" class="notice" hidden>
+</div>
 
 <label for="planSelect">
 اختر الباقة التجريبية
 </label>
 
 <select id="planSelect" disabled>
-<option value="">اختر الباقة</option>
+
+<option value="">
+اختر الباقة
+</option>
+
 </select>
 
 <div id="preview" class="preview" hidden>
 
-<small>قيمة الباقة الافتراضية</small>
+<div id="planName" class="plan-name">
+—
+</div>
 
-<div id="amount" class="amount">—</div>
+<small>
+قيمة الباقة الافتراضية
+</small>
 
-<p id="planName"></p>
+<div id="amount" class="amount">
+—
+</div>
+
 <p id="duration"></p>
+
+<small>
+لا يتطلب هذا الطلب دفع أموال حقيقية.
+</small>
 
 </div>
 
@@ -133,36 +373,47 @@ p{overflow-wrap:anywhere}
 إرسال طلب التفعيل التجريبي
 </button>
 
-<p id="actionMsg" role="status"></p>
+<p id="actionMsg" class="status" role="status">
+</p>
 
-<small>
-يتم تفعيل الباقة بعد مراجعة الإدارة.
-لا توجد عملية دفع حقيقية.
-</small>
+<div class="steps">
+
+<strong>مراحل معالجة الطلب:</strong>
+
+<p>1. اختيار الباقة التجريبية.</p>
+
+<p>2. إرسال طلب التفعيل.</p>
+
+<p>3. مراجعة الطلب من الإدارة.</p>
+
+<p>4. تفعيل العضوية عند الموافقة.</p>
+
+</div>
 
 </section>
 
 <section>
 
-<h2>سجل طلباتي</h2>
+<h2>
+سجل طلباتي
+</h2>
 
 <div id="history">
 جاري تحميل الطلبات...
 </div>
 
-<button id="refresh" class="secondary">
-↻ تحديث حالة الطلبات
-</button>
-
-<small>آخر 100 طلب.</small>
+<p class="center">
+<small>
+يتم عرض آخر 100 طلب تجريبي.
+</small>
+</p>
 
 </section>
 
 </div>
 
-<a href="packages.html">عرض الباقات</a>
-<a href="dashboard.html" class="secondary">
-العودة للرئيسية
+<a href="dashboard.html" class="back">
+العودة إلى لوحة التحكم
 </a>
 
 </main>
@@ -177,66 +428,169 @@ const client=supabase.createClient(
 const $=id=>document.getElementById(id);
 
 let user=null;
+
 let plans=[];
+
 let requests=[];
+
 let busy=false;
+
 let ready=false;
+
 let activeMembership=false;
 
-const money=v=>v==null?
-'—':'$'+Number(v).toFixed(2);
-
-const date=v=>v?
-new Date(v).toLocaleString(
-'ar-IQ',
-{timeZone:'Asia/Baghdad'}
-):'—';
+let pendingRequest=false;
 
 const statuses={
+
 pending:'قيد المراجعة',
-approved:'مقبول — تم تفعيل الباقة التجريبية',
+
+approved:'مقبول — تمت الموافقة على التفعيل التجريبي',
+
 rejected:'مرفوض',
+
 cancelled:'ملغى'
+
 };
+
+function money(value){
+
+if(value==null){
+
+return '—';
+
+}
+
+const n=Number(value);
+
+if(!Number.isFinite(n)||n<0){
+
+return '—';
+
+}
+
+return '$'+n.toLocaleString(
+
+'en-US',
+
+{
+
+minimumFractionDigits:2,
+
+maximumFractionDigits:2
+
+}
+
+);
+
+}
+
+function date(value){
+
+if(!value)return '—';
+
+const d=new Date(value);
+
+if(!Number.isFinite(d.getTime())){
+
+return '—';
+
+}
+
+return d.toLocaleString(
+
+'ar-IQ',
+
+{
+
+timeZone:'Asia/Baghdad'
+
+}
+
+);
+
+}
 
 function selectedPlan(){
 
 return plans.find(
+
 p=>String(p.id)===$('planSelect').value
+
 );
 
 }
 
 function hasPending(){
 
-return requests.some(
-r=>r.status==='pending'
-);
+return pendingRequest;
 
 }
 
 function updateButtons(){
 
 $('planSelect').disabled=
-busy||!ready||activeMembership||hasPending();
+
+busy||
+
+!ready||
+
+activeMembership||
+
+hasPending();
 
 $('submit').disabled=
-busy||!ready||!selectedPlan()||
-activeMembership||hasPending();
+
+busy||
+
+!ready||
+
+!selectedPlan()||
+
+activeMembership||
+
+hasPending();
 
 $('refresh').disabled=busy;
 
-if(activeMembership){
+const notice=$('membershipNotice');
 
-$('submit').textContent='لديك عضوية تجريبية سارية';
+notice.hidden=true;
+
+if(!ready){
+
+$('submit').textContent=
+
+'بانتظار تحميل البيانات';
+
+}else if(activeMembership){
+
+$('submit').textContent=
+
+'لديك عضوية تجريبية سارية';
+
+notice.textContent=
+
+'لديك عضوية تجريبية فعالة حالياً، ولا يمكنك إرسال طلب تفعيل جديد أثناء سريانها.';
+
+notice.hidden=false;
 
 }else if(hasPending()){
 
-$('submit').textContent='لديك طلب قيد المراجعة';
+$('submit').textContent=
+
+'لديك طلب قيد المراجعة';
+
+notice.textContent=
+
+'لديك طلب تفعيل تجريبي بانتظار قرار الإدارة. يمكنك تحديث الصفحة لمتابعة حالته.';
+
+notice.hidden=false;
 
 }else{
 
 $('submit').textContent=
+
 'إرسال طلب التفعيل التجريبي';
 
 }
@@ -251,11 +605,16 @@ $('preview').hidden=!p;
 
 if(p){
 
-$('amount').textContent=money(p.price);
+$('amount').textContent=
 
-$('planName').textContent=p.name;
+money(p.price);
+
+$('planName').textContent=
+
+p.name;
 
 $('duration').textContent=
+
 'مدة العضوية: '+p.duration_days+' يوم';
 
 }
@@ -269,35 +628,101 @@ function message(text,success=false){
 $('actionMsg').textContent=text;
 
 $('actionMsg').className=
-success?'success':'error';
+
+'status '+(success?'success':'error');
+
+}
+
+function mainMessage(text,type=''){
+
+$('msg').textContent=text;
+
+$('msg').className=
+
+'status '+type;
 
 }
 
 function addField(container,label,value){
 
-const p=document.createElement('p');
+const row=document.createElement('div');
 
-p.textContent=label+': '+(value??'—');
+row.className='line';
 
-container.append(p);
+const name=document.createElement('span');
+
+name.textContent=label;
+
+const val=document.createElement('strong');
+
+val.textContent=value??'—';
+
+val.dir='auto';
+
+row.append(name,val);
+
+container.append(row);
+
+}
+
+function renderStats(){
+
+$('totalCount').textContent=
+
+requests.length;
+
+$('pendingCount').textContent=
+
+requests.filter(
+
+r=>r.status==='pending'
+
+).length;
+
+$('approvedCount').textContent=
+
+requests.filter(
+
+r=>r.status==='approved'
+
+).length;
+
+$('rejectedCount').textContent=
+
+requests.filter(
+
+r=>r.status==='rejected'
+
+).length;
 
 }
 
 async function loadPlans(){
 
+const previous=$('planSelect').value;
+
 const r=await client.from('plans')
+
 .select('id,name,price,duration_days')
+
 .order('price',{ascending:true});
 
 if(r.error)throw r.error;
 
-plans=r.data||[];
+if(!Array.isArray(r.data)){
+
+throw new Error('Invalid plans response');
+
+}
+
+plans=r.data;
 
 $('planSelect').replaceChildren();
 
 const placeholder=document.createElement('option');
 
 placeholder.value='';
+
 placeholder.textContent='اختر الباقة';
 
 $('planSelect').append(placeholder);
@@ -309,9 +734,16 @@ const option=document.createElement('option');
 option.value=String(p.id);
 
 option.textContent=
+
 p.name+' — '+money(p.price);
 
 $('planSelect').append(option);
+
+}
+
+if(plans.some(p=>String(p.id)===previous)){
+
+$('planSelect').value=previous;
 
 }
 
@@ -322,42 +754,100 @@ showPreview();
 async function loadMembership(){
 
 const r=await client.from('profiles')
-.select('demo_plan_id,demo_started_at,demo_expires_at')
+
+.select(
+
+'demo_plan_id,demo_started_at,demo_expires_at'
+
+)
+
 .eq('id',user.id)
+
 .single();
 
 if(r.error)throw r.error;
 
 const p=r.data;
 
+const now=Date.now();
+
 activeMembership=Boolean(
+
 p.demo_plan_id!=null&&
+
 p.demo_started_at&&
+
 p.demo_expires_at&&
-new Date(p.demo_started_at).getTime()<=Date.now()&&
-new Date(p.demo_expires_at).getTime()>Date.now()
+
+new Date(p.demo_started_at).getTime()<=now&&
+
+new Date(p.demo_expires_at).getTime()>now
+
 );
+
+}
+
+async function loadPending(){
+
+const r=await client.from('pp_demo_deposits')
+
+.select('id')
+
+.eq('user_id',user.id)
+
+.eq('status','pending')
+
+.limit(1);
+
+if(r.error)throw r.error;
+
+if(!Array.isArray(r.data)){
+
+throw new Error('Invalid pending response');
+
+}
+
+pendingRequest=r.data.length>0;
 
 }
 
 async function loadHistory(){
 
 const r=await client.from('pp_demo_deposits')
-.select('id,plan_id,amount,status,created_at,processed_at,review_note')
+
+.select(
+
+'id,plan_id,amount,status,created_at,processed_at,review_note'
+
+)
+
 .eq('user_id',user.id)
+
 .order('created_at',{ascending:false})
+
 .order('id',{ascending:false})
+
 .limit(100);
 
 if(r.error)throw r.error;
 
-requests=r.data||[];
+if(!Array.isArray(r.data)){
+
+throw new Error('Invalid history response');
+
+}
+
+requests=r.data;
 
 $('history').replaceChildren();
 
+renderStats();
+
 if(!requests.length){
 
-$('history').textContent='لا توجد طلبات حتى الآن';
+$('history').textContent=
+
+'لا توجد طلبات تجريبية حتى الآن';
 
 return;
 
@@ -374,29 +864,102 @@ title.textContent='طلب #'+item.id;
 const status=document.createElement('strong');
 
 status.textContent=
+
 statuses[item.status]||'حالة غير معروفة';
 
 status.className=
-Object.hasOwn(statuses,item.status)?
-item.status:'';
+
+Object.hasOwn(statuses,item.status)
+
+?item.status:'';
 
 card.append(title,status);
 
 const plan=plans.find(
+
 p=>String(p.id)===String(item.plan_id)
+
 );
 
-addField(card,'الباقة',plan?.name||item.plan_id);
+addField(
 
-addField(card,'القيمة الافتراضية',money(item.amount));
+card,
 
-addField(card,'تاريخ الطلب',date(item.created_at));
+'الباقة',
 
-addField(card,'تاريخ المعالجة',date(item.processed_at));
+plan?.name||item.plan_id
+
+);
+
+addField(
+
+card,
+
+'القيمة الافتراضية',
+
+money(item.amount)
+
+);
+
+addField(
+
+card,
+
+'تاريخ الطلب',
+
+date(item.created_at)
+
+);
+
+addField(
+
+card,
+
+'تاريخ المعالجة',
+
+date(item.processed_at)
+
+);
 
 if(item.review_note){
 
-addField(card,'ملاحظة الإدارة',item.review_note);
+addField(
+
+card,
+
+'ملاحظة الإدارة',
+
+item.review_note
+
+);
+
+}
+
+if(item.status==='pending'){
+
+const p=document.createElement('p');
+
+p.className='muted';
+
+p.textContent=
+
+'بانتظار مراجعة الإدارة. لا توجد أموال محجوزة أو مدفوعة.';
+
+card.append(p);
+
+}
+
+if(item.status==='approved'){
+
+const p=document.createElement('p');
+
+p.className='success';
+
+p.textContent=
+
+'تمت الموافقة على طلب التفعيل التجريبي.';
+
+card.append(p);
 
 }
 
@@ -411,32 +974,81 @@ async function refresh(){
 if(busy)return;
 
 busy=true;
+
 ready=false;
+
+$('panel').hidden=true;
 
 updateButtons();
 
+mainMessage(
+
+'جاري تحديث البيانات...'
+
+);
+
 try{
 
+const auth=await client.auth.getUser();
+
+if(auth.error||!auth.data.user){
+
+location.replace('index.html');
+
+return;
+
+}
+
+user=auth.data.user;
+
+$('refresh').hidden=false;
+
+await loadPlans();
+
 await Promise.all([
+
 loadMembership(),
+
+loadPending(),
+
 loadHistory()
+
 ]);
 
 ready=true;
 
-$('msg').textContent='تم تحديث البيانات';
+$('panel').hidden=false;
 
-$('msg').className='success';
+mainMessage(
+
+'✓ تم تحديث البيانات والطلبات بنجاح',
+
+'success'
+
+);
 
 }catch(e){
 
-$('msg').textContent='تعذر تحديث البيانات';
+ready=false;
 
-$('msg').className='error';
+$('panel').hidden=true;
+
+$('refresh').hidden=false;
+
+mainMessage(
+
+'تعذر تحديث البيانات. حاول مجدداً.',
+
+'error'
+
+);
+
+console.error(e);
 
 }finally{
 
 busy=false;
+
 updateButtons();
 
 }
@@ -445,52 +1057,110 @@ updateButtons();
 
 async function submitRequest(){
 
-if(busy||!ready||activeMembership||hasPending())return;
+if(
+
+busy||
+
+!ready||
+
+activeMembership||
+
+hasPending()
+
+){
+
+return;
+
+}
 
 const p=selectedPlan();
 
 if(!p)return;
 
-if(!window.confirm(
-'هل تؤكد إرسال طلب تفعيل باقة '+p.name+
-' التجريبية دون دفع أموال؟'
-))return;
+const confirmation=
+
+'هل تؤكد إرسال طلب تفعيل تجريبي؟'+
+
+'\nالباقة: '+p.name+
+
+'\nالقيمة الافتراضية: '+money(p.price)+
+
+'\nالمدة: '+p.duration_days+' يوم'+
+
+'\nلن يتم دفع أي أموال حقيقية.';
+
+if(!window.confirm(confirmation)){
+
+return;
+
+}
 
 busy=true;
 
 updateButtons();
 
-$('actionMsg').textContent='جاري إرسال الطلب...';
+$('actionMsg').textContent=
 
-$('actionMsg').className='';
+'جاري إرسال الطلب...';
+
+$('actionMsg').className='status muted';
 
 try{
 
 const r=await client.rpc(
+
 'pp_request_demo_deposit',
-{p_plan_id:String(p.id)}
+
+{
+
+p_plan_id:String(p.id)
+
+}
+
 );
 
 if(r.error){
 
 const errors={
-'Pending request exists':'لديك طلب قيد المراجعة',
-'Membership already active':'لديك عضوية سارية',
-'Invalid plan':'الباقة غير صالحة',
-'Login required':'يجب تسجيل الدخول'
+
+'Pending request exists':
+
+'لديك طلب قيد المراجعة',
+
+'Membership already active':
+
+'لديك عضوية سارية',
+
+'Invalid plan':
+
+'الباقة غير صالحة',
+
+'Login required':
+
+'يجب تسجيل الدخول'
+
 };
 
 message(
+
 errors[r.error.message]||
+
 'تعذر إرسال الطلب'
+
 );
 
 }else if(r.data!=null){
 
 message(
-'تم إرسال الطلب التجريبي رقم #'+r.data+
+
+'✓ تم إرسال الطلب التجريبي رقم #'+
+
+r.data+
+
 ' بنجاح. بانتظار مراجعة الإدارة.',
+
 true
+
 );
 
 $('planSelect').value='';
@@ -499,19 +1169,28 @@ showPreview();
 
 }else{
 
-message('تعذر تأكيد نتيجة الطلب');
+message(
+
+'تعذر تأكيد نتيجة الطلب. تحقق من سجل الطلبات.'
+
+);
 
 }
 
 }catch(e){
 
 message(
-'تعذر تأكيد نتيجة العملية. تحقق من سجل الطلبات.'
+
+'تعذر تأكيد نتيجة العملية. تحقق من سجل الطلبات قبل إعادة المحاولة.'
+
 );
+
+console.error(e);
 
 }finally{
 
 busy=false;
+
 await refresh();
 
 }
@@ -519,52 +1198,48 @@ await refresh();
 }
 
 $('planSelect').addEventListener(
-'change',showPreview
+
+'change',
+
+showPreview
+
 );
 
 $('submit').addEventListener(
-'click',submitRequest
+
+'click',
+
+submitRequest
+
 );
 
 $('refresh').addEventListener(
-'click',refresh
+
+'click',
+
+refresh
+
 );
 
-async function run(){
+window.addEventListener(
 
-try{
+'pageshow',
 
-const r=await client.auth.getUser();
+event=>{
 
-if(r.error||!r.data.user){
+if(event.persisted&&!busy){
 
-location.replace('index.html');
-
-return;
-
-}
-
-user=r.data.user;
-
-await loadPlans();
-
-$('panel').hidden=false;
-
-await refresh();
-
-}catch(e){
-
-$('msg').textContent=
-'تعذر تحميل الصفحة. حاول مجدداً.';
-
-$('msg').className='error';
+refresh();
 
 }
 
 }
 
-run();
+);
+
+refresh();
 
 </script>
+
 </body>
 </html>
