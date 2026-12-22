@@ -149,7 +149,7 @@ onclick="register()">
 إنشاء حساب جديد
 </button>
 
-<p id="message" role="status"></p>
+<a href="reset.html" style="color:#d4af37">نسيت كلمة المرور؟</a><p id="message" role="status"></p>
 
 </div>
 
@@ -225,7 +225,7 @@ const {data,error} = await client.auth.signUp({
 options:{
 
 emailRedirectTo:
-"https://huseein2121.github.io/profit-plus/",
+new URL("index.html",location.href).href,
 
 data:{
 ref:new URLSearchParams(location.search).get("ref")

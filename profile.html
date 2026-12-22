@@ -92,7 +92,7 @@ button:disabled{opacity:.5}
 حفظ البيانات
 </button>
 
-<p id="message" role="status"></p>
+<a href="security.html">تغيير كلمة المرور</a><p id="message" role="status"></p>
 
 <a href="dashboard.html">
 العودة إلى الرئيسية
@@ -132,7 +132,7 @@ user.email || "";
 
 const {data,error} = await client
 .from("profiles")
-.select("full_name,member_id,referral_code")
+.select("full_name,member_number,referral_code")
 .eq("id",user.id)
 .single();
 
@@ -141,7 +141,7 @@ if(error) throw error;
 fullName.value=data.full_name || "";
 
 document.getElementById("memberId").value =
-data.member_id || "";
+data.member_number || "";
 
 document.getElementById("referralCode").value =
 data.referral_code || "";
