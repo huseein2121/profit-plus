@@ -1,12 +1,16 @@
- <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PROFIT PLUS</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
+
 body{
 background:#0b1018;
 color:white;
@@ -14,504 +18,354 @@ font-family:Arial,sans-serif;
 text-align:center;
 margin:0;
 padding:20px;
+min-height:100vh;
 }
-h1{color:#d4af37;font-size:36px}
+
+h1{
+color:#d4af37;
+font-size:36px;
+margin-top:45px;
+}
+
+.subtitle{
+color:#a5acb8;
+line-height:1.8;
+}
+
 .card{
-background:#171d28;
+background:#171c26;
 border:1px solid #d4af37;
-border-radius:20px;
+border-radius:22px;
 padding:25px;
 max-width:450px;
-margin:25px auto;
+margin:30px auto;
 }
+
 input{
 width:100%;
-padding:15px;
+padding:16px;
 margin:8px 0;
-border:1px solid #555;
-border-radius:10px;
+border:1px solid #444;
+border-radius:12px;
 background:#0b1018;
 color:white;
 font-size:16px;
+outline:none;
 }
+
+input:focus{
+border-color:#d4af37;
+}
+
 button{
 width:100%;
-padding:15px;
+padding:16px;
 margin-top:12px;
-background:#d4af37;
+background:linear-gradient(135deg,#f0d478,#b89027);
 color:#111;
 border:0;
-border-radius:10px;
+border-radius:12px;
 font-size:17px;
 font-weight:bold;
+cursor:pointer;
 }
-p{line-height:1.8}
-#message{color:#d4af37}
-[hidden]{display:none!important}
+
+button:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+
+.secondary{
+background:transparent;
+border:1px solid #d4af37;
+color:#d4af37;
+}
+
+#message{
+color:#d4af37;
+line-height:1.8;
+overflow-wrap:anywhere;
+}
+
+.badge{
+display:inline-block;
+background:#d4af3720;
+color:#d4af37;
+padding:8px 16px;
+border-radius:20px;
+font-size:13px;
+}
+
+.footer{
+color:#8b929e;
+font-size:13px;
+line-height:1.8;
+margin-top:30px;
+}
+
+[hidden]{
+display:none!important;
+}
 </style>
 </head>
+
 <body>
 
 <h1>PROFIT PLUS</h1>
-<p>منصة الإعلانات والمهام والمكافآت</p>
 
-<div class="card" id="auth">
+<p class="subtitle">
+منصة الإعلانات والمهام والمكافآت
+</p>
+
+<span class="badge">النسخة التجريبية</span>
+
+<p id="loading">جاري التحقق من الحساب...</p>
+
+<div class="card" id="auth" hidden>
+
 <h2>مرحباً بك</h2>
 
-<input id="email" type="email"
+<p class="subtitle">
+سجل الدخول أو أنشئ حساباً جديداً
+</p>
+
+<input id="email"
+type="email"
+autocomplete="email"
 placeholder="البريد الإلكتروني">
 
-<input id="password" type="password"
+<input id="password"
+type="password"
+autocomplete="current-password"
 placeholder="كلمة المرور">
 
-<button onclick="register()">
-إنشاء حساب
-</button>
-
-<button onclick="login()">
+<button id="loginBtn" onclick="login()">
 تسجيل الدخول
 </button>
-</div>
 
-<div class="card" id="dashboard" hidden>
-<h2>لوحة حسابك</h2>
-<p id="userEmail"></p>
-<p>المكافآت التجريبية</p>
-<h1>$0.00</h1>
-<p>المكافآت تعتمد على الإيرادات الفعلية</p>
-<button onclick="logout()">
-تسجيل الخروج
+<button id="registerBtn"
+class="secondary"
+onclick="register()">
+إنشاء حساب جديد
 </button>
-</div>
 
 <p id="message" role="status"></p>
 
+</div>
+
+<div class="footer">
+جميع الأرصدة والمكافآت تجريبية وغير قابلة للسحب الحقيقي.
+<br><br>
+© PROFIT PLUS 2026
+</div>
+
 <script>
+
 const client = supabase.createClient(
 "https://nrhmdcxcrextgderorqr.supabase.co",
 "sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
 );
 
 const msg = document.getElementById("message");
+const authBox = document.getElementById("auth");
+const loading = document.getElementById("loading");
+
+let redirecting = false;
+
+function goDashboard(){
+
+if(redirecting) return;
+
+redirecting = true;
+
+location.replace("dashboard.html");
+
+}
 
 function credentials(){
+
 return {
 email:document.getElementById("email").value.trim(),
 password:document.getElementById("password").value
 };
+
+}
+
+function busy(state){
+
+document.getElementById("loginBtn").disabled = state;
+
+document.getElementById("registerBtn").disabled = state;
+
 }
 
 async function register(){
-const c=credentials();
-if(!c.email || c.password.length<8){
-msg.textContent="أدخل البريد وكلمة مرور من 8 أحرف على الأقل";
+
+const c = credentials();
+
+if(!c.email || c.password.length < 8){
+
+msg.textContent =
+"أدخل البريد وكلمة مرور من 8 أحرف على الأقل";
+
 return;
+
 }
- const {data,error}=await client.auth.signUp({
-  ...c,
-  options:{
-    emailRedirectTo:"https://huseein2121.github.io/profit-plus/",
-    data:{
-      ref:new URLSearchParams(location.search).get("ref")
-    }
-  }
+
+busy(true);
+
+msg.textContent = "جاري إنشاء الحساب...";
+
+try{
+
+const {data,error} = await client.auth.signUp({
+
+...c,
+
+options:{
+
+emailRedirectTo:
+"https://huseein2121.github.io/profit-plus/",
+
+data:{
+ref:new URLSearchParams(location.search).get("ref")
+}
+
+}
+
 });
-msg.textContent=error
-? error.message
-: data.session
-? "تم إنشاء الحساب"
-: "تحقق من بريدك الإلكتروني لتأكيد الحساب";
+
+if(error){
+
+msg.textContent = error.message;
+return;
+
+}
+
+if(data.session){
+
+goDashboard();
+
+}else{
+
+msg.textContent =
+"تحقق من بريدك الإلكتروني لتأكيد الحساب";
+
+}
+
+}catch(error){
+
+msg.textContent = "تعذر الاتصال بالخادم";
+
+}finally{
+
+busy(false);
+
+}
+
 }
 
 async function login(){
-const {error}=await client.auth.signInWithPassword(credentials());
-msg.textContent=error
-? error.message
-: "تم تسجيل الدخول بنجاح";
+
+const c = credentials();
+
+if(!c.email || !c.password){
+
+msg.textContent =
+"أدخل البريد الإلكتروني وكلمة المرور";
+
+return;
+
 }
 
-async function logout(){
-const {error}=await client.auth.signOut();
-msg.textContent=error
-? error.message
-: "تم تسجيل الخروج";
+busy(true);
+
+msg.textContent = "جاري تسجيل الدخول...";
+
+try{
+
+const {data,error} =
+await client.auth.signInWithPassword(c);
+
+if(error){
+
+msg.textContent = error.message;
+return;
+
 }
 
-client.auth.onAuthStateChange((event,session)=>{
-document.getElementById("auth").hidden=!!session;
-document.getElementById("dashboard").hidden=!session;
-document.getElementById("userEmail").textContent=
-session?.user?.email || "";
-});
-</script>
-<script>
-const profileBox = document.createElement("div");
-profileBox.style.cssText =
-"border-top:1px solid #d4af37;margin-top:20px;padding:15px;overflow-wrap:anywhere";
+if(data.session){
 
-document.getElementById("dashboard").appendChild(profileBox);
+goDashboard();
 
-let profileRequest = 0;
+}
 
-async function loadProfile(session){
-  const request = ++profileRequest;
-  profileBox.textContent = "";
+}catch(error){
 
-  if(!session) return;
+msg.textContent = "تعذر الاتصال بالخادم";
 
-  profileBox.textContent = "جاري تحميل بيانات العضوية...";
+}finally{
 
-  const {data,error} = await client
-    .from("profiles")
-    .select("full_name,member_id,referral_code")
-    .eq("id",session.user.id)
-    .maybeSingle();
+busy(false);
 
-  if(request !== profileRequest) return;
+}
 
-  if(error || !data){
-    profileBox.textContent = "تعذر تحميل بيانات العضوية";
-    return;
-  }
-
-  profileBox.textContent = "";
-
-  const fields = [
-    ["الاسم",data.full_name],
-    ["رقم العضوية",data.member_id],
-    ["رمز الدعوة",data.referral_code]
-  ];
-
-  fields.forEach(([label,value])=>{
-    const p = document.createElement("p");
-    p.textContent = label + ": " + (value || "غير محدد");
-    profileBox.appendChild(p);
-  });
 }
 
 client.auth.onAuthStateChange((event,session)=>{
-  setTimeout(()=>loadProfile(session),0);
+
+if(session){
+
+goDashboard();
+
+}else{
+
+loading.hidden = true;
+authBox.hidden = false;
+
+}
+
 });
- const editNameBtn = document.createElement("button");
-editNameBtn.textContent = "تعديل الاسم";
-document.getElementById("dashboard").appendChild(editNameBtn);
 
-editNameBtn.onclick = async function () {
-  const name = prompt("أدخل اسمك الكامل");
-  if (!name || !name.trim()) return;
+async function checkSession(){
 
-  const {data: {user}} = await client.auth.getUser();
-  if (!user) return;
+try{
 
-  const {data, error} = await client
-    .from("profiles")
-    .update({full_name: name.trim()})
-    .eq("id", user.id)
-    .select("full_name")
-    .single();
+const {data,error} =
+await client.auth.getSession();
 
-  if (error || !data) {
-    alert("تعذر تعديل الاسم");
-    return;
-  }
+if(error){
 
-  alert("تم تعديل الاسم بنجاح");
-  location.reload();
-};
- const inviteBtn = document.createElement("button");
-inviteBtn.textContent = "نسخ رابط الدعوة";
-document.getElementById("dashboard").appendChild(inviteBtn);
-const referralCount = document.createElement("p");
-referralCount.textContent = "عدد المدعوين: ...";
-document.getElementById("dashboard").appendChild(referralCount);
+loading.hidden = true;
+authBox.hidden = false;
+msg.textContent = "تعذر التحقق من الجلسة";
+return;
 
-async function loadReferralCount() {
-  const {data, error} = await client.rpc("get_referral_count");
-  referralCount.textContent = error
-    ? "تعذر تحميل عدد المدعوين"
-    : "عدد المدعوين: " + data;
 }
 
-loadReferralCount();
-const tasksBox = document.createElement("div");
-document.getElementById("dashboard").appendChild(tasksBox);
+if(data.session){
 
-async function loadTasks() {
-  tasksBox.textContent = "جاري تحميل المهام...";
+goDashboard();
 
-  const {data, error} = await client
-    .from("tasks")
-    .select("title, description, reward_points")
-    .eq("active", true);
+}else{
 
-  if (error) {
-    tasksBox.textContent = "تعذر تحميل المهام";
-    return;
-  }
+loading.hidden = true;
+authBox.hidden = false;
 
-  tasksBox.textContent = "";
-
-  const heading = document.createElement("h2");
-  heading.textContent = "المهام المتاحة";
-  tasksBox.appendChild(heading);
-
-  data.forEach(task => {
-    const item = document.createElement("div");
-    item.style.cssText = "border:1px solid #c9a52d;border-radius:15px;padding:15px;margin:15px 0;";
-
-    const title = document.createElement("h3");
-    title.textContent = task.title;
-
-    const desc = document.createElement("p");
-    desc.textContent = task.description;
-
-    const reward = document.createElement("p");
-    reward.style.color = "#c9a52d";
-    reward.textContent = "+" + task.reward_points + " نقاط تجريبية";
-
-    item.append(title, desc, reward);
-    tasksBox.appendChild(item);
-  });
 }
 
-loadTasks();
- const demoBox = document.createElement("div");
-document.getElementById("dashboard").appendChild(demoBox);
+}catch(error){
 
-const pointsText = document.createElement("h2");
-demoBox.appendChild(pointsText);
+loading.hidden = true;
+authBox.hidden = false;
+msg.textContent = "تعذر الاتصال بالخادم";
 
-const demoBtn = document.createElement("button");
-demoBtn.textContent = "إكمال مهمة قراءة التعليمات";
-demoBox.appendChild(demoBtn);
-
-const demoTaskId =
-"e9c9b5d8-ef72-4f69-b12c-493c15279724";
-
-async function refreshDemoPoints() {
-  const {data, error} = await client
-    .from("task_completions")
-    .select("task_id, points");
-
-  if (error) {
-    pointsText.textContent = "تعذر تحميل النقاط";
-    return;
-  }
-
-  const total = data.reduce(
-    (sum, row) => sum + row.points, 0
-  );
-
-  pointsText.textContent =
-    "رصيد النقاط التجريبية: " + total;
-
-  const done = data.some(
-    row => row.task_id === demoTaskId
-  );
-
-  demoBtn.disabled = done;
-  demoBtn.textContent = done
-    ? "تم إكمال المهمة"
-    : "إكمال مهمة قراءة التعليمات";
 }
 
-demoBtn.onclick = async function () {
-  demoBtn.disabled = true;
-
-  const {data, error} = await client.rpc(
-    "complete_demo_task",
-    {p_task_id: demoTaskId}
-  );
-
-  if (error) {
-    alert("تعذر إكمال المهمة");
-    demoBtn.disabled = false;
-    return;
-  }
-
-  alert("النقاط المضافة: " + data);
-  await refreshDemoPoints();
-};
-
-refreshDemoPoints();
-client.auth.onAuthStateChange(() => {
-  setTimeout(loadReferralCount, 0);
-});
-inviteBtn.onclick = async function () {
-  const {data: {user}} = await client.auth.getUser();
-  if (!user) return;
-
-  const {data, error} = await client
-    .from("profiles")
-    .select("referral_code")
-    .eq("id", user.id)
-    .single();
-
-  if (error || !data?.referral_code) {
-    alert("تعذر تحميل رابط الدعوة");
-    return;
-  }
-
-  const url = new URL(location.href);
-  url.search = "";
-  url.hash = "";
-  url.searchParams.set("ref", data.referral_code);
-
-  try {
-    await navigator.clipboard.writeText(url.href);
-    alert("تم نسخ رابط الدعوة بنجاح");
-  } catch {
-    prompt("انسخ رابط الدعوة", url.href);
-  }
-};
- const historyBox = document.createElement("div");
-historyBox.style.cssText =
-  "margin-top:25px;padding:15px;border:1px solid #d4af37;border-radius:15px";
-
-document.getElementById("dashboard").appendChild(historyBox);
-
-async function loadTaskHistory() {
-  historyBox.replaceChildren();
-
-  const heading = document.createElement("h3");
-  heading.textContent = "سجل المهام والمكافآت";
-  heading.style.color = "#d4af37";
-  historyBox.appendChild(heading);
-
-  const {data, error} = await client.rpc("get_task_history");
-
-  if (error) {
-    historyBox.append("تعذر تحميل سجل المهام");
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    historyBox.append("لا توجد مهام مكتملة");
-    return;
-  }
-
-  data.forEach(task => {
-    const item = document.createElement("div");
-    item.style.cssText =
-      "padding:15px;border-bottom:1px solid #444";
-
-    const name = document.createElement("h4");
-    name.textContent = task.task_title;
-
-    const points = document.createElement("p");
-    points.style.color = "#d4af37";
-    points.textContent = "+" + task.points + " نقاط تجريبية";
-
-    const date = document.createElement("p");
-    date.textContent = new Date(task.completed_at)
-      .toLocaleString("ar-IQ");
-
-    item.append(name, points, date);
-    historyBox.appendChild(item);
-  });
 }
 
-client.auth.onAuthStateChange((event, session) => {
-  historyBox.hidden = !session;
-  if (session) {
-    setTimeout(loadTaskHistory, 0);
-  } else {
-    historyBox.replaceChildren();
-  }
-});
- const adminPanel = document.createElement("section");
+checkSession();
 
-adminPanel.style.cssText = `
-display:none;
-background:#171c26;
-border:1px solid #d4af37;
-border-radius:20px;
-padding:20px;
-margin:20px auto;
-max-width:600px;
-`;
-
-adminPanel.innerHTML = `
-<h2 style="color:#d4af37">
-لوحة الإدارة
-</h2>
-
-<div id="ppAdminStats" style="
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:12px;
-"></div>
-
-<button id="ppAdminRefresh">
-تحديث الإحصائيات
-</button>
-`;
-
-document.body.appendChild(adminPanel);
-
-let adminRequest = 0;
-
-async function loadAdminPanel() {
-  const request = ++adminRequest;
-
-  adminPanel.style.display = "none";
-
-  const statsBox =
-    document.getElementById("ppAdminStats");
-
-  statsBox.replaceChildren();
-
-  const {data, error} =
-    await client.rpc("admin_stats");
-
-  if (request !== adminRequest) return;
-
-  if (error || !data) return;
-
-  const stats = [
-    ["عدد الأعضاء", data.total_users],
-    ["عدد المهام", data.total_tasks],
-    ["المهام المكتملة", data.completed_tasks],
-    ["النقاط التجريبية", data.total_points]
-  ];
-
-  stats.forEach(([label, value]) => {
-    const box = document.createElement("div");
-
-    box.style.cssText = `
-    border:1px solid #d4af37;
-    border-radius:12px;
-    padding:15px;
-    `;
-
-    const number = document.createElement("h2");
-    number.style.color = "#d4af37";
-    number.textContent = value ?? 0;
-
-    const name = document.createElement("p");
-    name.textContent = label;
-
-    box.append(number, name);
-    statsBox.appendChild(box);
-  });
-
-  adminPanel.style.display = "block";
-}
-
-document.getElementById("ppAdminRefresh")
-.onclick = loadAdminPanel;
-
-client.auth.onAuthStateChange((event, session) => {
-  adminRequest++;
-  adminPanel.style.display = "none";
-
-  document.getElementById("ppAdminStats")
-  .replaceChildren();
-
-  if (session) {
-    setTimeout(loadAdminPanel, 0);
-  }
-});
 </script>
 </body>
 </html>
