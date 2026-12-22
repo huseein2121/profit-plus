@@ -10,6 +10,7 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
 margin:0;
 background:#0b1018;
@@ -17,6 +18,7 @@ color:white;
 font-family:Arial,sans-serif;
 padding-bottom:100px;
 }
+
 header{
 background:#171c26;
 padding:18px;
@@ -25,12 +27,14 @@ align-items:center;
 justify-content:space-between;
 border-bottom:1px solid #d4af37;
 }
+
 .logo{
 color:#d4af37;
 font-size:23px;
 font-weight:bold;
 letter-spacing:1px;
 }
+
 button{
 background:#d4af37;
 color:#111;
@@ -40,14 +44,20 @@ border-radius:10px;
 font-size:20px;
 cursor:pointer;
 }
+
+button:disabled{opacity:.5}
+
 nav{
 display:none;
 background:#171c26;
 padding:15px;
 }
+
 nav.open{display:block}
-nav a{
+
+nav a,nav button{
 display:block;
+width:100%;
 padding:14px;
 margin:7px 0;
 color:white;
@@ -55,20 +65,33 @@ text-decoration:none;
 background:#202632;
 border-radius:10px;
 border-right:3px solid #d4af37;
+font-size:15px;
+text-align:right;
 }
+
+nav .logout{
+background:#8e1616;
+border-right:3px solid #ef5350;
+}
+
 main{
 padding:18px;
 max-width:900px;
 margin:auto;
 }
+
 h1,h2,h3{color:#d4af37}
+
 .welcome{margin:15px 0 25px}
+
 .welcome h2{margin-bottom:8px}
+
 .note{
 color:#a5acb8;
 font-size:13px;
 line-height:1.8;
 }
+
 .demo{
 display:inline-block;
 background:#302b1c;
@@ -77,6 +100,7 @@ padding:7px 14px;
 border-radius:20px;
 font-size:12px;
 }
+
 .wallet{
 background:linear-gradient(135deg,#292820,#171c26);
 border:1px solid #d4af37;
@@ -85,6 +109,7 @@ padding:24px 18px;
 box-shadow:0 8px 30px #0004;
 text-align:center;
 }
+
 .balance{
 font-size:43px;
 font-weight:bold;
@@ -92,6 +117,7 @@ color:#d4af37;
 direction:ltr;
 margin:18px 0;
 }
+
 .wallet-details{
 display:grid;
 grid-template-columns:repeat(2,minmax(0,1fr));
@@ -100,6 +126,7 @@ margin-top:20px;
 padding-top:18px;
 gap:15px;
 }
+
 .money{
 color:#e7c765;
 font-size:23px;
@@ -107,12 +134,16 @@ font-weight:bold;
 direction:ltr;
 margin:10px 0;
 }
+
+.green{color:#51dc91}
+
 .stats{
 display:grid;
 grid-template-columns:repeat(2,minmax(0,1fr));
 gap:10px;
 margin:15px 0;
 }
+
 .stat{
 background:#171c26;
 border:1px solid #303642;
@@ -120,17 +151,84 @@ border-radius:16px;
 padding:18px 8px;
 text-align:center;
 }
+
 .stat strong{
 display:block;
 color:#d4af37;
 font-size:28px;
 margin:10px 0;
 }
+
+.membership{
+background:linear-gradient(135deg,#292820,#171c26);
+border:1px solid #d4af37;
+border-radius:22px;
+padding:18px;
+margin:20px 0;
+}
+
+.membership-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+}
+
+.membership-header h3{
+margin:8px 0;
+}
+
+.plan-name{
+background:#40351c;
+color:#f0d478;
+padding:8px 12px;
+border-radius:10px;
+font-weight:bold;
+font-size:14px;
+}
+
+.plan-stats{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+margin:18px 0;
+}
+
+.plan-stat{
+background:#0b1018;
+border:1px solid #343944;
+border-radius:14px;
+padding:15px 5px;
+text-align:center;
+}
+
+.progress{
+height:11px;
+background:#343944;
+border-radius:20px;
+overflow:hidden;
+margin:15px 0;
+}
+
+.progress-fill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#b89027,#f0d478);
+transition:width .4s;
+}
+
+#practiceStatus{
+text-align:center;
+font-size:14px;
+color:#51dc91;
+}
+
 .grid{
 display:grid;
 grid-template-columns:repeat(3,minmax(0,1fr));
 gap:10px;
 }
+
 .service{
 background:#171c26;
 border:1px solid #343944;
@@ -142,15 +240,18 @@ text-decoration:none;
 font-size:14px;
 transition:.2s;
 }
+
 .service:hover{
 border-color:#d4af37;
 transform:translateY(-3px);
 }
+
 .service span{
 display:block;
 font-size:29px;
 margin-bottom:12px;
 }
+
 .ad-banner,.daily-banner{
 background:linear-gradient(135deg,#302719,#171c26);
 border:1px solid #d4af37;
@@ -159,20 +260,25 @@ padding:20px;
 margin:20px 0;
 text-align:center;
 }
+
 .ad-banner h3,.daily-banner h3{
 margin:8px 0;
 font-size:22px;
 }
+
 .emoji{font-size:40px}
+
 .daily-banner{
 background:linear-gradient(135deg,#292820,#171c26);
 }
+
 .week{
 display:grid;
 grid-template-columns:repeat(7,minmax(0,1fr));
 gap:5px;
 margin:18px 0;
 }
+
 .day{
 background:#252b36;
 border:1px solid #414550;
@@ -181,11 +287,13 @@ padding:12px 2px;
 font-size:12px;
 color:#d4af37;
 }
+
 .day span{
 display:block;
 font-size:19px;
 margin-bottom:6px;
 }
+
 .invite{
 background:linear-gradient(135deg,#27251e,#171c26);
 border:1px solid #8d7534;
@@ -194,6 +302,7 @@ padding:20px;
 margin-top:22px;
 text-align:center;
 }
+
 .action{
 display:block;
 background:linear-gradient(135deg,#f0d478,#b89027);
@@ -203,7 +312,9 @@ border-radius:12px;
 text-decoration:none;
 font-weight:bold;
 margin-top:15px;
+text-align:center;
 }
+
 .bottom-nav{
 position:fixed;
 bottom:0;
@@ -217,6 +328,7 @@ padding:12px 3px;
 padding-bottom:calc(12px + env(safe-area-inset-bottom));
 z-index:100;
 }
+
 .bottom-nav a{
 color:#a5acb8;
 text-decoration:none;
@@ -224,23 +336,28 @@ text-align:center;
 font-size:10px;
 flex:1;
 }
+
 .bottom-nav span{
 display:block;
 font-size:22px;
 margin-bottom:5px;
 }
+
 .bottom-nav .active{color:#d4af37}
+
 footer{
 text-align:center;
 color:#9299a5;
 padding:25px;
 font-size:12px;
 }
+
 #status{
 color:#e7c765;
 text-align:center;
 font-size:13px;
 }
+
 @media(max-width:360px){
 .money{font-size:18px}
 .note{font-size:12px}
@@ -248,58 +365,80 @@ font-size:13px;
 .bottom-nav a{font-size:9px}
 .day{font-size:10px}
 }
+
 </style>
 </head>
 
 <body>
 
 <header>
-<button onclick="toggleMenu()">☰</button>
+<button onclick="toggleMenu()" aria-label="القائمة">☰</button>
+
 <div class="logo">PROFIT PLUS</div>
+
 <a href="profile.html"
 style="font-size:25px;text-decoration:none">👤</a>
 </header>
 
 <nav id="menu">
+
 <a href="dashboard.html">🏠 الرئيسية</a>
 <a href="profile.html">👤 حسابي</a>
-<a href="tasks.html">📋 المهام</a><a href="practice.html">المهام اليومية التدريبية</a>
+<a href="practice.html">📋 المهام اليومية التدريبية</a>
+<a href="tasks.html">📝 المهام العامة</a>
 <a href="ads.html">📢 مركز الإعلانات</a>
 <a href="daily.html">📅 الحضور اليومي</a>
 <a href="packages.html">💎 الباقات</a>
 <a href="rewards.html">🎁 المكافآت</a>
-<a href="withdraw.html">💳 السحب</a>
+<a href="withdraw.html">💳 السحب التجريبي</a>
 <a href="referral.html">👥 دعوة الأصدقاء</a>
 <a href="history.html">📜 سجل العمليات</a>
-<a href="support.html">🎧 الدعم الفني</a><a href="security.html">🔒 الأمان</a><a href="about.html">من نحن</a><a href="deposit.html">الإيداع (غير متاح)</a><a href="admin.html">الإدارة</a>
-<a href="index.html">العودة إلى الحساب الحالي</a>
+<a href="support.html">🎧 الدعم الفني</a>
+<a href="security.html">🔒 الأمان</a>
+<a href="about.html">من نحن</a>
+<a href="deposit.html">الإيداع (غير متاح)</a>
+<a href="admin.html" id="adminLink" hidden>⚙️ الإدارة</a>
+
+<button class="logout" id="logoutBtn">
+🚪 تسجيل الخروج
+</button>
+
 </nav>
 
 <main>
 
 <div class="welcome">
+
 <span class="demo">النسخة التجريبية</span>
-<h2>مرحباً بك 👋</h2>
+
+<h2 id="welcomeName">مرحباً بك 👋</h2>
+
+<p class="note">
+رقم العضوية:
+<strong id="memberNumber">—</strong>
+</p>
+
 <p class="note">
 منصة PROFIT PLUS للمهام والمكافآت
 </p>
+
 </div>
 
 <div class="wallet">
 
-<p>إجمالي الرصيد التجريبي</p>
+<p>إجمالي المكافآت العامة التجريبية</p>
 
-<div class="balance"
-id="dashboardBalance">...</div>
+<div class="balance" id="dashboardBalance">...</div>
 
 <p class="note">
-رصيد تجريبي غير قابل للسحب
+رصيد افتراضي غير قابل للسحب المالي
+ولا يشمل مكافآت الباقات
 </p>
 
 <div class="wallet-details">
 
 <div>
-<div class="note">مكافآت المهام</div>
+<div class="note">مكافآت المهام العامة</div>
 <div class="money" id="taskBalance">...</div>
 </div>
 
@@ -321,6 +460,63 @@ id="dashboardBalance">...</div>
 </div>
 </div>
 
+<section class="membership">
+
+<div class="membership-header">
+
+<h3>💎 عضويتي الحالية</h3>
+
+<div class="plan-name" id="planName">...</div>
+
+</div>
+
+<div class="plan-stats">
+
+<div class="plan-stat">
+<div class="note">مكافأة اليوم التجريبية</div>
+<div class="money green" id="planDaily">...</div>
+</div>
+
+<div class="plan-stat">
+<div class="note">المكتسب اليوم</div>
+<div class="money" id="planEarnedToday">...</div>
+</div>
+
+<div class="plan-stat">
+<div class="note">إجمالي مكافآت الباقات</div>
+<div class="money" id="planTotal">...</div>
+</div>
+
+<div class="plan-stat">
+<div class="note">المهام اليومية</div>
+<div class="money" id="practiceCount">...</div>
+</div>
+
+</div>
+
+<div class="progress">
+<div class="progress-fill" id="practiceProgress"></div>
+</div>
+
+<p id="practiceStatus" role="status"></p>
+
+<p class="note" id="planExpiry"></p>
+
+<a class="action" href="practice.html">
+دخول المهام اليومية
+</a>
+
+<a class="action" href="packages.html">
+عرض الباقات
+</a>
+
+<p class="note" style="text-align:center">
+مكافآت الباقات افتراضية ومنفصلة عن الرصيد العام،
+وغير قابلة للسحب المالي.
+</p>
+
+</section>
+
 <div class="stats">
 
 <div class="stat">
@@ -332,7 +528,7 @@ id="dashboardBalance">...</div>
 <div class="stat">
 ✅
 <strong id="completedTasks">...</strong>
-<div class="note">المهام المكتملة</div>
+<div class="note">المهام العامة المكتملة</div>
 </div>
 
 <div class="stat">
@@ -390,8 +586,8 @@ id="dashboardBalance">...</div>
 <h3>مركز الإعلانات</h3>
 
 <p class="note">
-شاهد صور المنتجات واضغط إعجاب
-واحصل على مكافآت تجريبية
+شاهد صور المنتجات التجريبية
+وأكمل المهام التدريبية
 </p>
 
 <p class="note">
@@ -408,8 +604,12 @@ id="dashboardBalance">...</div>
 
 <div class="grid">
 
+<a class="service" href="practice.html">
+<span>📋</span>المهام اليومية
+</a>
+
 <a class="service" href="tasks.html">
-<span>📋</span>المهام
+<span>📝</span>المهام العامة
 </a>
 
 <a class="service" href="ads.html">
@@ -428,8 +628,12 @@ id="dashboardBalance">...</div>
 <span>🎁</span>المكافآت
 </a>
 
+<a class="service" href="deposit.html">
+<span>💰</span>الإيداع غير متاح
+</a>
+
 <a class="service" href="withdraw.html">
-<span>💳</span>السحب
+<span>💳</span>السحب التجريبي
 </a>
 
 <a class="service" href="referral.html">
@@ -451,13 +655,17 @@ id="dashboardBalance">...</div>
 </div>
 
 <div class="invite">
+
 <h3>👥 ادعُ أصدقاءك</h3>
+
 <p class="note">
-شارك رابط دعوتك واحصل على مكافآت تجريبية
+شارك رابط دعوتك واختبر نظام الإحالات التجريبي
 </p>
+
 <a class="action" href="referral.html">
 دعوة الأصدقاء
 </a>
+
 </div>
 
 </main>
@@ -474,12 +682,12 @@ id="dashboardBalance">...</div>
 <span>🏠</span>الرئيسية
 </a>
 
-<a href="tasks.html">
+<a href="practice.html">
 <span>📋</span>المهام
 </a>
 
-<a href="ads.html">
-<span>📢</span>الإعلانات
+<a href="packages.html">
+<span>💎</span>الباقات
 </a>
 
 <a href="rewards.html">
@@ -503,18 +711,211 @@ document.getElementById("menu")
 .classList.toggle("open");
 }
 
-const client = supabase.createClient(
+const client=supabase.createClient(
 "https://nrhmdcxcrextgderorqr.supabase.co",
 "sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
 );
 
 function formatUSD(points){
-return "$"+
-(Number(points || 0)/100).toFixed(2);
+return "$"+(Number(points||0)/100).toFixed(2);
 }
 
 function show(id,value){
 document.getElementById(id).textContent=value;
+}
+
+function baghdadDate(){
+
+const parts=new Intl.DateTimeFormat("en-CA",{
+timeZone:"Asia/Baghdad",
+year:"numeric",
+month:"2-digit",
+day:"2-digit"
+}).formatToParts(new Date());
+
+const values={};
+
+for(const part of parts){
+values[part.type]=part.value;
+}
+
+return values.year+"-"+values.month+"-"+values.day;
+
+}
+
+async function sumRows(table,column,userId,orderColumns,dateColumn,date){
+
+let total=0;
+let offset=0;
+const pageSize=500;
+
+while(true){
+
+let query=client.from(table)
+.select(column)
+.eq("user_id",userId);
+
+if(dateColumn){
+query=query.eq(dateColumn,date);
+}
+
+for(const orderColumn of orderColumns){
+query=query.order(orderColumn);
+}
+
+const {data,error}=await query.range(
+offset,offset+pageSize-1
+);
+
+if(error) throw error;
+
+const rows=data||[];
+
+for(const row of rows){
+total+=Number(row[column]||0);
+}
+
+if(rows.length<pageSize) break;
+
+offset+=pageSize;
+
+}
+
+return total;
+
+}
+
+async function loadMembership(user){
+
+try{
+
+const date=baghdadDate();
+
+const [profile,daily,completed,earned,total]=
+await Promise.all([
+
+client.from("profiles")
+.select("full_name,member_number,demo_plan_id,demo_started_at,demo_expires_at")
+.eq("id",user.id)
+.single(),
+
+client.rpc("pp_get_daily_demo_reward"),
+
+client.from("pp_daily_practice")
+.select("ad_id",{count:"exact",head:true})
+.eq("user_id",user.id)
+.eq("practice_date",date),
+
+sumRows(
+"pp_practice_rewards",
+"reward_points",
+user.id,
+["reward_date","ad_id"],
+"reward_date",
+date
+),
+
+sumRows(
+"pp_practice_rewards",
+"reward_points",
+user.id,
+["reward_date","ad_id"]
+)
+
+]);
+
+if(profile.error) throw profile.error;
+if(daily.error) throw daily.error;
+if(completed.error) throw completed.error;
+
+const p=profile.data;
+
+show("welcomeName",
+p.full_name
+?"مرحباً بك، "+p.full_name+" 👋"
+:"مرحباً بك 👋"
+);
+
+show("memberNumber",p.member_number??"—");
+
+const active=
+p.demo_plan_id!=null &&
+p.demo_started_at!=null &&
+p.demo_expires_at!=null &&
+new Date(p.demo_started_at).getTime()<=Date.now() &&
+new Date(p.demo_expires_at).getTime()>Date.now();
+
+if(active){
+
+const {data:plan,error}=await client
+.from("plans")
+.select("name")
+.eq("id",p.demo_plan_id)
+.single();
+
+if(error) throw error;
+
+show("planName",plan.name);
+
+show("planExpiry",
+"انتهاء العضوية التجريبية: "+
+new Date(p.demo_expires_at)
+.toLocaleDateString("ar-IQ",{
+timeZone:"Asia/Baghdad"
+})
+);
+
+}else{
+
+show("planName","غير مفعلة");
+
+show("planExpiry",
+"لا توجد عضوية تجريبية سارية"
+);
+
+}
+
+const count=completed.count??0;
+
+show("planDaily",formatUSD(daily.data));
+
+show("planEarnedToday",formatUSD(earned));
+
+show("planTotal",formatUSD(total));
+
+show("practiceCount",count+" / 10");
+
+document.getElementById("practiceProgress")
+.style.width=Math.min(100,count*10)+"%";
+
+show("practiceStatus",
+count>=10
+?"✓ اكتملت مهام اليوم"
+:active
+?"متبقي "+Math.max(0,10-count)+" مهام اليوم"
+:"يمكنك تجربة المهام التدريبية"
+);
+
+}catch(error){
+
+for(const id of [
+"planName",
+"planDaily",
+"planEarnedToday",
+"planTotal",
+"practiceCount"
+]){
+show(id,"—");
+}
+
+show("practiceStatus",
+"تعذر تحميل بيانات العضوية والمكافآت"
+);
+
+console.error(error);
+
+}
+
 }
 
 let loading=false;
@@ -522,6 +923,7 @@ let loading=false;
 async function loadDashboard(){
 
 if(loading) return;
+
 loading=true;
 
 try{
@@ -531,10 +933,26 @@ show("status","");
 const {data:{user},error:authError}=
 await client.auth.getUser();
 
-if(authError || !user){
-location.href="index.html";
+if(authError||!user){
+location.replace("index.html");
 return;
 }
+
+const membershipPromise=loadMembership(user);
+
+const adminPromise=client.rpc("is_admin")
+.then(result=>{
+
+const link=document.getElementById("adminLink");
+
+if(!result.error&&result.data===true){
+
+link.hidden=false;
+link.style.display="block";
+
+}
+
+}).catch(console.error);
 
 const [count,referral,total,tasks,ads,daily]=
 await Promise.all([
@@ -546,15 +964,15 @@ client.rpc("get_referral_points"),
 client.rpc("get_total_demo_points"),
 
 client.from("task_completions")
-.select("points")
+.select("points",{count:"exact"})
 .eq("user_id",user.id),
 
 client.from("ad_views")
-.select("reward_points")
+.select("reward_points",{count:"exact"})
 .eq("user_id",user.id),
 
 client.from("daily_checkins")
-.select("reward_points", {count:"exact"})
+.select("reward_points",{count:"exact"})
 .eq("user_id",user.id)
 
 ]);
@@ -562,118 +980,168 @@ client.from("daily_checkins")
 let failed=false;
 
 if(count.error){
+
 show("dashboardReferralCount","—");
 failed=true;
+
 }else{
-show("dashboardReferralCount",count.data ?? 0);
+
+show("dashboardReferralCount",count.data??0);
+
 }
 
 if(referral.error){
+
 show("dashboardReferralPoints","—");
 failed=true;
+
 }else{
+
 show("dashboardReferralPoints",
 formatUSD(referral.data));
+
 }
 
 if(total.error){
+
 show("dashboardBalance","—");
 failed=true;
+
 }else{
-show("dashboardBalance",
-formatUSD(total.data));
+
+show("dashboardBalance",formatUSD(total.data));
+
 }
 
-if(tasks.error){
+function renderRows(result,column,balanceId,countId){
 
-show("taskBalance","—");
-show("completedTasks","—");
+if(result.error){
+
+show(balanceId,"—");
+show(countId,"—");
 failed=true;
+return;
 
-}else{
+}
 
-const completed=tasks.data || [];
+const rows=result.data||[];
 
-const taskPoints=completed.reduce(
-(sum,item)=>sum+Number(item.points || 0),0
+const points=rows.reduce(
+(sum,item)=>sum+Number(item[column]||0),0
 );
 
-show("taskBalance",formatUSD(taskPoints));
-show("completedTasks",completed.length);
+show(countId,result.count??rows.length);
 
-}
+if(result.count!==null &&
+result.count!==rows.length){
 
-if(ads.error){
-
-show("adBalance","—");
-show("completedAds","—");
+show(balanceId,"—");
 failed=true;
 
 }else{
 
-const completedAds=ads.data || [];
+show(balanceId,formatUSD(points));
 
-const adPoints=completedAds.reduce(
-(sum,item)=>sum+Number(item.reward_points || 0),0
+}
+
+}
+
+renderRows(
+tasks,"points","taskBalance","completedTasks"
 );
 
-show("adBalance",formatUSD(adPoints));
-show("completedAds",completedAds.length);
-
-}
-
-if(daily.error){
-
-show("dailyBalance","—");
-show("dailyCount","—");
-failed=true;
-
-}else{
-
-const checkins=daily.data || [];
-
-const dailyPoints=checkins.reduce(
-(sum,item)=>sum+Number(item.reward_points || 0),0
+renderRows(
+ads,"reward_points","adBalance","completedAds"
 );
 
-show("dailyBalance",
-daily.count===checkins.length
-? formatUSD(dailyPoints)
-: "—");
-
-show("dailyCount",
-daily.count ?? checkins.length);
-
-if(daily.count!==null &&
-daily.count!==checkins.length){
-failed=true;
-}
-
-}
+renderRows(
+daily,"reward_points","dailyBalance","dailyCount"
+);
 
 if(failed){
+
 show("status",
-"تعذر تحميل بعض البيانات، حاول تحديث الصفحة");
+"تعذر تحميل بعض البيانات، حاول تحديث الصفحة"
+);
+
 }
+
+await Promise.all([membershipPromise,adminPromise]);
 
 }catch(error){
 
 show("status","تعذر تحميل بيانات الحساب");
+
 console.error(error);
 
 }finally{
+
 loading=false;
+
 }
 
 }
+
+const adminLink=document.getElementById("adminLink");
+adminLink.style.display="none";
+
+const logoutBtn=document.getElementById("logoutBtn");
+
+logoutBtn.onclick=async()=>{
+
+if(!confirm("هل تريد تسجيل الخروج؟")) return;
+
+logoutBtn.disabled=true;
+
+logoutBtn.textContent="جاري تسجيل الخروج...";
+
+try{
+
+const {error}=await client.auth.signOut({
+scope:"local"
+});
+
+if(error) throw error;
+
+location.replace("index.html");
+
+}catch(error){
+
+alert("تعذر تسجيل الخروج، حاول مجدداً");
+
+logoutBtn.disabled=false;
+
+logoutBtn.textContent="🚪 تسجيل الخروج";
+
+}
+
+};
 
 loadDashboard();
 
 window.addEventListener("pageshow",event=>{
+
 if(event.persisted){
 loadDashboard();
 }
+
 });
+
+let dashboardDate=baghdadDate();
+
+setInterval(()=>{
+
+const date=baghdadDate();
+
+if(date!==dashboardDate&&!loading){
+
+dashboardDate=date;
+
+loadDashboard();
+
+}
+
+},15000);
 
 </script>
 
