@@ -1,2 +1,462 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة الإدارة</title><style>*{box-sizing:border-box}body{background:#0b1018;color:#fff;font:16px Arial;margin:0;padding:18px;line-height:1.7}main{max-width:700px;margin:auto}h1,h2,h3{color:#d4af37}section,article{background:#171c26;border:1px solid #66552b;border-radius:18px;padding:18px;margin:14px 0}a,button{display:block;background:#d4af37;color:#111;border:0;border-radius:12px;padding:14px;text-align:center;text-decoration:none;font: bold 16px Arial;margin:12px 0;width:100%}input{width:100%;padding:14px;background:#10141e;color:white;border:1px solid #66552b;border-radius:10px;font:inherit}small,p{overflow-wrap:anywhere}small{color:#a5acb8}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#10141e;border-radius:12px;padding:12px;text-align:center}.num{display:block;color:#d4af37;font-size:26px;font-weight:bold}button:disabled{opacity:.5}[hidden]{display:none!important}</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body><main><h1>PROFIT PLUS</h1><h2>لوحة الإدارة</h2><small>الإدارة — نسخة تجريبية، لا أموال حقيقية</small><p id="msg" role="status">جاري التحقق...</p><div id="panel" hidden><section><h2>الإحصائيات العامة</h2><div class="grid"><div class="stat">الأعضاء<span class="num" id="total_users">—</span></div><div class="stat">المهام العامة<span class="num" id="total_tasks">—</span></div><div class="stat">المهام العامة المكتملة<span class="num" id="completed_tasks">—</span></div><div class="stat">مكافآت الإحصاء القديم<span class="num" id="total_points">—</span></div></div><small>الإحصاء القديم قد لا يشمل مكافآت الباقات.</small></section><section><h2>💎 المشتركون بالباقات</h2><a href="admin-subscribers.html">عرض المشتركين</a></section><section><h2>👥 الأعضاء بدون باقات</h2><a href="admin-members.html">عرض الأعضاء</a></section></div><a href="dashboard.html">العودة للرئيسية</a></main><script>const client=supabase.createClient("https://nrhmdcxcrextgderorqr.supabase.co","sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI");const $=id=>document.getElementById(id);async function guard(){const {data,error}=await client.auth.getUser();if(error||!data.user){location.replace('index.html');return false}const a=await client.rpc('is_admin');if(a.error||a.data!==true){$('msg').textContent='غير مصرح أو تعذر التحقق من الصلاحية';return false}return true}function fail(e){$('msg').textContent='تعذر تحميل البيانات. حاول تحديث الصفحة.';console.error(e)}
-(async()=>{try{if(!await guard())return;$('panel').hidden=false;const r=await client.rpc('admin_stats');if(r.error)throw r.error;const d=r.data;for(const k of ['total_users','total_tasks','completed_tasks','total_points']){$(k).textContent=d?.[k]==null?'—':k==='total_points'?'$'+(Number(d[k])/100).toFixed(2):String(d[k])}$('msg').textContent='تم التحقق من صلاحية المدير'}catch(e){fail(e)}})();</script></body></html>
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS | لوحة الإدارة</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+background:#0b1018;
+color:#fff;
+font:16px Arial;
+margin:0;
+padding:18px;
+line-height:1.7
+}
+main{max-width:750px;margin:auto}
+h1,h2,h3{color:#d4af37}
+header{text-align:center;padding:15px 0}
+section{
+background:#171c26;
+border:1px solid #66552b;
+border-radius:18px;
+padding:18px;
+margin:14px 0
+}
+a,button{
+display:block;
+background:linear-gradient(135deg,#f0d478,#b89027);
+color:#111;
+border:0;
+border-radius:12px;
+padding:14px;
+text-align:center;
+text-decoration:none;
+font:bold 16px Arial;
+margin:12px 0;
+width:100%;
+cursor:pointer
+}
+small{color:#a5acb8}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px
+}
+.stat{
+background:#10141e;
+border:1px solid #282e39;
+border-radius:14px;
+padding:15px 8px;
+text-align:center;
+overflow-wrap:anywhere
+}
+.symbol{
+display:block;
+font-size:25px;
+margin-bottom:8px
+}
+.num{
+display:block;
+color:#d4af37;
+font-size:25px;
+font-weight:bold;
+margin-top:8px
+}
+.green{color:#54d69b}
+.plan-row{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+padding:14px 0;
+border-bottom:1px solid #303540
+}
+.plan-count{
+color:#d4af37;
+font-weight:bold
+}
+.track{
+height:7px;
+background:#0b1018;
+border-radius:10px;
+overflow:hidden;
+margin-bottom:10px
+}
+.fill{
+height:100%;
+background:linear-gradient(90deg,#b89027,#f0d478);
+border-radius:10px
+}
+.status{
+color:#54d69b;
+text-align:center
+}
+.error{color:#ff7777}
+.secondary{
+background:#171c26;
+color:#d4af37;
+border:1px solid #66552b
+}
+button:disabled{opacity:.5}
+[hidden]{display:none!important}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+<main>
+
+<header>
+<h1>PROFIT PLUS</h1>
+<h2>مركز التحكم والإدارة</h2>
+<small>نسخة تجريبية — لا أموال حقيقية</small>
+</header>
+
+<p id="msg" class="status" role="status">
+جاري التحقق من صلاحية المدير...
+</p>
+
+<div id="panel" hidden>
+
+<section>
+<h2>👥 إحصائيات الأعضاء</h2>
+<div class="grid" id="membersStats"></div>
+</section>
+
+<section>
+<h2>💰 إحصائيات المكافآت</h2>
+<div class="grid" id="rewardStats"></div>
+<small>
+مكافآت افتراضية خاصة بمهام الباقات،
+غير قابلة للسحب المالي.
+</small>
+</section>
+
+<section>
+<h2>📊 النشاط والمهام</h2>
+<div class="grid" id="activityStats"></div>
+</section>
+
+<section>
+<h2>💳 طلبات السحب التجريبية</h2>
+<div class="grid" id="withdrawStats"></div>
+</section>
+
+<section>
+<h2>💎 إحصائيات الباقات</h2>
+<div id="plans"></div>
+</section>
+
+<section>
+<h2>💎 المشتركون بالباقات</h2>
+<p>
+عدد المشتركين:
+<strong id="subscriberCount">—</strong>
+</p>
+<a href="admin-subscribers.html">
+عرض المشتركين وإدارة العضويات
+</a>
+</section>
+
+<section>
+<h2>👥 الأعضاء بدون باقات</h2>
+<p>
+عدد الأعضاء:
+<strong id="freeCount">—</strong>
+</p>
+<a href="admin-members.html">
+عرض الأعضاء
+</a>
+</section>
+
+<section>
+<h2>🛡️ النشاط الإداري</h2>
+<div class="grid" id="adminStats"></div>
+<small>
+عدد عمليات تعديل العضويات المسجلة.
+</small>
+</section>
+
+<button id="refresh" class="secondary">
+↻ تحديث الإحصائيات
+</button>
+
+<p id="updated" style="text-align:center"></p>
+
+</div>
+
+<a href="dashboard.html">
+العودة للرئيسية
+</a>
+
+</main>
+
+<script>
+
+const client=supabase.createClient(
+'https://nrhmdcxcrextgderorqr.supabase.co',
+'sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI'
+);
+
+const $=id=>document.getElementById(id);
+
+const money=v=>v==null?
+'—':'$'+Number(v).toFixed(2);
+
+const number=v=>v==null?
+'—':Number(v).toLocaleString('en-US');
+
+let busy=false;
+
+async function guard(){
+
+const {data,error}=await client.auth.getUser();
+
+if(error||!data.user){
+
+location.replace('index.html');
+return false;
+
+}
+
+const a=await client.rpc('is_admin');
+
+if(a.error||a.data!==true){
+
+$('panel').hidden=true;
+$('msg').textContent='غير مصرح';
+$('msg').className='error';
+
+return false;
+
+}
+
+return true;
+
+}
+
+function renderStats(id,items){
+
+const container=$(id);
+
+container.replaceChildren();
+
+for(const item of items){
+
+const box=document.createElement('div');
+box.className='stat';
+
+const icon=document.createElement('span');
+icon.className='symbol';
+icon.textContent=item[0];
+
+const label=document.createElement('span');
+label.textContent=item[1];
+
+const value=document.createElement('span');
+value.className='num';
+
+if(item[3]){
+value.classList.add('green');
+}
+
+value.textContent=item[2];
+
+box.append(icon,label,value);
+container.append(box);
+
+}
+
+}
+
+function renderPlans(plans,total){
+
+const container=$('plans');
+
+container.replaceChildren();
+
+if(!plans.length){
+
+container.textContent='لا توجد باقات';
+return;
+
+}
+
+for(const p of plans){
+
+const row=document.createElement('div');
+row.className='plan-row';
+
+const name=document.createElement('div');
+
+const title=document.createElement('strong');
+title.textContent=p.name;
+
+const price=document.createElement('small');
+price.style.display='block';
+price.textContent=money(p.price)+' — قيمة افتراضية';
+
+name.append(title,price);
+
+const count=document.createElement('span');
+count.className='plan-count';
+
+count.textContent=number(p.subscribers)+' مشترك';
+
+row.append(name,count);
+
+const track=document.createElement('div');
+track.className='track';
+
+const fill=document.createElement('div');
+fill.className='fill';
+
+const percent=total>0?
+Number(p.subscribers)/total*100:0;
+
+fill.style.width=
+Math.max(0,Math.min(100,percent))+'%';
+
+track.append(fill);
+container.append(row,track);
+
+}
+
+}
+
+async function loadOverview(){
+
+if(busy)return;
+
+busy=true;
+
+$('refresh').disabled=true;
+$('msg').className='status';
+$('msg').textContent='جاري تحديث الإحصائيات...';
+
+try{
+
+if(!await guard())return;
+
+const r=await client.rpc('pp_admin_overview');
+
+if(r.error||!r.data){
+
+throw new Error('Overview unavailable');
+
+}
+
+const d=r.data;
+
+renderStats('membersStats',[
+
+['👥','إجمالي الأعضاء',
+number(d.total_members)],
+
+['💎','المشتركون بالباقات',
+number(d.subscribers)],
+
+['👤','الأعضاء المجانيون',
+number(d.free_members)],
+
+['🆕','المسجلون اليوم',
+number(d.new_members_today)]
+
+]);
+
+renderStats('rewardStats',[
+
+['💰','إجمالي مكافآت الباقات',
+money(d.total_package_rewards),true],
+
+['💵','مكافآت اليوم',
+money(d.today_package_rewards),true]
+
+]);
+
+renderStats('activityStats',[
+
+['📋','مهام اليوم المكتملة',
+number(d.today_tasks)],
+
+['✅','إجمالي مهام الباقات',
+number(d.total_package_tasks)],
+
+['🤝','إجمالي الدعوات',
+number(d.total_referrals)]
+
+]);
+
+renderStats('withdrawStats',[
+
+['📤','إجمالي الطلبات',
+number(d.total_withdrawals)],
+
+['⏳','قيد المراجعة',
+number(d.pending_withdrawals)]
+
+]);
+
+renderStats('adminStats',[
+
+['🛡️','تعديلات العضويات',
+number(d.membership_changes)]
+
+]);
+
+renderPlans(
+Array.isArray(d.plans)?d.plans:[],
+Number(d.subscribers)||0
+);
+
+$('subscriberCount').textContent=
+number(d.subscribers);
+
+$('freeCount').textContent=
+number(d.free_members);
+
+$('updated').textContent=
+'آخر تحديث: '+new Date().toLocaleString(
+'ar-IQ',{
+timeZone:'Asia/Baghdad'
+}
+);
+
+$('panel').hidden=false;
+
+$('msg').textContent=
+'تم التحقق من صلاحية المدير';
+
+}catch(e){
+
+$('panel').hidden=true;
+
+$('msg').className='error';
+
+$('msg').textContent=
+'تعذر تحميل الإحصائيات. أعد تحميل الصفحة.';
+
+}finally{
+
+busy=false;
+$('refresh').disabled=false;
+
+}
+
+}
+
+$('refresh').addEventListener(
+'click',loadOverview
+);
+
+loadOverview();
+
+</script>
+
+</body>
+</html>
