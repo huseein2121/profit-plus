@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -8,6 +9,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+
 *{box-sizing:border-box}
 
 body{
@@ -32,7 +34,7 @@ max-width:600px;
 box-shadow:0 5px 20px #0003;
 }
 
-.wallet{
+.wallet,.plan-card{
 background:linear-gradient(135deg,#292820,#171c26);
 border:1px solid #d4af37;
 }
@@ -81,9 +83,14 @@ margin-top:20px;
 
 .number{
 color:#d4af37;
-font-size:30px;
+font-size:28px;
 font-weight:bold;
-margin:10px;
+margin:10px 0;
+direction:ltr;
+}
+
+.green{
+color:#51dc91;
 }
 
 .filters{
@@ -210,7 +217,9 @@ body{padding:12px}
 .card{padding:15px}
 .note{font-size:12px}
 .amount{font-size:14px}
+.number{font-size:23px}
 }
+
 </style>
 </head>
 
@@ -224,12 +233,13 @@ body{padding:12px}
 
 <div class="card wallet">
 
-<p>إجمالي المكافآت التجريبية</p>
+<p>إجمالي المكافآت العامة التجريبية</p>
 
 <div class="balance" id="balance">...</div>
 
 <p class="note">
-رصيد تجريبي غير قابل للسحب
+رصيد افتراضي غير قابل للسحب المالي
+ولا يشمل مكافآت الباقات
 </p>
 
 <div class="grid details">
@@ -237,7 +247,7 @@ body{padding:12px}
 <div class="stat">
 📋
 <div class="number" id="taskCount">...</div>
-<p class="note">المهام المكتملة</p>
+<p class="note">المهام العامة المكتملة</p>
 </div>
 
 <div class="stat">
@@ -261,6 +271,45 @@ body{padding:12px}
 </div>
 </div>
 
+<div class="card plan-card">
+
+<h2>💎 مكافآت الباقات</h2>
+
+<div class="grid">
+
+<div class="stat">
+<div class="note">إجمالي مكافآت الباقات</div>
+<div class="number green" id="planTotal">...</div>
+</div>
+
+<div class="stat">
+<div class="note">المهام التي حصلت على مكافأة</div>
+<div class="number" id="planCount">...</div>
+</div>
+
+<div class="stat">
+<div class="note">المكافآت المكتسبة اليوم</div>
+<div class="number green" id="planToday">...</div>
+</div>
+
+<div class="stat">
+<div class="note">مهام اليوم المكتملة</div>
+<div class="number" id="planTodayCount">...</div>
+</div>
+
+</div>
+
+<div class="notice">
+مكافآت الباقات افتراضية لأغراض الاختبار،
+ومنفصلة عن الرصيد العام وغير قابلة للسحب المالي.
+</div>
+
+<a href="practice.html">
+دخول المهام اليومية
+</a>
+
+</div>
+
 <div class="filters">
 
 <button class="active"
@@ -269,9 +318,14 @@ onclick="setFilter('all')">
 الكل
 </button>
 
+<button data-filter="plans"
+onclick="setFilter('plans')">
+💎 الباقات
+</button>
+
 <button data-filter="tasks"
 onclick="setFilter('tasks')">
-المهام
+المهام العامة
 </button>
 
 <button data-filter="referrals"
@@ -298,6 +352,13 @@ onclick="setFilter('daily')">
 <div id="history">
 جاري تحميل العمليات...
 </div>
+
+<button class="secondary"
+id="moreBtn"
+onclick="showMore()"
+hidden>
+عرض المزيد
+</button>
 
 <p id="message" role="status"></p>
 
@@ -327,7 +388,7 @@ onclick="loadHistory()">
 <h2>📢 مركز الإعلانات</h2>
 
 <p class="note">
-شاهد صور المنتجات واحصل على مكافآت تجريبية
+شاهد صور المنتجات التجريبية وأكمل المهام
 </p>
 
 <a href="ads.html">
@@ -350,7 +411,8 @@ onclick="loadHistory()">
 </a>
 
 <p class="note">
-اختبارات السحب المؤقتة لا تحفظ في سجل العمليات.
+هذه الصفحة تعرض سجلات المكافآت التجريبية،
+وليست كشف حساب مالي.
 </p>
 
 </div>
@@ -358,7 +420,7 @@ onclick="loadHistory()">
 <div class="card">
 
 <a href="rewards.html">
-💳 المحفظة والمكافآت
+🎁 المحفظة والمكافآت
 </a>
 
 <a class="secondary" href="dashboard.html">
@@ -384,13 +446,18 @@ let records=[];
 let currentFilter="all";
 let loading=false;
 let loadFailed=false;
+let visibleLimit=30;
 
 const fields=[
 "balance",
 "taskCount",
 "referralCount",
 "adCount",
-"dailyCount"
+"dailyCount",
+"planTotal",
+"planCount",
+"planToday",
+"planTodayCount"
 ];
 
 function show(id,value){
@@ -398,12 +465,72 @@ document.getElementById(id).textContent=value;
 }
 
 function formatUSD(points){
-return "$"+(Number(points || 0)/100).toFixed(2);
+return "$"+(Number(points||0)/100).toFixed(2);
+}
+
+function baghdadDate(){
+
+const parts=new Intl.DateTimeFormat("en-CA",{
+timeZone:"Asia/Baghdad",
+year:"numeric",
+month:"2-digit",
+day:"2-digit"
+}).formatToParts(new Date());
+
+const values={};
+
+for(const part of parts){
+values[part.type]=part.value;
+}
+
+return values.year+"-"+values.month+"-"+values.day;
+
+}
+
+async function readAll(table,columns,userId,orders){
+
+const rows=[];
+const pageSize=500;
+let offset=0;
+
+while(true){
+
+let query=client.from(table).select(columns);
+
+if(userId){
+query=query.eq("user_id",userId);
+}
+
+for(const column of orders){
+query=query.order(column,{ascending:true});
+}
+
+const {data,error}=await query.range(
+offset,offset+pageSize-1
+);
+
+if(error){
+return {data:[],error};
+}
+
+const page=data||[];
+
+rows.push(...page);
+
+if(page.length<pageSize) break;
+
+offset+=pageSize;
+
+}
+
+return {data:rows,error:null};
+
 }
 
 function setFilter(type){
 
 currentFilter=type;
+visibleLimit=30;
 
 document.querySelectorAll("[data-filter]")
 .forEach(btn=>{
@@ -419,13 +546,29 @@ renderHistory();
 
 }
 
+function showMore(){
+
+visibleLimit+=30;
+
+renderHistory();
+
+}
+
 function renderHistory(){
 
 const box=document.getElementById("history");
 
+const moreBtn=document.getElementById("moreBtn");
+
+moreBtn.hidden=true;
+moreBtn.style.display="none";
+
 if(loading){
+
 box.textContent="جاري تحميل العمليات...";
+
 return;
+
 }
 
 box.replaceChildren();
@@ -438,14 +581,14 @@ item.type===currentFilter
 if(!filtered.length){
 
 box.textContent=loadFailed
-? "تعذر تحميل بعض العمليات"
-: "لا توجد عمليات مسجلة من هذا النوع";
+?"تعذر تحميل بعض العمليات"
+:"لا توجد عمليات مسجلة من هذا النوع";
 
 return;
 
 }
 
-filtered.forEach(record=>{
+filtered.slice(0,visibleLimit).forEach(record=>{
 
 const row=document.createElement("div");
 row.className="item";
@@ -457,15 +600,17 @@ const icons={
 tasks:"📋",
 referrals:"👥",
 ads:"📢",
-daily:"📅"
+daily:"📅",
+plans:"💎"
 };
 
-icon.textContent=icons[record.type] || "📜";
+icon.textContent=icons[record.type]||"📜";
 
 const info=document.createElement("div");
 info.className="info";
 
 const title=document.createElement("h3");
+
 title.textContent=record.title;
 
 const date=document.createElement("p");
@@ -474,25 +619,41 @@ date.className="note";
 const time=new Date(record.date);
 
 date.textContent=
-record.date && !isNaN(time.getTime())
-? time.toLocaleString("ar-IQ",{
+record.date&&!isNaN(time.getTime())
+?time.toLocaleString("ar-IQ",{
 timeZone:"Asia/Baghdad"
 })
-: "التاريخ غير متاح";
+:"التاريخ غير متاح";
 
 const status=document.createElement("p");
 status.className="note";
+
 status.textContent=record.status;
 
 const amount=document.createElement("div");
 amount.className="amount";
+
 amount.textContent=record.amount;
 
 info.append(title,date,status);
+
 row.append(icon,info,amount);
+
 box.appendChild(row);
 
 });
+
+if(filtered.length>visibleLimit){
+
+moreBtn.hidden=false;
+moreBtn.style.display="block";
+
+moreBtn.textContent=
+"عرض المزيد ("+
+(filtered.length-visibleLimit)+
+")";
+
+}
 
 }
 
@@ -503,6 +664,7 @@ if(loading) return;
 loading=true;
 loadFailed=false;
 records=[];
+visibleLimit=30;
 
 const btn=document.getElementById("refreshBtn");
 
@@ -515,15 +677,18 @@ fields.forEach(id=>show(id,"..."));
 
 try{
 
-const {data:{user},error:authError}=
-await client.auth.getUser();
+const {data:{user},error:authError}
+=await client.auth.getUser();
 
-if(authError) throw authError;
+if(authError||!user){
 
-if(!user){
-location.href="index.html";
+location.replace("index.html");
+
 return;
+
 }
+
+const today=baghdadDate();
 
 const [
 completed,
@@ -533,16 +698,24 @@ total,
 count,
 adViews,
 ads,
-daily
+daily,
+planRewards,
+practiceToday
 ]=await Promise.all([
 
-client.from("task_completions")
-.select("task_id,points,completed_at")
-.eq("user_id",user.id)
-.order("completed_at",{ascending:false}),
+readAll(
+"task_completions",
+"task_id,points,completed_at",
+user.id,
+["task_id"]
+),
 
-client.from("tasks")
-.select("id,title"),
+readAll(
+"tasks",
+"id,title",
+null,
+["id"]
+),
 
 client.rpc("get_referral_history"),
 
@@ -550,72 +723,98 @@ client.rpc("get_total_demo_points"),
 
 client.rpc("get_referral_count"),
 
-client.from("ad_views")
-.select("ad_id,reward_points,viewed_at")
-.eq("user_id",user.id)
-.order("viewed_at",{ascending:false}),
+readAll(
+"ad_views",
+"ad_id,reward_points,viewed_at",
+user.id,
+["ad_id"]
+),
 
-client.from("ads")
-.select("id,title"),
+readAll(
+"ads",
+"id,title",
+null,
+["id"]
+),
 
-client.from("daily_checkins")
-.select("checkin_date,streak_day,reward_points,created_at")
+readAll(
+"daily_checkins",
+"checkin_date,streak_day,reward_points,created_at",
+user.id,
+["checkin_date"]
+),
+
+readAll(
+"pp_practice_rewards",
+"ad_id,reward_date,reward_points,created_at",
+user.id,
+["reward_date","ad_id"]
+),
+
+client.from("pp_daily_practice")
+.select("ad_id",{count:"exact",head:true})
 .eq("user_id",user.id)
-.order("created_at",{ascending:false})
+.eq("practice_date",today)
 
 ]);
 
 show("balance",
-total.error ? "—" : formatUSD(total.data)
+total.error?"—":formatUSD(total.data)
 );
 
 show("taskCount",
-completed.error ? "—" :
-(completed.data || []).length
+completed.error?"—":
+(completed.data||[]).length
 );
 
 show("referralCount",
-count.error ? "—" : count.data ?? 0
+count.error?"—":count.data??0
 );
 
 show("adCount",
-adViews.error ? "—" :
-(adViews.data || []).length
+adViews.error?"—":
+(adViews.data||[]).length
 );
 
 show("dailyCount",
-daily.error ? "—" :
-(daily.data || []).length
+daily.error?"—":
+(daily.data||[]).length
+);
+
+show("planTodayCount",
+practiceToday.error
+?"—"
+:(practiceToday.count??0)+" / 10"
 );
 
 const names=new Map(
-(tasks.data || []).map(t=>[
+(tasks.data||[]).map(t=>[
 String(t.id),t.title
 ])
 );
 
 const adNames=new Map(
-(ads.data || []).map(a=>[
+(ads.data||[]).map(a=>[
 String(a.id),a.title
 ])
 );
 
 if(!completed.error){
 
-(completed.data || []).forEach(item=>{
+(completed.data||[]).forEach(item=>{
 
 records.push({
 
 type:"tasks",
 
 title:names.get(String(item.task_id))
-|| "مهمة مكتملة",
+||"مهمة مكتملة",
 
 date:item.completed_at,
 
 amount:"+"+formatUSD(item.points),
 
-status:"مكافأة مهمة تجريبية"
+status:"مكافأة مهمة عامة تجريبية"
 
 });
 
@@ -625,7 +824,7 @@ status:"مكافأة مهمة تجريبية"
 
 if(!referrals.error){
 
-(referrals.data || []).forEach(item=>{
+(referrals.data||[]).forEach(item=>{
 
 records.push({
 
@@ -638,7 +837,7 @@ date:item.registered_at,
 amount:"مسجلة",
 
 status:"الحالة: "+
-(item.status ?? "غير محددة")
+(item.status??"غير محددة")
 
 });
 
@@ -648,14 +847,14 @@ status:"الحالة: "+
 
 if(!adViews.error){
 
-(adViews.data || []).forEach(item=>{
+(adViews.data||[]).forEach(item=>{
 
 records.push({
 
 type:"ads",
 
 title:adNames.get(String(item.ad_id))
-|| "إعلان مكتمل",
+||"إعلان مكتمل",
 
 date:item.viewed_at,
 
@@ -671,7 +870,7 @@ status:"مكافأة مشاهدة إعلان تجريبية"
 
 if(!daily.error){
 
-(daily.data || []).forEach(item=>{
+(daily.data||[]).forEach(item=>{
 
 records.push({
 
@@ -692,6 +891,55 @@ status:"اليوم "+item.streak_day+
 
 }
 
+if(!planRewards.error){
+
+const rewards=planRewards.data||[];
+
+const totalPoints=rewards.reduce(
+(sum,item)=>sum+Number(item.reward_points||0),
+0
+);
+
+const todayPoints=rewards
+.filter(item=>item.reward_date===today)
+.reduce(
+(sum,item)=>sum+Number(item.reward_points||0),
+0
+);
+
+show("planTotal",formatUSD(totalPoints));
+
+show("planCount",rewards.length);
+
+show("planToday",formatUSD(todayPoints));
+
+rewards.forEach(item=>{
+
+records.push({
+
+type:"plans",
+
+title:adNames.get(String(item.ad_id))
+||"مهمة يومية مكتملة",
+
+date:item.created_at,
+
+amount:"+"+formatUSD(item.reward_points),
+
+status:"مكافأة باقة تجريبية - مكتملة"
+
+});
+
+});
+
+}else{
+
+show("planTotal","—");
+show("planCount","—");
+show("planToday","—");
+
+}
+
 records.sort((a,b)=>
 (Date.parse(b.date)||0)-
 (Date.parse(a.date)||0)
@@ -705,18 +953,22 @@ total,
 count,
 adViews,
 ads,
-daily
+daily,
+planRewards,
+practiceToday
 ].some(result=>Boolean(result.error));
 
 if(loadFailed){
 
 show("message",
-"تعذر تحميل بعض البيانات، حاول التحديث");
+"تعذر تحميل بعض البيانات، حاول التحديث"
+);
 
 }else{
 
 show("message",
-"✓ تم تحديث سجل العمليات بنجاح");
+"✓ تم تحديث سجل العمليات بنجاح"
+);
 
 }
 
@@ -735,6 +987,7 @@ console.error(error);
 
 loading=false;
 btn.disabled=false;
+
 renderHistory();
 
 }
@@ -744,10 +997,30 @@ renderHistory();
 loadHistory();
 
 window.addEventListener("pageshow",event=>{
+
 if(event.persisted){
+
 loadHistory();
+
 }
+
 });
+
+let currentDate=baghdadDate();
+
+setInterval(()=>{
+
+const date=baghdadDate();
+
+if(date!==currentDate&&!loading){
+
+currentDate=date;
+
+loadHistory();
+
+}
+
+},15000);
 
 </script>
 
