@@ -1786,3 +1786,13 @@ start();
 
 })();
 </script>
+
+<script>
+document.addEventListener("click",function(e){
+const btn=e.target.closest('[data-panel="faq"]');
+if(!btn)return;
+e.preventDefault();
+e.stopImmediatePropagation();
+window.location.href="faq.html";
+},true);
+</script>
