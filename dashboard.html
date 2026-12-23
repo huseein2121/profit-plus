@@ -1161,3 +1161,150 @@ loadDashboard();
 </script>
 </body>
 </html>
+
+<script>
+document.addEventListener("DOMContentLoaded", async function(){
+
+const menu = document.getElementById("menu");
+const grid = document.querySelector(".grid");
+const welcome = document.querySelector(".welcome");
+
+if(menu && !menu.querySelector('a[href="performance.html"]')){
+
+const link = document.createElement("a");
+link.href = "performance.html";
+link.textContent = "📊 تقييم الأداء";
+
+const daily = menu.querySelector('a[href="daily.html"]');
+
+if(daily){
+daily.after(link);
+}else{
+menu.appendChild(link);
+}
+
+}
+
+if(grid && !grid.querySelector('a[href="performance.html"]')){
+
+const service = document.createElement("a");
+
+service.className = "service";
+service.href = "performance.html";
+service.innerHTML = "<span>📊</span>تقييم الأداء";
+
+grid.prepend(service);
+
+}
+
+if(welcome && !document.getElementById("performanceCard")){
+
+const card = document.createElement("section");
+
+card.id = "performanceCard";
+card.className = "card";
+card.style.borderColor = "#d4af37";
+
+card.innerHTML = `
+<h3>📊 تقييم الأداء والانضباط</h3>
+
+<div style="text-align:center">
+
+<div class="money"
+id="performanceScore"
+style="font-size:36px">
+...
+</div>
+
+<p id="performanceRank"
+style="color:#d4af37">
+جاري تحميل التقييم...
+</p>
+
+</div>
+
+<div class="progress">
+<div class="progress-fill"
+id="performanceProgress">
+</div>
+</div>
+
+<p class="note">
+تابع مستوى حضورك والتزامك
+وإنجاز المهام الأساسية.
+</p>
+
+<a class="action"
+href="performance.html">
+عرض تفاصيل تقييم الأداء
+</a>
+`;
+
+welcome.after(card);
+
+}
+
+async function loadPerformanceScore(){
+
+const scoreEl =
+document.getElementById("performanceScore");
+
+const rankEl =
+document.getElementById("performanceRank");
+
+const progressEl =
+document.getElementById("performanceProgress");
+
+if(!scoreEl || !rankEl || !progressEl)return;
+
+try{
+
+const {data:authData,error:authError} =
+await client.auth.getUser();
+
+if(authError || !authData?.user){
+throw new Error("Authentication required");
+}
+
+const {data,error} =
+await client.rpc("pp_get_member_score");
+
+if(error || !data){
+throw new Error("Score unavailable");
+}
+
+const value = Number(data.total_score);
+
+if(!Number.isFinite(value)){
+throw new Error("Invalid score");
+}
+
+const score = Math.max(0,Math.min(100,value));
+
+scoreEl.textContent = score+" / 100";
+
+rankEl.textContent =
+data.rank || "غير محدد";
+
+progressEl.style.width = score+"%";
+
+}catch(error){
+
+scoreEl.textContent = "—";
+
+rankEl.textContent =
+"تعذر تحميل التقييم";
+
+progressEl.style.width = "0%";
+
+}
+
+}
+
+document.getElementById("refreshBtn")
+?.addEventListener("click",loadPerformanceScore);
+
+await loadPerformanceScore();
+
+});
+</script>
