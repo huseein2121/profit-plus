@@ -1436,3 +1436,73 @@ status.textContent =
 
 });
 </script>
+
+<script>
+(function(){
+
+const updates = new Map([
+
+[
+"شروط استخدام النسخة التجريبية.",
+"شروط استخدام منصة PROFIT PLUS."
+],
+
+[
+"المنصة مخصصة لاختبار المهام والعضويات والمكافآت الافتراضية.",
+"توفر المنصة خدمات المهام والحضور اليومي وتقييم الأداء، بينما تبقى الباقات والمكافآت المالية تجريبية."
+]
+
+]);
+
+function updateTerms(){
+
+const walker = document.createTreeWalker(
+document.body,
+NodeFilter.SHOW_TEXT
+);
+
+let node;
+
+while((node = walker.nextNode())){
+
+if(node.parentElement?.closest(
+"script,style,textarea"
+))continue;
+
+const text = node.nodeValue
+.replace(/\s+/g," ").trim();
+
+if(updates.has(text)){
+node.nodeValue = updates.get(text);
+}
+
+}
+
+}
+
+function start(){
+
+updateTerms();
+
+const observer = new MutationObserver(
+updateTerms
+);
+
+observer.observe(document.body,{
+childList:true,
+subtree:true,
+characterData:true
+});
+
+}
+
+if(document.readyState === "loading"){
+document.addEventListener(
+"DOMContentLoaded",start
+);
+}else{
+start();
+}
+
+})();
+</script>
