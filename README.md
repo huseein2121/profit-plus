@@ -1,8 +1,1 @@
-# PROFIT PLUS v2 — نسخة تجريبية
-
-1. احتفظ بالنسخة الاحتياطية وملفات GitHub السابقة.
-2. نفذ PROFIT-PLUS-v2.sql في SQL Editor بعد مراجعة الكود.
-3. ارفع ملفات HTML والصور من الحزمة إلى جذر المستودع. لا ترفع SQL أو النسخ الاحتياطية إلى الموقع العام.
-4. تحقق من تسجيل الدخول والملف الشخصي والمهام والإدارة بحساب مدير وحساب عادي.
-
-لا توجد أموال حقيقية أو عوائد مضمونة. التدريب اليومي لا يضيف رصيداً. الإيداع معطل. لم تتغير آلية السحب السابقة؛ الرسوم والموافقة والإشعارات غير مكتملة. لم يتم اختبار SQL على Supabase حي.
+Owner-funded reward pilot. Apply profit_plus_final.sql first. No customer deposits, paid plans or withdrawals. Existing login and support retained; legacy pages disabled. Review tasks manually in Supabase; approval requires independently verified funding and evidence. No live testing performed. Keep original backup.
