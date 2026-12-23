@@ -1308,3 +1308,45 @@ await loadPerformanceScore();
 
 });
 </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async function(){
+
+try{
+
+const {data:admin,error} =
+await client.rpc("is_admin");
+
+if(error || admin !== true)return;
+
+const section =
+document.getElementById("adminSection");
+
+if(!section)return;
+
+if(document.getElementById("adminPerformanceLink"))
+return;
+
+const link = document.createElement("a");
+
+link.id = "adminPerformanceLink";
+link.href = "admin-performance.html";
+link.textContent = "🏆 إدارة تقييم الأعضاء";
+
+link.style.display = "block";
+link.style.padding = "14px";
+link.style.marginTop = "8px";
+link.style.color = "#d4af37";
+link.style.background = "#171c26";
+link.style.border = "1px solid #665627";
+link.style.borderRadius = "12px";
+link.style.textDecoration = "none";
+
+section.appendChild(link);
+
+}catch(error){
+console.error("Admin performance link",error);
+}
+
+});
+</script>
