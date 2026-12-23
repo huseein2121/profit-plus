@@ -1688,3 +1688,101 @@ start();
 
 })();
 </script>
+
+<script>
+(function(){
+
+const questions = new Map([
+
+["هل المكافآت أموال حقيقية؟",[
+"ما طبيعة المكافآت؟",
+"المكافآت والأرصدة افتراضية حالياً وغير قابلة للصرف النقدي."
+]],
+
+["كيف أفعل الباقة؟",[
+"كيف أبدأ رحلتي؟",
+"أنشئ حسابك وابدأ المشاركة اليومية وإنجاز المهام المتاحة."
+]],
+
+["متى تتجدد المهام؟",[
+"متى تتجدد المهام؟",
+"تتجدد الأنشطة اليومية عند بداية يوم جديد بتوقيت بغداد، بينما تنجز المهام الأساسية مرة واحدة."
+]],
+
+["هل يمكن تكرار المهمة؟",[
+"كيف أطور مستوى أدائي؟",
+"حافظ على حضورك اليومي والتزامك وإنجاز المهام المطلوبة باستمرار."
+]],
+
+["ما الحد الأدنى للسحب التجريبي؟",[
+"كيف يتم تقييم أدائي؟",
+"يعتمد تقييمك على الحضور والمهام الأساسية والانضباط والاستمرارية."
+]],
+
+["ماذا يحدث عند رفض السحب؟",[
+"كيف أتواصل مع الإدارة؟",
+"يمكنك التواصل معنا من خلال قسم الدعم الفني وإرسال استفسارك."
+]],
+
+["هل يتم إرسال USDT حقيقي؟",[
+"هل تتوفر خدمات مالية حقيقية؟",
+"لا تستقبل المنصة أموالاً حقيقية حالياً، ولا تنفذ تحويلات مالية حقيقية."
+]]
+
+]);
+
+function updateFAQ(){
+
+document.querySelectorAll("details")
+.forEach(function(item){
+
+const summary=item.querySelector("summary");
+
+if(!summary)return;
+
+const question=summary.textContent
+.replace(/\s+/g," ").trim();
+
+const update=questions.get(question);
+
+if(!update)return;
+
+const newSummary=document.createElement("summary");
+
+newSummary.textContent=update[0];
+
+const answer=document.createElement("p");
+
+answer.textContent=update[1];
+
+answer.style.cssText=
+"color:#d2d6df;line-height:1.9;padding:10px 5px;margin:0;";
+
+item.replaceChildren(newSummary,answer);
+
+});
+
+}
+
+function start(){
+
+updateFAQ();
+
+new MutationObserver(updateFAQ)
+.observe(document.body,{
+childList:true,
+subtree:true
+});
+
+}
+
+if(document.readyState==="loading"){
+document.addEventListener(
+"DOMContentLoaded",start
+);
+}else{
+start();
+}
+
+})();
+</script>
