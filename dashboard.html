@@ -1350,3 +1350,89 @@ console.error("Admin performance link",error);
 
 });
 </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async function(){
+
+const welcome = document.querySelector(".welcome");
+
+if(!welcome)return;
+
+if(document.getElementById("platformStatusCard"))
+return;
+
+const card = document.createElement("div");
+
+card.id = "platformStatusCard";
+
+card.style.cssText = `
+background:#171c26;
+border:1px solid #665627;
+border-radius:18px;
+padding:18px;
+margin:15px 0;
+line-height:1.9;
+`;
+
+const title = document.createElement("div");
+
+title.style.cssText = `
+color:#d4af37;
+font-size:18px;
+font-weight:bold;
+`;
+
+title.textContent = "حالة تشغيل المنصة";
+
+const status = document.createElement("div");
+
+status.style.color = "#a5acb8";
+status.textContent = "جاري التحقق من حالة التشغيل...";
+
+const finance = document.createElement("div");
+
+finance.style.cssText = `
+color:#d4af37;
+font-size:13px;
+margin-top:8px;
+`;
+
+finance.textContent =
+"الأرصدة والباقات تجريبية وغير قابلة للتحويل إلى أموال حقيقية.";
+
+card.append(title,status,finance);
+
+welcome.insertAdjacentElement("afterend",card);
+
+try{
+
+const {data,error} =
+await client.rpc("pp_get_platform_status");
+
+if(error || !data)throw new Error();
+
+if(data.operating_mode === "live_services"){
+
+status.style.color = "#4ade80";
+
+status.textContent =
+"● الخدمات غير المالية تعمل فعلياً";
+
+}else{
+
+status.textContent =
+"المنصة في وضع التجربة";
+
+}
+
+}catch(error){
+
+status.style.color = "#a5acb8";
+
+status.textContent =
+"تعذر التحقق من حالة التشغيل";
+
+}
+
+});
+</script>
