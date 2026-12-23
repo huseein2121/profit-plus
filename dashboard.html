@@ -1506,3 +1506,83 @@ start();
 
 })();
 </script>
+
+<script>
+(function(){
+
+const updates = new Map([
+
+[
+"إشعار خصوصية أولي للنسخة التجريبية.",
+"إشعار خصوصية منصة PROFIT PLUS."
+],
+
+[
+"تستخدم المنصة البريد الإلكتروني ورقم العضوية والاسم المسجل وسجلات النشاط لتشغيل الحساب.",
+"تستخدم المنصة البريد الإلكتروني ورقم العضوية والاسم المسجل وسجلات المهام والحضور وتقييم الأداء وطلبات الدعم لتشغيل الحساب والخدمات."
+],
+
+[
+"قد يتمكن المدير المخول من الاطلاع على بيانات العضوية والطلبات لأغراض الإدارة.",
+"يمكن للمدير المخول الاطلاع على بيانات العضوية وتقييم الأداء والطلبات لأغراض الإدارة والدعم الفني."
+],
+
+[
+"لا تشارك كلمة المرور أو بيانات المحفظة الحقيقية مع أي شخص.",
+"حافظ على سرية كلمة المرور ولا ترسل بيانات المحافظ أو إيصالات الدفع الحقيقية. الأنظمة المالية الحالية تجريبية فقط."
+]
+
+]);
+
+function updatePrivacy(){
+
+const walker = document.createTreeWalker(
+document.body,
+NodeFilter.SHOW_TEXT
+);
+
+let node;
+
+while((node = walker.nextNode())){
+
+if(node.parentElement?.closest(
+"script,style,textarea"
+))continue;
+
+const text = node.nodeValue
+.replace(/\s+/g," ").trim();
+
+if(updates.has(text)){
+node.nodeValue = updates.get(text);
+}
+
+}
+
+}
+
+function start(){
+
+updatePrivacy();
+
+const observer = new MutationObserver(
+updatePrivacy
+);
+
+observer.observe(document.body,{
+childList:true,
+subtree:true,
+characterData:true
+});
+
+}
+
+if(document.readyState === "loading"){
+document.addEventListener(
+"DOMContentLoaded",start
+);
+}else{
+start();
+}
+
+})();
+</script>
