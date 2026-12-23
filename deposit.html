@@ -1,263 +1,133 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PROFIT PLUS | الإيداع والترقية التجريبية</title>
-
+<title>PROFIT PLUS | الاشتراك التجريبي</title>
 <style>
 *{box-sizing:border-box}
-
 body{
-background:#0b1018;
-color:#fff;
+background:#0b1018;color:#fff;
 font-family:Arial,sans-serif;
-margin:0;
-padding:16px;
-line-height:1.7;
+margin:0;padding:16px;line-height:1.7
 }
-
-main{
-max-width:650px;
-margin:auto;
+main{max-width:650px;margin:auto}
+header{
+display:flex;justify-content:space-between;
+align-items:center;margin-bottom:20px
 }
-
-.header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-margin-bottom:22px;
-}
-
-.logo{
-color:#d4af37;
-font-size:24px;
-font-weight:bold;
-}
-
-.top-back{
-color:#d4af37;
-border:1px solid #66552b;
-border-radius:10px;
-padding:8px 14px;
-text-decoration:none;
-font-size:14px;
-}
-
-h1,h2,h3{
-color:#d4af37;
-}
-
-h1{
-font-size:23px;
-text-align:center;
-}
-
-h2{
-font-size:20px;
-text-align:center;
-}
-
+.logo{color:#d4af37;font-size:24px;font-weight:bold}
+a{color:#d4af37;text-decoration:none}
+h1,h2,h3{color:#d4af37;text-align:center}
+h1{font-size:23px}
+h2{font-size:19px}
 section,article{
 background:linear-gradient(145deg,#1c2230,#171c26);
 border:1px solid #66552b;
-border-radius:18px;
-padding:18px;
-margin:14px 0;
+border-radius:18px;padding:18px;margin:14px 0
 }
-
 .hero{
-background:linear-gradient(145deg,#302719,#171c26);
-border:1px solid #d4af37;
 text-align:center;
-box-shadow:0 8px 30px #0004;
+background:linear-gradient(145deg,#302719,#171c26);
+border-color:#d4af37
 }
-
 .grid{
 display:grid;
 grid-template-columns:repeat(2,minmax(0,1fr));
-gap:10px;
+gap:10px
 }
-
 .stat{
-background:#171c26;
-border:1px solid #343944;
-border-radius:14px;
-padding:16px 8px;
-text-align:center;
+background:#171c26;border:1px solid #343944;
+border-radius:14px;padding:14px;text-align:center
 }
-
 .num{
-display:block;
-color:#d4af37;
-font-size:23px;
-font-weight:bold;
-margin-top:8px;
-overflow-wrap:anywhere;
+display:block;color:#d4af37;
+font-size:23px;font-weight:bold;
+overflow-wrap:anywhere
 }
-
 .amount{
-color:#d4af37;
-font-size:36px;
-font-weight:bold;
-direction:ltr;
-overflow-wrap:anywhere;
+font-size:35px;color:#d4af37;
+font-weight:bold;direction:ltr
 }
-
-.plan-name{
-font-size:26px;
-font-weight:bold;
-color:#d4af37;
-}
-
 .notice{
-background:#252319;
-border:1px solid #66552b;
-padding:14px;
-border-radius:12px;
-color:#f0d478;
-font-size:13px;
-margin:14px 0;
+background:#252319;border:1px solid #66552b;
+border-radius:12px;padding:14px;
+color:#f0d478;font-size:13px;margin:14px 0
 }
-
+button,select,input{
+width:100%;padding:14px;margin:10px 0;
+border-radius:12px;font-size:16px
+}
+select,input{
+background:#0b1018;color:#fff;
+border:1px solid #66552b
+}
 button{
-display:block;
-width:100%;
-padding:14px;
-margin:12px 0;
-border:0;
-border-radius:12px;
-background:linear-gradient(135deg,#f0d478,#b89027);
-color:#111;
-font:bold 15px Arial;
-cursor:pointer;
+border:0;background:linear-gradient(135deg,#f0d478,#b89027);
+color:#111;font-weight:bold;cursor:pointer
 }
-
 button:disabled{
-background:#303744;
-color:#a5acb8;
-cursor:not-allowed;
+background:#303744;color:#a5acb8;
+cursor:not-allowed
 }
-
-input{
-width:100%;
-padding:17px;
-margin:12px 0;
-background:#0b1018;
-border:1px solid #66552b;
-border-radius:12px;
-color:#fff;
-font-size:22px;
-text-align:center;
-direction:ltr;
-}
-
-input:disabled{
-opacity:.6;
-}
-
-small,.muted{
-color:#a5acb8;
-}
-
 .secondary{
-background:#171c26;
-color:#d4af37;
-border:1px solid #66552b;
+background:#171c26;color:#d4af37;
+border:1px solid #66552b
 }
-
-.progress{
-height:12px;
-background:#303744;
-border-radius:20px;
-overflow:hidden;
-margin:16px 0 8px;
+.upload{
+border:2px dashed #66552b;
+border-radius:14px;padding:15px;
+text-align:center;margin-top:16px
 }
-
-.progress-fill{
-height:100%;
-width:0;
-background:linear-gradient(90deg,#b89027,#f0d478);
-border-radius:20px;
-transition:width .4s;
+#imagePreview{
+max-width:100%;max-height:240px;
+object-fit:contain;border-radius:12px
 }
-
-.preview{
-background:#10141e;
-border:1px solid #66552b;
-border-radius:14px;
-padding:15px;
-margin:15px 0;
-text-align:center;
-}
-
 .line{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-padding:12px 0;
-border-bottom:1px solid #343944;
+display:flex;justify-content:space-between;
+gap:12px;padding:10px 0;
+border-bottom:1px solid #343944
 }
-
-.line strong{
-text-align:left;
-overflow-wrap:anywhere;
-}
-
+.line strong{overflow-wrap:anywhere}
+small,.muted{color:#a5acb8}
+.success,.approved{color:#54d69b}
+.error,.rejected{color:#ff7777}
 .pending{color:#f0d478}
-.approved,.success,.green{color:#54d69b}
-.rejected,.error{color:#ff7777}
 .cancelled{color:#a5acb8}
-
-.status{
-text-align:center;
-font-size:14px;
-overflow-wrap:anywhere;
-}
-
+.center,.status{text-align:center}
+.status{overflow-wrap:anywhere}
 .back{
-display:block;
-text-align:center;
-background:#171c26;
-color:#d4af37;
+display:block;text-align:center;
 border:1px solid #66552b;
-border-radius:12px;
-padding:15px;
-text-decoration:none;
-margin:20px 0;
+padding:14px;border-radius:12px;margin:20px 0
 }
-
-.center{text-align:center}
-
 [hidden]{display:none!important}
 </style>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-
 <body>
 <main>
 
-<header class="header">
-<a class="top-back" href="dashboard.html">→ رجوع</a>
+<header>
+<a href="dashboard.html">→ رجوع</a>
 <div class="logo">PROFIT PLUS</div>
 </header>
 
-<h1>الإيداع والترقية التجريبية</h1>
+<h1>الاشتراك والترقية التجريبية</h1>
 
 <div class="notice">
-هذه الصفحة للمحاكاة فقط.
-جميع المبالغ والأرصدة افتراضية وغير قابلة للسحب.
-لا ترسل أموالاً حقيقية أو USDT أو إثباتات دفع.
+هذه الصفحة للمحاكاة والاختبار فقط.
+جميع المبالغ افتراضية.
+لا ترسل أموالاً حقيقية أو USDT.
+استخدم صورة وصل اختبارية لا تحتوي على بيانات مالية شخصية.
 </div>
 
 <p id="msg" class="status" role="status">
 جاري تحميل البيانات...
 </p>
 
-<button id="refresh" class="secondary" hidden>
+<button id="refresh" class="secondary">
 ↻ تحديث البيانات
 </button>
 
@@ -265,114 +135,92 @@ margin:20px 0;
 
 <section class="hero">
 <small>الباقة الحالية</small>
-
-<div id="currentPlan" class="plan-name">—</div>
-
-<small>إجمالي رصيد الترقية التجريبي</small>
-
+<div id="currentPlan" class="num">—</div>
+<small>رصيد الترقية التجريبي</small>
 <div id="totalAmount" class="amount">—</div>
-
-<small>رصيد مستقل عن المكافآت والسحب</small>
 </section>
 
 <div class="grid">
-
 <div class="stat">
-<small>الإيداعات المعتمدة</small>
+<small>الإضافات المعتمدة</small>
 <span id="approvedAmount" class="num">—</span>
 </div>
-
 <div class="stat">
-<small>رصيد الترقية الممنوح</small>
+<small>الرصيد الممنوح</small>
 <span id="upgradeCredit" class="num">—</span>
 </div>
-
 <div class="stat">
 <small>الباقة التالية</small>
 <span id="nextPlan" class="num">—</span>
 </div>
-
 <div class="stat">
 <small>المتبقي للترقية</small>
-<span id="remaining" class="num green">—</span>
+<span id="remaining" class="num">—</span>
 </div>
-
 </div>
 
 <section>
 
-<h2>التقدم نحو الباقة التالية</h2>
-
-<div class="center">
-<span id="progressText" class="plan-name">0%</span>
-</div>
-
-<div class="progress"
-role="progressbar"
-id="progressBar"
-aria-valuemin="0"
-aria-valuemax="100"
-aria-valuenow="0">
-
-<div id="progressFill" class="progress-fill"></div>
-
-</div>
-
-<p id="progressInfo" class="center muted"></p>
-
-</section>
-
-<section>
-
-<h2>إضافة مبلغ تجريبي</h2>
+<h2>اختيار الباقة التجريبية</h2>
 
 <div id="requestNotice" class="notice" hidden></div>
 
-<label for="depositAmount">
-أدخل المبلغ الإضافي الافتراضي
-</label>
+<label for="plan">اختر الباقة المطلوبة</label>
 
-<input
-id="depositAmount"
-type="number"
-inputmode="decimal"
-min="1"
-step="0.01"
-max="8000"
-placeholder="0.00"
-disabled>
+<select id="plan">
+<option value="">اختر الباقة</option>
+</select>
 
-<button id="fillRemaining" class="secondary" disabled>
-إضافة المبلغ المتبقي للترقية
-</button>
+<div id="quotePanel" hidden>
 
-<small id="maxInfo"></small>
+<div class="line">
+<span>سعر الباقة</span>
+<strong id="planPrice">—</strong>
+</div>
 
-<div id="preview" class="preview" hidden>
+<div class="line">
+<span>الرصيد التراكمي</span>
+<strong id="currentCredit">—</strong>
+</div>
 
-<small>المجموع بعد اعتماد الطلب</small>
-
-<div id="previewTotal" class="amount">—</div>
-
-<small>الباقة المستحقة بعد الموافقة</small>
-
-<div id="previewPlan" class="plan-name">—</div>
-
-<p id="previewInfo"></p>
+<div class="center">
+<small>المبلغ التجريبي المطلوب</small>
+<div id="requiredAmount" class="amount">—</div>
+</div>
 
 </div>
 
+<label for="amount">المبلغ الافتراضي</label>
+
+<input id="amount"
+type="text"
+readonly
+placeholder="0.00">
+
+<div class="upload">
+<strong>رفع صورة وصل تجريبي</strong>
+
+<input id="receipt"
+type="file"
+accept="image/jpeg,image/png,image/webp">
+
+<small>JPG / PNG / WEBP — 5 MB</small>
+
+<p id="fileInfo" class="muted"></p>
+
+<img id="imagePreview" alt="معاينة صورة الاختبار" hidden>
+</div>
+
 <button id="submit" disabled>
-إرسال طلب الإضافة التجريبية
+إرسال الطلب التجريبي
 </button>
 
 <p id="actionMsg" class="status" role="status"></p>
 
 <div class="notice">
-عند اعتماد مبلغ يكفي للترقية،
-تتوقف الباقة السابقة وتبدأ الباقة الجديدة.
-إذا لم يكفِ المبلغ، يبقى محفوظاً ضمن رصيد الترقية.
-لا يتم تشغيل باقتين معاً.
+يتم احتساب سعر الباقة كاملاً للعضو الجديد،
+وخصم رصيد الترقية للعضو السابق.
+تخضع الطلبات التجريبية لموافقة الإدارة.
 </div>
 
 </section>
@@ -380,39 +228,27 @@ disabled>
 <h2>إحصائيات آخر 100 طلب</h2>
 
 <div class="grid">
-
 <div class="stat">
-<small>إجمالي الطلبات المعروضة</small>
+<small>إجمالي الطلبات</small>
 <span id="totalCount" class="num">0</span>
 </div>
-
 <div class="stat">
 <small>قيد المراجعة</small>
 <span id="pendingCount" class="num">0</span>
 </div>
-
 <div class="stat">
 <small>المقبولة</small>
-<span id="approvedCount" class="num green">0</span>
+<span id="approvedCount" class="num success">0</span>
 </div>
-
 <div class="stat">
 <small>المرفوضة</small>
 <span id="rejectedCount" class="num rejected">0</span>
 </div>
-
 </div>
 
 <section>
-
-<h2>سجل الإضافات التجريبية</h2>
-
+<h2>سجل الطلبات التجريبية</h2>
 <div id="history"></div>
-
-<p class="center">
-<small>يتم عرض آخر 100 طلب.</small>
-</p>
-
 </section>
 
 </div>
@@ -424,7 +260,6 @@ disabled>
 </main>
 
 <script>
-
 const client=supabase.createClient(
 'https://nrhmdcxcrextgderorqr.supabase.co',
 'sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI'
@@ -434,292 +269,209 @@ const $=id=>document.getElementById(id);
 
 let user=null;
 let plans=[];
-let requests=[];
 let summary=null;
+let requests=[];
+let quote=null;
 let busy=false;
 let ready=false;
+let quoting=false;
+let quoteVersion=0;
+let previewURL=null;
 
 const statuses={
 pending:'قيد المراجعة',
-approved:'تم اعتماد الإضافة التجريبية',
+approved:'مقبول تجريبياً',
 rejected:'مرفوض',
 cancelled:'ملغى'
 };
 
+const allowedTypes={
+'image/jpeg':'jpg',
+'image/png':'png',
+'image/webp':'webp'
+};
+
 function money(value){
-
 if(value==null)return '—';
-
 const n=Number(value);
-
 if(!Number.isFinite(n)||n<0)return '—';
-
 return '$'+n.toLocaleString('en-US',{
 minimumFractionDigits:2,
 maximumFractionDigits:2
 });
-
 }
 
 function cents(value){
-
+if(value==null)return NaN;
 const n=Number(value);
-
 if(!Number.isFinite(n)||n<0)return NaN;
-
 const c=Math.round(n*100);
-
 return Number.isSafeInteger(c)?c:NaN;
-
 }
 
 function date(value){
-
 if(!value)return '—';
-
 const d=new Date(value);
-
-if(!Number.isFinite(d.getTime()))return '—';
-
-return d.toLocaleString('ar-IQ',{
-timeZone:'Asia/Baghdad'
-});
-
-}
-
-function mainMessage(text,type=''){
-
-$('msg').textContent=text;
-$('msg').className='status '+type;
-
+return Number.isFinite(d.getTime())
+?d.toLocaleString('ar-IQ',{timeZone:'Asia/Baghdad'})
+:'—';
 }
 
 function message(text,type=''){
-
 $('actionMsg').textContent=text;
 $('actionMsg').className='status '+type;
-
 }
 
-function maxTotal(){
+function mainMessage(text,type=''){
+$('msg').textContent=text;
+$('msg').className='status '+type;
+}
 
-return Math.min(
-800000,
-Math.max(0,...plans.map(p=>cents(p.price)))
+function validFile(file){
+return Boolean(
+file&&
+Object.hasOwn(allowedTypes,file.type)&&
+file.size>0&&
+file.size<=5242880
 );
-
-}
-
-function totalCents(){
-
-return summary?cents(summary.total_amount):0;
-
-}
-
-function maxAddition(){
-
-return Math.max(0,maxTotal()-totalCents());
-
-}
-
-function inputAmount(){
-
-const raw=$('depositAmount').value.trim();
-
-if(!/^\d+(\.\d{1,2})?$/.test(raw))return null;
-
-const n=cents(raw);
-
-if(!Number.isSafeInteger(n))return null;
-
-if(n<100||n>maxAddition())return null;
-
-return n;
-
-}
-
-function eligiblePlan(total){
-
-return plans
-.filter(p=>cents(p.price)<=total)
-.slice(-1)[0]||null;
-
-}
-
-function hasPending(){
-
-return Boolean(summary?.has_pending_request);
-
 }
 
 function updateButtons(){
+const pending=Boolean(summary?.has_pending_request);
+const blocked=busy||!ready||pending;
 
-const blocked=busy||!ready||
-hasPending()||maxAddition()<100;
-
-$('depositAmount').disabled=blocked;
-
-$('submit').disabled=
-blocked||inputAmount()===null;
-
-const remaining=cents(summary?.remaining_amount);
-
-$('fillRemaining').disabled=
-blocked||
-!summary?.next_plan_id||
-!Number.isSafeInteger(remaining)||
-remaining<100||
-remaining>maxAddition();
-
+$('plan').disabled=blocked;
+$('receipt').disabled=blocked;
 $('refresh').disabled=busy;
 
-const notice=$('requestNotice');
+$('submit').disabled=
+blocked||quoting||
+!quote?.can_request||
+quote?.demo_only!==true||
+String(quote?.plan_id)!==$('plan').value||
+!validFile($('receipt').files[0]);
 
-notice.hidden=true;
+$('requestNotice').hidden=!pending;
 
-if(!ready){
-
-$('submit').textContent='بانتظار تحميل البيانات';
-
-}else if(hasPending()){
-
-$('submit').textContent='لديك طلب قيد المراجعة';
-
-notice.textContent=
-'لديك طلب تجريبي معلق. انتظر قرار الإدارة قبل تقديم طلب جديد.';
-
-notice.hidden=false;
-
-}else if(maxAddition()<100){
-
-$('submit').textContent='لا تتوفر إضافة جديدة';
-
-notice.textContent=
-'تم الوصول إلى السقف المتاح أو أن المتبقي أقل من الحد الأدنى للإضافة.';
-
-notice.hidden=false;
-
-}else{
-
-$('submit').textContent='إرسال طلب الإضافة التجريبية';
-
+if(pending){
+$('requestNotice').textContent=
+'لديك طلب تجريبي قيد المراجعة. انتظر قرار الإدارة.';
 }
 
+$('submit').textContent=pending
+?'بانتظار المراجعة'
+:'إرسال الطلب التجريبي';
+}
+
+function clearQuote(){
+quote=null;
+$('quotePanel').hidden=true;
+$('amount').value='';
+}
+
+function clearReceipt(){
+if(previewURL){
+URL.revokeObjectURL(previewURL);
+previewURL=null;
+}
+$('receipt').value='';
+$('imagePreview').removeAttribute('src');
+$('imagePreview').hidden=true;
+$('fileInfo').textContent='';
 }
 
 function renderSummary(){
-
 $('currentPlan').textContent=
 summary.current_plan||'بدون باقة نشطة';
 
-$('totalAmount').textContent=
-money(summary.total_amount);
+$('totalAmount').textContent=money(summary.total_amount);
+$('approvedAmount').textContent=money(summary.approved_deposits);
+$('upgradeCredit').textContent=money(summary.upgrade_credit);
+$('nextPlan').textContent=summary.next_plan||'لا توجد باقة أعلى';
+$('remaining').textContent=money(summary.remaining_amount);
+}
 
-$('approvedAmount').textContent=
-money(summary.approved_deposits);
+function renderPlans(){
+$('plan').replaceChildren(new Option('اختر الباقة',''));
 
-$('upgradeCredit').textContent=
-money(summary.upgrade_credit);
+const credit=cents(summary.total_amount);
+const current=cents(summary.current_price||0);
 
-$('nextPlan').textContent=
-summary.next_plan||'لا توجد باقة أعلى';
-
-$('remaining').textContent=
-money(summary.remaining_amount);
-
-$('maxInfo').textContent=
-'الحد الأدنى: $1 — الحد المتاح للإضافة: '+
-money(maxAddition()/100);
-
-$('depositAmount').max=
-(maxAddition()/100).toFixed(2);
-
-const nextPrice=cents(summary.next_price);
-
-let percent=0;
-
-if(summary.next_plan_id&&nextPrice>0){
-
-percent=Math.min(
-100,
-Math.max(0,totalCents()/nextPrice*100)
+for(const plan of plans){
+const price=cents(plan.price);
+const option=new Option(
+plan.name+' — '+money(plan.price),
+String(plan.id)
 );
 
-$('progressInfo').textContent=
-money(summary.total_amount)+' من '+
-money(summary.next_price)+' للوصول إلى '+
-summary.next_plan;
+option.disabled=
+price<=current||price-credit<100;
 
-}else if(totalCents()>=maxTotal()){
-
-percent=100;
-
-$('progressInfo').textContent=
-'تم الوصول إلى أعلى قيمة تراكمية تجريبية.';
-
-}else{
-
-$('progressInfo').textContent=
-'لا توجد ترقية أعلى متاحة حالياً.';
-
+$('plan').append(option);
+}
 }
 
-$('progressFill').style.width=percent+'%';
+async function loadQuote(){
+const version=++quoteVersion;
+clearQuote();
+quoting=false;
 
-$('progressText').textContent=
-percent.toFixed(1)+'%';
+const planId=$('plan').value;
 
-$('progressBar').setAttribute(
-'aria-valuenow',
-percent.toFixed(1)
-);
-
+if(!ready||busy||!planId){
+updateButtons();
+return;
 }
 
-function showPreview(){
-
-const amount=inputAmount();
-
-$('preview').hidden=
-!ready||amount===null;
-
-if(ready&&amount!==null){
-
-const total=totalCents()+amount;
-
-const plan=eligiblePlan(total);
-
-const currentPrice=cents(summary.current_price||0);
-
-$('previewTotal').textContent=money(total/100);
-
-if(plan&&cents(plan.price)>currentPrice){
-
-$('previewPlan').textContent=plan.name;
-
-$('previewInfo').textContent=
-'بعد الموافقة يمكن تفعيل هذه الباقة لمدة '+
-plan.duration_days+
-' يوم، وإيقاف الباقة السابقة إن وجدت.';
-
-}else{
-
-$('previewPlan').textContent=
-summary.current_plan||'بدون باقة نشطة';
-
-$('previewInfo').textContent=
-'سيضاف المبلغ إلى رصيد الترقية دون تغيير الباقة الحالية.';
-
-}
-
-}
-
+quoting=true;
 updateButtons();
 
+try{
+const r=await client.rpc('pp_demo_plan_quote',{
+p_plan_id:Number(planId)
+});
+
+if(version!==quoteVersion)return;
+if(r.error)throw r.error;
+
+const q=r.data;
+
+if(!q||
+q.demo_only!==true||
+String(q.plan_id)!==planId||
+!Number.isSafeInteger(cents(q.required_amount))){
+throw new Error('Invalid quote');
+}
+
+quote=q;
+
+$('planPrice').textContent=money(q.plan_price);
+$('currentCredit').textContent=money(q.current_credit);
+$('requiredAmount').textContent=money(q.required_amount);
+$('amount').value=Number(q.required_amount).toFixed(2);
+$('quotePanel').hidden=false;
+
+if(!q.can_request){
+message('هذه الباقة غير متاحة للطلب حالياً.','error');
+}else{
+message('');
+}
+
+}catch(e){
+if(version===quoteVersion){
+clearQuote();
+message('تعذر حساب سعر الباقة.','error');
+}
+console.error(e);
+}finally{
+if(version===quoteVersion){
+quoting=false;
+updateButtons();
+}
+}
 }
 
 function addField(container,label,value){
-
 const row=document.createElement('div');
 row.className='line';
 
@@ -732,45 +484,31 @@ val.dir='auto';
 
 row.append(name,val);
 container.append(row);
-
 }
 
 function renderHistory(){
-
 $('totalCount').textContent=requests.length;
 
-$('pendingCount').textContent=
-requests.filter(r=>r.status==='pending').length;
-
-$('approvedCount').textContent=
-requests.filter(r=>r.status==='approved').length;
-
-$('rejectedCount').textContent=
-requests.filter(r=>r.status==='rejected').length;
+for(const status of ['pending','approved','rejected']){
+$(status+'Count').textContent=
+requests.filter(r=>r.status===status).length;
+}
 
 $('history').replaceChildren();
 
 if(!requests.length){
-
-$('history').textContent=
-'لا توجد طلبات تجريبية حتى الآن.';
-
+$('history').textContent='لا توجد طلبات تجريبية.';
 return;
-
 }
 
 for(const item of requests){
-
 const card=document.createElement('article');
 
 const title=document.createElement('h3');
 title.textContent='طلب #'+item.id;
 
 const status=document.createElement('strong');
-
-status.textContent=
-statuses[item.status]||'حالة غير معروفة';
-
+status.textContent=statuses[item.status]||'غير معروف';
 status.className=
 Object.hasOwn(statuses,item.status)?item.status:'';
 
@@ -780,356 +518,211 @@ const plan=plans.find(
 p=>String(p.id)===String(item.plan_id)
 );
 
-addField(
-card,
-'الباقة المرتبطة بالطلب',
-plan?.name||'—'
-);
-
-addField(
-card,
-'المبلغ الإضافي الافتراضي',
-money(item.amount)
-);
-
-addField(
-card,
-'تاريخ الطلب',
-date(item.created_at)
-);
-
-addField(
-card,
-'تاريخ المعالجة',
-date(item.processed_at)
-);
+addField(card,'الباقة',plan?.name||'—');
+addField(card,'المبلغ الافتراضي',money(item.amount));
+addField(card,'تاريخ الطلب',date(item.created_at));
+addField(card,'تاريخ المعالجة',date(item.processed_at));
 
 if(item.review_note){
-
 addField(card,'ملاحظة الإدارة',item.review_note);
-
 }
-
-const note=document.createElement('p');
-note.className='muted';
-
-if(item.status==='pending'){
-
-note.textContent=
-'بانتظار المراجعة. لم يتم احتساب المبلغ بعد.';
-
-}else if(item.status==='approved'){
-
-note.textContent=
-'تم احتساب المبلغ التجريبي. لا يعني اعتماد الطلب بالضرورة تفعيل باقة جديدة.';
-
-}else{
-
-note.textContent=
-'هذا الطلب غير محتسب ضمن الرصيد التراكمي.';
-
-}
-
-card.append(note);
 
 $('history').append(card);
-
 }
-
 }
 
 async function refresh(){
-
 if(busy)return;
 
 busy=true;
 ready=false;
-summary=null;
+quoteVersion++;
+quoting=false;
+clearQuote();
 
 $('panel').hidden=true;
-
 updateButtons();
-
 mainMessage('جاري تحديث البيانات...');
 
 try{
-
 const auth=await client.auth.getUser();
 
 if(auth.error||!auth.data.user){
-
 location.replace('index.html');
 return;
-
 }
 
 user=auth.data.user;
 
-$('refresh').hidden=false;
-
 const results=await Promise.all([
-
 client.from('plans')
-.select('id,name,price,duration_days')
+.select('id,name,price')
 .order('price',{ascending:true}),
 
 client.rpc('pp_get_upgrade_summary'),
 
 client.from('pp_demo_deposits')
-.select(
-'id,plan_id,amount,status,created_at,processed_at,review_note'
-)
+.select('id,plan_id,amount,status,created_at,processed_at,review_note')
 .eq('user_id',user.id)
 .order('created_at',{ascending:false})
 .order('id',{ascending:false})
 .limit(100)
-
 ]);
 
 for(const r of results){
-
 if(r.error)throw r.error;
-
 }
 
-if(!Array.isArray(results[0].data)||
-!Array.isArray(results[2].data)){
-
-throw new Error('Invalid response');
-
-}
-
-plans=results[0].data
-.filter(p=>cents(p.price)>0)
-.sort((a,b)=>cents(a.price)-cents(b.price));
-
+plans=results[0].data.filter(p=>cents(p.price)>0);
 summary=results[1].data;
-
 requests=results[2].data;
 
-if(!plans.length||
-!summary||
-typeof summary!=='object'||
-typeof summary.has_pending_request!=='boolean'){
-
+if(!summary||
+typeof summary.has_pending_request!=='boolean'||
+!Number.isSafeInteger(cents(summary.total_amount))||
+cents(summary.total_amount)!==
+cents(summary.approved_deposits)+cents(summary.upgrade_credit)){
 throw new Error('Invalid summary');
-
-}
-
-for(const key of [
-'total_amount',
-'approved_deposits',
-'upgrade_credit',
-'remaining_amount'
-]){
-
-if(summary[key]==null||
-!Number.isSafeInteger(cents(summary[key]))){
-
-throw new Error('Invalid amount');
-
-}
-
-}
-
-if(cents(summary.total_amount)!==
-cents(summary.approved_deposits)+
-cents(summary.upgrade_credit)){
-
-throw new Error('Balance mismatch');
-
 }
 
 ready=true;
-
 renderSummary();
-
+renderPlans();
 renderHistory();
 
 $('panel').hidden=false;
+mainMessage('✓ تم تحديث البيانات','success');
 
-mainMessage(
-'✓ تم تحديث البيانات بنجاح',
+}catch(e){
+ready=false;
+summary=null;
+mainMessage('تعذر تحميل البيانات. حاول مجدداً.','error');
+console.error(e);
+}finally{
+busy=false;
+updateButtons();
+}
+}
+
+$('receipt').addEventListener('change',()=>{
+if(previewURL){
+URL.revokeObjectURL(previewURL);
+previewURL=null;
+}
+
+$('imagePreview').hidden=true;
+$('imagePreview').removeAttribute('src');
+
+const file=$('receipt').files[0];
+
+if(!validFile(file)){
+clearReceipt();
+message('اختر صورة اختبارية صالحة لا تتجاوز 5 MB.','error');
+updateButtons();
+return;
+}
+
+previewURL=URL.createObjectURL(file);
+$('imagePreview').src=previewURL;
+$('imagePreview').hidden=false;
+
+$('fileInfo').textContent=
+'تم اختيار صورة الاختبار — '+
+(file.size/1024).toFixed(0)+' KB';
+
+message('');
+updateButtons();
+});
+
+async function submitRequest(){
+if(busy||!ready||quoting||!quote?.can_request)return;
+
+const file=$('receipt').files[0];
+const planId=Number($('plan').value);
+const amount=cents(quote.required_amount);
+
+if(!validFile(file)||
+quote.demo_only!==true||
+Number(quote.plan_id)!==planId||
+!Number.isSafeInteger(amount)||
+amount<100)return;
+
+if(!confirm(
+'تأكيد إرسال طلب تجريبي؟\n'+
+'الباقة: '+quote.plan_name+'\n'+
+'المبلغ الافتراضي: '+money(amount/100)+'\n'+
+'لا توجد عملية دفع حقيقية.'
+))return;
+
+busy=true;
+updateButtons();
+message('جاري رفع صورة الاختبار...');
+
+try{
+const path=user.id+'/'+
+crypto.randomUUID()+'.'+allowedTypes[file.type];
+
+const upload=await client.storage
+.from('demo-payment-receipts')
+.upload(path,file,{
+contentType:file.type,
+upsert:false
+});
+
+if(upload.error)throw upload.error;
+
+message('جاري إرسال الطلب التجريبي...');
+
+const r=await client.rpc(
+'pp_request_demo_plan_receipt',
+{
+p_plan_id:planId,
+p_amount:(amount/100).toFixed(2),
+p_receipt_path:path
+}
+);
+
+if(r.error)throw r.error;
+if(r.data==null)throw new Error('Unknown result');
+
+clearReceipt();
+
+message(
+'✓ تم إرسال الطلب التجريبي رقم #'+r.data+
+' — بانتظار مراجعة الإدارة.',
 'success'
 );
 
 }catch(e){
-
-ready=false;
-summary=null;
-
-$('panel').hidden=true;
-$('refresh').hidden=false;
-
-mainMessage(
-'تعذر تحميل البيانات. حاول مجدداً.',
-'error'
-);
-
-console.error(e);
-
-}finally{
-
-busy=false;
-
-showPreview();
-
-}
-
-}
-
-async function submitRequest(){
-
-if(busy||!ready||hasPending())return;
-
-const amount=inputAmount();
-
-if(amount===null){
-
-message('أدخل مبلغاً تجريبياً صالحاً.','error');
-return;
-
-}
-
-const confirmation=
-'هل تؤكد إرسال طلب إضافة تجريبية؟'+
-'\nالمبلغ: '+money(amount/100)+
-'\nالمجموع المتوقع: '+
-money((totalCents()+amount)/100)+
-'\nيتم الاحتساب بعد موافقة الإدارة.'+
-'\nلا توجد أي عملية دفع حقيقية.';
-
-if(!window.confirm(confirmation))return;
-
-busy=true;
-
-updateButtons();
-
-message('جاري إرسال الطلب...','muted');
-
-try{
-
-const r=await client.rpc(
-'pp_request_demo_topup',
-{
-p_amount:(amount/100).toFixed(2)
-}
-);
-
-if(r.error){
-
 const errors={
-
-'Pending request exists':
-'لديك طلب قيد المراجعة.',
-
-'Invalid amount':
-'المبلغ غير صالح.',
-
-'Maximum amount exceeded':
-'المبلغ يتجاوز السقف المتاح.',
-
-'Access denied':
-'يجب تسجيل الدخول.',
-
-'Profile not found':
-'تعذر العثور على الحساب.'
-
+'Plan unavailable':'الباقة غير متاحة حالياً.',
+'Amount does not match plan':'تغير المبلغ المطلوب. اختر الباقة مجدداً.',
+'Invalid demo receipt':'صورة الاختبار غير صالحة.',
+'Pending request exists':'لديك طلب قيد المراجعة.'
 };
 
 message(
-errors[r.error.message]||
-'تعذر إرسال الطلب. تحقق من السجل.',
-'error'
-);
-
-}else if(r.data!=null){
-
-message(
-'✓ تم إرسال الطلب التجريبي رقم #'+
-r.data+
-' بنجاح. بانتظار مراجعة الإدارة.',
-'success'
-);
-
-$('depositAmount').value='';
-
-}else{
-
-message(
-'تعذر تأكيد الطلب. تحقق من السجل قبل إعادة المحاولة.',
-'error'
-);
-
-}
-
-}catch(e){
-
-message(
-'تعذر تأكيد الطلب. تحقق من السجل قبل إعادة المحاولة.',
+errors[e.message]||
+'تعذر تأكيد الطلب. راجع السجل قبل إعادة المحاولة.',
 'error'
 );
 
 console.error(e);
-
 }finally{
-
 busy=false;
-
 await refresh();
-
+}
 }
 
-}
+$('plan').addEventListener('change',loadQuote);
+$('submit').addEventListener('click',submitRequest);
+$('refresh').addEventListener('click',refresh);
 
-$('depositAmount').addEventListener(
-'input',
-showPreview
-);
-
-$('fillRemaining').addEventListener(
-'click',
-()=>{
-
-if(busy||!ready||hasPending())return;
-
-const amount=cents(summary.remaining_amount);
-
-if(amount<100||amount>maxAddition())return;
-
-$('depositAmount').value=
-(amount/100).toFixed(2);
-
-showPreview();
-
-}
-);
-
-$('submit').addEventListener(
-'click',
-submitRequest
-);
-
-$('refresh').addEventListener(
-'click',
-refresh
-);
-
-window.addEventListener(
-'pageshow',
-event=>{
-
-if(event.persisted&&!busy){
+window.addEventListener('pageshow',event=>{
+if(event.persisted&&!busy)refresh();
+});
 
 refresh();
-
-}
-
-}
-);
-
-refresh();
-
 </script>
 
 </body>
