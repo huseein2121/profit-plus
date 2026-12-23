@@ -1,173 +1,118 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PROFIT PLUS | إدارة الإيداعات والترقيات</title>
+<title>PROFIT PLUS | إدارة الاشتراكات التجريبية</title>
 
 <style>
 *{box-sizing:border-box}
-
 body{
 background:#0b1018;
 color:#fff;
 font-family:Arial,sans-serif;
 margin:0;
 padding:16px;
-line-height:1.7;
+line-height:1.7
 }
-
-main{
-max-width:850px;
-margin:auto;
-}
-
+main{max-width:850px;margin:auto}
 .header{
 display:flex;
 justify-content:space-between;
 align-items:center;
 gap:10px;
-margin-bottom:22px;
+margin-bottom:22px
 }
-
 .logo{
 color:#d4af37;
 font-size:24px;
-font-weight:bold;
+font-weight:bold
 }
-
-.top-back{
-color:#d4af37;
-border:1px solid #66552b;
-border-radius:10px;
-padding:8px 14px;
-text-decoration:none;
-font-size:14px;
-}
-
-h1,h2,h3{
-color:#d4af37;
-}
-
-h1{
-text-align:center;
-font-size:23px;
-}
-
-h2{
-text-align:center;
-font-size:20px;
-}
-
+a{color:#d4af37;text-decoration:none}
+h1,h2,h3{color:#d4af37}
+h1{text-align:center;font-size:23px}
+h2{text-align:center;font-size:20px}
 section,article{
 background:linear-gradient(145deg,#1c2230,#171c26);
 border:1px solid #66552b;
 border-radius:18px;
 padding:18px;
-margin:15px 0;
+margin:15px 0
 }
-
+.hero{
+background:linear-gradient(145deg,#302719,#171c26);
+border-color:#d4af37;
+text-align:center
+}
 .grid{
 display:grid;
 grid-template-columns:repeat(2,minmax(0,1fr));
-gap:10px;
+gap:10px
 }
-
 .stat{
 background:#171c26;
 border:1px solid #343944;
 border-radius:14px;
 padding:16px 8px;
-text-align:center;
+text-align:center
 }
-
 .number{
 color:#d4af37;
 font-size:25px;
 font-weight:bold;
-overflow-wrap:anywhere;
+overflow-wrap:anywhere
 }
-
-.hero{
-background:linear-gradient(145deg,#302719,#171c26);
-border:1px solid #d4af37;
-text-align:center;
-}
-
 .amount{
-font-size:30px;
-font-weight:bold;
 color:#d4af37;
-direction:ltr;
-overflow-wrap:anywhere;
+font-size:32px;
+font-weight:bold;
+direction:ltr
 }
-
 button,select,textarea{
 width:100%;
 padding:14px;
 margin:8px 0;
 border-radius:12px;
-font:inherit;
+font:inherit
 }
-
 button{
 background:linear-gradient(135deg,#f0d478,#b89027);
 color:#111;
 border:0;
 font-weight:bold;
-cursor:pointer;
+cursor:pointer
 }
-
-select,textarea{
-background:#0b1018;
-color:#fff;
-border:1px solid #66552b;
-}
-
-textarea{
-resize:vertical;
-}
-
 button:disabled{
 background:#303744;
 color:#a5acb8;
-cursor:not-allowed;
+cursor:not-allowed
 }
-
-.approve{
-background:#153d29;
-color:#54d69b;
-border:1px solid #54d69b;
+select,textarea{
+background:#0b1018;
+color:#fff;
+border:1px solid #66552b
 }
-
-.reject{
-background:#391c22;
-color:#ff7777;
-border:1px solid #ff7777;
-}
-
+textarea{resize:vertical}
 .secondary{
 background:#171c26;
 color:#d4af37;
-border:1px solid #66552b;
+border:1px solid #66552b
 }
-
-.pending{
-color:#f0d478;
-}
-
-.approved,.success,.green{
+.approve{
+background:#153d29;
 color:#54d69b;
+border:1px solid #54d69b
 }
-
-.rejected,.error{
+.reject{
+background:#391c22;
 color:#ff7777;
+border:1px solid #ff7777
 }
-
-.cancelled,.muted,small{
-color:#a5acb8;
-}
-
+.pending{color:#f0d478}
+.approved,.success{color:#54d69b}
+.rejected,.error{color:#ff7777}
+.cancelled,.muted,small{color:#a5acb8}
 .notice{
 background:#252319;
 color:#f0d478;
@@ -175,81 +120,78 @@ border:1px solid #66552b;
 padding:14px;
 border-radius:12px;
 font-size:13px;
-margin:14px 0;
+margin:14px 0
 }
-
 .line{
 display:flex;
 justify-content:space-between;
 align-items:center;
 gap:12px;
 padding:12px 0;
-border-bottom:1px solid #343944;
+border-bottom:1px solid #343944
 }
-
 .line strong{
 text-align:left;
-overflow-wrap:anywhere;
+overflow-wrap:anywhere
 }
-
+.receipt-box{
+background:#10141e;
+border:1px dashed #66552b;
+border-radius:14px;
+padding:14px;
+margin:16px 0;
+text-align:center
+}
+.receipt-box img{
+display:block;
+max-width:100%;
+max-height:450px;
+object-fit:contain;
+border-radius:10px;
+margin:12px auto
+}
 .status{
 text-align:center;
 font-size:14px;
-overflow-wrap:anywhere;
+overflow-wrap:anywhere
 }
-
 .back{
 display:block;
 text-align:center;
 background:#171c26;
-color:#d4af37;
 border:1px solid #66552b;
 border-radius:12px;
 padding:15px;
-text-decoration:none;
-margin:20px 0;
+margin:20px 0
 }
-
 .result{
 background:#10141e;
 border:1px solid #54d69b;
 border-radius:14px;
 padding:16px;
-margin:15px 0;
+margin:15px 0
 }
-
-.result h3{
-color:#54d69b;
-text-align:center;
-}
-
-p{
-overflow-wrap:anywhere;
-}
-
-[hidden]{
-display:none!important;
-}
+p{overflow-wrap:anywhere}
+[hidden]{display:none!important}
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 </head>
 
 <body>
 <main>
 
 <header class="header">
-<a href="admin.html" class="top-back">→ رجوع</a>
+<a href="admin.html">→ رجوع</a>
 <div class="logo">PROFIT PLUS</div>
 </header>
 
-<h1>إدارة الإيداعات والترقيات</h1>
+<h1>إدارة الاشتراكات والترقيات التجريبية</h1>
 
 <div class="notice">
 لوحة خاصة بالإدارة.
-جميع الإضافات والباقات والمبالغ افتراضية.
-لا تمثل هذه الطلبات تحويلات مالية حقيقية.
+جميع المبالغ والطلبات والصور للمحاكاة فقط.
+الصورة الاختبارية ليست إثباتاً لتحويل مالي حقيقي.
 </div>
 
 <p id="msg" class="status" role="status">
@@ -259,15 +201,9 @@ display:none!important;
 <div id="panel" hidden>
 
 <section class="hero">
-
 <small>مجموع الإضافات المعتمدة في الصفحة الحالية</small>
-
-<div id="approvedAmount" class="amount">
-—
-</div>
-
-<small>مبالغ تجريبية غير قابلة للسحب</small>
-
+<div id="approvedAmount" class="amount">—</div>
+<small>مبالغ افتراضية غير قابلة للسحب</small>
 </section>
 
 <h2>إحصائيات الصفحة الحالية</h2>
@@ -275,7 +211,7 @@ display:none!important;
 <div class="grid">
 
 <div class="stat">
-<small>الطلبات المعروضة</small>
+<small>إجمالي الطلبات</small>
 <div id="total" class="number">—</div>
 </div>
 
@@ -286,7 +222,7 @@ display:none!important;
 
 <div class="stat">
 <small>المقبولة</small>
-<div id="approved" class="number green">—</div>
+<div id="approved" class="number success">—</div>
 </div>
 
 <div class="stat">
@@ -300,7 +236,7 @@ display:none!important;
 </div>
 
 <div class="stat">
-<small>مجموع الطلبات المعلقة المعروضة</small>
+<small>مجموع الطلبات المعلقة</small>
 <div id="pendingAmount" class="number">—</div>
 </div>
 
@@ -308,40 +244,16 @@ display:none!important;
 
 <section>
 
-<h2>نظام الترقية التراكمية</h2>
-
-<div class="notice">
-
-عند قبول طلب إضافة تجريبية:
-
-<p>1. يضاف المبلغ إلى الرصيد التراكمي للعضو.</p>
-
-<p>2. تحدد قاعدة البيانات أعلى باقة مستحقة.</p>
-
-<p>3. إذا استحق العضو باقة أعلى، يتم إيقاف السابقة وتفعيل الجديدة.</p>
-
-<p>4. إذا لم يكفِ المبلغ للترقية، يبقى محفوظاً دون تغيير الباقة.</p>
-
-<p>5. لا يتم احتساب الطلب نفسه مرتين.</p>
-
-</div>
-
-</section>
-
-<section>
-
-<h2>طلبات الإضافات التجريبية</h2>
+<h2>طلبات الاشتراك التجريبية</h2>
 
 <label for="filter">تصفية الطلبات</label>
 
 <select id="filter">
-
 <option value="all">جميع الطلبات</option>
 <option value="pending">قيد المراجعة</option>
 <option value="approved">المقبولة</option>
 <option value="rejected">المرفوضة</option>
 <option value="cancelled">الملغاة</option>
-
 </select>
 
 <button id="refresh" class="secondary">
@@ -357,15 +269,8 @@ display:none!important;
 <p id="pageInfo" class="status muted"></p>
 
 <div class="grid">
-
-<button id="prev" class="secondary">
-الصفحة السابقة
-</button>
-
-<button id="next" class="secondary">
-الصفحة التالية
-</button>
-
+<button id="prev" class="secondary">الصفحة السابقة</button>
+<button id="next" class="secondary">الصفحة التالية</button>
 </div>
 
 </section>
@@ -393,111 +298,112 @@ let ready=false;
 let offset=0;
 let rows=[];
 
+const viewedReceipts=new Set();
+const receiptTimers=new Set();
+
 const statuses={
 pending:'قيد المراجعة',
-approved:'تم اعتماد الإضافة التجريبية',
+approved:'معتمد تجريبياً',
 rejected:'مرفوض',
 cancelled:'ملغى'
 };
 
 function money(value){
-
 if(value==null)return '—';
-
 const n=Number(value);
-
 if(!Number.isFinite(n)||n<0)return '—';
 
 return '$'+n.toLocaleString('en-US',{
 minimumFractionDigits:2,
 maximumFractionDigits:2
 });
-
 }
 
 function cents(value){
-
 if(value==null)return NaN;
-
 const n=Number(value);
-
 if(!Number.isFinite(n)||n<0)return NaN;
-
 const c=Math.round(n*100);
-
 return Number.isSafeInteger(c)?c:NaN;
-
 }
 
 function date(value){
-
 if(!value)return '—';
-
 const d=new Date(value);
 
-if(!Number.isFinite(d.getTime()))return '—';
-
-return d.toLocaleString('ar-IQ',{
+return Number.isFinite(d.getTime())
+?d.toLocaleString('ar-IQ',{
 timeZone:'Asia/Baghdad'
-});
-
+})
+:'—';
 }
 
 function field(card,label,value){
 
 const row=document.createElement('div');
-
 row.className='line';
 
 const name=document.createElement('span');
-
 name.textContent=label;
 
 const val=document.createElement('strong');
-
 val.textContent=value??'—';
-
 val.dir='auto';
 
 row.append(name,val);
-
 card.append(row);
 
 }
 
-function mainMessage(value,type=''){
-
-$('msg').textContent=value;
-
+function mainMessage(text,type=''){
+$('msg').textContent=text;
 $('msg').className='status '+type;
-
 }
 
-function message(value,type=''){
-
-$('actionMsg').textContent=value;
-
+function message(text,type=''){
+$('actionMsg').textContent=text;
 $('actionMsg').className='status '+type;
-
 }
 
 function controls(){
 
-$('filter').disabled=busy||!authorized;
+const blocked=busy||!authorized||!ready;
 
+$('filter').disabled=busy||!authorized;
 $('refresh').disabled=busy||!authorized;
 
-$('prev').disabled=
-busy||!ready||offset===0;
+$('prev').disabled=blocked||offset===0;
+$('next').disabled=blocked||rows.length<100;
 
-$('next').disabled=
-busy||!ready||rows.length<100;
+document.querySelectorAll(
+'.decision,.review-note,.receipt-button'
+).forEach(el=>{
+el.disabled=blocked;
+});
 
-document.querySelectorAll('.decision,.review-note')
-.forEach(el=>{
+document.querySelectorAll('.approve').forEach(el=>{
+el.disabled=
+blocked||
+!viewedReceipts.has(el.dataset.request);
+});
 
-el.disabled=busy||!authorized||!ready;
+}
 
+function clearReceipts(){
+
+for(const timer of receiptTimers){
+clearTimeout(timer);
+}
+
+receiptTimers.clear();
+viewedReceipts.clear();
+
+document.querySelectorAll('.receipt-image')
+.forEach(img=>{
+img.onload=null;
+img.onerror=null;
+img.removeAttribute('src');
+img.hidden=true;
 });
 
 }
@@ -528,16 +434,9 @@ function stats(){
 
 $('total').textContent=rows.length;
 
-for(const s of [
-'pending',
-'approved',
-'rejected',
-'cancelled'
-]){
-
-$(s).textContent=
-rows.filter(r=>r.status===s).length;
-
+for(const status of Object.keys(statuses)){
+$(status).textContent=
+rows.filter(r=>r.status===status).length;
 }
 
 $('approvedAmount').textContent=
@@ -553,72 +452,250 @@ $('pageInfo').textContent=
 }
 
 function clearResult(){
-
 $('result').replaceChildren();
-
 $('result').hidden=true;
-
 }
 
-function showResult(data,request){
+function showResult(data,r){
 
 clearResult();
 
 const card=$('result');
 
 const title=document.createElement('h3');
+title.className='success';
 
-title.textContent=data.upgraded===true?
-'✓ تمت الترقية التجريبية بنجاح':
-'✓ تم اعتماد الإضافة التجريبية';
+title.textContent=data.upgraded===true
+?'✓ تمت الترقية التجريبية'
+:'✓ تم اعتماد الطلب التجريبي';
 
 card.append(title);
 
-field(card,'رقم الطلب',request.request_id);
-
-field(card,'رقم العضو',request.member_number);
-
-field(
-card,
-'المبلغ المعتمد',
-money(request.amount)
-);
-
-field(
-card,
-'الرصيد التراكمي الجديد',
-money(data.total_amount)
-);
-
-field(
-card,
-'الباقة المستحقة حسب الرصيد',
-data.eligible_plan||'لم يبلغ الحد الأدنى'
-);
-
-const note=document.createElement('p');
-
-note.className='success';
-
-if(data.upgraded===true){
-
-note.textContent=
-'تم تفعيل الباقة المستحقة وإيقاف الباقة السابقة إن وجدت.';
-
-}else{
-
-note.textContent=
-'تم حفظ المبلغ ضمن الرصيد التراكمي دون تغيير الباقة الحالية.';
-
-}
-
-card.append(note);
+field(card,'رقم الطلب',r.request_id);
+field(card,'رقم العضو',r.member_number);
+field(card,'المبلغ الافتراضي',money(r.amount));
+field(card,'الرصيد التراكمي',money(data.total_amount));
+field(card,'الباقة المستحقة',data.eligible_plan||'—');
 
 card.hidden=false;
 
 }
 
+async function verifyAdmin(){
+
+const auth=await client.auth.getUser();
+
+if(auth.error||!auth.data.user){
+
+authorized=false;
+clearReceipts();
+
+$('panel').hidden=true;
+$('requests').replaceChildren();
+clearResult();
+
+location.replace('index.html');
+return false;
+
+}
+
+const admin=await client.rpc('is_admin');
+
+if(admin.error||admin.data!==true){
+
+authorized=false;
+clearReceipts();
+
+$('panel').hidden=true;
+$('requests').replaceChildren();
+clearResult();
+
+mainMessage(
+'تعذر التحقق من صلاحيات المدير.',
+'error'
+);
+
+return false;
+
+}
+
+authorized=true;
+return true;
+
+}
+
+async function viewReceipt(r,img,info){
+
+if(busy||!ready||!authorized)return;
+
+const requestId=String(r.request_id);
+
+busy=true;
+
+viewedReceipts.delete(requestId);
+
+img.onload=null;
+img.onerror=null;
+img.removeAttribute('src');
+img.hidden=true;
+
+controls();
+
+info.textContent='جاري تحميل صورة الاختبار...';
+info.className='muted';
+
+try{
+
+if(!await verifyAdmin())return;
+
+const receipt=await client.rpc(
+'pp_admin_demo_receipt',
+{
+p_request_id:requestId
+}
+);
+
+if(receipt.error)throw receipt.error;
+
+const path=receipt.data;
+
+if(path==null){
+
+info.textContent=
+'طلب قديم لا يحتوي على صورة اختبارية.';
+
+return;
+
+}
+
+if(typeof path!=='string'||!path){
+throw new Error('Invalid receipt path');
+}
+
+const signed=await client.storage
+.from('demo-payment-receipts')
+.createSignedUrl(path,60);
+
+if(signed.error)throw signed.error;
+
+if(!signed.data?.signedUrl){
+throw new Error('Missing signed URL');
+}
+
+const url=signed.data.signedUrl;
+
+img.onload=()=>{
+
+if(!img.isConnected||!authorized)return;
+
+img.hidden=false;
+
+viewedReceipts.add(requestId);
+
+info.textContent=
+'تم عرض الصورة الاختبارية. الرابط مؤقت.';
+
+info.className='success';
+
+controls();
+
+};
+
+img.onerror=()=>{
+
+viewedReceipts.delete(requestId);
+
+img.hidden=true;
+
+info.textContent=
+'تعذر عرض الصورة. حاول مجدداً.';
+
+info.className='error';
+
+controls();
+
+};
+
+img.src=url;
+
+const timer=setTimeout(()=>{
+
+receiptTimers.delete(timer);
+
+if(img.getAttribute('src')!==url)return;
+
+img.onload=null;
+img.onerror=null;
+img.removeAttribute('src');
+img.hidden=true;
+
+viewedReceipts.delete(requestId);
+
+info.textContent=
+'انتهت مدة المعاينة. اضغط عرض الصورة مجدداً.';
+
+info.className='muted';
+
+controls();
+
+},60000);
+
+receiptTimers.add(timer);
+
+}catch(e){
+
+info.textContent=
+'تعذر تحميل صورة الاختبار.';
+
+info.className='error';
+
+console.error(e);
+
+}finally{
+
+busy=false;
+controls();
+
+}
+
+}
+
+function receiptBox(r){
+
+const box=document.createElement('div');
+box.className='receipt-box';
+
+const title=document.createElement('strong');
+title.textContent='صورة الوصل التجريبي';
+
+const img=document.createElement('img');
+
+img.className='receipt-image';
+img.alt='صورة اختبارية للطلب '+r.request_id;
+img.referrerPolicy='no-referrer';
+img.hidden=true;
+
+const info=document.createElement('p');
+
+info.className='muted';
+info.textContent='اضغط لعرض الصورة إن وجدت.';
+
+const view=document.createElement('button');
+
+view.className='secondary receipt-button';
+view.textContent='عرض صورة الوصل التجريبي';
+
+view.onclick=()=>viewReceipt(r,img,info);
+
+box.append(title,view,img,info);
+
+return box;
+
+}
+
 function render(){
+
+clearReceipts();
 
 $('requests').replaceChildren();
 
@@ -630,7 +707,6 @@ $('requests').textContent=
 'لا توجد طلبات ضمن هذه القائمة.';
 
 controls();
-
 return;
 
 }
@@ -640,7 +716,6 @@ for(const r of rows){
 const card=document.createElement('article');
 
 const title=document.createElement('h3');
-
 title.textContent='طلب #'+r.request_id;
 
 const status=document.createElement('strong');
@@ -649,52 +724,27 @@ status.textContent=
 statuses[r.status]||'حالة غير معروفة';
 
 status.className=
-Object.hasOwn(statuses,r.status)?
-r.status:'';
+Object.hasOwn(statuses,r.status)?r.status:'';
 
 card.append(title,status);
 
 field(card,'رقم العضو',r.member_number);
 
-field(
-card,
-'اسم العضو',
-r.full_name||'بدون اسم'
-);
+field(card,'اسم العضو',r.full_name||'بدون اسم');
 
-field(
-card,
-'الباقة المرتبطة بالطلب',
-r.plan_name
-);
+field(card,'الباقة المطلوبة',r.plan_name);
 
-field(
-card,
-'المبلغ الإضافي التجريبي',
-money(r.amount)
-);
+field(card,'المبلغ التجريبي',money(r.amount));
 
-field(
-card,
-'تاريخ الطلب',
-date(r.created_at)
-);
+field(card,'تاريخ الطلب',date(r.created_at));
 
-field(
-card,
-'تاريخ المعالجة',
-date(r.processed_at)
-);
+field(card,'تاريخ المعالجة',date(r.processed_at));
 
 if(r.review_note){
-
-field(
-card,
-'ملاحظة الإدارة',
-r.review_note
-);
-
+field(card,'ملاحظة الإدارة',r.review_note);
 }
+
+card.append(receiptBox(r));
 
 if(r.status==='pending'){
 
@@ -703,60 +753,38 @@ const info=document.createElement('p');
 info.className='muted';
 
 info.textContent=
-'تحدد قاعدة البيانات الباقة المستحقة عند الموافقة، وفق الرصيد التراكمي المعتمد.';
-
-card.append(info);
+'اعرض صورة الاختبار أولاً قبل اعتماد الطلب.';
 
 const note=document.createElement('textarea');
 
-note.placeholder=
-'ملاحظة الإدارة — إلزامية عند الرفض';
+note.className='review-note';
+note.placeholder='ملاحظة الإدارة — إلزامية عند الرفض';
+note.maxLength=500;
+note.rows=3;
 
 note.setAttribute(
 'aria-label',
-'ملاحظة الإدارة للطلب '+r.request_id
+'ملاحظة الطلب '+r.request_id
 );
-
-note.className='review-note';
-
-note.maxLength=500;
-
-note.rows=3;
 
 const approve=document.createElement('button');
 
-approve.textContent=
-'✓ اعتماد الإضافة والترقية إن استحقها العضو';
-
 approve.className='approve decision';
+approve.dataset.request=String(r.request_id);
+approve.textContent='✓ اعتماد الطلب التجريبي';
 
-approve.onclick=()=>review(
-r,true,note.value
-);
+approve.disabled=true;
+
+approve.onclick=()=>review(r,true,note.value);
 
 const reject=document.createElement('button');
 
+reject.className='reject decision';
 reject.textContent='✕ رفض الطلب';
 
-reject.className='reject decision';
+reject.onclick=()=>review(r,false,note.value);
 
-reject.onclick=()=>review(
-r,false,note.value
-);
-
-card.append(note,approve,reject);
-
-}else{
-
-const info=document.createElement('p');
-
-info.className='muted';
-
-info.textContent=r.status==='approved'?
-'هذا المبلغ محتسب ضمن الرصيد التراكمي. لا يعني اعتماد الطلب بالضرورة حدوث ترقية.':
-'هذا الطلب غير محتسب ضمن الرصيد التراكمي.';
-
-card.append(info);
+card.append(info,note,approve,reject);
 
 }
 
@@ -768,58 +796,14 @@ controls();
 
 }
 
-async function verifyAdmin(){
-
-const u=await client.auth.getUser();
-
-if(u.error||!u.data.user){
-
-authorized=false;
-
-$('panel').hidden=true;
-
-location.replace('index.html');
-
-return false;
-
-}
-
-const admin=await client.rpc('is_admin');
-
-if(admin.error)throw admin.error;
-
-if(admin.data!==true){
-
-authorized=false;
-
-$('panel').hidden=true;
-
-$('requests').replaceChildren();
-
-clearResult();
-
-mainMessage(
-'غير مصرح لك بالدخول إلى هذه الصفحة.',
-'error'
-);
-
-return false;
-
-}
-
-authorized=true;
-
-return true;
-
-}
-
 async function load(){
 
 if(busy)return;
 
 busy=true;
-
 ready=false;
+
+clearReceipts();
 
 controls();
 
@@ -840,13 +824,10 @@ p_offset:offset
 if(r.error)throw r.error;
 
 if(!Array.isArray(r.data)){
-
 throw new Error('Invalid response');
-
 }
 
 rows=r.data;
-
 ready=true;
 
 render();
@@ -861,8 +842,9 @@ mainMessage(
 }catch(e){
 
 ready=false;
-
 rows=[];
+
+clearReceipts();
 
 $('requests').replaceChildren();
 
@@ -875,21 +857,17 @@ for(const id of [
 'approvedAmount',
 'pendingAmount'
 ]){
-
 $(id).textContent='—';
-
 }
 
 $('pageInfo').textContent='';
 
 if(!authorized){
-
 $('panel').hidden=true;
-
 }
 
 mainMessage(
-'تعذر تحميل الطلبات أو التحقق من الصلاحيات.',
+'تعذر تحميل الطلبات.',
 'error'
 );
 
@@ -898,7 +876,6 @@ console.error(e);
 }finally{
 
 busy=false;
-
 controls();
 
 }
@@ -908,18 +885,26 @@ controls();
 async function review(r,approve,note){
 
 if(!authorized||busy||!ready)return;
-
 if(r.status!=='pending')return;
+
+const requestId=String(r.request_id);
+
+if(approve&&!viewedReceipts.has(requestId)){
+
+message(
+'يجب عرض صورة الاختبار أولاً.',
+'error'
+);
+
+return;
+
+}
 
 note=note.trim();
 
 if(!approve&&!note){
 
-message(
-'يجب كتابة سبب رفض الطلب.',
-'error'
-);
-
+message('يجب كتابة سبب الرفض.','error');
 return;
 
 }
@@ -927,8 +912,36 @@ return;
 if(!Number.isSafeInteger(cents(r.amount))||
 cents(r.amount)<=0){
 
+message('المبلغ غير صالح.','error');
+return;
+
+}
+
+const confirmation=
+(approve?'اعتماد الطلب التجريبي؟':'رفض الطلب؟')+
+'\nرقم الطلب: '+requestId+
+'\nرقم العضو: '+r.member_number+
+'\nالباقة: '+r.plan_name+
+'\nالمبلغ الافتراضي: '+money(r.amount)+
+'\nلا توجد عملية مالية حقيقية.';
+
+if(!confirm(confirmation))return;
+
+busy=true;
+
+controls();
+clearResult();
+
+message('جاري معالجة الطلب...');
+
+try{
+
+if(!await verifyAdmin())return;
+
+if(approve&&!viewedReceipts.has(requestId)){
+
 message(
-'قيمة الطلب غير صالحة.',
+'انتهت مدة المعاينة. اعرض الصورة مجدداً.',
 'error'
 );
 
@@ -936,103 +949,56 @@ return;
 
 }
 
-const confirmation=approve?
+if(approve){
 
-'هل تؤكد اعتماد الإضافة التجريبية؟'+
-'\nرقم الطلب: '+r.request_id+
-'\nرقم العضو: '+r.member_number+
-'\nالمبلغ: '+money(r.amount)+
-'\nستتم الترقية تلقائياً إذا بلغ الرصيد قيمة باقة أعلى.'+
-'\nلا توجد عملية مالية حقيقية.':
+const receipt=await client.rpc(
+'pp_admin_demo_receipt',
+{
+p_request_id:requestId
+}
+);
 
-'هل تؤكد رفض الطلب؟'+
-'\nرقم الطلب: '+r.request_id+
-'\nالمبلغ: '+money(r.amount)+
-'\nلن يحتسب المبلغ ضمن الرصيد التراكمي.';
+if(receipt.error)throw receipt.error;
 
-if(!window.confirm(confirmation))return;
+if(!receipt.data){
 
-busy=true;
+message(
+'لا توجد صورة اختبارية مرتبطة بالطلب.',
+'error'
+);
 
-controls();
+return;
 
-clearResult();
+}
 
-message('جاري معالجة الطلب...','muted');
-
-try{
-
-if(!await verifyAdmin())return;
+}
 
 const result=await client.rpc(
 'pp_admin_review_deposit',
 {
-p_request_id:String(r.request_id),
+p_request_id:requestId,
 p_approve:approve,
 p_note:note||null
 }
 );
 
-if(result.error){
+if(result.error)throw result.error;
 
-const errors={
+if(result.data?.success!==true||
+result.data.status!==(approve?'approved':'rejected')){
 
-'Access denied':
-'غير مصرح لك.',
+throw new Error('Unknown result');
 
-'Request already processed':
-'تمت معالجة الطلب مسبقاً.',
-
-'Rejection reason required':
-'يجب كتابة سبب الرفض.',
-
-'Request not found':
-'الطلب غير موجود.',
-
-'Member not found':
-'حساب العضو غير موجود.',
-
-'Maximum amount exceeded':
-'المبلغ يتجاوز السقف التراكمي المتاح.',
-
-'Invalid decision':
-'قرار المعالجة غير صالح.'
-
-};
-
-message(
-errors[result.error.message]||
-'تعذر معالجة الطلب. تحقق من حالته.',
-'error'
-);
-
-}else if(
-result.data?.success===true&&
-result.data.status===(approve?'approved':'rejected')
-){
+}
 
 if(approve){
-
-if(typeof result.data.upgraded!=='boolean'||
-!Number.isSafeInteger(cents(result.data.total_amount))){
-
-message(
-'تم اعتماد الطلب، لكن تعذر عرض تفاصيل الترقية. تحقق من سجل العضو.',
-'error'
-);
-
-}else{
 
 showResult(result.data,r);
 
 message(
-result.data.upgraded===true?
-'✓ تم اعتماد الإضافة وتفعيل الباقة المستحقة.':
-'✓ تم اعتماد الإضافة دون تغيير الباقة الحالية.',
+'✓ تم اعتماد الطلب التجريبي.',
 'success'
 );
-
-}
 
 }else{
 
@@ -1043,19 +1009,20 @@ message(
 
 }
 
-}else{
-
-message(
-'تعذر تأكيد نتيجة العملية. تحقق من حالة الطلب قبل إعادة المحاولة.',
-'error'
-);
-
-}
-
 }catch(e){
 
+const errors={
+'Access denied':'غير مصرح لك.',
+'Request already processed':'تمت معالجة الطلب مسبقاً.',
+'Rejection reason required':'يجب كتابة سبب الرفض.',
+'Request not found':'الطلب غير موجود.',
+'Member not found':'حساب العضو غير موجود.',
+'Maximum amount exceeded':'المبلغ يتجاوز السقف المتاح.'
+};
+
 message(
-'تعذر تأكيد نتيجة العملية. تحقق من حالة الطلب.',
+errors[e.message]||
+'تعذر تأكيد المعالجة. تحقق من سجل الطلب.',
 'error'
 );
 
@@ -1066,13 +1033,9 @@ console.error(e);
 busy=false;
 
 if(authorized){
-
 await load();
-
 }else{
-
 controls();
-
 }
 
 }
@@ -1084,11 +1047,8 @@ $('filter').onchange=()=>{
 if(busy)return;
 
 offset=0;
-
 clearResult();
-
 message('');
-
 load();
 
 };
@@ -1098,61 +1058,71 @@ $('refresh').onclick=()=>{
 if(busy)return;
 
 clearResult();
-
 message('');
-
 load();
 
 };
 
 $('prev').onclick=()=>{
 
-if(busy||!ready||offset===0)return;
+if(busy||offset===0)return;
 
 offset=Math.max(0,offset-100);
-
 clearResult();
-
 message('');
-
 load();
 
 };
 
 $('next').onclick=()=>{
 
-if(busy||!ready||rows.length<100)return;
+if(busy||rows.length<100)return;
 
 offset+=100;
-
 clearResult();
-
 message('');
-
 load();
 
 };
 
-window.addEventListener(
-'pageshow',
-event=>{
+window.addEventListener('pagehide',()=>{
+clearReceipts();
+});
+
+window.addEventListener('pageshow',event=>{
 
 if(event.persisted&&!busy){
 
 authorized=false;
-
 ready=false;
 
 $('panel').hidden=true;
 
 clearResult();
-
 load();
 
 }
 
+});
+
+client.auth.onAuthStateChange(event=>{
+
+if(event==='SIGNED_OUT'){
+
+authorized=false;
+ready=false;
+
+clearReceipts();
+clearResult();
+
+$('panel').hidden=true;
+$('requests').replaceChildren();
+
+location.replace('index.html');
+
 }
-);
+
+});
 
 load();
 
