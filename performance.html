@@ -1,1 +1,170 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>body{background:#0b1018;color:white;font:16px Arial;margin:0;padding:20px}main{max-width:700px;margin:auto}h1,h2,a{color:#d4af37}section,article{background:#171c26;border-radius:16px;padding:18px;margin:12px 0}button,textarea{font:inherit;padding:12px;margin:8px 0;width:100%;box-sizing:border-box}button{background:#d4af37;border:0;border-radius:10px}a{display:inline-block;margin:8px}p{line-height:1.7}</style><main><h1>PROFIT PLUS</h1><a href="dashboard.html">الرئيسية</a> <a href="tasks.html">المهام</a> <a href="history.html">السجل</a> <a href="support.html">الدعم</a><section><h2>الخدمة متوقفة مؤقتاً</h2><p>هذه الخدمة غير متاحة في النسخة الحالية. لا ترسل أموالاً أو بيانات محفظة.</p></section><p id="status" role="status"></p></main><script>const client=supabase.createClient("https://nrhmdcxcrextgderorqr.supabase.co","sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI");const statusEl=document.getElementById('status');async function run(){const {data,error}=await client.auth.getUser();if(error||!data.user){location.replace('index.html');return;}  }run().catch(e=>statusEl.textContent='تعذر التحميل: '+e.message);</script></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROFIT PLUS - تقييم الأداء</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{
+box-sizing:border-box;
+}
+body{
+margin:0;
+background:#0b1018;
+color:#fff;
+font-family:Arial,sans-serif;
+}
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:20px;
+background:#171c26;
+border-bottom:1px solid #d4af3740;
+}
+header strong{
+color:#d4af37;
+font-size:21px;
+}
+a{
+color:#d4af37;
+text-decoration:none;
+}
+main{
+max-width:600px;
+margin:auto;
+padding:18px;
+}
+h1{
+color:#d4af37;
+text-align:center;
+font-size:25px;
+}
+.subtitle{
+color:#a5acb8;
+text-align:center;
+font-size:14px;
+}
+.card{
+background:#171c26;
+border:1px solid #ffffff09;
+border-radius:20px;
+padding:20px;
+margin-bottom:16px;
+}
+.center{
+text-align:center;
+}
+.ring{
+width:160px;
+height:160px;
+border-radius:50%;
+margin:10px auto 20px;
+display:grid;
+place-items:center;
+background:conic-gradient(
+#d4af37 0deg,
+#303541 0deg
+);
+}
+.inner{
+width:140px;
+height:140px;
+border-radius:50%;
+background:#171c26;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+#score{
+font-size:46px;
+font-weight:bold;
+color:#d4af37;
+}
+#rank{
+font-size:26px;
+color:#d4af37;
+font-weight:bold;
+}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-bottom:16px;
+}
+.stat{
+background:#171c26;
+border-radius:18px;
+padding:20px 10px;
+text-align:center;
+}
+.stat strong{
+display:block;
+font-size:23px;
+color:#d4af37;
+margin:10px 0;
+}
+.stat span{
+color:#a5acb8;
+font-size:13px;
+}
+.line{
+display:flex;
+justify-content:space-between;
+font-size:14px;
+margin:16px 0 9px;
+}
+.bar{
+height:9px;
+background:#303541;
+border-radius:20px;
+overflow:hidden;
+}
+.fill{
+height:100%;
+width:0;
+background:linear-gradient(
+90deg,#b89027,#f0d478
+);
+border-radius:20px;
+transition:width .6s;
+}
+button{
+width:100%;
+border:0;
+border-radius:13px;
+padding:15px;
+font-size:16px;
+font-weight:bold;
+background:linear-gradient(
+135deg,#f0d478,#b89027
+);
+color:#0b1018;
+cursor:pointer;
+}
+button:disabled{
+opacity:.5;
+}
+.notice{
+color:#a5acb8;
+font-size:13px;
+line-height:1.9;
+}
+#status{
+text-align:center;
+color:#d4af37;
+padding:12px;
+}
+[hidden]{
+display:none!important;
+}
+</style>
+<style>main{max-width:760px;margin:auto;padding:16px}.pp-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.pp-head a{color:#d4af37}.pp-card{background:#171c26;border:1px solid #66552b;border-radius:18px;padding:18px;margin:14px 0;text-align:right}.pp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pp-card h2,.pp-card h3{color:#d4af37}.pp-card a,.pp-action{display:block;padding:12px;margin:8px 0;background:#d4af37;color:#111;border-radius:12px;text-decoration:none;text-align:center;font-weight:bold}.pp-card input,.pp-card textarea{width:100%;background:#0b1018;color:white;border:1px solid #66552b;border-radius:10px;padding:12px;font:inherit}.pp-card img{width:100%;height:180px;object-fit:cover;border-radius:12px}.pp-money{font-size:36px;font-weight:bold;color:#d4af37;direction:ltr}.pp-note{color:#a5acb8;font-size:14px;line-height:1.8}[hidden]{display:none!important}</style></head>
+
+<body><main><header class="pp-head"><a href="dashboard.html">→ الرئيسية</a><strong style="color:#d4af37">PROFIT PLUS</strong></header><h1>📊 الأداء</h1><p id="message" role="status"></p><div id="content" hidden><section class="pp-card"><h2>إنجازات المهام</h2><div id="score" class="pp-money">—</div><p>عدد المهام المعتمدة من المهام المرسلة</p><div id="rows"></div></section></div></main><script>const db=supabase.createClient("https://nrhmdcxcrextgderorqr.supabase.co","sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI");const $=id=>document.getElementById(id);const put=(id,v)=>{if($(id))$(id).textContent=v};const money=v=>v==null||!Number.isFinite(Number(v))?'—':'$'+Number(v).toFixed(2);const ok=r=>{if(r.error)throw r.error;return r.data};async function user(){const r=await db.auth.getUser();if(r.error)throw r.error;if(!r.data.user){location.replace('index.html');throw Error('Login required')}return r.data.user}async function admin(){await user();if(ok(await db.rpc('is_admin'))!==true)throw Error('Access denied')}async function wallet(){const w=ok(await db.rpc('pp_get_real_wallet'));if(!w?.[0])throw Error('Wallet missing');return w[0]}function el(tag,txt,cls){const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e}function fail(e){console.error(e);put('message','تعذر تحميل البيانات أو التحقق من الصلاحية. حاول مجدداً.');put('status','تعذر تحميل البيانات أو التحقق من الصلاحية. حاول مجدداً.')}
+async function load(){await user();$('content').hidden=false;const u=await user(),rows=ok(await db.from('pp_real_task_completions').select('status').eq('user_id',u.id));put('score',rows.filter(r=>r.status==='approved').length+' / '+rows.length);for(const [k,label] of Object.entries({pending:'قيد المراجعة',approved:'معتمدة',rejected:'مرفوضة'}))$('rows').append(el('p',label+': '+rows.filter(r=>r.status===k).length))}load().catch(fail);</script></body>
+</html>

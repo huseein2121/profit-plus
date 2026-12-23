@@ -1,1 +1,713 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>body{background:#0b1018;color:white;font:16px Arial;margin:0;padding:20px}main{max-width:700px;margin:auto}h1,h2,a{color:#d4af37}section,article{background:#171c26;border-radius:16px;padding:18px;margin:12px 0}button,textarea{font:inherit;padding:12px;margin:8px 0;width:100%;box-sizing:border-box}button{background:#d4af37;border:0;border-radius:10px}a{display:inline-block;margin:8px}p{line-height:1.7}</style><main><h1>PROFIT PLUS</h1><a href="dashboard.html">الرئيسية</a> <a href="tasks.html">المهام</a> <a href="history.html">السجل</a> <a href="support.html">الدعم</a><section><h2>الخدمة متوقفة مؤقتاً</h2><p>هذه الخدمة غير متاحة في النسخة الحالية. لا ترسل أموالاً أو بيانات محفظة.</p></section><p id="status" role="status"></p></main><script>const client=supabase.createClient("https://nrhmdcxcrextgderorqr.supabase.co","sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI");const statusEl=document.getElementById('status');async function run(){const {data,error}=await client.auth.getUser();if(error||!data.user){location.replace('index.html');return;}  }run().catch(e=>statusEl.textContent='تعذر التحميل: '+e.message);</script></html>
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS - إدارة تقييم الأعضاء</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+
+:root{
+--gold:#d4af37;
+--bg:#0b1018;
+--card:#171c26;
+--muted:#a5acb8;
+}
+
+body{
+margin:0;
+background:var(--bg);
+color:white;
+font-family:Arial,sans-serif;
+}
+
+header{
+position:sticky;
+top:0;
+z-index:100;
+background:var(--card);
+border-bottom:1px solid var(--gold);
+padding:18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.logo{
+color:var(--gold);
+font-size:20px;
+font-weight:bold;
+}
+
+a{
+color:var(--gold);
+text-decoration:none;
+}
+
+main{
+max-width:850px;
+margin:auto;
+padding:16px;
+}
+
+h1,h2,h3{
+color:var(--gold);
+}
+
+h1{
+font-size:25px;
+text-align:center;
+}
+
+.note{
+color:var(--muted);
+font-size:13px;
+line-height:1.8;
+}
+
+.center{text-align:center}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+margin:20px 0;
+}
+
+.stat{
+background:var(--card);
+border:1px solid #343944;
+border-radius:18px;
+padding:18px 8px;
+text-align:center;
+}
+
+.stat strong{
+display:block;
+color:var(--gold);
+font-size:28px;
+margin:10px 0;
+}
+
+input,select{
+width:100%;
+background:var(--card);
+color:white;
+border:1px solid #665627;
+border-radius:12px;
+padding:15px;
+font-size:15px;
+margin:7px 0;
+outline:none;
+}
+
+input:focus,select:focus{
+border-color:var(--gold);
+}
+
+button{
+width:100%;
+background:linear-gradient(
+135deg,#f0d478,#b89027
+);
+color:#111;
+border:0;
+border-radius:12px;
+padding:14px;
+font-weight:bold;
+font-size:15px;
+cursor:pointer;
+margin:8px 0;
+}
+
+button:disabled{opacity:.5}
+
+.secondary{
+background:#202632;
+border:1px solid #665627;
+color:var(--gold);
+}
+
+.member{
+background:var(--card);
+border:1px solid #343944;
+border-radius:20px;
+padding:18px;
+margin:14px 0;
+}
+
+.member-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+}
+
+.member-name{
+font-size:17px;
+font-weight:bold;
+overflow-wrap:anywhere;
+}
+
+.score{
+color:var(--gold);
+font-size:26px;
+font-weight:bold;
+direction:ltr;
+white-space:nowrap;
+}
+
+.rank{
+display:inline-block;
+background:#d4af3720;
+color:var(--gold);
+padding:6px 12px;
+border-radius:20px;
+font-size:12px;
+margin:10px 0;
+}
+
+.progress{
+height:9px;
+background:#343944;
+border-radius:20px;
+overflow:hidden;
+margin:12px 0;
+}
+
+.fill{
+height:100%;
+background:linear-gradient(
+90deg,#b89027,#f0d478
+);
+border-radius:20px;
+}
+
+.details{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:7px;
+margin-top:15px;
+}
+
+.detail{
+background:#111620;
+border-radius:12px;
+padding:12px 4px;
+text-align:center;
+}
+
+.detail strong{
+display:block;
+color:var(--gold);
+font-size:18px;
+margin-bottom:6px;
+direction:ltr;
+}
+
+.detail span{
+font-size:11px;
+color:var(--muted);
+}
+
+.line{
+display:flex;
+justify-content:space-between;
+gap:10px;
+margin:13px 0 5px;
+font-size:13px;
+}
+
+.line strong{direction:ltr}
+
+#status{
+color:var(--gold);
+text-align:center;
+padding:15px;
+line-height:1.8;
+}
+
+.notice{
+background:#302b1c;
+border:1px solid #665627;
+border-radius:13px;
+padding:15px;
+color:#e7c765;
+font-size:13px;
+line-height:1.9;
+margin:18px 0;
+}
+
+footer{
+text-align:center;
+color:var(--muted);
+font-size:12px;
+padding:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="admin.html">❮ الإدارة</a>
+<div class="logo">PROFIT PLUS</div>
+</header>
+
+<main>
+
+<h1>🏆 إدارة تقييم الأعضاء</h1>
+
+<p class="note center">
+متابعة الالتزام والانضباط والأداء
+</p>
+
+<div id="status" role="status">
+جاري التحقق من صلاحية المدير...
+</div>
+
+<section id="content" hidden>
+
+<div class="stats">
+
+<div class="stat">
+<span class="note">الأعضاء المحملون</span>
+<strong id="totalMembers">0</strong>
+</div>
+
+<div class="stat">
+<span class="note">متوسط التقييم</span>
+<strong id="averageScore">0</strong>
+</div>
+
+<div class="stat">
+<span class="note">تقييم 80 فأكثر</span>
+<strong id="excellentCount">0</strong>
+</div>
+
+<div class="stat">
+<span class="note">تقييم أقل من 20</span>
+<strong id="inactiveCount">0</strong>
+</div>
+
+</div>
+
+<input id="search"
+type="search"
+placeholder="ابحث بالاسم أو رقم العضو">
+
+<select id="filter">
+<option value="all">جميع مستويات الأداء</option>
+<option value="نخبة">نخبة</option>
+<option value="ممتاز">ممتاز</option>
+<option value="جيد جداً">جيد جداً</option>
+<option value="جيد">جيد</option>
+<option value="مبتدئ">مبتدئ</option>
+<option value="نشاط منخفض">نشاط منخفض</option>
+</select>
+
+<select id="sort">
+<option value="high">الأعلى تقييماً أولاً</option>
+<option value="low">الأقل تقييماً أولاً</option>
+<option value="attendance">الأكثر حضوراً</option>
+<option value="streak">الأكثر استمرارية</option>
+<option value="number">حسب رقم العضو</option>
+</select>
+
+<button id="refresh">↻ تحديث التقييمات</button>
+
+<p class="note" id="resultCount"></p>
+
+<div id="members"></div>
+
+<button class="secondary"
+id="loadMore" hidden>
+تحميل المزيد من الأعضاء
+</button>
+
+<div class="notice">
+التقييم مستقل عن قيمة الاشتراك.
+الحضور والاستمرارية خلال آخر 30 يوماً،
+ودرجة المهام الأساسية تبقى بعد إكمالها.
+التقييم لا يمثل رصيداً مالياً أو قرار توظيف.
+الإحصاءات والبحث تخص الأعضاء المحملين فقط.
+</div>
+
+</section>
+
+</main>
+
+<footer>
+© 2026 PROFIT PLUS
+<br>
+لوحة إدارة الأداء - النسخة التجريبية
+</footer>
+
+<script>
+
+const client = supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+);
+
+const $ = id => document.getElementById(id);
+
+let members = [];
+let offset = 0;
+let hasMore = true;
+let loading = false;
+
+function bounded(value,max){
+const n = Number(value);
+return Number.isFinite(n)
+? Math.max(0,Math.min(max,n))
+: 0;
+}
+
+function node(tag,cls,text){
+const e = document.createElement(tag);
+
+if(cls)e.className = cls;
+
+if(text !== undefined){
+e.textContent = String(text);
+}
+
+return e;
+}
+
+function progress(value,max){
+
+const outer = node("div","progress");
+const fill = node("div","fill");
+
+fill.style.width =
+(bounded(value,max)/max*100)+"%";
+
+outer.appendChild(fill);
+
+return outer;
+
+}
+
+function detail(label,value){
+
+const d = node("div","detail");
+
+d.append(
+node("strong","",value),
+node("span","",label)
+);
+
+return d;
+
+}
+
+function scoreLine(label,value,max){
+
+const wrap = node("div");
+const line = node("div","line");
+
+line.append(
+node("span","",label),
+node("strong","",bounded(value,max)+" / "+max)
+);
+
+wrap.append(line,progress(value,max));
+
+return wrap;
+
+}
+
+function createMember(m){
+
+const card = node("article","member");
+
+const head = node("div","member-head");
+const info = node("div");
+
+info.append(
+node("div","member-name",
+m.full_name || "عضو PROFIT PLUS"),
+
+node("div","note",
+"رقم العضو: "+m.member_number)
+);
+
+const score = bounded(m.total_score,100);
+
+head.append(
+info,
+node("div","score",score+"/100")
+);
+
+card.append(
+head,
+node("div","rank",m.rank || "غير محدد"),
+progress(score,100)
+);
+
+const details = node("div","details");
+
+details.append(
+detail("أيام الحضور",
+bounded(m.attendance_days,30)+"/30"),
+
+detail("المهام الأساسية",
+bounded(m.completed_tasks,3)+"/3"),
+
+detail("أطول استمرارية",
+bounded(m.longest_streak,30)+" يوم")
+);
+
+card.appendChild(details);
+
+card.append(
+scoreLine("الحضور اليومي",
+m.attendance_score,40),
+
+scoreLine("المهام الأساسية",
+m.task_score,40),
+
+scoreLine("الانضباط",
+m.discipline_score,20)
+);
+
+return card;
+
+}
+
+function render(){
+
+const query =
+$("search").value.trim().toLowerCase();
+
+const filter = $("filter").value;
+const sort = $("sort").value;
+
+const rows = members.filter(m=>{
+
+const name =
+String(m.full_name || "").toLowerCase();
+
+const number =
+String(m.member_number);
+
+const match =
+!query ||
+name.includes(query) ||
+number.includes(query);
+
+return match &&
+(filter==="all" || m.rank===filter);
+
+});
+
+rows.sort((a,b)=>{
+
+let diff = 0;
+
+switch(sort){
+
+case "low":
+diff = a.total_score-b.total_score;
+break;
+
+case "attendance":
+diff = b.attendance_days-a.attendance_days;
+break;
+
+case "streak":
+diff = b.longest_streak-a.longest_streak;
+break;
+
+case "number":
+diff = a.member_number-b.member_number;
+break;
+
+default:
+diff = b.total_score-a.total_score;
+
+}
+
+return diff || a.member_number-b.member_number;
+
+});
+
+$("members").replaceChildren();
+
+if(!rows.length){
+
+$("members").appendChild(
+node("p","note center",
+"لا توجد نتائج مطابقة")
+);
+
+}else{
+
+const fragment =
+document.createDocumentFragment();
+
+for(const m of rows){
+
+fragment.appendChild(createMember(m));
+
+}
+
+$("members").appendChild(fragment);
+
+}
+
+$("resultCount").textContent =
+"عرض "+rows.length+
+" من "+members.length+" عضو محمل";
+
+$("totalMembers").textContent =
+members.length;
+
+const sum = members.reduce(
+(s,m)=>s+bounded(m.total_score,100),0
+);
+
+$("averageScore").textContent =
+members.length
+? (sum/members.length).toFixed(1)
+: "0";
+
+$("excellentCount").textContent =
+members.filter(m=>m.total_score>=80).length;
+
+$("inactiveCount").textContent =
+members.filter(m=>m.total_score<20).length;
+
+$("loadMore").hidden = !hasMore;
+
+}
+
+async function loadMembers(reset=false){
+
+if(loading)return;
+
+loading=true;
+
+$("refresh").disabled=true;
+$("loadMore").disabled=true;
+
+$("status").hidden=false;
+$("status").textContent =
+"جاري تحميل تقييمات الأعضاء...";
+
+try{
+
+const {data:authData,error:authError} =
+await client.auth.getUser();
+
+if(authError || !authData?.user){
+
+$("content").hidden=true;
+
+$("status").textContent =
+"يرجى تسجيل الدخول بحساب المدير.";
+
+return;
+
+}
+
+const {data:admin,error:adminError} =
+await client.rpc("is_admin");
+
+if(adminError || admin!==true){
+
+members=[];
+$("members").replaceChildren();
+$("content").hidden=true;
+
+$("status").textContent =
+"هذه الصفحة مخصصة للمدير فقط.";
+
+return;
+
+}
+
+const nextOffset = reset ? 0 : offset;
+
+const {data,error} =
+await client.rpc("pp_admin_performance",{
+p_offset:nextOffset
+});
+
+if(error)throw error;
+
+const rows = Array.isArray(data)?data:[];
+
+if(reset)members=[];
+
+const unique = new Map(
+members.map(m=>[String(m.member_number),m])
+);
+
+for(const m of rows){
+
+unique.set(String(m.member_number),m);
+
+}
+
+members=Array.from(unique.values());
+
+offset=nextOffset+rows.length;
+hasMore=rows.length===100;
+
+render();
+
+$("content").hidden=false;
+$("status").hidden=true;
+
+}catch(error){
+
+$("status").textContent =
+"تعذر تحميل التقييمات. حاول مرة أخرى.";
+
+$("content").hidden=true;
+
+}finally{
+
+loading=false;
+$("refresh").disabled=false;
+$("loadMore").disabled=false;
+
+}
+
+}
+
+$("search").addEventListener("input",render);
+$("filter").addEventListener("change",render);
+$("sort").addEventListener("change",render);
+
+$("refresh").onclick=()=>loadMembers(true);
+$("loadMore").onclick=()=>loadMembers(false);
+
+client.auth.onAuthStateChange((event,session)=>{
+
+if(!session){
+
+members=[];
+$("members").replaceChildren();
+$("content").hidden=true;
+$("status").hidden=false;
+$("status").textContent="يرجى تسجيل الدخول.";
+
+}
+
+});
+
+loadMembers(true);
+
+</script>
+
+</body>
+</html>

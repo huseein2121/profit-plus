@@ -1,1 +1,163 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المهام اليومية | PROFIT PLUS</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>*{box-sizing:border-box}body{margin:0;background:#0b1018;color:white;font:16px Arial;line-height:1.8}header{background:#171c26;border-bottom:1px solid #d4af37;padding:20px;display:flex;justify-content:space-between;align-items:center}a,h1,h2,h3{color:#d4af37}main{max-width:760px;margin:auto;padding:16px}section,article{background:#171c26;border:1px solid #343a45;border-radius:18px;padding:20px;margin:12px 0}button,input{font:inherit;padding:12px;border-radius:10px;border:1px solid #66552b;width:100%}button{background:#d4af37;color:#111}input{background:#0b1018;color:white}img{width:100%;height:180px;object-fit:cover;border-radius:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.muted{color:#a5acb8}</style></head><body><header><strong>PROFIT PLUS</strong><a href="dashboard.html">الرئيسية ↩</a></header><main><h1>المهام اليومية</h1><section>المهام المتاحة والمراجعة في صفحة المهام. لا توجد مكافأة حضور تلقائية.<p><a href="tasks.html">عرض المهام</a></p></section><p id="status" role="status"></p></main><script>const db=supabase.createClient("https://nrhmdcxcrextgderorqr.supabase.co","sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"); const $=id=>document.getElementById(id); async function user(){const r=await db.auth.getUser();if(r.error||!r.data.user){location.replace("index.html");throw Error("Login required")}return r.data.user;} const money=v=>Number(v).toFixed(2)+" USD";</script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROFIT PLUS - الحضور اليومي</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+padding:16px;
+background:#0b1018;
+color:white;
+font-family:Arial,sans-serif;
+text-align:center;
+}
+
+h1,h2,h3{color:#d4af37}
+
+.card{
+background:#171c26;
+border:1px solid #343944;
+border-radius:22px;
+padding:20px;
+max-width:600px;
+margin:18px auto;
+}
+
+.gold{
+background:linear-gradient(135deg,#292820,#171c26);
+border-color:#d4af37;
+}
+
+.demo{
+display:inline-block;
+background:#302b1c;
+color:#d4af37;
+padding:8px 16px;
+border-radius:20px;
+font-size:12px;
+}
+
+.note{
+color:#a5acb8;
+font-size:13px;
+line-height:1.8;
+}
+
+.money{
+color:#d4af37;
+font-size:44px;
+font-weight:bold;
+direction:ltr;
+margin:18px 0;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:8px;
+}
+
+.day{
+background:#252b36;
+border:1px solid #343944;
+border-radius:14px;
+padding:14px 3px;
+font-size:12px;
+}
+
+.day.active{
+border:2px solid #d4af37;
+background:#302b1c;
+}
+
+.day.done{
+border-color:#49b981;
+background:#18352b;
+}
+
+.icon{
+font-size:27px;
+margin:12px 0;
+}
+
+.reward{
+color:#d4af37;
+font-weight:bold;
+font-size:16px;
+direction:ltr;
+}
+
+.progress{
+background:#343944;
+height:9px;
+border-radius:20px;
+overflow:hidden;
+margin:18px 0;
+}
+
+#bar{
+height:100%;
+width:0;
+background:#d4af37;
+transition:.4s;
+}
+
+button,a{
+display:block;
+width:100%;
+border:0;
+border-radius:12px;
+padding:16px;
+margin-top:14px;
+background:linear-gradient(135deg,#f0d478,#b89027);
+color:#111;
+font-weight:bold;
+font-size:16px;
+text-decoration:none;
+cursor:pointer;
+}
+
+button:disabled{
+background:#303946;
+color:#a5acb8;
+cursor:default;
+}
+
+.secondary{
+background:#252b36;
+color:#d4af37;
+border:1px solid #51452a;
+}
+
+.notice{
+background:#302b1c;
+color:#e7c765;
+padding:15px;
+border-radius:12px;
+font-size:13px;
+line-height:1.8;
+}
+
+#message{
+color:#e7c765;
+line-height:1.8;
+}
+
+footer{
+color:#9299a5;
+font-size:12px;
+padding:20px;
+}
+</style>
+<style>main{max-width:760px;margin:auto;padding:16px}.pp-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.pp-head a{color:#d4af37}.pp-card{background:#171c26;border:1px solid #66552b;border-radius:18px;padding:18px;margin:14px 0;text-align:right}.pp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pp-card h2,.pp-card h3{color:#d4af37}.pp-card a,.pp-action{display:block;padding:12px;margin:8px 0;background:#d4af37;color:#111;border-radius:12px;text-decoration:none;text-align:center;font-weight:bold}.pp-card input,.pp-card textarea{width:100%;background:#0b1018;color:white;border:1px solid #66552b;border-radius:10px;padding:12px;font:inherit}.pp-card img{width:100%;height:180px;object-fit:cover;border-radius:12px}.pp-money{font-size:36px;font-weight:bold;color:#d4af37;direction:ltr}.pp-note{color:#a5acb8;font-size:14px;line-height:1.8}[hidden]{display:none!important}</style></head>
+
+<body><main><header class="pp-head"><a href="dashboard.html">→ الرئيسية</a><strong style="color:#d4af37">PROFIT PLUS</strong></header><h1>📅 الحضور اليومي</h1><p id="message" role="status"></p><div id="content" hidden><section class="pp-card"><h2>متابعة النشاط</h2><p>المهام مجانية ومتاحة عند نشرها. لا توجد مكافآت حضور تلقائية أو عوائد مرتبطة بالاشتراك.</p><div class="pp-grid"><div>المهام المتاحة <strong id="open">—</strong></div><div>مهام قيد المراجعة <strong id="pending">—</strong></div></div><a href="tasks.html">فتح مركز المهام</a></section></div></main><script>const db=supabase.createClient("https://nrhmdcxcrextgderorqr.supabase.co","sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI");const $=id=>document.getElementById(id);const put=(id,v)=>{if($(id))$(id).textContent=v};const money=v=>v==null||!Number.isFinite(Number(v))?'—':'$'+Number(v).toFixed(2);const ok=r=>{if(r.error)throw r.error;return r.data};async function user(){const r=await db.auth.getUser();if(r.error)throw r.error;if(!r.data.user){location.replace('index.html');throw Error('Login required')}return r.data.user}async function admin(){await user();if(ok(await db.rpc('is_admin'))!==true)throw Error('Access denied')}async function wallet(){const w=ok(await db.rpc('pp_get_real_wallet'));if(!w?.[0])throw Error('Wallet missing');return w[0]}function el(tag,txt,cls){const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e}function fail(e){console.error(e);put('message','تعذر تحميل البيانات أو التحقق من الصلاحية. حاول مجدداً.');put('status','تعذر تحميل البيانات أو التحقق من الصلاحية. حاول مجدداً.')}
+async function load(){await user();$('content').hidden=false;const u=await user();put('open',ok(await db.from('pp_real_tasks').select('id').eq('active',true)).length);put('pending',ok(await db.from('pp_real_task_completions').select('id').eq('user_id',u.id).eq('status','pending')).length);}load().catch(fail);</script></body>
+</html>
