@@ -1,1 +1,477 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>body{background:#0b1018;color:white;font:16px Arial;margin:0;padding:20px}main{max-width:700px;margin:auto}h1,h2,a{color:#d4af37}section,article{background:#171c26;border-radius:16px;padding:18px;margin:12px 0}button,textarea{font:inherit;padding:12px;margin:8px 0;width:100%;box-sizing:border-box}button{background:#d4af37;border:0;border-radius:10px}a{display:inline-block;margin:8px}p{line-height:1.7}</style><main><h1>PROFIT PLUS</h1><a href="dashboard.html">الرئيسية</a> <a href="tasks.html">المهام</a> <a href="history.html">السجل</a> <a href="support.html">الدعم</a><section><h2>محفظة المكافآت</h2><p id="balance">جاري التحميل</p><p>الإيداع والسحب غير متاحين حالياً. المكافآت مقابل مهام موثقة فقط.</p><button id="logout">تسجيل الخروج</button></section><p id="status" role="status"></p></main><script>const client=supabase.createClient("https://nrhmdcxcrextgderorqr.supabase.co","sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI");const statusEl=document.getElementById('status');async function run(){const {data,error}=await client.auth.getUser();if(error||!data.user){location.replace('index.html');return;} const {data:w,error:e}=await client.rpc('pp_get_real_wallet');if(e)throw e;if(!w?.length)throw Error('المحفظة غير موجودة');document.getElementById('balance').textContent='المتاح: $'+Number(w[0].available_usd).toFixed(2)+' | المحجوز: $'+Number(w[0].reserved_usd).toFixed(2);document.getElementById('logout').onclick=async()=>{await client.auth.signOut();location.replace('index.html')}; }run().catch(e=>statusEl.textContent='تعذر التحميل: '+e.message);</script></html>
+
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>PROFIT PLUS</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+--gold:#d4af37;
+--bg:#0b1018;
+--card:#171c26;
+--muted:#a5acb8;
+--green:#51dc91;
+}
+body{
+margin:0;
+background:var(--bg);
+color:white;
+font-family:Arial,sans-serif;
+padding-bottom:100px;
+}
+header{
+position:sticky;
+top:0;
+z-index:110;
+background:var(--card);
+padding:16px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid var(--gold);
+}
+.logo{
+font-size:22px;
+font-weight:bold;
+color:var(--gold);
+letter-spacing:1px;
+}
+button,a{-webkit-tap-highlight-color:transparent}
+button{
+font-family:inherit;
+cursor:pointer;
+border:0;
+}
+button:disabled{opacity:.5}
+.icon-btn{
+background:#29271f;
+color:var(--gold);
+border:1px solid #665627;
+border-radius:12px;
+padding:10px;
+font-size:21px;
+}
+nav{
+display:none;
+background:var(--card);
+padding:15px;
+max-height:75vh;
+overflow:auto;
+}
+nav.open{display:block}
+.menu-profile{
+background:#0b1018;
+border:1px solid #665627;
+border-radius:15px;
+padding:18px;
+line-height:1.9;
+}
+.menu-title{
+color:var(--gold);
+font-size:13px;
+margin:22px 5px 8px;
+}
+nav a,nav button{
+display:flex;
+align-items:center;
+gap:10px;
+width:100%;
+padding:15px;
+margin:7px 0;
+color:white;
+text-decoration:none;
+background:#202632;
+border-radius:12px;
+border-right:3px solid var(--gold);
+font-size:15px;
+text-align:right;
+}
+nav a:after,nav button:after{
+content:"‹";
+margin-right:auto;
+color:var(--gold);
+}
+nav .logout{
+color:#ff9292;
+background:#321c24;
+border-color:#ff7777;
+}
+main{
+padding:16px;
+max-width:900px;
+margin:auto;
+}
+h1,h2,h3{color:var(--gold)}
+.note{
+color:var(--muted);
+font-size:13px;
+line-height:1.9;
+}
+.demo{
+display:inline-block;
+background:#302b1c;
+color:#e7c765;
+padding:7px 13px;
+border-radius:20px;
+font-size:12px;
+}
+.welcome{margin:12px 0 22px}
+.card{
+background:var(--card);
+border:1px solid #343944;
+border-radius:20px;
+padding:18px;
+margin:16px 0;
+}
+.wallet{
+background:linear-gradient(135deg,#292820,#171c26);
+border:1px solid var(--gold);
+text-align:center;
+}
+.balance{
+font-size:40px;
+font-weight:bold;
+color:var(--gold);
+direction:ltr;
+margin:16px 0;
+}
+.stats{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+margin:15px 0;
+}
+.stat{
+background:#111620;
+border:1px solid #343944;
+border-radius:14px;
+padding:16px 7px;
+text-align:center;
+}
+.money{
+color:#e7c765;
+font-size:23px;
+font-weight:bold;
+direction:ltr;
+margin:10px 0;
+overflow-wrap:anywhere;
+}
+.green{color:var(--green)}
+.membership{
+border-color:var(--gold);
+background:linear-gradient(135deg,#292820,#171c26);
+}
+.membership-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+}
+.plan-name{
+background:#40351c;
+color:#f0d478;
+padding:9px 12px;
+border-radius:10px;
+font-weight:bold;
+font-size:13px;
+}
+.progress{
+height:11px;
+background:#343944;
+border-radius:20px;
+overflow:hidden;
+margin:15px 0;
+}
+.progress-fill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#b89027,#f0d478);
+transition:width .3s;
+}
+.action{
+display:block;
+width:100%;
+background:linear-gradient(135deg,#f0d478,#b89027);
+color:#111;
+padding:14px;
+border-radius:12px;
+text-decoration:none;
+font-weight:bold;
+margin-top:12px;
+text-align:center;
+font-size:15px;
+}
+.secondary{
+background:#202632;
+border:1px solid #665627;
+color:var(--gold);
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:10px;
+}
+.service{
+background:var(--card);
+border:1px solid #343944;
+border-radius:16px;
+padding:18px 5px;
+text-align:center;
+color:#e7c765;
+text-decoration:none;
+font-size:13px;
+}
+.service span{
+display:block;
+font-size:27px;
+margin-bottom:10px;
+}
+.banner{text-align:center}
+.emoji{font-size:38px}
+.week{
+display:grid;
+grid-template-columns:repeat(7,minmax(0,1fr));
+gap:4px;
+margin:18px 0;
+}
+.day{
+background:#252b36;
+border-radius:9px;
+padding:12px 2px;
+font-size:11px;
+color:#e7c765;
+}
+.day span{
+display:block;
+font-size:17px;
+margin-bottom:7px;
+}
+.bottom-nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:var(--card);
+border-top:1px solid #51452a;
+display:flex;
+justify-content:space-around;
+padding:12px 3px;
+padding-bottom:calc(12px + env(safe-area-inset-bottom));
+z-index:100;
+}
+.bottom-nav a{
+color:var(--muted);
+text-decoration:none;
+text-align:center;
+font-size:10px;
+flex:1;
+}
+.bottom-nav span{
+display:block;
+font-size:22px;
+margin-bottom:5px;
+}
+.bottom-nav .active{color:var(--gold)}
+footer{
+text-align:center;
+color:var(--muted);
+padding:25px;
+font-size:12px;
+line-height:2;
+}
+#status{
+color:#e7c765;
+text-align:center;
+font-size:13px;
+}
+dialog{
+width:calc(100% - 30px);
+max-width:500px;
+max-height:85vh;
+overflow:auto;
+background:#171c26;
+color:white;
+border:1px solid #8d7534;
+border-radius:20px;
+padding:20px;
+line-height:1.9;
+}
+dialog::backdrop{background:#000b}
+.dialog-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+}
+.dialog-head h3{margin:0}
+.record{
+background:#111620;
+border:1px solid #343944;
+border-radius:12px;
+padding:14px;
+margin:12px 0;
+overflow-wrap:anywhere;
+}
+.record strong{color:var(--gold)}
+.notice{
+background:#302b1c;
+border:1px solid #665627;
+border-radius:12px;
+padding:13px;
+color:#e7c765;
+font-size:13px;
+line-height:1.8;
+}
+details{
+background:#111620;
+padding:14px;
+border-radius:12px;
+margin:10px 0;
+}
+summary{cursor:pointer;color:var(--gold)}
+@media(max-width:360px){
+.money{font-size:18px}
+.logo{font-size:18px}
+.balance{font-size:34px}
+.day{font-size:9px}
+.bottom-nav a{font-size:9px}
+}
+</style>
+</head>
+<body>
+<header>
+<button aria-expanded="false" aria-label="القائمة" class="icon-btn" id="menuBtn">☰</button>
+<div class="logo">PROFIT PLUS</div>
+<button aria-label="الإشعارات" class="icon-btn" id="bellBtn">🔔</button>
+</header>
+<nav id="menu">
+<div class="menu-profile">
+<strong id="menuName">مرحباً بك</strong>
+<div class="note">
+رقم العضو: <span id="menuMember">—</span>
+</div>
+<div class="note">
+الباقة: <span id="menuPlan">—</span>
+</div>
+</div>
+<div class="menu-title">الحساب الشخصي</div>
+<a href="dashboard.html">🏠 الرئيسية</a>
+<a aria-disabled="true" data-disabled="1" href="#">👤 حسابي · غير متاح</a>
+<button data-panel="notifications">🔔 الإشعارات</button>
+<div class="menu-title">المهام والمكافآت</div>
+<a href="tasks.html">📋 المهام اليومية</a>
+<a href="tasks.html">📝 المهام العامة</a>
+<a aria-disabled="true" data-disabled="1" href="#">📢 مركز الإعلانات · غير متاح</a>
+<a aria-disabled="true" data-disabled="1" href="#">📅 الحضور اليومي · غير متاح</a>
+<a aria-disabled="true" data-disabled="1" href="#">🎁 المكافآت · غير متاح</a>
+
+<div class="menu-title">العضويات والعمليات التجريبية</div>
+<a aria-disabled="true" data-disabled="1" href="#">💎 الباقات · غير متاح</a>
+<a aria-disabled="true" data-disabled="1" href="#">💰 الإيداع التجريبي · غير متاح</a>
+<a aria-disabled="true" data-disabled="1" href="#">💳 السحب التجريبي · غير متاح</a>
+<a aria-disabled="true" data-disabled="1" href="#">👥 دعوة الأصدقاء · غير متاح</a>
+<a href="history.html">📜 سجل العمليات</a>
+<div class="menu-title">الإعدادات والمساعدة</div>
+<a href="support.html">🎧 الدعم الفني</a>
+<a href="security.html">🔒 الأمان</a>
+<a href="about.html">ℹ️ من نحن</a>
+<button data-panel="terms">📄 الشروط والأحكام</button>
+<button data-panel="privacy">🛡️ سياسة الخصوصية</button>
+<button data-panel="faq">❓ الأسئلة الشائعة</button>
+
+<button class="logout" id="logoutBtn">
+🚪 تسجيل الخروج
+</button>
+</nav>
+<main>
+<div class="welcome">
+<span class="demo">مرحلة الاختبار المالي</span>
+<h2 id="welcomeName">مرحباً بك 👋</h2>
+<p class="note">
+رقم العضوية: <strong id="memberNumber">—</strong>
+</p>
+<button class="action secondary" id="refreshBtn">
+↻ تحديث بيانات الحساب
+</button>
+</div>
+<section class="card wallet">
+<div class="note">إجمالي رصيد المكافآت</div>
+<div class="balance" id="dashboardBalance">...</div>
+<div class="note">الرصيد المتاح</div>
+<div class="money green" id="availableBalance">...</div>
+<p class="note">الرصيد المتاح</p>
+<div class="stats"><div class="stat"><div class="note">الرصيد المحجوز</div><div class="money" id="reservedReal">—</div></div><div class="stat"><div class="note">المهام المعتمدة</div><div class="money" id="approvedReal">—</div></div></div>
+<div class="stats">
+<a aria-disabled="true" class="action" data-disabled="1" href="#">💰 إيداع تجريبي · غير متاح</a>
+<a aria-disabled="true" class="action secondary" data-disabled="1" href="#">💳 سحب تجريبي · غير متاح</a>
+</div>
+</section>
+
+
+
+<p id="status" role="status"></p>
+
+
+<h3>خدمات المنصة</h3>
+<div class="grid">
+<a class="service" href="tasks.html"><span>📋</span>المهام اليومية</a>
+<a class="service" href="tasks.html"><span>📝</span>المهام العامة</a>
+<a aria-disabled="true" class="service" data-disabled="1" href="#"><span>📢</span>الإعلانات · غير متاح</a>
+<a aria-disabled="true" class="service" data-disabled="1" href="#"><span>📅</span>الحضور · غير متاح</a>
+<a aria-disabled="true" class="service" data-disabled="1" href="#"><span>💎</span>الباقات · غير متاح</a>
+<a aria-disabled="true" class="service" data-disabled="1" href="#"><span>🎁</span>المكافآت · غير متاح</a>
+<a aria-disabled="true" class="service" data-disabled="1" href="#"><span>💰</span>الإيداع التجريبي · غير متاح</a>
+<a aria-disabled="true" class="service" data-disabled="1" href="#"><span>💳</span>السحب التجريبي · غير متاح</a>
+<a aria-disabled="true" class="service" data-disabled="1" href="#"><span>👥</span>الإحالات · غير متاح</a>
+<a class="service" href="history.html"><span>📜</span>سجل العمليات</a>
+<a aria-disabled="true" class="service" data-disabled="1" href="#"><span>👤</span>حسابي · غير متاح</a>
+<a class="service" href="support.html"><span>🎧</span>الدعم الفني</a>
+<button class="service" data-panel="notifications"><span>🔔</span>الإشعارات</button>
+
+<a class="service" href="security.html"><span>🔒</span>الأمان</a>
+</div>
+
+</main>
+<footer>
+© 2026 PROFIT PLUS
+<br/>منصة تجريبية للمهام والمكافآت
+<br/>
+<button class="action secondary" data-panel="privacy">سياسة الخصوصية</button>
+<button class="action secondary" data-panel="terms">الشروط والأحكام</button>
+</footer>
+<div class="bottom-nav">
+<a class="active" href="dashboard.html"><span>🏠</span>الرئيسية</a>
+<a href="tasks.html"><span>📋</span>المهام</a>
+<a aria-disabled="true" data-disabled="1" href="#"><span>💎</span>الباقات · غير متاح</a>
+<a aria-disabled="true" data-disabled="1" href="#"><span>🎁</span>المكافآت · غير متاح</a>
+<a aria-disabled="true" data-disabled="1" href="#"><span>👥</span>الإحالات · غير متاح</a>
+<a aria-disabled="true" data-disabled="1" href="#"><span>👤</span>حسابي · غير متاح</a>
+</div>
+<dialog id="panel">
+<div class="dialog-head">
+<h3 id="panelTitle"></h3>
+<button aria-label="إغلاق" class="icon-btn" id="closePanel">✕</button>
+</div>
+<div id="panelContent"></div>
+</dialog>
+<template id="termsTemplate"><p>الموقع في مرحلة الاختبار. لا ترسل أموالاً. المكافآت للمهام الموثقة فقط، ولا توجد عوائد مضمونة. السحب غير متاح حالياً.</p></template>
+<template id="privacyTemplate">
+<p class="notice">إشعار خصوصية أولي للنسخة التجريبية.</p>
+<p>تستخدم المنصة البريد الإلكتروني ورقم العضوية والاسم المسجل وسجلات النشاط لتشغيل الحساب.</p>
+<p>تستخدم المنصة Supabase للمصادقة وتخزين البيانات، وGitHub Pages لاستضافة الواجهة.</p>
+<p>قد يتمكن المدير المخول من الاطلاع على بيانات العضوية والطلبات لأغراض الإدارة.</p>
+<p>لا تشارك كلمة المرور أو بيانات المحفظة الحقيقية مع أي شخص.</p>
+<p>للاستفسار عن بيانات حسابك أو طلب حذفها، استخدم قسم الدعم الفني.</p>
+<a class="action secondary" href="support.html">الدعم الفني</a>
+</template>
+<template id="faqTemplate"><p>الموقع في مرحلة الاختبار. لا ترسل أموالاً. المكافآت للمهام الموثقة فقط، ولا توجد عوائد مضمونة. السحب غير متاح حالياً.</p></template>
+
+<script>const client=supabase.createClient("https://nrhmdcxcrextgderorqr.supabase.co","sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI");const $=id=>document.getElementById(id);const put=(id,v)=>{if($(id))$(id).textContent=v};const money=v=>'$'+Number(v).toFixed(2);async function load(){try{const {data,error}=await client.auth.getUser();if(error||!data.user){location.replace('index.html');return}put('welcomeName','مرحباً بك 👋');put('menuName',data.user.email||'عضو');put('menuPlan','غير مفعلة');const p=await client.from('profiles').select('full_name,member_number').eq('id',data.user.id).maybeSingle();if(p.data){put('welcomeName','مرحباً '+(p.data.full_name||'بك'));put('memberNumber',p.data.member_number||'—');put('menuMember',p.data.member_number||'—')}const r=await client.rpc('pp_get_real_wallet');if(r.error||!r.data?.[0])throw Error('wallet');const w=r.data[0];put('dashboardBalance',money(w.total_usd));put('availableBalance',money(w.available_usd));put('reservedReal',money(w.reserved_usd));const c=await client.from('pp_real_task_completions').select('id',{count:'exact',head:true}).eq('status','approved');put('approvedReal',c.error?'—':c.count);put('status','تم تحديث المحفظة بنجاح')}catch(e){put('status','تعذر تحميل المحفظة');}}function menu(open){$('menu').classList.toggle('open',open);$('menuBtn').setAttribute('aria-expanded',String(open));const o=$('overlay');if(o)o.classList.toggle('open',open)}$('menuBtn').onclick=()=>menu(!$('menu').classList.contains('open'));if($('overlay'))$('overlay').onclick=()=>menu(false);$('refreshBtn').onclick=load;$('logoutBtn').onclick=async()=>{await client.auth.signOut();location.replace('index.html')};function panel(k){put('panelTitle',({terms:'الشروط',privacy:'الخصوصية',faq:'الأسئلة الشائعة',notifications:'الإشعارات'})[k]||'معلومات');const root=$('panelContent');root.replaceChildren();const t=$(k+'Template');if(t)root.append(t.content.cloneNode(true));else root.textContent='لا توجد إشعارات حالياً';$('panel').showModal()}document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>panel(b.dataset.panel));$('bellBtn').onclick=()=>panel('notifications');$('closePanel').onclick=()=>$('panel').close();document.querySelectorAll('[data-disabled]').forEach(a=>a.onclick=e=>{e.preventDefault();alert('هذه الخدمة غير متاحة حالياً')});load();</script></body>
+</html>
+
+
