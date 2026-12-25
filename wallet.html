@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROFIT PLUS - المحفظة</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#0b1018;
+color:#fff;
+font-family:Arial,sans-serif;
+}
+header{
+padding:20px;
+background:#171c26;
+border-bottom:1px solid #d4af37;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+header strong{color:#d4af37;font-size:22px}
+a{color:#d4af37;text-decoration:none}
+main{max-width:700px;margin:auto;padding:18px}
+h2,h3{color:#d4af37}
+.balance{
+background:linear-gradient(135deg,#292519,#171c26);
+border:1px solid #d4af37;
+border-radius:24px;
+padding:30px 15px;
+text-align:center;
+margin-bottom:18px;
+}
+.amount{
+font-size:42px;
+font-weight:bold;
+color:#d4af37;
+margin:20px 0;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+}
+.card{
+background:#171c26;
+border:1px solid #303641;
+border-radius:18px;
+padding:22px 10px;
+text-align:center;
+}
+.value{
+color:#d4af37;
+font-size:24px;
+font-weight:bold;
+margin-bottom:12px;
+overflow-wrap:anywhere;
+}
+small{color:#aab0bb}
+.notice{
+background:#242116;
+color:#e3c66c;
+border:1px solid #685b30;
+border-radius:16px;
+padding:16px;
+margin:20px 0;
+line-height:1.8;
+}
+button{
+width:100%;
+padding:17px;
+border:0;
+border-radius:14px;
+font-size:17px;
+font-weight:bold;
+background:#d4af37;
+color:#111;
+margin-top:12px;
+}
+button:disabled{opacity:.55}
+.history{
+background:#171c26;
+border-radius:18px;
+padding:16px;
+margin-top:20px;
+}
+.transaction{
+display:flex;
+justify-content:space-between;
+gap:10px;
+padding:15px 0;
+border-bottom:1px solid #303641;
+}
+.transaction strong{color:#d4af37}
+#status{text-align:center;color:#b8bdc7;padding:15px}
+footer{text-align:center;color:#777;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<strong>PROFIT PLUS</strong>
+<a href="dashboard.html">الرئيسية ↩</a>
+</header>
+
+<main>
+<h2>💳 محفظتي المالية</h2>
+
+<div class="balance">
+<small>إجمالي الرصيد المؤكد</small>
+<div class="amount" id="balance">—</div>
+<small>USD • الدولار الأمريكي</small>
+</div>
+
+<div class="grid">
+<div class="card">
+<div class="value" id="available">—</div>
+<small>الرصيد المتاح</small>
+</div>
+
+<div class="card">
+<div class="value" id="pending">—</div>
+<small>المكافآت قيد المراجعة</small>
+</div>
+
+<div class="card">
+<div class="value" id="reserved">—</div>
+<small>الرصيد المحجوز</small>
+</div>
+
+<div class="card">
+<div class="value">متوقف</div>
+<small>حالة السحب</small>
+</div>
+</div>
+
+<button disabled>💸 طلب سحب USDT</button>
+
+<div class="notice">
+🔒 المكافآت المالية تعتمد على الإيرادات المؤكدة من الشركاء.
+السحب غير مفعل حالياً لحين اكتمال الموافقات والاختبارات.
+</div>
+
+<div class="history">
+<h3>📋 سجل المعاملات المالية</h3>
+<div id="transactions">جاري التحميل...</div>
+</div>
+
+<div id="status" role="status"></div>
+</main>
+
+<footer>PROFIT PLUS © 2026</footer>
