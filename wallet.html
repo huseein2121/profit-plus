@@ -152,3 +152,141 @@ footer{text-align:center;color:#777;padding:25px}
 </main>
 
 <footer>PROFIT PLUS © 2026</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const client = supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+);
+
+const el = id => document.getElementById(id);
+
+function money(value){
+return new Intl.NumberFormat("en-US",{
+style:"currency",
+currency:"USD",
+minimumFractionDigits:2,
+maximumFractionDigits:6
+}).format(Number(value));
+}
+
+async function loadWallet(){
+
+el("status").textContent="جاري التحقق من الحساب...";
+
+try{
+
+const {data:{user},error:authError}
+= await client.auth.getUser();
+
+if(authError || !user){
+location.replace("index.html");
+return;
+}
+
+const [wallet,revenue,transactions] =
+await Promise.all([
+
+client.from("pp_real_wallets")
+.select("balance_usd,reserved_usd")
+.eq("user_id",user.id)
+.maybeSingle(),
+
+client.from("pp_survey_revenue")
+.select("user_reward_usd")
+.eq("user_id",user.id)
+.eq("is_test",false)
+.in("status",["pending","approved"]),
+
+client.from("pp_real_transactions")
+.select("transaction_type,amount_usd,created_at")
+.eq("user_id",user.id)
+.order("created_at",{ascending:false})
+.limit(30)
+
+]);
+
+if(wallet.error || revenue.error || transactions.error){
+throw new Error("Unable to load wallet");
+}
+
+const balance=Number(wallet.data?.balance_usd ?? 0);
+const reserved=Number(wallet.data?.reserved_usd ?? 0);
+
+const pending=(revenue.data || []).reduce(
+(sum,item)=>sum+Number(item.user_reward_usd || 0),0
+);
+
+el("balance").textContent=money(balance+reserved);
+el("available").textContent=money(balance);
+el("reserved").textContent=money(reserved);
+el("pending").textContent=money(pending);
+
+const list=el("transactions");
+list.replaceChildren();
+
+const labels={
+task_reward:"مكافأة مهمة",
+survey_reward:"مكافأة استبيان",
+withdrawal:"عملية سحب",
+refund:"استرداد",
+survey_reversal:"إلغاء مكافأة"
+};
+
+if(!transactions.data?.length){
+list.textContent="لا توجد معاملات مالية بعد";
+}else{
+
+for(const item of transactions.data){
+
+const row=document.createElement("div");
+row.className="transaction";
+
+const info=document.createElement("div");
+const name=document.createElement("div");
+
+name.textContent=labels[item.transaction_type]
+|| "معاملة مالية";
+
+const date=document.createElement("small");
+date.textContent=item.created_at
+? new Date(item.created_at).toLocaleString("ar-IQ")
+: "";
+
+info.append(name,date);
+
+const amount=document.createElement("strong");
+
+const debit=["withdrawal","survey_reversal"]
+.includes(item.transaction_type);
+
+amount.textContent=(debit?"-":"+")+
+money(Math.abs(Number(item.amount_usd)));
+
+row.append(info,amount);
+list.appendChild(row);
+
+}
+
+}
+
+el("status").textContent="✓ تم تحديث بيانات المحفظة";
+
+}catch(error){
+
+["balance","available","reserved","pending"]
+.forEach(id=>el(id).textContent="—");
+
+el("transactions").textContent="تعذر تحميل المعاملات";
+el("status").textContent="تعذر الاتصال بالبيانات. حاول تحديث الصفحة.";
+
+}
+
+}
+
+loadWallet();
+</script>
+</body>
+</html>
