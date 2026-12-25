@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS | إدارة الإيرادات</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+
+body{
+margin:0;
+background:#0b1018;
+color:white;
+font-family:Arial,sans-serif;
+}
+
+header{
+background:#171c26;
+padding:20px;
+border-bottom:1px solid #d4af37;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.logo{
+color:#d4af37;
+font-size:22px;
+font-weight:bold;
+}
+
+main{
+max-width:850px;
+margin:auto;
+padding:16px;
+}
+
+h1,h2,h3{
+color:#d4af37;
+}
+
+h1{
+font-size:24px;
+text-align:center;
+}
+
+.card{
+background:#171c26;
+border:1px solid #343944;
+border-radius:18px;
+padding:20px;
+margin:15px 0;
+}
+
+.hero{
+background:linear-gradient(135deg,#302719,#171c26);
+border-color:#d4af37;
+text-align:center;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+}
+
+.stat{
+background:#171c26;
+border:1px solid #343944;
+border-radius:16px;
+padding:18px 10px;
+text-align:center;
+}
+
+.label{
+color:#a5acb8;
+font-size:13px;
+line-height:1.8;
+}
+
+.money{
+font-size:27px;
+font-weight:bold;
+color:#d4af37;
+margin:15px 0;
+direction:ltr;
+overflow-wrap:anywhere;
+}
+
+.big{
+font-size:42px;
+}
+
+.green{color:#51dc91}
+.red{color:#ff7777}
+.yellow{color:#f0d478}
+
+.notice{
+background:#302b1c;
+border:1px solid #66552b;
+border-radius:12px;
+padding:15px;
+color:#f0d478;
+font-size:13px;
+line-height:1.9;
+}
+
+.bar{
+display:flex;
+height:17px;
+border-radius:20px;
+overflow:hidden;
+background:#343944;
+margin:20px 0;
+direction:ltr;
+}
+
+.users-bar{
+background:#249b69;
+width:70%;
+}
+
+.platform-bar{
+background:#d4af37;
+width:30%;
+}
+
+.line{
+display:flex;
+justify-content:space-between;
+gap:12px;
+padding:13px 0;
+border-bottom:1px solid #343944;
+}
+
+button,a.action{
+display:block;
+width:100%;
+padding:15px;
+border-radius:12px;
+border:0;
+background:linear-gradient(135deg,#f0d478,#b89027);
+color:#111;
+font-weight:bold;
+font-size:15px;
+text-decoration:none;
+text-align:center;
+margin:12px 0;
+cursor:pointer;
+}
+
+button:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+
+a.back{
+color:#d4af37;
+text-decoration:none;
+font-size:14px;
+}
+
+#message{
+text-align:center;
+color:#f0d478;
+line-height:1.8;
+}
+
+footer{
+text-align:center;
+color:#a5acb8;
+font-size:12px;
+padding:25px;
+}
+
+@media(max-width:360px){
+.money{font-size:21px}
+.big{font-size:34px}
+.logo{font-size:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">PROFIT PLUS</div>
+<a class="back" href="admin.html">← الإدارة</a>
+</header>
+
+<main>
+
+<h1>💰 إدارة الإيرادات</h1>
+
+<p id="message" role="status">
+جاري التحقق من صلاحيات المدير...
+</p>
+
+<div id="content" hidden>
+
+<div class="notice">
+CPX Research — مرحلة التجهيز.
+تعرض الإحصاءات العمليات غير التجريبية فقط.
+لا يتم احتساب الإيرادات المعلقة ضمن الإيرادات المسوّاة.
+</div>
+
+<section class="card hero">
+
+<div class="label">
+إجمالي الإيرادات المسوّاة
+</div>
+
+<div class="money big" id="grossRevenue">—</div>
+
+<div class="label">
+إيرادات الاستبيانات
+</div>
+
+</section>
+
+<div class="grid">
+
+<div class="stat">
+<div class="label">حصة PROFIT PLUS</div>
+<div class="money green" id="platformProfit">—</div>
+</div>
+
+<div class="stat">
+<div class="label">مكافآت الأعضاء</div>
+<div class="money" id="usersRewards">—</div>
+</div>
+
+<div class="stat">
+<div class="label">الإيرادات المعلقة</div>
+<div class="money yellow" id="pendingRevenue">—</div>
+</div>
+
+<div class="stat">
+<div class="label">إيرادات معتمدة غير مسوّاة</div>
+<div class="money" id="approvedRevenue">—</div>
+</div>
+
+</div>
+
+<section class="card">
+
+<h3>📊 نسبة توزيع الإيرادات المقترحة</h3>
+
+<div class="bar">
+<div class="platform-bar"></div>
+<div class="users-bar"></div>
+</div>
+
+<div class="line">
+<span>حصة الأعضاء</span>
+<strong class="green">70%</strong>
+</div>
+
+<div class="line">
+<span>حصة المنصة</span>
+<strong class="yellow">30%</strong>
+</div>
+
+<p class="label">
+هذه النسبة هي الإعداد الافتراضي المقترح،
+وقد تختلف عن النسبة الفعلية لكل عملية.
+حصة المنصة قبل خصم المصاريف.
+</p>
+
+</section>
+
+<section class="card">
+
+<h3>📋 إحصاءات الاستبيانات</h3>
+
+<div class="line">
+<span>إجمالي العمليات</span>
+<strong id="totalSurveys">—</strong>
+</div>
+
+<div class="line">
+<span>⏳ العمليات المعلقة</span>
+<strong class="yellow" id="pendingSurveys">—</strong>
+</div>
+
+<div class="line">
+<span>✔️ العمليات المعتمدة</span>
+<strong class="green" id="approvedSurveys">—</strong>
+</div>
+
+<div class="line">
+<span>💵 العمليات المسوّاة</span>
+<strong class="green" id="settledSurveys">—</strong>
+</div>
+
+<div class="line">
+<span>❌ العمليات المرفوضة</span>
+<strong class="red" id="rejectedSurveys">—</strong>
+</div>
+
+<div class="line">
+<span>↩️ العمليات المعكوسة</span>
+<strong class="red" id="reversedSurveys">—</strong>
+</div>
+
+</section>
+
+<button id="refreshBtn">
+↻ تحديث الإيرادات
+</button>
+
+<a class="action" href="admin.html">
+العودة إلى لوحة الإدارة
+</a>
+
+<a class="action" href="dashboard.html">
+العودة إلى الرئيسية
+</a>
+
+</div>
+
+</main>
+
+<footer>
+© 2026 PROFIT PLUS
+<br>
+نظام إدارة الإيرادات
+</footer>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+function put(id,value){
+$(id).textContent=value??"—";
+}
+
+function money(value){
+
+if(value==null||
+!Number.isFinite(Number(value))){
+return "—";
+}
+
+return "$"+Number(value).toFixed(2);
+
+}
+
+let db=null;
+let loading=false;
+
+try{
+
+db=supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+);
+
+}catch(error){
+
+put("message","تعذر الاتصال بقاعدة البيانات.");
+
+}
+
+async function load(){
+
+if(!db||loading)return;
+
+loading=true;
+
+$("refreshBtn").disabled=true;
+$("content").hidden=true;
+
+put("message","جاري تحميل الإيرادات...");
+
+try{
+
+const auth=await db.auth.getUser();
+
+if(auth.error)throw auth.error;
+
+if(!auth.data.user){
+
+location.replace("index.html");
+return;
+
+}
+
+const admin=await db.rpc("is_admin");
+
+if(admin.error)throw admin.error;
+
+if(admin.data!==true){
+
+put("message","⛔ ليس لديك صلاحية الوصول إلى هذه الصفحة.");
+return;
+
+}
+
+const {data,error}=await db.rpc(
+"pp_admin_survey_stats"
+);
+
+if(error)throw error;
+
+if(!data)throw Error("Missing statistics");
+
+put("grossRevenue",money(data.gross_revenue));
+
+put("platformProfit",money(data.platform_profit));
+
+put("usersRewards",money(data.users_rewards));
+
+put("pendingRevenue",money(data.pending_revenue));
+
+put("approvedRevenue",
+money(data.approved_unsettled_revenue));
+
+put("totalSurveys",data.total_surveys);
+
+put("pendingSurveys",data.pending_surveys);
+
+put("approvedSurveys",data.approved_surveys);
+
+put("settledSurveys",data.settled_surveys);
+
+put("rejectedSurveys",data.rejected_surveys);
+
+put("reversedSurveys",data.reversed_surveys);
+
+$("content").hidden=false;
+
+put("message","✓ تم تحديث الإيرادات بنجاح");
+
+}catch(error){
+
+console.error(error);
+
+$("content").hidden=true;
+
+put("message",
+"تعذر تحميل الإيرادات أو التحقق من الصلاحيات.");
+
+}finally{
+
+loading=false;
+
+$("refreshBtn").disabled=false;
+
+}
+
+}
+
+$("refreshBtn").onclick=load;
+
+load();
+
+</script>
+
+</body>
+</html>
