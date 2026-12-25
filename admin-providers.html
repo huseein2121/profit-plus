@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROFIT PLUS - إدارة الشركات</title>
+
+<style>
+*{
+box-sizing:border-box;
+}
+body{
+margin:0;
+background:#0b1018;
+color:#fff;
+font-family:Arial,sans-serif;
+}
+header{
+background:#171c26;
+padding:20px;
+border-bottom:1px solid #d4af37;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+.logo{
+color:#d4af37;
+font-size:20px;
+font-weight:bold;
+}
+a{
+color:#d4af37;
+text-decoration:none;
+}
+main{
+max-width:950px;
+margin:auto;
+padding:16px;
+}
+h2,h3{
+color:#d4af37;
+}
+.subtitle{
+color:#9ca3af;
+font-size:13px;
+line-height:1.8;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+margin:18px 0;
+}
+.stat,.company{
+background:#171c26;
+border:1px solid #292f3b;
+border-radius:18px;
+padding:18px;
+}
+.stat span{
+color:#a1a1aa;
+font-size:13px;
+}
+.stat strong{
+display:block;
+color:#d4af37;
+font-size:28px;
+margin-top:12px;
+}
+.company{
+margin-bottom:16px;
+}
+.company-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+}
+.company h3{
+margin:0;
+font-size:18px;
+}
+.badge{
+background:#292f3b;
+color:#d4af37;
+padding:7px 10px;
+border-radius:20px;
+font-size:11px;
+}
+label{
+display:block;
+margin:14px 0 7px;
+font-size:13px;
+color:#ccc;
+}
+input,select,textarea{
+width:100%;
+padding:12px;
+background:#0b1018;
+color:white;
+border:1px solid #343b48;
+border-radius:10px;
+font-size:14px;
+}
+textarea{
+min-height:80px;
+resize:vertical;
+}
+button{
+width:100%;
+border:0;
+border-radius:12px;
+padding:14px;
+margin-top:15px;
+background:#d4af37;
+color:#111;
+font-weight:bold;
+font-size:15px;
+cursor:pointer;
+}
+button:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+.revenue{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin:15px 0;
+}
+.revenue div{
+background:#0b1018;
+padding:12px;
+border-radius:10px;
+font-size:12px;
+color:#aaa;
+}
+.revenue strong{
+display:block;
+color:#4ade80;
+font-size:17px;
+margin-top:8px;
+}
+.notice{
+background:#211e15;
+border:1px solid #665522;
+color:#e7cb75;
+padding:15px;
+border-radius:12px;
+font-size:13px;
+line-height:1.8;
+}
+#status{
+padding:12px;
+text-align:center;
+font-size:14px;
+}
+footer{
+text-align:center;
+color:#777;
+padding:25px;
+font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">PROFIT PLUS</div>
+<a href="dashboard.html">الرئيسية</a>
+</header>
+
+<main>
+
+<h2>إدارة الشركات</h2>
+
+<p class="subtitle">
+لوحة التحكم بالشركات والشراكات
+ونسب توزيع الإيرادات.
+</p>
+
+<div class="notice">
+🔒 لوحة خاصة بالإدارة.
+تفعيل العروض المالية متوقف لحين
+اكتمال الموافقات والربط والتحقق.
+</div>
+
+<div id="status">جاري التحقق من الصلاحيات...</div>
+
+<section id="adminContent" hidden>
+
+<div class="grid">
+
+<div class="stat">
+<span>إجمالي الشركات</span>
+<strong id="total">0</strong>
+</div>
+
+<div class="stat">
+<span>قيد المراجعة</span>
+<strong id="pending">0</strong>
+</div>
+
+<div class="stat">
+<span>الشركات المعتمدة</span>
+<strong id="approved">0</strong>
+</div>
+
+<div class="stat">
+<span>الشركات المفعلة</span>
+<strong id="active">0</strong>
+</div>
+
+<div class="stat">
+<span>الإيرادات المسجلة</span>
+<strong id="gross">$0.00</strong>
+</div>
+
+<div class="stat">
+<span>حصة المنصة</span>
+<strong id="profit">$0.00</strong>
+</div>
+
+</div>
+
+<button id="refreshBtn">
+تحديث البيانات
+</button>
+
+<h2>الشركات والشراكات</h2>
+
+<div id="companies"></div>
+
+</section>
+
+</main>
+
+<footer>
+PROFIT PLUS © 2026
+<br>
+نظام إدارة الشراكات
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const client = supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+);
+
+const el = id => document.getElementById(id);
+
+const money = value =>
+Number(value || 0).toLocaleString("en-US",{
+style:"currency",
+currency:"USD",
+minimumFractionDigits:2,
+maximumFractionDigits:6
+});
+
+const labels = {
+candidate:"شركة مرشحة",
+pending:"قيد المراجعة",
+approved:"معتمدة",
+rejected:"مرفوضة"
+};
+
+function escapeHTML(value){
+return String(value ?? "").replace(
+/[&<>"']/g,
+c => ({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c])
+);
+}
+
+function statusMessage(message,error=false){
+el("status").textContent=message;
+el("status").style.color=
+error ? "#f87171" : "#4ade80";
+}
+
+async function load(){
+
+el("adminContent").hidden=true;
+el("companies").replaceChildren();
+
+statusMessage("جاري تحميل البيانات...");
+
+try{
+
+const {data:auth,error:authError} =
+await client.auth.getUser();
+
+if(authError || !auth.user){
+location.replace("index.html");
+return;
+}
+
+const {data:admin,error:adminError} =
+await client.rpc("is_admin");
+
+if(adminError || admin !== true){
+statusMessage("غير مصرح لك بالدخول",true);
+return;
+}
+
+const results = await Promise.all([
+
+client.from("pp_providers")
+.select("*")
+.order("name"),
+
+client.rpc("pp_admin_provider_stats"),
+
+client.rpc("pp_admin_provider_revenue")
+
+]);
+
+for(const result of results){
+if(result.error) throw result.error;
+}
+
+const providers = results[0].data || [];
+const stats = results[1].data || {};
+const revenue = results[2].data || [];
+
+el("total").textContent=stats.total || 0;
+el("pending").textContent=stats.pending || 0;
+el("approved").textContent=stats.approved || 0;
+el("active").textContent=stats.active || 0;
+
+el("gross").textContent=money(
+revenue.reduce(
+(sum,r)=>sum+Number(r.gross_usd || 0),0
+)
+);
+
+el("profit").textContent=money(
+revenue.reduce(
+(sum,r)=>sum+Number(r.platform_profit || 0),0
+)
+);
+
+for(const p of providers){
+
+const r = revenue.find(
+x=>x.provider===p.name
+) || {};
+
+const card = document.createElement("div");
+card.className="company";
+
+card.innerHTML=`
+
+<div class="company-header">
+
+<h3>${escapeHTML(p.name)}</h3>
+
+<span class="badge">
+${escapeHTML(labels[p.status] || p.status)}
+</span>
+
+</div>
+
+<p class="subtitle">
+${escapeHTML(p.category)}
+<br>
+${escapeHTML(p.website)}
+</p>
+
+<div class="revenue">
+
+<div>
+الإيرادات
+<strong>${money(r.gross_usd)}</strong>
+</div>
+
+<div>
+حصة المنصة
+<strong>${money(r.platform_profit)}</strong>
+</div>
+
+<div>
+مكافآت الأعضاء
+<strong>${money(r.member_rewards)}</strong>
+</div>
+
+<div>
+المعاملات المسواة
+<strong>${Number(r.transactions || 0)}</strong>
+</div>
+
+</div>
+
+<label>حالة الشركة</label>
+
+<select class="company-status">
+${Object.entries(labels).map(
+([key,label])=>`
+<option value="${key}"
+${p.status===key?"selected":""}>
+${label}
+</option>`
+).join("")}
+</select>
+
+<label>حالة التفعيل</label>
+
+<select class="company-active">
+<option value="false" selected>
+متوقفة
+</option>
+</select>
+
+<p class="subtitle">
+الحالة المسجلة:
+${p.is_active?"مفعلة":"متوقفة"}
+ — التفعيل الجديد غير متاح حالياً.
+</p>
+
+<label>نسبة مكافآت الأعضاء %</label>
+
+<input class="company-percent"
+type="number"
+min="0"
+max="100"
+step="0.01"
+value="${Number(p.user_percent)}">
+
+<label>حصة المنصة %</label>
+
+<input class="platform-percent"
+type="number"
+readonly
+value="${Number(p.platform_percent)}">
+
+<label>ملاحظات الإدارة</label>
+
+<textarea class="company-notes"
+maxlength="2000"
+placeholder="ملاحظات الشركة...">${escapeHTML(p.notes)}</textarea>
+
+<button class="save-btn">
+حفظ التعديلات
+</button>
+
+`;
+
+const percent =
+card.querySelector(".company-percent");
+
+const platform =
+card.querySelector(".platform-percent");
+
+percent.addEventListener("input",()=>{
+
+const value=Number(percent.value);
+
+platform.value=
+percent.value!=="" &&
+Number.isFinite(value) &&
+value>=0 && value<=100
+? (100-value).toFixed(2)
+: "";
+
+});
+
+const save=card.querySelector(".save-btn");
+
+save.addEventListener("click",async()=>{
+
+const value=Number(percent.value);
+
+if(
+percent.value.trim()==="" ||
+!Number.isFinite(value) ||
+value<0 ||
+value>100
+){
+alert("أدخل نسبة صحيحة بين 0 و100");
+return;
+}
+
+save.disabled=true;
+save.textContent="جاري الحفظ...";
+
+try{
+
+const {error}=await client.rpc(
+"pp_admin_update_provider",{
+
+p_id:p.id,
+
+p_status:card.querySelector(
+".company-status"
+).value,
+
+p_active:false,
+
+p_percent:value,
+
+p_notes:card.querySelector(
+".company-notes"
+).value
+
+});
+
+if(error) throw error;
+
+await load();
+
+}catch(error){
+
+alert("تعذر الحفظ: "+error.message);
+
+}finally{
+
+save.disabled=false;
+save.textContent="حفظ التعديلات";
+
+}
+
+});
+
+el("companies").appendChild(card);
+
+}
+
+el("adminContent").hidden=false;
+
+statusMessage("✓ تم تحديث بيانات الشركات");
+
+}catch(error){
+
+el("adminContent").hidden=true;
+statusMessage(
+"تعذر تحميل البيانات: "+error.message,
+true
+);
+
+}
+
+}
+
+el("refreshBtn").addEventListener("click",load);
+
+load();
+
+</script>
+
+</body>
+</html>
