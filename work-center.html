@@ -1,0 +1,314 @@
+ 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROFIT PLUS - مركز العمل</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#0b1018;
+color:#fff;
+font-family:Arial,sans-serif;
+}
+header{
+background:#171c26;
+padding:20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid #d4af37;
+}
+.logo{
+color:#d4af37;
+font-weight:bold;
+font-size:21px;
+}
+a{text-decoration:none;color:#d4af37}
+main{
+max-width:1000px;
+margin:auto;
+padding:16px;
+}
+.hero{
+background:linear-gradient(135deg,#25241e,#171c26);
+border:1px solid #665526;
+border-radius:22px;
+padding:25px;
+margin-bottom:20px;
+}
+h1,h2{color:#d4af37}
+h1{font-size:25px}
+h2{font-size:20px}
+p{color:#b6becb;line-height:1.8}
+.stats{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+.stat{
+background:#171c26;
+border:1px solid #303642;
+border-radius:18px;
+padding:20px 10px;
+text-align:center;
+}
+.stat strong{
+display:block;
+color:#d4af37;
+font-size:28px;
+margin-bottom:8px;
+}
+.stat span{
+font-size:13px;
+color:#b6becb;
+}
+.filters{
+display:flex;
+gap:8px;
+overflow-x:auto;
+padding:12px 0;
+}
+.filters button{
+white-space:nowrap;
+background:#171c26;
+color:white;
+border:1px solid #343b48;
+padding:12px 18px;
+border-radius:12px;
+cursor:pointer;
+}
+.filters button.active{
+background:#d4af37;
+color:#101010;
+font-weight:bold;
+}
+.companies{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:14px;
+}
+.company{
+background:#171c26;
+border:1px solid #303642;
+border-radius:20px;
+padding:18px;
+}
+.company-head{
+display:flex;
+align-items:center;
+gap:12px;
+}
+.symbol{
+width:48px;
+height:48px;
+border-radius:14px;
+background:#29271e;
+display:grid;
+place-items:center;
+font-size:25px;
+}
+.company h3{
+margin:0 0 6px;
+font-size:18px;
+}
+.status{
+color:#e7bd58;
+font-size:12px;
+}
+.company p{
+font-size:14px;
+min-height:48px;
+}
+.locked{
+width:100%;
+padding:13px;
+border:1px solid #424957;
+border-radius:12px;
+background:#252b36;
+color:#a9b1bf;
+font-weight:bold;
+}
+.notice{
+background:#211e16;
+border:1px solid #665526;
+border-radius:16px;
+padding:15px;
+margin:20px 0;
+color:#e7bd58;
+font-size:14px;
+line-height:1.8;
+}
+footer{
+text-align:center;
+color:#8992a0;
+font-size:13px;
+padding:25px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">PROFIT PLUS</div>
+<a href="dashboard.html">العودة للرئيسية</a>
+</header>
+
+<main>
+<section class="hero">
+<div>💼 مركز العمل الموحد</div>
+<h1>اكتشف فرص المكافآت</h1>
+<p>
+استبيانات وألعاب وعروض من مزودي الخدمات
+بعد اعتماد الشراكات وتفعيلها.
+</p>
+</section>
+
+<div class="stats">
+<div class="stat">
+<strong>7</strong>
+<span>شركات مرشحة</span>
+</div>
+<div class="stat">
+<strong>0</strong>
+<span>شركات مفعلة</span>
+</div>
+<div class="stat">
+<strong>0</strong>
+<span>عروض متاحة حالياً</span>
+</div>
+<div class="stat">
+<strong>قريباً</strong>
+<span>المكافآت المالية</span>
+</div>
+</div>
+
+<div class="notice">
+🔔 مركز العمل قيد التجهيز.
+لم يتم تفعيل العروض المالية بعد.
+سيتم توفير الخدمات بعد الموافقات
+والاختبارات اللازمة.
+</div>
+
+<h2>شركات العروض والاستبيانات</h2>
+
+<div class="filters">
+<button class="active" data-filter="all">الكل</button>
+<button data-filter="surveys">الاستبيانات</button>
+<button data-filter="games">الألعاب</button>
+<button data-filter="offers">العروض</button>
+<button data-filter="videos">الفيديوهات</button>
+</div>
+
+<div class="companies" id="companies"></div>
+</main>
+
+<footer>
+© 2026 PROFIT PLUS<br>
+جميع الحقوق محفوظة
+</footer>
+
+<script>
+const companies = [
+{
+name:"CPX Research",
+icon:"📊",
+types:["surveys"],
+description:"الاستبيانات وأبحاث السوق.",
+status:"قيد المراجعة"
+},
+{
+name:"Lootably",
+icon:"🎁",
+types:["offers","games","surveys"],
+description:"العروض والألعاب والاستبيانات.",
+status:"بانتظار الموافقة"
+},
+{
+name:"BitLabs",
+icon:"🧪",
+types:["surveys","offers","games"],
+description:"الاستبيانات والعروض والمكافآت.",
+status:"قيد المراجعة"
+},
+{
+name:"ayeT-Studios",
+icon:"🎮",
+types:["games","offers"],
+description:"الألعاب والعروض الإلكترونية.",
+status:"بانتظار الرد"
+},
+{
+name:"Monlix",
+icon:"💎",
+types:["surveys","games","offers","videos"],
+description:"العروض والاستبيانات والفيديوهات.",
+status:"قيد المراجعة"
+},
+{
+name:"Torox",
+icon:"🚀",
+types:["games","offers","surveys"],
+description:"الألعاب والعروض والاستبيانات.",
+status:"قيد المراجعة"
+},
+{
+name:"EdgeCash.ai",
+icon:"🕹️",
+types:["games","offers","videos"],
+description:"جدار العروض والفيديوهات بمكافآت.",
+status:"قيد المراجعة"
+}
+];
+
+function renderCompanies(filter="all"){
+const container=document.getElementById("companies");
+container.innerHTML="";
+
+const selected=companies.filter(company=>
+filter==="all" || company.types.includes(filter)
+);
+
+selected.forEach(company=>{
+const card=document.createElement("article");
+card.className="company";
+
+card.innerHTML=`
+<div class="company-head">
+<div class="symbol">${company.icon}</div>
+<div>
+<h3>${company.name}</h3>
+<span class="status">⏳ ${company.status}</span>
+</div>
+</div>
+<p>${company.description}</p>
+<button class="locked" disabled>
+🔒 غير متاح حالياً
+</button>
+`;
+
+container.appendChild(card);
+});
+
+if(selected.length===0){
+container.textContent="لا توجد خدمات في هذا القسم حالياً.";
+}
+}
+
+document.querySelectorAll(".filters button")
+.forEach(button=>{
+button.addEventListener("click",()=>{
+document.querySelectorAll(".filters button")
+.forEach(item=>item.classList.remove("active"));
+
+button.classList.add("active");
+renderCompanies(button.dataset.filter);
+});
+});
+
+renderCompanies();
+</script>
+</body>
+</html>
