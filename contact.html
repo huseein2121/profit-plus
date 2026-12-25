@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROFIT PLUS - Contact Us</title>
+
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+margin:0;
+background:#0b1018;
+color:#fff;
+font-family:Arial,sans-serif;
+line-height:1.8;
+}
+header{
+background:#171c26;
+padding:20px;
+text-align:center;
+border-bottom:1px solid #d4af37;
+}
+.logo{
+color:#d4af37;
+font-size:28px;
+font-weight:bold;
+letter-spacing:2px;
+margin-bottom:15px;
+}
+main{
+max-width:800px;
+margin:auto;
+padding:16px;
+}
+.card{
+background:#171c26;
+border:1px solid #343944;
+border-radius:20px;
+padding:22px;
+margin-bottom:18px;
+}
+.hero{
+text-align:center;
+border-color:#d4af37;
+background:linear-gradient(135deg,#30291b,#171c26);
+}
+h1,h2{color:#d4af37}
+p{color:#c8cbd3}
+button{
+background:#202632;
+color:#d4af37;
+border:1px solid #66552b;
+padding:12px 22px;
+border-radius:12px;
+cursor:pointer;
+font-size:15px;
+}
+.action{
+display:block;
+width:100%;
+padding:14px;
+margin-top:12px;
+border:0;
+border-radius:12px;
+background:linear-gradient(135deg,#f0d478,#b89027);
+color:#111;
+font-size:15px;
+font-weight:bold;
+text-decoration:none;
+text-align:center;
+}
+.secondary{
+background:#202632;
+color:#d4af37;
+border:1px solid #66552b;
+}
+.email{
+background:#111620;
+padding:16px;
+border:1px solid #66552b;
+border-radius:12px;
+color:#e7c765;
+text-align:center;
+direction:ltr;
+overflow-wrap:anywhere;
+}
+label{
+display:block;
+color:#d4af37;
+margin-top:15px;
+}
+input,select,textarea{
+width:100%;
+background:#111620;
+color:#fff;
+border:1px solid #343944;
+border-radius:12px;
+padding:14px;
+margin-top:7px;
+font-size:16px;
+font-family:inherit;
+}
+textarea{
+min-height:140px;
+resize:vertical;
+}
+.note{
+font-size:13px;
+color:#a5acb8;
+}
+footer{
+padding:25px;
+text-align:center;
+color:#a5acb8;
+font-size:13px;
+}
+footer a{
+color:#d4af37;
+text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">PROFIT PLUS</div>
+<button onclick="changeLanguage('ar')">العربية</button>
+<button onclick="changeLanguage('en')">English</button>
+</header>
+
+<main>
+
+<div id="ar">
+
+<section class="card hero">
+<div style="font-size:55px">🎧</div>
+<h1>مركز التواصل والدعم</h1>
+<p>مرحباً بك في مركز التواصل الخاص بمنصة PROFIT PLUS.</p>
+<p>نسعد باستقبال استفساراتك واقتراحاتك.</p>
+</section>
+
+<section class="card">
+<h2>📧 البريد الإلكتروني</h2>
+
+<div class="email">
+jdjd2454@gmail.com
+</div>
+
+<a class="action" href="mailto:jdjd2454@gmail.com">
+مراسلة الإدارة
+</a>
+
+<button class="action secondary" onclick="copyEmail('ar')">
+نسخ البريد الإلكتروني
+</button>
+
+<p id="statusAr" class="note" aria-live="polite"></p>
+</section>
+
+<section class="card">
+<h2>🤝 الشراكات والإعلانات</h2>
+
+<p>
+نرحب بالتعاون مع شركات الإعلانات والاستبيانات والأبحاث التسويقية ومزودي الخدمات الرقمية.
+</p>
+
+<p>
+نسعى إلى بناء شراكات قائمة على الشفافية وجودة المشاركة الحقيقية للمستخدمين.
+</p>
+
+<a class="action" href="mailto:jdjd2454@gmail.com?subject=PROFIT%20PLUS%20Partnership">
+التواصل بشأن الشراكات
+</a>
+</section>
+
+<section class="card">
+
+<h2>📝 إرسال رسالة</h2>
+
+<form onsubmit="sendMessage(event,'ar')">
+
+<label for="nameAr">الاسم الكامل</label>
+<input id="nameAr" required maxlength="100" placeholder="اكتب اسمك">
+
+<label for="emailAr">البريد الإلكتروني</label>
+<input id="emailAr" type="email" required maxlength="200" placeholder="example@gmail.com">
+
+<label for="subjectAr">نوع الاستفسار</label>
+<select id="subjectAr">
+<option>الدعم الفني</option>
+<option>مشكلة في الحساب</option>
+<option>الاستبيانات والمكافآت</option>
+<option>الشراكات والإعلانات</option>
+<option>الخصوصية وحذف البيانات</option>
+<option>شكوى أو اقتراح</option>
+<option>استفسار آخر</option>
+</select>
+
+<label for="messageAr">الرسالة</label>
+<textarea id="messageAr" required maxlength="3000" placeholder="اكتب رسالتك هنا"></textarea>
+
+<button type="submit" class="action">
+فتح البريد لإرسال الرسالة
+</button>
+
+<p class="note">
+سيتم فتح تطبيق البريد الإلكتروني لإكمال إرسال رسالتك.
+لا ترسل كلمة المرور أو معلومات مالية حساسة.
+</p>
+
+</form>
+</section>
+
+<section class="card">
+<h2>🔒 الخصوصية والأمان</h2>
+
+<p>
+تستخدم المعلومات المرسلة للتعامل مع استفسارك.
+لن نطلب منك كلمة المرور أو المفاتيح الخاصة بمحفظتك.
+</p>
+
+<a class="action secondary" href="about.html">
+من نحن
+</a>
+
+<a class="action secondary" href="privacy.html">
+سياسة الخصوصية
+</a>
+
+<a class="action secondary" href="terms.html">
+الشروط والأحكام
+</a>
+</section>
+
+<a class="action" href="/">
+العودة إلى الرئيسية
+</a>
+
+</div>
+
+<div id="en" dir="ltr" hidden>
+
+<section class="card hero">
+<div style="font-size:55px">🎧</div>
+<h1>Contact & Support Center</h1>
+<p>Welcome to the PROFIT PLUS contact center.</p>
+<p>We welcome your inquiries and feedback.</p>
+</section>
+
+<section class="card">
+<h2>📧 Email Address</h2>
+
+<div class="email">
+jdjd2454@gmail.com
+</div>
+
+<a class="action" href="mailto:jdjd2454@gmail.com">
+Contact Management
+</a>
+
+<button class="action secondary" onclick="copyEmail('en')">
+Copy Email Address
+</button>
+
+<p id="statusEn" class="note" aria-live="polite"></p>
+</section>
+
+<section class="card">
+<h2>🤝 Business Partnerships</h2>
+
+<p>
+We welcome inquiries from advertising companies, survey providers, market research companies and digital service providers.
+</p>
+
+<p>
+We aim to build transparent partnerships based on genuine user participation.
+</p>
+
+<a class="action" href="mailto:jdjd2454@gmail.com?subject=PROFIT%20PLUS%20Partnership">
+Business Inquiries
+</a>
+</section>
+
+<section class="card">
+<h2>📝 Send a Message</h2>
+
+<form onsubmit="sendMessage(event,'en')">
+
+<label for="nameEn">Full Name</label>
+<input id="nameEn" required maxlength="100" placeholder="Your name">
+
+<label for="emailEn">Email Address</label>
+<input id="emailEn" type="email" required maxlength="200" placeholder="example@gmail.com">
+
+<label for="subjectEn">Subject</label>
+<select id="subjectEn">
+<option>Technical Support</option>
+<option>Account Issue</option>
+<option>Surveys and Rewards</option>
+<option>Business Partnerships</option>
+<option>Privacy and Data Deletion</option>
+<option>Complaint or Feedback</option>
+<option>Other Inquiry</option>
+</select>
+
+<label for="messageEn">Message</label>
+<textarea id="messageEn" required maxlength="3000" placeholder="Write your message"></textarea>
+
+<button type="submit" class="action">
+Open Email to Send Message
+</button>
+
+<p class="note">
+Your email application will open to complete sending.
+Do not share passwords or sensitive financial information.
+</p>
+
+</form>
+</section>
+
+<section class="card">
+<h2>🔒 Privacy & Security</h2>
+
+<p>
+Information submitted is used to respond to your inquiry.
+We will never ask for your password or private wallet keys.
+</p>
+
+<a class="action secondary" href="about.html">
+About Us
+</a>
+
+<a class="action secondary" href="privacy.html">
+Privacy Policy
+</a>
+
+<a class="action secondary" href="terms.html">
+Terms and Conditions
+</a>
+
+</section>
+
+<a class="action" href="/">
+Back to Home
+</a>
+
+</div>
+
+</main>
+
+<footer>
+© 2026 PROFIT PLUS
+<br>
+<a href="https://myprofitplus.com">
+myprofitplus.com
+</a>
+</footer>
+
+<script>
+
+const supportEmail = "jdjd2454@gmail.com";
+
+function changeLanguage(lang){
+document.getElementById("ar").hidden = lang !== "ar";
+document.getElementById("en").hidden = lang !== "en";
+document.documentElement.lang = lang;
+document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+}
+
+async function copyEmail(lang){
+
+const status = document.getElementById(
+lang === "ar" ? "statusAr" : "statusEn"
+);
+
+try{
+await navigator.clipboard.writeText(supportEmail);
+
+status.textContent = lang === "ar"
+? "تم نسخ البريد الإلكتروني بنجاح"
+: "Email copied successfully";
+
+}catch(error){
+
+status.textContent = lang === "ar"
+? "يرجى نسخ البريد يدوياً"
+: "Please copy the email manually";
+
+}
+}
+
+function sendMessage(event,lang){
+
+event.preventDefault();
+
+const suffix = lang === "ar" ? "Ar" : "En";
+
+const name = document.getElementById("name"+suffix).value;
+const email = document.getElementById("email"+suffix).value;
+const subject = document.getElementById("subject"+suffix).value;
+const message = document.getElementById("message"+suffix).value;
+
+const body =
+"Name: "+name+
+"\nEmail: "+email+
+"\n\nMessage:\n"+message;
+
+window.location.href =
+"mailto:"+supportEmail+
+"?subject="+encodeURIComponent("PROFIT PLUS - "+subject)+
+"&body="+encodeURIComponent(body);
+
+}
+
+</script>
+
+</body>
+</html>
