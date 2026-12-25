@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+--gold:#d4af37;
+--bg:#0b1018;
+--card:#171c26;
+--muted:#a5acb8;
+--green:#51dc91;
+}
+body{
+margin:0;
+background:var(--bg);
+color:white;
+font-family:Arial,sans-serif;
+padding-bottom:100px;
+}
+header{
+position:sticky;
+top:0;
+z-index:110;
+background:var(--card);
+padding:16px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid var(--gold);
+}
+.logo{
+font-size:22px;
+font-weight:bold;
+color:var(--gold);
+letter-spacing:1px;
+}
+button,a{-webkit-tap-highlight-color:transparent}
+button{
+font-family:inherit;
+cursor:pointer;
+border:0;
+}
+button:disabled{opacity:.5}
+.icon-btn{
+background:#29271f;
+color:var(--gold);
+border:1px solid #665627;
+border-radius:12px;
+padding:10px;
+font-size:21px;
+}
+nav{
+display:none;
+background:var(--card);
+padding:15px;
+max-height:75vh;
+overflow:auto;
+}
+nav.open{display:block}
+.menu-profile{
+background:#0b1018;
+border:1px solid #665627;
+border-radius:15px;
+padding:18px;
+line-height:1.9;
+}
+.menu-title{
+color:var(--gold);
+font-size:13px;
+margin:22px 5px 8px;
+}
+nav a,nav button{
+display:flex;
+align-items:center;
+gap:10px;
+width:100%;
+padding:15px;
+margin:7px 0;
+color:white;
+text-decoration:none;
+background:#202632;
+border-radius:12px;
+border-right:3px solid var(--gold);
+font-size:15px;
+text-align:right;
+}
+nav a:after,nav button:after{
+content:"‹";
+margin-right:auto;
+color:var(--gold);
+}
+nav .logout{
+color:#ff9292;
+background:#321c24;
+border-color:#ff7777;
+}
+main{
+padding:16px;
+max-width:900px;
+margin:auto;
+}
+h1,h2,h3{color:var(--gold)}
+.note{
+color:var(--muted);
+font-size:13px;
+line-height:1.9;
+}
+.demo{
+display:inline-block;
+background:#302b1c;
+color:#e7c765;
+padding:7px 13px;
+border-radius:20px;
+font-size:12px;
+}
+.welcome{margin:12px 0 22px}
+.card{
+background:var(--card);
+border:1px solid #343944;
+border-radius:20px;
+padding:18px;
+margin:16px 0;
+}
+.wallet{
+background:linear-gradient(135deg,#292820,#171c26);
+border:1px solid var(--gold);
+text-align:center;
+}
+.balance{
+font-size:40px;
+font-weight:bold;
+color:var(--gold);
+direction:ltr;
+margin:16px 0;
+}
+.stats{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+margin:15px 0;
+}
+.stat{
+background:#111620;
+border:1px solid #343944;
+border-radius:14px;
+padding:16px 7px;
+text-align:center;
+}
+.money{
+color:#e7c765;
+font-size:23px;
+font-weight:bold;
+direction:ltr;
+margin:10px 0;
+overflow-wrap:anywhere;
+}
+.green{color:var(--green)}
+.membership{
+border-color:var(--gold);
+background:linear-gradient(135deg,#292820,#171c26);
+}
+.membership-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+}
+.plan-name{
+background:#40351c;
+color:#f0d478;
+padding:9px 12px;
+border-radius:10px;
+font-weight:bold;
+font-size:13px;
+}
+.progress{
+height:11px;
+background:#343944;
+border-radius:20px;
+overflow:hidden;
+margin:15px 0;
+}
+.progress-fill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#b89027,#f0d478);
+transition:width .3s;
+}
+.action{
+display:block;
+width:100%;
+background:linear-gradient(135deg,#f0d478,#b89027);
+color:#111;
+padding:14px;
+border-radius:12px;
+text-decoration:none;
+font-weight:bold;
+margin-top:12px;
+text-align:center;
+font-size:15px;
+}
+.secondary{
+background:#202632;
+border:1px solid #665627;
+color:var(--gold);
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:10px;
+}
+.service{
+background:var(--card);
+border:1px solid #343944;
+border-radius:16px;
+padding:18px 5px;
+text-align:center;
+color:#e7c765;
+text-decoration:none;
+font-size:13px;
+}
+.service span{
+display:block;
+font-size:27px;
+margin-bottom:10px;
+}
+.banner{text-align:center}
+.emoji{font-size:38px}
+.week{
+display:grid;
+grid-template-columns:repeat(7,minmax(0,1fr));
+gap:4px;
+margin:18px 0;
+}
+.day{
+background:#252b36;
+border-radius:9px;
+padding:12px 2px;
+font-size:11px;
+color:#e7c765;
+}
+.day span{
+display:block;
+font-size:17px;
+margin-bottom:7px;
+}
+.bottom-nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:var(--card);
+border-top:1px solid #51452a;
+display:flex;
+justify-content:space-around;
+padding:12px 3px;
+padding-bottom:calc(12px + env(safe-area-inset-bottom));
+z-index:100;
+}
+.bottom-nav a{
+color:var(--muted);
+text-decoration:none;
+text-align:center;
+font-size:10px;
+flex:1;
+}
+.bottom-nav span{
+display:block;
+font-size:22px;
+margin-bottom:5px;
+}
+.bottom-nav .active{color:var(--gold)}
+footer{
+text-align:center;
+color:var(--muted);
+padding:25px;
+font-size:12px;
+line-height:2;
+}
+#status{
+color:#e7c765;
+text-align:center;
+font-size:13px;
+}
+dialog{
+width:calc(100% - 30px);
+max-width:500px;
+max-height:85vh;
+overflow:auto;
+background:#171c26;
+color:white;
+border:1px solid #8d7534;
+border-radius:20px;
+padding:20px;
+line-height:1.9;
+}
+dialog::backdrop{background:#000b}
+.dialog-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+}
+.dialog-head h3{margin:0}
+.record{
+background:#111620;
+border:1px solid #343944;
+border-radius:12px;
+padding:14px;
+margin:12px 0;
+overflow-wrap:anywhere;
+}
+.record strong{color:var(--gold)}
+.notice{
+background:#302b1c;
+border:1px solid #665627;
+border-radius:12px;
+padding:13px;
+color:#e7c765;
+font-size:13px;
+line-height:1.8;
+}
+details{
+background:#111620;
+padding:14px;
+border-radius:12px;
+margin:10px 0;
+}
+summary{cursor:pointer;color:var(--gold)}
+@media(max-width:360px){
+.money{font-size:18px}
+.logo{font-size:18px}
+.balance{font-size:34px}
+.day{font-size:9px}
+.bottom-nav a{font-size:9px}
+}
+</style>
+<style>#menu{position:fixed;top:76px;right:0;width:min(88vw,380px);max-height:calc(100dvh - 150px);overflow:auto;z-index:120;box-shadow:-8px 10px 32px #0009;border-radius:0 0 0 18px}#menu.open{display:block}.bottom-nav{z-index:100}</style></head>
+<body>
+
+<header>
+<button class="icon-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false">☰</button>
+<div class="logo">PROFIT PLUS</div>
+<button class="icon-btn" id="bellBtn" aria-label="الإشعارات">🔔</button>
+</header>
+
+<nav id="menu">
+
+<div class="menu-profile">
+<strong id="menuName">مرحباً بك</strong>
+<div class="note">
+رقم العضو: <span id="menuMember">—</span>
+</div>
+<div class="note">
+الباقة: <span id="menuPlan">—</span>
+</div>
+</div>
+
+<div class="menu-title">الحساب الشخصي</div>
+<a href="dashboard.html">🏠 الرئيسية</a>
+<a href="profile.html">👤 حسابي</a>
+<button data-panel="notifications">🔔 الإشعارات</button>
+
+<div class="menu-title">المهام والمكافآت</div>
+<a href="practice.html">📋 المهام اليومية</a>
+<a href="tasks.html">📝 المهام العامة</a>
+<a href="ads.html">📢 مركز الإعلانات</a>
+<a href="surveys.html">📊 الاستبيانات المدفوعة</a>
+<a href="daily.html">📅 الحضور اليومي</a>
+<a href="rewards.html">🎁 المكافآت</a>
+<button data-panel="levels">🏆 مستويات العضوية</button>
+
+<div class="menu-title">العضويات والعمليات</div>
+<a href="packages.html">💎 الباقات</a>
+<a href="deposit.html">💰 الإيداع </a>
+<a href="withdraw.html">💳 السحب </a>
+<a href="referral.html">👥 دعوة الأصدقاء</a>
+<a href="history.html">📜 سجل العمليات</a>
+
+<div class="menu-title">الإعدادات والمساعدة</div>
+<a href="support.html">🎧 الدعم الفني</a>
+<a href="security.html">🔒 الأمان</a>
+<a href="about.html">ℹ️ من نحن</a>
+<button data-panel="terms">📄 الشروط والأحكام</button>
+<button data-panel="privacy">🛡️ سياسة الخصوصية</button>
+<button data-panel="faq">❓ الأسئلة الشائعة</button>
+
+<div id="adminSection" hidden>
+<div class="menu-title">إدارة المنصة</div>
+<a href="admin.html">⚙️ لوحة الإدارة</a>
+<a href="admin-deposits.html">📥 إدارة الإيداعات</a>
+<a href="admin-withdrawals.html">📤 إدارة السحوبات</a>
+</div>
+
+<button class="logout" id="logoutBtn">
+🚪 تسجيل الخروج
+</button>
+</nav>
+
+<main>
+
+<div class="welcome">
+<span class="demo">مرحلة الاختبار</span>
+<h2 id="welcomeName">مرحباً بك 👋</h2>
+<p class="note">
+رقم العضوية: <strong id="memberNumber">—</strong>
+</p>
+<button class="action secondary" id="refreshBtn">
+↻ تحديث بيانات الحساب
+</button>
+</div>
+
+<section class="card wallet">
+<div class="note">إجمالي رصيد المحفظة</div>
+<div class="balance" id="dashboardBalance">...</div>
+
+<div class="note">الرصيد المتاح</div>
+<div class="money green" id="availableBalance">...</div>
+
+<p class="note">المحفظة الجديدة مستقلة عن النقاط القديمة. الإيداع والسحب متوقفان حالياً.</p>
+
+<div class="stats"><div class="stat"><div class="note">الرصيد المحجوز</div><div id="reservedReal" class="money">—</div></div><div class="stat"><div class="note">المكافآت المعتمدة</div><div id="earnedReal" class="money">—</div></div></div>
+
+<div class="stats">
+<a class="action" href="deposit.html">💰 إيداع </a>
+<a class="action secondary" href="withdraw.html">💳 سحب </a>
+</div>
+</section>
+
+<section class="card membership">
+<div class="membership-header">
+<h3>💎 عضويتي الحالية</h3>
+<div class="plan-name" id="planName">...</div>
+</div>
+
+<div class="stats">
+<div class="stat">
+<div class="note">مهام قيد المراجعة</div>
+<div class="money green" id="planDaily">...</div>
+</div>
+<div class="stat">
+<div class="note">مهام معتمدة</div>
+<div class="money" id="planEarnedToday">...</div>
+</div>
+<div class="stat">
+<div class="note">مهام مرفوضة</div>
+<div class="money" id="planTotal">...</div>
+</div>
+<div class="stat">
+<div class="note">المهام المتاحة</div>
+<div class="money" id="practiceCount">...</div>
+</div>
+</div>
+
+<div class="progress">
+<div class="progress-fill" id="practiceProgress"></div>
+</div>
+
+<p id="practiceStatus" class="note" role="status"></p>
+<p id="planExpiry" class="note"></p>
+
+<a class="action" href="practice.html">دخول المهام اليومية</a>
+<a class="action secondary" href="packages.html">عرض الباقات</a>
+
+<p class="note">المهام مجانية؛ لا تتطلب اشتراكاً مدفوعاً أو إيداعاً.</p>
+</section>
+
+<section class="card">
+<h3>🏆 مستواي</h3>
+<div class="money" id="currentLevel">...</div>
+<p class="note" id="levelDescription"></p>
+<div class="progress">
+<div class="progress-fill" id="levelProgress"></div>
+</div>
+<button class="action secondary" data-panel="levels">
+عرض جميع المستويات
+</button>
+</section>
+
+<div class="stats">
+<div class="stat">
+👥
+<div class="money" id="dashboardReferralCount">...</div>
+<div class="note">الأصدقاء المسجلون</div>
+</div>
+<div class="stat">
+✅
+<div class="money" id="completedTasks">...</div>
+<div class="note">المهام العامة المكتملة</div>
+</div>
+<div class="stat">
+📢
+<div class="money" id="completedAds">...</div>
+<div class="note">عرض الصور</div>
+</div>
+<div class="stat">
+📅
+<div class="money" id="dailyCount">...</div>
+<div class="note">الحضور</div>
+</div>
+</div>
+
+<p id="status" role="status"></p>
+
+<section class="card banner">
+<div class="emoji">🎁</div>
+<h3>مكافآت الحضور اليومي</h3>
+
+
+
+
+
+<p class="note">الحضور للتصفح والمتابعة دون مكافآت تلقائية.</p><a class="action" href="daily.html">تسجيل الحضور اليومي</a>
+</section>
+
+<section class="card banner">
+<div class="emoji">📢</div>
+<h3>مركز الإعلانات</h3>
+<p class="note">
+شاهد صور المنتجات الأصلية في المعرض. لا تُمنح مكافأة لمجرد المشاهدة.
+</p>
+<a class="action" href="ads.html">دخول مركز الإعلانات</a>
+</section>
+
+<h3>خدمات المنصة</h3>
+
+<div class="grid">
+<a class="service" href="practice.html"><span>📋</span>المهام اليومية</a>
+<a class="service" href="tasks.html"><span>📝</span>المهام العامة</a>
+<a class="service" href="ads.html"><span>📢</span>الإعلانات</a>
+<a class="service" href="surveys.html"><span>📊</span>الاستبيانات</a>
+<a class="service" href="daily.html"><span>📅</span>الحضور</a>
+<a class="service" href="packages.html"><span>💎</span>الباقات</a>
+<a class="service" href="rewards.html"><span>🎁</span>المكافآت</a>
+<a class="service" href="deposit.html"><span>💰</span>الإيداع </a>
+<a class="service" href="withdraw.html"><span>💳</span>السحب </a>
+<a class="service" href="referral.html"><span>👥</span>الإحالات</a>
+<a class="service" href="history.html"><span>📜</span>سجل العمليات</a>
+<a class="service" href="profile.html"><span>👤</span>حسابي</a>
+<a class="service" href="support.html"><span>🎧</span>الدعم الفني</a>
+<button class="service" data-panel="notifications"><span>🔔</span>الإشعارات</button>
+<button class="service" data-panel="levels"><span>🏆</span>المستويات</button>
+<a class="service" href="security.html"><span>🔒</span>الأمان</a>
+<a class="service" href="performance.html"><span>📊</span>الأداء</a></div>
+
+<section class="card banner">
+<h3>👥 ادعُ أصدقاءك</h3>
+<p class="note">شارك رابط الدعوة المجاني دون عمولات مالية.</p>
+<a class="action" href="referral.html">دعوة الأصدقاء</a>
+</section>
+
+</main>
+
+<footer>
+© 2026 PROFIT PLUS
+<br>منصة المهام — مرحلة الاختبار
+<br>
+<button class="action secondary" data-panel="privacy">سياسة الخصوصية</button>
+<button class="action secondary" data-panel="terms">الشروط والأحكام</button>
+</footer>
+
+<div class="bottom-nav">
+<a class="active" href="dashboard.html"><span>🏠</span>الرئيسية</a>
+<a href="practice.html"><span>📋</span>المهام</a>
+<a href="packages.html"><span>💎</span>الباقات</a>
+<a href="rewards.html"><span>🎁</span>المكافآت</a>
+<a href="referral.html"><span>👥</span>الإحالات</a>
+<a href="profile.html"><span>👤</span>حسابي</a>
+</div>
+
+<dialog id="panel">
+<div class="dialog-head">
+<h3 id="panelTitle"></h3>
+<button class="icon-btn" id="closePanel" aria-label="إغلاق">✕</button>
+</div>
+<div id="panelContent"></div>
+</dialog>
+
+<template id="termsTemplate"><p>نسخة اختبار للمكافآت الممولة مقابل مهام مجانية موثقة. لا توجد عوائد مضمونة أو شراء باقات. الإيداع والسحب متوقفان. الحد الأدنى المخطط للسحب 20 USDT عبر TRC20. لا ترسل أموالاً.</p></template>
+
+<template id="privacyTemplate">
+<p class="notice">إشعار خصوصية أولي للنسخة التجريبية.</p>
+<p>تستخدم المنصة البريد الإلكتروني ورقم العضوية والاسم المسجل وسجلات النشاط لتشغيل الحساب.</p>
+<p>تستخدم المنصة Supabase للمصادقة وتخزين البيانات، وGitHub Pages لاستضافة الواجهة.</p>
+<p>قد يتمكن المدير المخول من الاطلاع على بيانات العضوية والطلبات لأغراض الإدارة.</p>
+<p>لا تشارك كلمة المرور أو بيانات المحفظة الحقيقية مع أي شخص.</p>
+<p>للاستفسار عن بيانات حسابك أو طلب حذفها، استخدم قسم الدعم الفني.</p>
+<a class="action secondary" href="support.html">الدعم الفني</a>
+</template>
+
+<template id="faqTemplate"><p>نسخة اختبار للمكافآت الممولة مقابل مهام مجانية موثقة. لا توجد عوائد مضمونة أو شراء باقات. الإيداع والسحب متوقفان. الحد الأدنى المخطط للسحب 20 USDT عبر TRC20. لا ترسل أموالاً.</p></template>
+
+
+<script>const db=supabase.createClient("https://nrhmdcxcrextgderorqr.supabase.co","sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI");const $=id=>document.getElementById(id);const put=(id,v)=>{if($(id))$(id).textContent=v};const money=v=>v==null||!Number.isFinite(Number(v))?'—':'$'+Number(v).toFixed(2);const ok=r=>{if(r.error)throw r.error;return r.data};async function user(){const r=await db.auth.getUser();if(r.error)throw r.error;if(!r.data.user){location.replace('index.html');throw Error('Login required')}return r.data.user}async function admin(){await user();if(ok(await db.rpc('is_admin'))!==true)throw Error('Access denied')}async function wallet(){const w=ok(await db.rpc('pp_get_real_wallet'));if(!w?.[0])throw Error('Wallet missing');return w[0]}function el(tag,txt,cls){const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e}function fail(e){console.error(e);put('message','تعذر تحميل البيانات أو التحقق من الصلاحية. حاول مجدداً.');put('status','تعذر تحميل البيانات أو التحقق من الصلاحية. حاول مجدداً.')}
+async function load(){try{const u=await user();const p=ok(await db.from('profiles').select('full_name,member_number').eq('id',u.id).single());put('welcomeName','مرحباً بك، '+(p.full_name||'عضو PROFIT PLUS')+' 👋');put('menuName',p.full_name||u.email);put('memberNumber',p.member_number);put('menuMember',p.member_number);put('menuPlan','عضوية مجانية');put('planName','عضوية مجانية');put('planExpiry','الباقات المدفوعة غير مفعلة');const w=await wallet();put('dashboardBalance',money(w.total_usd));put('availableBalance',money(w.available_usd));put('reservedReal',money(w.reserved_usd));const results=await Promise.allSettled([db.from('pp_real_task_completions').select('status,reward_snapshot').eq('user_id',u.id),db.from('pp_real_tasks').select('id').eq('active',true),db.rpc('get_referral_count'),db.rpc('is_admin')]);const val=i=>results[i].status==='fulfilled'&&!results[i].value.error?results[i].value.data:null;const c=val(0),tasks=val(1);if(c){const a=c.filter(x=>x.status==='approved');put('planDaily',c.filter(x=>x.status==='pending').length);put('planEarnedToday',a.length);put('planTotal',c.filter(x=>x.status==='rejected').length);put('completedTasks',a.length);put('earnedReal',money(a.reduce((s,x)=>s+Number(x.reward_snapshot||0),0)));put('currentLevel','عضو');put('levelDescription','تابع حالة المهام الموثقة في سجل المهام');}put('practiceCount',tasks?tasks.length:'—');put('practiceStatus','المهام المفتوحة حسب التمويل والمراجعة');put('dashboardReferralCount',val(2)??'—');put('completedAds','معرض');put('dailyCount','متابعة');$('adminSection').hidden=val(3)!==true;put('status',results.some(x=>x.status==='rejected'||x.value.error)?'تم تحميل المحفظة؛ تعذر تحميل بعض الإحصاءات':'تم تحديث بيانات الحساب')}catch(e){fail(e)}}function menu(open){$('menu').classList.toggle('open',open);$('menuBtn').setAttribute('aria-expanded',String(open))}$('menuBtn').onclick=()=>menu(!$('menu').classList.contains('open'));document.addEventListener('click',e=>{if(!$('menu').contains(e.target)&&!$('menuBtn').contains(e.target))menu(false)});$('refreshBtn').onclick=load;$('logoutBtn').onclick=async()=>{const r=await db.auth.signOut({scope:'local'});if(!r.error)location.replace('index.html');else fail(r.error)};async function panel(k){put('panelTitle',({terms:'الشروط',privacy:'الخصوصية',faq:'الأسئلة الشائعة',notifications:'الإشعارات',levels:'العضوية'})[k]||'معلومات');const root=$('panelContent');root.replaceChildren();const t=$(k+'Template');if(t)root.append(t.content.cloneNode(true));else if(k==='notifications'){root.textContent='جاري تحميل حالات المهام';try{const rows=ok(await db.from('pp_real_task_completions').select('status,created_at').order('created_at',{ascending:false}).limit(10));root.textContent=rows.length?'':'لا توجد إشعارات';for(const r of rows)root.append(el('p',({'pending':'قيد المراجعة','approved':'معتمدة','rejected':'مرفوضة'})[r.status]+' — '+new Date(r.created_at).toLocaleDateString('ar-IQ')))}catch(e){root.textContent='تعذر تحميل الإشعارات'}}else root.textContent='عضوية مجانية؛ لا توجد مستويات مالية أو عوائد مضمونة.';if(!$('panel').open)$('panel').showModal()}document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>panel(b.dataset.panel));$('bellBtn').onclick=()=>panel('notifications');$('closePanel').onclick=()=>$('panel').close();load();</script></body>
+</html>
