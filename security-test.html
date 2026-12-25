@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROFIT PLUS Security Test</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+body{
+background:#0b1018;
+color:white;
+font-family:Arial;
+text-align:center;
+padding:25px;
+}
+h1{color:#d4af37}
+.card{
+background:#171c26;
+border:1px solid #d4af37;
+border-radius:18px;
+padding:20px;
+max-width:450px;
+margin:auto;
+}
+button{
+background:#d4af37;
+color:#111;
+padding:15px;
+width:100%;
+border:0;
+border-radius:12px;
+font-size:17px;
+}
+button:disabled{opacity:.5}
+#result{
+line-height:1.8;
+overflow-wrap:anywhere;
+}
+</style>
+</head>
+<body>
+
+<h1>PROFIT PLUS</h1>
+
+<div class="card">
+<h2>اختبار الحماية الأمنية</h2>
+
+<button id="btn" onclick="runTest()">
+بدء الاختبار
+</button>
+
+<p id="result"></p>
+</div>
+
+<script>
+const client = supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI",
+{
+auth:{
+persistSession:false,
+autoRefreshToken:false,
+detectSessionInUrl:false
+}
+}
+);
+
+async function runTest(){
+
+const result = document.getElementById("result");
+const btn = document.getElementById("btn");
+
+btn.disabled = true;
+result.textContent = "جاري الاختبار...";
+
+try{
+
+const {data,error} =
+await client.auth.signInWithPassword({
+email:"security-test@example.invalid",
+password:"TestOnly123456789!"
+});
+
+if(error && (
+error.code === "captcha_failed" ||
+/captcha/i.test(error.message)
+)){
+
+result.style.color = "#4ade80";
+result.textContent =
+"PASS: CAPTCHA protection active";
+
+}else if(error){
+
+result.style.color = "#d4af37";
+result.textContent =
+"INCONCLUSIVE: " + error.message;
+
+}else{
+
+result.style.color = "#f87171";
+result.textContent =
+"FAIL: Unexpected login success";
+
+}
+
+}catch(e){
+
+result.textContent =
+"تعذر الاتصال بالخادم";
+
+}finally{
+
+btn.disabled = false;
+
+}
+
+}
+</script>
+
+</body>
+</html>
