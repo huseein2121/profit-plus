@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -340,13 +341,15 @@ summary{cursor:pointer;color:var(--gold)}
 .bottom-nav a{font-size:9px}
 }
 </style>
-<style>#menu{position:fixed;top:76px;right:0;width:min(88vw,380px);max-height:calc(100dvh - 150px);overflow:auto;z-index:120;box-shadow:-8px 10px 32px #0009;border-radius:0 0 0 18px}#menu.open{display:block}.bottom-nav{z-index:100}</style></head>
+</head>
 <body>
 
 <header>
-<button class="icon-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false">☰</button>
+<button class="icon-btn" id="menuBtn"
+aria-label="القائمة" aria-expanded="false">☰</button>
 <div class="logo">PROFIT PLUS</div>
-<button class="icon-btn" id="bellBtn" aria-label="الإشعارات">🔔</button>
+<button class="icon-btn" id="bellBtn"
+aria-label="الإشعارات">🔔</button>
 </header>
 
 <nav id="menu">
@@ -374,10 +377,10 @@ summary{cursor:pointer;color:var(--gold)}
 <a href="rewards.html">🎁 المكافآت</a>
 <button data-panel="levels">🏆 مستويات العضوية</button>
 
-<div class="menu-title">العضويات والعمليات</div>
+<div class="menu-title">العضويات والعمليات التجريبية</div>
 <a href="packages.html">💎 الباقات</a>
-<a href="deposit.html">💰 الإيداع </a>
-<a href="withdraw.html">💳 السحب </a>
+<a href="deposit.html">💰 الإيداع التجريبي</a>
+<a href="withdraw.html">💳 السحب التجريبي</a>
 <a href="referral.html">👥 دعوة الأصدقاء</a>
 <a href="history.html">📜 سجل العمليات</a>
 
@@ -404,7 +407,7 @@ summary{cursor:pointer;color:var(--gold)}
 <main>
 
 <div class="welcome">
-<span class="demo">مرحلة الاختبار</span>
+<span class="demo">النسخة التجريبية</span>
 <h2 id="welcomeName">مرحباً بك 👋</h2>
 <p class="note">
 رقم العضوية: <strong id="memberNumber">—</strong>
@@ -415,19 +418,39 @@ summary{cursor:pointer;color:var(--gold)}
 </div>
 
 <section class="card wallet">
-<div class="note">إجمالي رصيد المحفظة</div>
+<div class="note">إجمالي رصيد المحفظة الجديدة</div>
+<span id="legacyPointsHidden" hidden></span>
 <div class="balance" id="dashboardBalance">...</div>
 
-<div class="note">الرصيد المتاح</div>
+<div class="note">الرصيد المتاح في المحفظة الجديدة</div>
 <div class="money green" id="availableBalance">...</div>
 
-<p class="note">المحفظة الجديدة مستقلة عن النقاط القديمة. الإيداع والسحب متوقفان حالياً.</p>
-
-<div class="stats"><div class="stat"><div class="note">الرصيد المحجوز</div><div id="reservedReal" class="money">—</div></div><div class="stat"><div class="note">المكافآت المعتمدة</div><div id="earnedReal" class="money">—</div></div></div>
+<p class="note">
+المحفظة الجديدة قيد الاختبار؛ الإيداع والسحب الحقيقيان غير متاحين. الإحصاءات أدناه تجريبية ومنفصلة عن المحفظة.
+</p>
 
 <div class="stats">
-<a class="action" href="deposit.html">💰 إيداع </a>
-<a class="action secondary" href="withdraw.html">💳 سحب </a>
+<div class="stat">
+<div class="note">المهام العامة (تجريبي)</div>
+<div class="money" id="taskBalance">...</div>
+</div>
+<div class="stat">
+<div class="note">الإحالات (تجريبي)</div>
+<div class="money" id="dashboardReferralPoints">...</div>
+</div>
+<div class="stat">
+<div class="note">الإعلانات (تجريبي)</div>
+<div class="money" id="adBalance">...</div>
+</div>
+<div class="stat">
+<div class="note">الحضور (تجريبي)</div>
+<div class="money" id="dailyBalance">...</div>
+</div>
+</div>
+
+<div class="stats">
+<a class="action" href="deposit.html">💰 إيداع تجريبي</a>
+<a class="action secondary" href="withdraw.html">💳 سحب تجريبي</a>
 </div>
 </section>
 
@@ -439,19 +462,19 @@ summary{cursor:pointer;color:var(--gold)}
 
 <div class="stats">
 <div class="stat">
-<div class="note">مهام قيد المراجعة</div>
+<div class="note">مكافأة اليوم التجريبية</div>
 <div class="money green" id="planDaily">...</div>
 </div>
 <div class="stat">
-<div class="note">مهام معتمدة</div>
+<div class="note">المكتسب اليوم</div>
 <div class="money" id="planEarnedToday">...</div>
 </div>
 <div class="stat">
-<div class="note">مهام مرفوضة</div>
+<div class="note">إجمالي مكافآت الباقات</div>
 <div class="money" id="planTotal">...</div>
 </div>
 <div class="stat">
-<div class="note">المهام المتاحة</div>
+<div class="note">المهام اليومية</div>
 <div class="money" id="practiceCount">...</div>
 </div>
 </div>
@@ -466,7 +489,9 @@ summary{cursor:pointer;color:var(--gold)}
 <a class="action" href="practice.html">دخول المهام اليومية</a>
 <a class="action secondary" href="packages.html">عرض الباقات</a>
 
-<p class="note">المهام مجانية؛ لا تتطلب اشتراكاً مدفوعاً أو إيداعاً.</p>
+<p class="note">
+مكافآت الباقات تجريبية وغير قابلة للسحب المالي.
+</p>
 </section>
 
 <section class="card">
@@ -495,12 +520,12 @@ summary{cursor:pointer;color:var(--gold)}
 <div class="stat">
 📢
 <div class="money" id="completedAds">...</div>
-<div class="note">عرض الصور</div>
+<div class="note">الإعلانات المكتملة</div>
 </div>
 <div class="stat">
 📅
 <div class="money" id="dailyCount">...</div>
-<div class="note">الحضور</div>
+<div class="note">أيام الحضور المسجلة</div>
 </div>
 </div>
 
@@ -509,19 +534,27 @@ summary{cursor:pointer;color:var(--gold)}
 <section class="card banner">
 <div class="emoji">🎁</div>
 <h3>مكافآت الحضور اليومي</h3>
+<div class="money">$0.40</div>
+<p class="note">إجمالي مكافآت سلسلة 7 أيام</p>
 
+<div class="week">
+<div class="day"><span>🎁</span>1<br>$0.02</div>
+<div class="day"><span>🎁</span>2<br>$0.03</div>
+<div class="day"><span>🎁</span>3<br>$0.04</div>
+<div class="day"><span>🎁</span>4<br>$0.05</div>
+<div class="day"><span>🎁</span>5<br>$0.06</div>
+<div class="day"><span>🎁</span>6<br>$0.08</div>
+<div class="day"><span>🏆</span>7<br>$0.12</div>
+</div>
 
-
-
-
-<p class="note">الحضور للتصفح والمتابعة دون مكافآت تلقائية.</p><a class="action" href="daily.html">تسجيل الحضور اليومي</a>
+<a class="action" href="daily.html">تسجيل الحضور اليومي</a>
 </section>
 
 <section class="card banner">
 <div class="emoji">📢</div>
 <h3>مركز الإعلانات</h3>
 <p class="note">
-شاهد صور المنتجات الأصلية في المعرض. لا تُمنح مكافأة لمجرد المشاهدة.
+شاهد صور المنتجات التجريبية وأكمل المهام التدريبية.
 </p>
 <a class="action" href="ads.html">دخول مركز الإعلانات</a>
 </section>
@@ -535,8 +568,8 @@ summary{cursor:pointer;color:var(--gold)}
 <a class="service" href="daily.html"><span>📅</span>الحضور</a>
 <a class="service" href="packages.html"><span>💎</span>الباقات</a>
 <a class="service" href="rewards.html"><span>🎁</span>المكافآت</a>
-<a class="service" href="deposit.html"><span>💰</span>الإيداع </a>
-<a class="service" href="withdraw.html"><span>💳</span>السحب </a>
+<a class="service" href="deposit.html"><span>💰</span>الإيداع التجريبي</a>
+<a class="service" href="withdraw.html"><span>💳</span>السحب التجريبي</a>
 <a class="service" href="referral.html"><span>👥</span>الإحالات</a>
 <a class="service" href="history.html"><span>📜</span>سجل العمليات</a>
 <a class="service" href="profile.html"><span>👤</span>حسابي</a>
@@ -544,11 +577,11 @@ summary{cursor:pointer;color:var(--gold)}
 <button class="service" data-panel="notifications"><span>🔔</span>الإشعارات</button>
 <button class="service" data-panel="levels"><span>🏆</span>المستويات</button>
 <a class="service" href="security.html"><span>🔒</span>الأمان</a>
-<a class="service" href="performance.html"><span>📊</span>الأداء</a></div>
+</div>
 
 <section class="card banner">
 <h3>👥 ادعُ أصدقاءك</h3>
-<p class="note">شارك رابط الدعوة المجاني دون عمولات مالية.</p>
+<p class="note">شارك رابط دعوتك واختبر نظام الإحالات.</p>
 <a class="action" href="referral.html">دعوة الأصدقاء</a>
 </section>
 
@@ -556,7 +589,7 @@ summary{cursor:pointer;color:var(--gold)}
 
 <footer>
 © 2026 PROFIT PLUS
-<br>منصة المهام — مرحلة الاختبار
+<br>منصة تجريبية للمهام والمكافآت
 <br>
 <button class="action secondary" data-panel="privacy">سياسة الخصوصية</button>
 <button class="action secondary" data-panel="terms">الشروط والأحكام</button>
@@ -579,7 +612,13 @@ summary{cursor:pointer;color:var(--gold)}
 <div id="panelContent"></div>
 </dialog>
 
-<template id="termsTemplate"><p>نسخة اختبار للمكافآت الممولة مقابل مهام مجانية موثقة. لا توجد عوائد مضمونة أو شراء باقات. الإيداع والسحب متوقفان. الحد الأدنى المخطط للسحب 20 USDT عبر TRC20. لا ترسل أموالاً.</p></template>
+<template id="termsTemplate">
+<p class="notice">شروط استخدام النسخة التجريبية.</p>
+<p>المنصة مخصصة لاختبار المهام والعضويات والمكافآت الافتراضية.</p>
+<p>لا تمثل الأرصدة المعروضة أموالاً أو استثمارات حقيقية، ولا يوجد ضمان لعائد مالي.</p>
+<p>يمنع استغلال الأخطاء البرمجية أو تكرار المكافآت أو الوصول إلى حسابات الآخرين.</p>
+<p>لا ترسل أموالاً أو عملات رقمية إلى أي شخص مقابل تفعيل العضوية التجريبية.</p>
+</template>
 
 <template id="privacyTemplate">
 <p class="notice">إشعار خصوصية أولي للنسخة التجريبية.</p>
@@ -591,9 +630,1178 @@ summary{cursor:pointer;color:var(--gold)}
 <a class="action secondary" href="support.html">الدعم الفني</a>
 </template>
 
-<template id="faqTemplate"><p>نسخة اختبار للمكافآت الممولة مقابل مهام مجانية موثقة. لا توجد عوائد مضمونة أو شراء باقات. الإيداع والسحب متوقفان. الحد الأدنى المخطط للسحب 20 USDT عبر TRC20. لا ترسل أموالاً.</p></template>
+<template id="faqTemplate">
+<details>
+<summary>هل المكافآت أموال حقيقية؟</summary>
+<p>لا، جميع المكافآت افتراضية لأغراض الاختبار.</p>
+</details>
+<details>
+<summary>كيف أفعل الباقة؟</summary>
+<p>أرسل طلباً تجريبياً من صفحة الإيداع وانتظر مراجعة الإدارة.</p>
+</details>
+<details>
+<summary>متى تتجدد المهام؟</summary>
+<p>تتجدد المهام اليومية عند منتصف الليل بتوقيت بغداد.</p>
+</details>
+<details>
+<summary>هل يمكن تكرار المهمة؟</summary>
+<p>لا يمكن تسجيل مكافأة المهمة اليومية نفسها مرتين في اليوم.</p>
+</details>
+<details>
+<summary>ما الحد الأدنى للسحب التجريبي؟</summary>
+<p>40 دولاراً افتراضياً من الرصيد العام المتاح.</p>
+</details>
+<details>
+<summary>ماذا يحدث عند رفض السحب؟</summary>
+<p>يتم تحرير كامل الرصيد المحجوز دون رسوم.</p>
+</details>
+<details>
+<summary>هل يتم إرسال USDT حقيقي؟</summary>
+<p>لا، السحب والإيداع عمليات محاكاة فقط.</p>
+</details>
+</template>
 
+<script>
+const client=supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+);
 
-<script>const db=supabase.createClient("https://nrhmdcxcrextgderorqr.supabase.co","sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI");const $=id=>document.getElementById(id);const put=(id,v)=>{if($(id))$(id).textContent=v};const money=v=>v==null||!Number.isFinite(Number(v))?'—':'$'+Number(v).toFixed(2);const ok=r=>{if(r.error)throw r.error;return r.data};async function user(){const r=await db.auth.getUser();if(r.error)throw r.error;if(!r.data.user){location.replace('index.html');throw Error('Login required')}return r.data.user}async function admin(){await user();if(ok(await db.rpc('is_admin'))!==true)throw Error('Access denied')}async function wallet(){const w=ok(await db.rpc('pp_get_real_wallet'));if(!w?.[0])throw Error('Wallet missing');return w[0]}function el(tag,txt,cls){const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e}function fail(e){console.error(e);put('message','تعذر تحميل البيانات أو التحقق من الصلاحية. حاول مجدداً.');put('status','تعذر تحميل البيانات أو التحقق من الصلاحية. حاول مجدداً.')}
-async function load(){try{const u=await user();const p=ok(await db.from('profiles').select('full_name,member_number').eq('id',u.id).single());put('welcomeName','مرحباً بك، '+(p.full_name||'عضو PROFIT PLUS')+' 👋');put('menuName',p.full_name||u.email);put('memberNumber',p.member_number);put('menuMember',p.member_number);put('menuPlan','عضوية مجانية');put('planName','عضوية مجانية');put('planExpiry','الباقات المدفوعة غير مفعلة');const w=await wallet();put('dashboardBalance',money(w.total_usd));put('availableBalance',money(w.available_usd));put('reservedReal',money(w.reserved_usd));const results=await Promise.allSettled([db.from('pp_real_task_completions').select('status,reward_snapshot').eq('user_id',u.id),db.from('pp_real_tasks').select('id').eq('active',true),db.rpc('get_referral_count'),db.rpc('is_admin')]);const val=i=>results[i].status==='fulfilled'&&!results[i].value.error?results[i].value.data:null;const c=val(0),tasks=val(1);if(c){const a=c.filter(x=>x.status==='approved');put('planDaily',c.filter(x=>x.status==='pending').length);put('planEarnedToday',a.length);put('planTotal',c.filter(x=>x.status==='rejected').length);put('completedTasks',a.length);put('earnedReal',money(a.reduce((s,x)=>s+Number(x.reward_snapshot||0),0)));put('currentLevel','عضو');put('levelDescription','تابع حالة المهام الموثقة في سجل المهام');}put('practiceCount',tasks?tasks.length:'—');put('practiceStatus','المهام المفتوحة حسب التمويل والمراجعة');put('dashboardReferralCount',val(2)??'—');put('completedAds','معرض');put('dailyCount','متابعة');$('adminSection').hidden=val(3)!==true;put('status',results.some(x=>x.status==='rejected'||x.value.error)?'تم تحميل المحفظة؛ تعذر تحميل بعض الإحصاءات':'تم تحديث بيانات الحساب')}catch(e){fail(e)}}function menu(open){$('menu').classList.toggle('open',open);$('menuBtn').setAttribute('aria-expanded',String(open))}$('menuBtn').onclick=()=>menu(!$('menu').classList.contains('open'));document.addEventListener('click',e=>{if(!$('menu').contains(e.target)&&!$('menuBtn').contains(e.target))menu(false)});$('refreshBtn').onclick=load;$('logoutBtn').onclick=async()=>{const r=await db.auth.signOut({scope:'local'});if(!r.error)location.replace('index.html');else fail(r.error)};async function panel(k){put('panelTitle',({terms:'الشروط',privacy:'الخصوصية',faq:'الأسئلة الشائعة',notifications:'الإشعارات',levels:'العضوية'})[k]||'معلومات');const root=$('panelContent');root.replaceChildren();const t=$(k+'Template');if(t)root.append(t.content.cloneNode(true));else if(k==='notifications'){root.textContent='جاري تحميل حالات المهام';try{const rows=ok(await db.from('pp_real_task_completions').select('status,created_at').order('created_at',{ascending:false}).limit(10));root.textContent=rows.length?'':'لا توجد إشعارات';for(const r of rows)root.append(el('p',({'pending':'قيد المراجعة','approved':'معتمدة','rejected':'مرفوضة'})[r.status]+' — '+new Date(r.created_at).toLocaleDateString('ar-IQ')))}catch(e){root.textContent='تعذر تحميل الإشعارات'}}else root.textContent='عضوية مجانية؛ لا توجد مستويات مالية أو عوائد مضمونة.';if(!$('panel').open)$('panel').showModal()}document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>panel(b.dataset.panel));$('bellBtn').onclick=()=>panel('notifications');$('closePanel').onclick=()=>$('panel').close();load();</script></body>
+const $=id=>document.getElementById(id);
+let currentUser=null;
+let loading=false;
+let totalPoints=null;
+let panelVersion=0;
+
+function show(id,value){
+$(id).textContent=value;
+}
+
+function usd(points){
+if(points===null||points===undefined)return "—";
+return "$"+(Number(points)/100).toFixed(2);
+}
+
+function baghdadDate(){
+const parts=new Intl.DateTimeFormat("en-CA",{
+timeZone:"Asia/Baghdad",
+year:"numeric",month:"2-digit",day:"2-digit"
+}).formatToParts(new Date());
+
+const values={};
+for(const p of parts)values[p.type]=p.value;
+return values.year+"-"+values.month+"-"+values.day;
+}
+
+function dateText(value){
+return value?new Date(value).toLocaleString("ar-IQ",{
+timeZone:"Asia/Baghdad"
+}):"—";
+}
+
+function menuOpen(open){
+$("menu").classList.toggle("open",open);
+$("menuBtn").setAttribute("aria-expanded",String(open));
+}
+
+$("menuBtn").onclick=()=>{
+menuOpen(!$("menu").classList.contains("open"));
+};
+
+const levels=[
+{name:"البرونزي",min:0},
+{name:"الفضي",min:100},
+{name:"الذهبي",min:500},
+{name:"الماسي",min:1000},
+{name:"الملكي",min:2500}
+];
+
+function renderLevel(){
+if(totalPoints===null){
+show("currentLevel","—");
+show("levelDescription","تعذر تحميل المستوى");
+$("levelProgress").style.width="0%";
+return;
+}
+
+let index=0;
+
+for(let i=0;i<levels.length;i++){
+if(totalPoints>=levels[i].min)index=i;
+}
+
+const level=levels[index];
+const next=levels[index+1];
+
+show("currentLevel",level.name);
+
+if(next){
+show("levelDescription",
+"متبقي "+(next.min-totalPoints)+" نقطة للوصول إلى المستوى "+next.name
+);
+
+const percent=(totalPoints-level.min)/
+(next.min-level.min)*100;
+
+$("levelProgress").style.width=
+Math.max(0,Math.min(100,percent))+"%";
+}else{
+show("levelDescription","وصلت إلى أعلى مستوى تجريبي");
+$("levelProgress").style.width="100%";
+}
+}
+
+async function sumRows(table,column,userId,orders,dateColumn,date){
+let total=0;
+let offset=0;
+const size=500;
+
+while(true){
+let q=client.from(table).select(column).eq("user_id",userId);
+
+if(dateColumn)q=q.eq(dateColumn,date);
+
+for(const col of orders)q=q.order(col);
+
+const {data,error}=await q.range(offset,offset+size-1);
+
+if(error)throw error;
+
+const rows=data||[];
+
+for(const row of rows)total+=Number(row[column]||0);
+
+if(rows.length<size)break;
+offset+=size;
+}
+
+return total;
+}
+
+async function loadMembership(user){
+try{
+const date=baghdadDate();
+
+const [profile,daily,completed,earned,total]=await Promise.all([
+client.from("profiles")
+.select("full_name,member_number,demo_plan_id,demo_started_at,demo_expires_at")
+.eq("id",user.id).single(),
+
+client.rpc("pp_get_daily_demo_reward"),
+
+client.from("pp_daily_practice")
+.select("ad_id",{count:"exact",head:true})
+.eq("user_id",user.id).eq("practice_date",date),
+
+sumRows("pp_practice_rewards","reward_points",user.id,
+["reward_date","ad_id"],"reward_date",date),
+
+sumRows("pp_practice_rewards","reward_points",user.id,
+["reward_date","ad_id"])
+]);
+
+if(profile.error)throw profile.error;
+if(daily.error)throw daily.error;
+if(completed.error)throw completed.error;
+
+const p=profile.data;
+const name=p.full_name||"عضو PROFIT PLUS";
+
+show("welcomeName","مرحباً بك، "+name+" 👋");
+show("menuName",name);
+show("memberNumber",p.member_number??"—");
+show("menuMember",p.member_number??"—");
+
+const active=p.demo_plan_id!=null&&
+p.demo_started_at!=null&&p.demo_expires_at!=null&&
+new Date(p.demo_started_at).getTime()<=Date.now()&&
+new Date(p.demo_expires_at).getTime()>Date.now();
+
+if(active){
+const {data:plan,error}=await client.from("plans")
+.select("name").eq("id",p.demo_plan_id).single();
+
+if(error)throw error;
+
+show("planName",plan.name);
+show("menuPlan",plan.name);
+
+show("planExpiry","انتهاء العضوية التجريبية: "+
+new Date(p.demo_expires_at).toLocaleDateString("ar-IQ",{
+timeZone:"Asia/Baghdad"
+}));
+}else{
+show("planName","غير مفعلة");
+show("menuPlan","عضوية مجانية");
+show("planExpiry","لا توجد عضوية تجريبية سارية");
+}
+
+const count=completed.count??0;
+
+show("planDaily",usd(daily.data));
+show("planEarnedToday",usd(earned));
+show("planTotal",usd(total));
+show("practiceCount",count+" / 10");
+
+$("practiceProgress").style.width=Math.min(100,count*10)+"%";
+
+show("practiceStatus",count>=10?
+"✓ اكتملت مهام اليوم":
+active?"متبقي "+Math.max(0,10-count)+" مهام اليوم":
+"يمكنك تجربة المهام التدريبية");
+
+}catch(error){
+for(const id of [
+"planName","menuPlan","planDaily","planEarnedToday",
+"planTotal","practiceCount","planExpiry"
+])show(id,"—");
+
+$("practiceProgress").style.width="0%";
+show("practiceStatus","تعذر تحميل بيانات العضوية");
+console.error(error);
+}
+}
+
+async function loadDashboard(){
+if(loading)return;
+loading=true;
+$("refreshBtn").disabled=true;
+show("status","جاري تحديث البيانات...");
+
+try{
+const {data,error}=await client.auth.getUser();
+
+if(error)throw error;
+
+if(!data.user){
+location.replace("index.html");
+return;
+}
+
+currentUser=data.user;
+const user=currentUser;
+
+async function loadRPC(name,id,money){
+try{
+const result=await client.rpc(name);
+if(result.error)throw result.error;
+show(id,money?usd(result.data):result.data??0);
+return result.data;
+}catch(error){
+show(id,"—");
+console.error(name,error);
+throw error;
+}
+}
+
+async function loadStats(table,column,balanceId,countId){
+try{
+const [points,count]=await Promise.all([
+sumRows(table,column,user.id,["id"]),
+client.from(table)
+.select("id",{count:"exact",head:true})
+.eq("user_id",user.id)
+]);
+
+if(count.error)throw count.error;
+
+show(balanceId,usd(points));
+show(countId,count.count??0);
+
+}catch(error){
+show(balanceId,"—");
+show(countId,"—");
+throw error;
+}
+}
+
+$("adminSection").hidden=true;
+
+const results=await Promise.allSettled([
+
+loadMembership(user),
+
+loadRPC("get_total_demo_points",
+"legacyPointsHidden",true).then(points=>{
+totalPoints=Number(points??0);
+renderLevel();
+}).catch(error=>{
+totalPoints=null;
+renderLevel();
+throw error;
+}),
+
+(async()=>{
+try {
+const {data,error}=await client.rpc("pp_get_real_wallet");
+if(error) throw error;
+if(!Array.isArray(data)||data.length!==1) throw new Error("Wallet unavailable");
+const w=data[0];
+const formatUSD=v=>{if(v===null||v===undefined||!Number.isFinite(Number(v)))throw new Error("Invalid balance");return "$"+Number(v).toFixed(2);};
+show("dashboardBalance",formatUSD(w.total_usd));
+show("availableBalance",formatUSD(w.available_usd));
+}catch(error){show("dashboardBalance","—");show("availableBalance","—");throw error;}
+})(),
+
+loadRPC("get_referral_count",
+"dashboardReferralCount",false),
+
+loadRPC("get_referral_points",
+"dashboardReferralPoints",true),
+
+loadStats("task_completions","points",
+"taskBalance","completedTasks"),
+
+loadStats("ad_views","reward_points",
+"adBalance","completedAds"),
+
+loadStats("daily_checkins","reward_points",
+"dailyBalance","dailyCount"),
+
+(async()=>{
+const result=await client.rpc("is_admin");
+if(result.error)throw result.error;
+$("adminSection").hidden=result.data!==true;
+})()
+
+]);
+
+const failed=results.some(
+result=>result.status==="rejected"
+);
+
+show("status",failed?
+"تعذر تحميل بعض البيانات، حاول التحديث":
+"تم تحديث بيانات الحساب");
+
+}catch(error){
+
+show("status","تعذر الاتصال بالحساب، حاول مجدداً");
+console.error(error);
+
+}finally{
+
+loading=false;
+$("refreshBtn").disabled=false;
+
+}
+}
+
+function addRecord(title,message){
+const record=document.createElement("div");
+record.className="record";
+
+const heading=document.createElement("strong");
+heading.textContent=title;
+
+const body=document.createElement("p");
+body.textContent=message;
+
+record.append(heading,body);
+$("panelContent").appendChild(record);
+}
+
+async function openPanel(type){
+
+const version=++panelVersion;
+menuOpen(false);
+
+const titles={
+notifications:"🔔 الإشعارات",
+levels:"🏆 مستويات العضوية",
+terms:"الشروط والأحكام",
+privacy:"سياسة الخصوصية",
+faq:"الأسئلة الشائعة"
+};
+
+show("panelTitle",titles[type]||"PROFIT PLUS");
+$("panelContent").replaceChildren();
+
+if(!$("panel").open){
+$("panel").showModal();
+}
+
+if(["terms","privacy","faq"].includes(type)){
+
+$("panelContent").appendChild(
+$(type+"Template").content.cloneNode(true)
+);
+
+return;
+}
+
+if(type==="levels"){
+
+addRecord("مستواك الحالي",
+$("currentLevel").textContent);
+
+for(const level of levels){
+addRecord(level.name,
+"يبدأ من "+level.min+" نقطة تجريبية");
+}
+
+return;
+}
+
+if(type==="notifications"){
+
+addRecord("مرحباً بك في PROFIT PLUS",
+"هذه النسخة مخصصة للمهام والمكافآت التجريبية.");
+
+if(!currentUser)return;
+
+const statuses={
+pending:"قيد المراجعة",
+approved:"تمت الموافقة",
+completed:"مكتمل تجريبياً",
+rejected:"مرفوض",
+cancelled:"ملغى"
+};
+
+const results=await Promise.allSettled([
+
+client.from("pp_demo_deposits")
+.select("status,created_at,review_note")
+.eq("user_id",currentUser.id)
+.order("created_at",{ascending:false})
+.limit(5),
+
+client.from("demo_withdrawals")
+.select("status,created_at,approved_at,review_note")
+.eq("user_id",currentUser.id)
+.order("created_at",{ascending:false})
+.limit(5)
+
+]);
+
+if(version!==panelVersion||!$("panel").open)return;
+
+let failed=false;
+
+results.forEach((result,index)=>{
+
+if(result.status!=="fulfilled"||result.value.error){
+failed=true;
+return;
+}
+
+for(const row of result.value.data||[]){
+
+const status=row.status==="pending"&&row.approved_at
+?"approved":row.status;
+
+addRecord(
+(index===0?"طلب إيداع تجريبي":"طلب سحب تجريبي"),
+(statuses[status]||status)+" — "+
+dateText(row.created_at)+
+(row.review_note?" — "+row.review_note:"")
+);
+
+}
+
+});
+
+if(failed){
+addRecord("تنبيه","تعذر تحميل بعض الإشعارات");
+}
+
+}
+
+}
+
+document.querySelectorAll("[data-panel]")
+.forEach(button=>{
+button.onclick=()=>openPanel(button.dataset.panel);
+});
+
+$("bellBtn").onclick=()=>openPanel("notifications");
+
+$("closePanel").onclick=()=>{
+panelVersion++;
+$("panel").close();
+};
+
+$("refreshBtn").onclick=loadDashboard;
+
+$("logoutBtn").onclick=async()=>{
+
+if(!confirm("هل تريد تسجيل الخروج؟"))return;
+
+$("logoutBtn").disabled=true;
+
+try{
+
+const {error}=await client.auth.signOut({
+scope:"local"
+});
+
+if(error)throw error;
+
+location.replace("index.html");
+
+}catch(error){
+
+alert("تعذر تسجيل الخروج");
+$("logoutBtn").disabled=false;
+
+}
+
+};
+
+window.addEventListener("pageshow",event=>{
+if(event.persisted)loadDashboard();
+});
+
+let dashboardDate=baghdadDate();
+
+setInterval(()=>{
+
+const date=baghdadDate();
+
+if(date!==dashboardDate&&!loading){
+dashboardDate=date;
+loadDashboard();
+}
+
+},15000);
+
+loadDashboard();
+
+</script>
+</body>
 </html>
+
+<script>
+document.addEventListener("DOMContentLoaded", async function(){
+
+const menu = document.getElementById("menu");
+const grid = document.querySelector(".grid");
+const welcome = document.querySelector(".welcome");
+
+if(menu && !menu.querySelector('a[href="performance.html"]')){
+
+const link = document.createElement("a");
+link.href = "performance.html";
+link.textContent = "📊 تقييم الأداء";
+
+const daily = menu.querySelector('a[href="daily.html"]');
+
+if(daily){
+daily.after(link);
+}else{
+menu.appendChild(link);
+}
+
+}
+
+if(grid && !grid.querySelector('a[href="performance.html"]')){
+
+const service = document.createElement("a");
+
+service.className = "service";
+service.href = "performance.html";
+service.innerHTML = "<span>📊</span>تقييم الأداء";
+
+grid.prepend(service);
+
+}
+
+if(welcome && !document.getElementById("performanceCard")){
+
+const card = document.createElement("section");
+
+card.id = "performanceCard";
+card.className = "card";
+card.style.borderColor = "#d4af37";
+
+card.innerHTML = `
+<h3>📊 تقييم الأداء والانضباط</h3>
+
+<div style="text-align:center">
+
+<div class="money"
+id="performanceScore"
+style="font-size:36px">
+...
+</div>
+
+<p id="performanceRank"
+style="color:#d4af37">
+جاري تحميل التقييم...
+</p>
+
+</div>
+
+<div class="progress">
+<div class="progress-fill"
+id="performanceProgress">
+</div>
+</div>
+
+<p class="note">
+تابع مستوى حضورك والتزامك
+وإنجاز المهام الأساسية.
+</p>
+
+<a class="action"
+href="performance.html">
+عرض تفاصيل تقييم الأداء
+</a>
+`;
+
+welcome.after(card);
+
+}
+
+async function loadPerformanceScore(){
+
+const scoreEl =
+document.getElementById("performanceScore");
+
+const rankEl =
+document.getElementById("performanceRank");
+
+const progressEl =
+document.getElementById("performanceProgress");
+
+if(!scoreEl || !rankEl || !progressEl)return;
+
+try{
+
+const {data:authData,error:authError} =
+await client.auth.getUser();
+
+if(authError || !authData?.user){
+throw new Error("Authentication required");
+}
+
+const {data,error} =
+await client.rpc("pp_get_member_score");
+
+if(error || !data){
+throw new Error("Score unavailable");
+}
+
+const value = Number(data.total_score);
+
+if(!Number.isFinite(value)){
+throw new Error("Invalid score");
+}
+
+const score = Math.max(0,Math.min(100,value));
+
+scoreEl.textContent = score+" / 100";
+
+rankEl.textContent =
+data.rank || "غير محدد";
+
+progressEl.style.width = score+"%";
+
+}catch(error){
+
+scoreEl.textContent = "—";
+
+rankEl.textContent =
+"تعذر تحميل التقييم";
+
+progressEl.style.width = "0%";
+
+}
+
+}
+
+document.getElementById("refreshBtn")
+?.addEventListener("click",loadPerformanceScore);
+
+await loadPerformanceScore();
+
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async function(){
+
+try{
+
+const {data:admin,error} =
+await client.rpc("is_admin");
+
+if(error || admin !== true)return;
+
+const section =
+document.getElementById("adminSection");
+
+if(!section)return;
+
+if(document.getElementById("adminPerformanceLink"))
+return;
+
+const link = document.createElement("a");
+
+link.id = "adminPerformanceLink";
+link.href = "admin-performance.html";
+link.textContent = "🏆 إدارة تقييم الأعضاء";
+
+link.style.display = "block";
+link.style.padding = "14px";
+link.style.marginTop = "8px";
+link.style.color = "#d4af37";
+link.style.background = "#171c26";
+link.style.border = "1px solid #665627";
+link.style.borderRadius = "12px";
+link.style.textDecoration = "none";
+
+section.appendChild(link);
+
+}catch(error){
+console.error("Admin performance link",error);
+}
+
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async function(){
+
+const welcome = document.querySelector(".welcome");
+
+if(!welcome)return;
+
+if(document.getElementById("platformStatusCard"))
+return;
+
+const card = document.createElement("div");
+
+card.id = "platformStatusCard";
+
+card.style.cssText = `
+background:#171c26;
+border:1px solid #665627;
+border-radius:18px;
+padding:18px;
+margin:15px 0;
+line-height:1.9;
+`;
+
+const title = document.createElement("div");
+
+title.style.cssText = `
+color:#d4af37;
+font-size:18px;
+font-weight:bold;
+`;
+
+title.textContent = "حالة تشغيل المنصة";
+
+const status = document.createElement("div");
+
+status.style.color = "#a5acb8";
+status.textContent = "جاري التحقق من حالة التشغيل...";
+
+const finance = document.createElement("div");
+
+finance.style.cssText = `
+color:#d4af37;
+font-size:13px;
+margin-top:8px;
+`;
+
+finance.textContent =
+"الأرصدة والباقات تجريبية وغير قابلة للتحويل إلى أموال حقيقية.";
+
+card.append(title,status,finance);
+
+welcome.insertAdjacentElement("afterend",card);
+
+try{
+
+const {data,error} =
+await client.rpc("pp_get_platform_status");
+
+if(error || !data)throw new Error();
+
+if(data.operating_mode === "live_services"){
+
+status.style.color = "#4ade80";
+
+status.textContent =
+"● الخدمات غير المالية تعمل فعلياً";
+
+}else{
+
+status.textContent =
+"المنصة في وضع التجربة";
+
+}
+
+}catch(error){
+
+status.style.color = "#a5acb8";
+
+status.textContent =
+"تعذر التحقق من حالة التشغيل";
+
+}
+
+});
+</script>
+
+<script>
+(function(){
+
+const updates = new Map([
+
+[
+"شروط استخدام النسخة التجريبية.",
+"شروط استخدام منصة PROFIT PLUS."
+],
+
+[
+"المنصة مخصصة لاختبار المهام والعضويات والمكافآت الافتراضية.",
+"توفر المنصة خدمات المهام والحضور اليومي وتقييم الأداء، بينما تبقى الباقات والمكافآت المالية تجريبية."
+]
+
+]);
+
+function updateTerms(){
+
+const walker = document.createTreeWalker(
+document.body,
+NodeFilter.SHOW_TEXT
+);
+
+let node;
+
+while((node = walker.nextNode())){
+
+if(node.parentElement?.closest(
+"script,style,textarea"
+))continue;
+
+const text = node.nodeValue
+.replace(/\s+/g," ").trim();
+
+if(updates.has(text)){
+node.nodeValue = updates.get(text);
+}
+
+}
+
+}
+
+function start(){
+
+updateTerms();
+
+const observer = new MutationObserver(
+updateTerms
+);
+
+observer.observe(document.body,{
+childList:true,
+subtree:true,
+characterData:true
+});
+
+}
+
+if(document.readyState === "loading"){
+document.addEventListener(
+"DOMContentLoaded",start
+);
+}else{
+start();
+}
+
+})();
+</script>
+
+<script>
+(function(){
+
+const updates = new Map([
+
+[
+"إشعار خصوصية أولي للنسخة التجريبية.",
+"إشعار خصوصية منصة PROFIT PLUS."
+],
+
+[
+"تستخدم المنصة البريد الإلكتروني ورقم العضوية والاسم المسجل وسجلات النشاط لتشغيل الحساب.",
+"تستخدم المنصة البريد الإلكتروني ورقم العضوية والاسم المسجل وسجلات المهام والحضور وتقييم الأداء وطلبات الدعم لتشغيل الحساب والخدمات."
+],
+
+[
+"قد يتمكن المدير المخول من الاطلاع على بيانات العضوية والطلبات لأغراض الإدارة.",
+"يمكن للمدير المخول الاطلاع على بيانات العضوية وتقييم الأداء والطلبات لأغراض الإدارة والدعم الفني."
+],
+
+[
+"لا تشارك كلمة المرور أو بيانات المحفظة الحقيقية مع أي شخص.",
+"حافظ على سرية كلمة المرور ولا ترسل بيانات المحافظ أو إيصالات الدفع الحقيقية. الأنظمة المالية الحالية تجريبية فقط."
+]
+
+]);
+
+function updatePrivacy(){
+
+const walker = document.createTreeWalker(
+document.body,
+NodeFilter.SHOW_TEXT
+);
+
+let node;
+
+while((node = walker.nextNode())){
+
+if(node.parentElement?.closest(
+"script,style,textarea"
+))continue;
+
+const text = node.nodeValue
+.replace(/\s+/g," ").trim();
+
+if(updates.has(text)){
+node.nodeValue = updates.get(text);
+}
+
+}
+
+}
+
+function start(){
+
+updatePrivacy();
+
+const observer = new MutationObserver(
+updatePrivacy
+);
+
+observer.observe(document.body,{
+childList:true,
+subtree:true,
+characterData:true
+});
+
+}
+
+if(document.readyState === "loading"){
+document.addEventListener(
+"DOMContentLoaded",start
+);
+}else{
+start();
+}
+
+})();
+</script>
+
+<script>
+(function(){
+
+const updates = new Map([
+
+[
+"إشعار خصوصية منصة PROFIT PLUS.",
+"خصوصيتك محل اهتمامنا"
+],
+
+[
+"تستخدم المنصة البريد الإلكتروني ورقم العضوية والاسم المسجل وسجلات المهام والحضور وتقييم الأداء وطلبات الدعم لتشغيل الحساب والخدمات.",
+"نحترم خصوصيتك، ونستخدم معلومات عضويتك ونشاطك لتقديم الخدمات وتحسين تجربتك."
+],
+
+[
+"تستخدم المنصة Supabase للمصادقة وتخزين البيانات، وGitHub Pages لاستضافة الواجهة.",
+"نسعى إلى التعامل مع معلوماتك بمسؤولية وعناية."
+],
+
+[
+"يمكن للمدير المخول الاطلاع على بيانات العضوية وتقييم الأداء والطلبات لأغراض الإدارة والدعم الفني.",
+"يقتصر الوصول الإداري إلى معلوماتك على الأشخاص المخولين لأغراض الإدارة والمساعدة."
+],
+
+[
+"حافظ على سرية كلمة المرور ولا ترسل بيانات المحافظ أو إيصالات الدفع الحقيقية. الأنظمة المالية الحالية تجريبية فقط.",
+"حافظ على سرية معلومات حسابك. المكافآت المالية افتراضية، ولا تستقبل المنصة أموالاً حقيقية."
+],
+
+[
+"للاستفسار عن بيانات حسابك أو طلب حذفها، استخدم قسم الدعم الفني.",
+"نسعد بتواصلك معنا للاستفسار عن معلوماتك أو طلب حذفها."
+],
+
+[
+"شروط استخدام منصة PROFIT PLUS.",
+"الالتزام والمصداقية أساس التميز"
+],
+
+[
+"توفر المنصة خدمات المهام والحضور اليومي وتقييم الأداء، بينما تبقى الباقات والمكافآت المالية تجريبية.",
+"نرحب بك في مجتمع PROFIT PLUS، حيث نسعى إلى تقديم تجربة عادلة ومتميزة لجميع الأعضاء."
+],
+
+[
+"يمنع استغلال الأخطاء البرمجية أو تكرار المكافآت أو الوصول إلى حسابات الآخرين.",
+"نؤمن بالنزاهة والاحترام والالتزام، ونرفض أي تلاعب أو إساءة لحقوق الأعضاء."
+]
+
+]);
+
+function refreshText(){
+
+const walker = document.createTreeWalker(
+document.body,
+NodeFilter.SHOW_TEXT
+);
+
+let node;
+
+while((node=walker.nextNode())){
+
+if(node.parentElement?.closest(
+"script,style,textarea"
+))continue;
+
+const value=node.nodeValue
+.replace(/\s+/g," ").trim();
+
+if(updates.has(value)){
+node.nodeValue=updates.get(value);
+}
+
+}
+
+}
+
+function start(){
+
+refreshText();
+
+new MutationObserver(refreshText)
+.observe(document.body,{
+childList:true,
+subtree:true,
+characterData:true
+});
+
+}
+
+if(document.readyState==="loading"){
+document.addEventListener(
+"DOMContentLoaded",start
+);
+}else{
+start();
+}
+
+})();
+</script>
+
+<script>
+(function(){
+
+const questions = new Map([
+
+["هل المكافآت أموال حقيقية؟",[
+"ما طبيعة المكافآت؟",
+"المكافآت والأرصدة افتراضية حالياً وغير قابلة للصرف النقدي."
+]],
+
+["كيف أفعل الباقة؟",[
+"كيف أبدأ رحلتي؟",
+"أنشئ حسابك وابدأ المشاركة اليومية وإنجاز المهام المتاحة."
+]],
+
+["متى تتجدد المهام؟",[
+"متى تتجدد المهام؟",
+"تتجدد الأنشطة اليومية عند بداية يوم جديد بتوقيت بغداد، بينما تنجز المهام الأساسية مرة واحدة."
+]],
+
+["هل يمكن تكرار المهمة؟",[
+"كيف أطور مستوى أدائي؟",
+"حافظ على حضورك اليومي والتزامك وإنجاز المهام المطلوبة باستمرار."
+]],
+
+["ما الحد الأدنى للسحب التجريبي؟",[
+"كيف يتم تقييم أدائي؟",
+"يعتمد تقييمك على الحضور والمهام الأساسية والانضباط والاستمرارية."
+]],
+
+["ماذا يحدث عند رفض السحب؟",[
+"كيف أتواصل مع الإدارة؟",
+"يمكنك التواصل معنا من خلال قسم الدعم الفني وإرسال استفسارك."
+]],
+
+["هل يتم إرسال USDT حقيقي؟",[
+"هل تتوفر خدمات مالية حقيقية؟",
+"لا تستقبل المنصة أموالاً حقيقية حالياً، ولا تنفذ تحويلات مالية حقيقية."
+]]
+
+]);
+
+function updateFAQ(){
+
+document.querySelectorAll("details")
+.forEach(function(item){
+
+const summary=item.querySelector("summary");
+
+if(!summary)return;
+
+const question=summary.textContent
+.replace(/\s+/g," ").trim();
+
+const update=questions.get(question);
+
+if(!update)return;
+
+const newSummary=document.createElement("summary");
+
+newSummary.textContent=update[0];
+
+const answer=document.createElement("p");
+
+answer.textContent=update[1];
+
+answer.style.cssText=
+"color:#d2d6df;line-height:1.9;padding:10px 5px;margin:0;";
+
+item.replaceChildren(newSummary,answer);
+
+});
+
+}
+
+function start(){
+
+updateFAQ();
+
+new MutationObserver(updateFAQ)
+.observe(document.body,{
+childList:true,
+subtree:true
+});
+
+}
+
+if(document.readyState==="loading"){
+document.addEventListener(
+"DOMContentLoaded",start
+);
+}else{
+start();
+}
+
+})();
+</script>
+
+<script>
+document.addEventListener("click",function(e){
+const btn=e.target.closest('[data-panel="faq"]');
+if(!btn)return;
+e.preventDefault();
+e.stopImmediatePropagation();
+window.location.href="faq.html";
+},true);
+</script>
