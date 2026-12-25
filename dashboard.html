@@ -59,7 +59,7 @@ position:fixed;
 top:76px;
 right:0;
 width:min(90vw,400px);
-max-height:calc(100dvh - 160px);
+max-height:calc(100dvh - 150px);
 overflow:auto;
 background:var(--card);
 padding:15px;
@@ -104,11 +104,6 @@ nav .logout{
 color:#ff9292;
 background:#321c24;
 border-color:#ff7777;
-}
-nav .revenue-link{
-background:linear-gradient(135deg,#40351c,#202632);
-color:#f0d478;
-border-color:#d4af37;
 }
 main{
 padding:16px;
@@ -219,10 +214,6 @@ color:#e7c765;
 font-size:13px;
 line-height:1.8;
 }
-.admin-card{
-border:1px solid var(--gold);
-background:linear-gradient(135deg,#302719,#171c26);
-}
 .bottom-nav{
 position:fixed;
 bottom:0;
@@ -294,16 +285,13 @@ margin:12px 0;
 }
 </style>
 </head>
-
 <body>
 
 <header>
 <button class="icon-btn" id="menuBtn"
 aria-label="القائمة"
 aria-expanded="false">☰</button>
-
 <div class="logo">PROFIT PLUS</div>
-
 <button class="icon-btn" id="bellBtn"
 aria-label="الإشعارات">🔔</button>
 </header>
@@ -319,13 +307,11 @@ aria-label="الإشعارات">🔔</button>
 </div>
 
 <div class="menu-title">الحساب الشخصي</div>
-
 <a href="dashboard.html">🏠 الرئيسية</a>
 <a href="profile.html">👤 حسابي</a>
 <button data-panel="notifications">🔔 الإشعارات</button>
 
 <div class="menu-title">المهام والمكافآت</div>
-
 <a href="practice.html">📋 المهام اليومية</a>
 <a href="tasks.html">📝 المهام العامة</a>
 <a href="ads.html">📢 مركز الإعلانات</a>
@@ -336,7 +322,6 @@ aria-label="الإشعارات">🔔</button>
 <button data-panel="levels">🏆 مستويات العضوية</button>
 
 <div class="menu-title">المحفظة والعضويات</div>
-
 <a href="packages.html">💎 الباقات</a>
 <a href="deposit.html">💰 الإيداع</a>
 <a href="withdraw.html">💳 السحب</a>
@@ -344,7 +329,6 @@ aria-label="الإشعارات">🔔</button>
 <a href="history.html">📜 سجل العمليات</a>
 
 <div class="menu-title">الإعدادات والمساعدة</div>
-
 <a href="support.html">🎧 الدعم الفني</a>
 <a href="security.html">🔒 الأمان</a>
 <a href="about.html">ℹ️ من نحن</a>
@@ -353,29 +337,20 @@ aria-label="الإشعارات">🔔</button>
 <button data-panel="faq">❓ الأسئلة الشائعة</button>
 
 <div id="adminSection" hidden>
-
 <div class="menu-title">إدارة المنصة</div>
-
 <a href="admin.html">⚙️ لوحة الإدارة</a>
-
-<a class="revenue-link" href="admin-revenue.html">
-💰 إدارة الإيرادات
-</a>
-
 <a href="admin-deposits.html">📥 إدارة الإيداعات</a>
 <a href="admin-withdrawals.html">📤 إدارة السحوبات</a>
-
 </div>
 
 <button class="logout" id="logoutBtn">
 🚪 تسجيل الخروج
 </button>
-
 </nav>
 
 <main>
 
-<span class="badge">مرحلة الاختبار | V4</span>
+<span class="badge">مرحلة الاختبار | V3</span>
 
 <h2 id="welcomeName">مرحباً بك 👋</h2>
 
@@ -391,25 +366,20 @@ aria-label="الإشعارات">🔔</button>
 <section class="card wallet">
 
 <div class="note">إجمالي رصيد المحفظة</div>
-
 <div class="balance" id="dashboardBalance">—</div>
 
 <div class="note">الرصيد المتاح</div>
-
 <div class="money green" id="availableBalance">—</div>
 
 <div class="stats">
-
 <div class="stat">
 <div class="note">الرصيد المحجوز</div>
 <div class="money" id="reservedReal">—</div>
 </div>
-
 <div class="stat">
 <div class="note">المكافآت المعتمدة</div>
 <div class="money" id="earnedReal">—</div>
 </div>
-
 </div>
 
 <p class="note">
@@ -418,57 +388,20 @@ aria-label="الإشعارات">🔔</button>
 </p>
 
 <div class="stats">
-
 <a class="action secondary" href="deposit.html">
 💰 الإيداع
 </a>
-
 <a class="action secondary" href="withdraw.html">
 💳 السحب
 </a>
-
 </div>
-
-</section>
-
-<section class="card admin-card" id="adminCard" hidden>
-
-<h3>⚙️ مركز إدارة المنصة</h3>
-
-<div class="stats">
-
-<div class="stat">
-<div class="note">إجمالي إيرادات الاستبيانات المسوّاة</div>
-<div class="money" id="adminGross">—</div>
-</div>
-
-<div class="stat">
-<div class="note">حصة PROFIT PLUS</div>
-<div class="money green" id="adminProfit">—</div>
-</div>
-
-</div>
-
-<p class="note" id="adminRevenueStatus">
-إيرادات الاستبيانات المسوّاة قبل المصاريف.
-</p>
-
-<a class="action" href="admin-revenue.html">
-💰 إدارة الإيرادات
-</a>
-
-<a class="action secondary" href="admin.html">
-⚙️ لوحة الإدارة
-</a>
 
 </section>
 
 <section class="card survey-card">
 
 <div class="emoji">📊</div>
-
 <h2>الاستبيانات المدفوعة</h2>
-
 <h3>CPX Research</h3>
 
 <div class="notice">
@@ -490,7 +423,6 @@ aria-label="الإشعارات">🔔</button>
 <section class="card">
 
 <h3>💎 عضويتي الحالية</h3>
-
 <span class="badge">عضوية مجانية</span>
 
 <div class="stats">
@@ -536,19 +468,16 @@ aria-label="الإشعارات">🔔</button>
 <h3>📈 إحصاءات حسابي</h3>
 
 <div class="stats">
-
 <div class="stat">
 👥
 <div class="money" id="referralCount">—</div>
 <div class="note">الأصدقاء المسجلون</div>
 </div>
-
 <div class="stat">
 ✅
 <div class="money" id="completedTasks">—</div>
 <div class="note">المهام المعتمدة</div>
 </div>
-
 </div>
 
 <a class="action secondary" href="performance.html">
@@ -560,36 +489,24 @@ aria-label="الإشعارات">🔔</button>
 <p id="status" role="status"></p>
 
 <section class="card banner">
-
 <div class="emoji">📢</div>
-
 <h3>مركز الإعلانات</h3>
-
 <p class="note">
 تصفح معرض المنتجات والصور.
 لا تُمنح مكافآت مالية لمجرد المشاهدة.
 </p>
-
 <a class="action" href="ads.html">
 دخول مركز الإعلانات
 </a>
-
 </section>
 
 <section class="card banner">
-
 <div class="emoji">📅</div>
-
 <h3>الحضور اليومي</h3>
-
-<p class="note">
-تابع نشاط حسابك وسجل حضورك.
-</p>
-
+<p class="note">تابع نشاط حسابك وسجل حضورك.</p>
 <a class="action" href="daily.html">
 تسجيل الحضور
 </a>
-
 </section>
 
 <h3>خدمات المنصة</h3>
@@ -659,37 +576,29 @@ aria-label="الإشعارات">🔔</button>
 </div>
 
 <section class="card banner">
-
 <h3>👥 ادعُ أصدقاءك</h3>
-
 <p class="note">
 شارك رابط دعوتك المجاني دون عمولات مالية.
 </p>
-
 <a class="action" href="referral.html">
 دعوة الأصدقاء
 </a>
-
 </section>
 
 </main>
 
 <footer>
-
 © 2026 PROFIT PLUS
 <br>
 منصة المهام والمكافآت
 <br>
-Dashboard V4
-
+Dashboard V3
 <button class="action secondary" data-panel="privacy">
 سياسة الخصوصية
 </button>
-
 <button class="action secondary" data-panel="terms">
 الشروط والأحكام
 </button>
-
 </footer>
 
 <div class="bottom-nav">
@@ -721,65 +630,40 @@ Dashboard V4
 </div>
 
 <dialog id="panel">
-
 <div class="dialog-head">
-
 <h3 id="panelTitle"></h3>
-
 <button class="icon-btn" id="closePanel"
 aria-label="إغلاق">✕</button>
-
 </div>
-
 <div id="panelContent"></div>
-
 </dialog>
 
 <script>
-
 const $=id=>document.getElementById(id);
 
 function put(id,value){
-if($(id)){
-$(id).textContent=value??"—";
-}
+if($(id))$(id).textContent=value??"—";
 }
 
 function menu(open){
-
 $("menu").classList.toggle("open",open);
-
-$("menuBtn").setAttribute(
-"aria-expanded",String(open)
-);
-
+$("menuBtn").setAttribute("aria-expanded",String(open));
 }
 
 $("menuBtn").onclick=()=>{
-
 menu(!$("menu").classList.contains("open"));
-
 };
 
 document.addEventListener("click",e=>{
-
 if(!$("menu").contains(e.target)&&
 !$("menuBtn").contains(e.target)){
-
 menu(false);
-
 }
-
 });
 
 function money(v){
-
-if(v==null||!Number.isFinite(Number(v))){
-return "—";
-}
-
+if(v==null||!Number.isFinite(Number(v)))return "—";
 return "$"+Number(v).toFixed(2);
-
 }
 
 let db=null;
@@ -788,51 +672,12 @@ let loading=false;
 let panelVersion=0;
 
 try{
-
 db=supabase.createClient(
 "https://nrhmdcxcrextgderorqr.supabase.co",
 "sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
 );
-
 }catch(e){
-
 put("status","تعذر الاتصال بقاعدة البيانات.");
-
-}
-
-async function loadAdminRevenue(){
-
-put("adminGross","—");
-put("adminProfit","—");
-
-try{
-
-const {data,error}=await db.rpc(
-"pp_admin_survey_stats"
-);
-
-if(error)throw error;
-
-if(!data)throw Error("Missing statistics");
-
-put("adminGross",money(data.gross_revenue));
-
-put("adminProfit",money(data.platform_profit));
-
-put(
-"adminRevenueStatus",
-"إيرادات الاستبيانات المسوّاة قبل المصاريف."
-);
-
-}catch(e){
-
-console.error(e);
-
-put("adminRevenueStatus",
-"تعذر تحميل إحصاءات الإيرادات.");
-
-}
-
 }
 
 async function load(){
@@ -840,15 +685,8 @@ async function load(){
 if(!db||loading)return;
 
 loading=true;
-
 $("refreshBtn").disabled=true;
-
 $("adminSection").hidden=true;
-
-$("adminCard").hidden=true;
-
-put("adminGross","—");
-put("adminProfit","—");
 
 put("status","جاري تحديث البيانات...");
 
@@ -857,18 +695,12 @@ try{
 const auth=await db.auth.getUser();
 
 if(!auth.data?.user){
-
 if(auth.error&&
 auth.error.name!=="AuthSessionMissingError"){
-
 throw auth.error;
-
 }
-
 location.replace("index.html");
-
 return;
-
 }
 
 if(auth.error)throw auth.error;
@@ -910,64 +742,37 @@ db.rpc("is_admin")
 ]);
 
 function result(i){
-
 const r=results[i];
-
 return r.status==="fulfilled"&&!r.value.error
 ?r.value:null;
-
 }
 
 const p=result(0)?.data;
 
 if(p){
-
 const name=p.full_name||"عضو PROFIT PLUS";
-
 put("welcomeName","مرحباً بك، "+name+" 👋");
-
 put("menuName",name);
-
 put("memberNumber",p.member_number);
-
 put("menuMember",p.member_number);
-
 }
 
 const walletData=result(1)?.data;
-
 const w=Array.isArray(walletData)
 ?walletData[0]:walletData;
 
 put("dashboardBalance",money(w?.total_usd));
-
 put("availableBalance",money(w?.available_usd));
-
 put("reservedReal",money(w?.reserved_usd));
 
 put("pendingTasks",result(2)?.count);
-
 put("approvedTasks",result(3)?.count);
-
 put("rejectedTasks",result(4)?.count);
-
 put("completedTasks",result(3)?.count);
-
 put("availableTasks",result(5)?.count);
-
 put("referralCount",result(6)?.data);
 
-const isAdmin=result(7)?.data===true;
-
-$("adminSection").hidden=!isAdmin;
-
-$("adminCard").hidden=!isAdmin;
-
-if(isAdmin){
-
-await loadAdminRevenue();
-
-}
+$("adminSection").hidden=result(7)?.data!==true;
 
 let earningsFailed=false;
 
@@ -990,22 +795,14 @@ const {data,error}=await db
 if(error)throw error;
 
 for(const row of data||[]){
-
 const amount=Number(row.reward_snapshot);
-
-if(row.reward_snapshot==null||
-!Number.isFinite(amount)){
-
+if(!Number.isFinite(amount)){
 throw Error("Invalid reward");
-
 }
-
 total+=amount;
-
 }
 
 if((data||[]).length<size)break;
-
 offset+=size;
 
 }
@@ -1013,42 +810,25 @@ offset+=size;
 put("earnedReal",money(total));
 
 }catch(e){
-
 earningsFailed=true;
-
 put("earnedReal","—");
-
 console.error(e);
-
 }
 
 const failed=earningsFailed||results.some(
-
 r=>r.status==="rejected"||r.value?.error
-
 );
 
 put("status",failed
-
 ?"تعذر تحميل بعض البيانات. حاول التحديث."
-
 :"✓ تم تحديث بيانات الحساب");
 
 }catch(e){
-
 console.error(e);
-
-$("adminSection").hidden=true;
-$("adminCard").hidden=true;
-
 put("status","تعذر تحميل الحساب. حاول مجدداً.");
-
 }finally{
-
 loading=false;
-
 $("refreshBtn").disabled=false;
-
 }
 
 }
@@ -1060,17 +840,11 @@ $("logoutBtn").onclick=async()=>{
 if(!db)return;
 
 try{
-
 const r=await db.auth.signOut({scope:"local"});
-
 if(r.error)throw r.error;
-
 location.replace("index.html");
-
 }catch(e){
-
 put("status","تعذر تسجيل الخروج.");
-
 }
 
 };
@@ -1080,37 +854,28 @@ async function openPanel(type){
 menu(false);
 
 const version=++panelVersion;
-
 const root=$("panelContent");
 
 root.replaceChildren();
 
 const titles={
-
 notifications:"🔔 الإشعارات",
-
 levels:"🏆 العضوية",
-
 terms:"الشروط والأحكام",
-
 privacy:"سياسة الخصوصية",
-
 faq:"الأسئلة الشائعة"
-
 };
 
 put("panelTitle",titles[type]||"معلومات");
 
 if(!$("panel").open){
-
 $("panel").showModal();
-
 }
 
 if(type==="terms"){
 
 root.textContent=
-"المنصة في مرحلة الاختبار. المشاركة مجانية. لا توجد عوائد مالية مضمونة أو اشتراكات استثمارية. الإيداع والسحب متوقفان حالياً. لا ترسل أموالاً.";
+"المنصة في مرحلة الاختبار. المشاركة مجانية. لا توجد عوائد مالية مضمونة أو اشتراكات استثمارية. الإيداع والسحب متوقفان. لا ترسل أموالاً.";
 
 }else if(type==="privacy"){
 
@@ -1125,39 +890,21 @@ root.textContent=
 }else if(type==="faq"){
 
 const questions=[
-
-["هل التسجيل مجاني؟",
-"نعم، التسجيل والمشاركة مجانيان."],
-
-["هل الاستبيانات مفعلة؟",
-"بانتظار الموافقة وإكمال الربط."],
-
-["هل توجد أرباح مضمونة؟",
-"لا توجد أرباح مضمونة."],
-
-["هل السحب متاح؟",
-"السحب متوقف خلال مرحلة الاختبار."]
-
+["هل التسجيل مجاني؟","نعم، التسجيل والمشاركة مجانيان."],
+["هل الاستبيانات مفعلة؟","بانتظار الموافقة وإكمال الربط."],
+["هل توجد أرباح مضمونة؟","لا توجد أرباح مضمونة."],
+["هل السحب متاح؟","السحب متوقف خلال مرحلة الاختبار."]
 ];
 
 for(const [q,a] of questions){
-
 const box=document.createElement("div");
-
 box.className="record";
-
 const h=document.createElement("strong");
-
 h.textContent=q;
-
 const p=document.createElement("p");
-
 p.textContent=a;
-
 box.append(h,p);
-
 root.append(box);
-
 }
 
 }else if(type==="notifications"){
@@ -1167,21 +914,14 @@ root.textContent="جاري تحميل الإشعارات...";
 try{
 
 if(!db||!currentUser){
-
 throw Error("Login required");
-
 }
 
 const {data,error}=await db
-
 .from("pp_real_task_completions")
-
 .select("status,created_at")
-
 .eq("user_id",currentUser.id)
-
 .order("created_at",{ascending:false})
-
 .limit(15);
 
 if(error)throw error;
@@ -1191,45 +931,63 @@ if(version!==panelVersion)return;
 root.replaceChildren();
 
 if(!data||data.length===0){
-
 root.textContent="لا توجد إشعارات حالياً.";
-
 return;
-
 }
 
 const labels={
-
 pending:"⏳ المهمة قيد المراجعة",
-
 approved:"✅ تم اعتماد المهمة",
-
 rejected:"❌ تم رفض المهمة"
-
 };
 
 for(const row of data){
 
 const box=document.createElement("div");
-
 box.className="record";
 
 const title=document.createElement("strong");
-
-title.textContent=
-labels[row.status]||"تحديث المهمة";
+title.textContent=labels[row.status]||"تحديث المهمة";
 
 const date=document.createElement("p");
-
 date.className="note";
-
 date.textContent=row.created_at
-
-?new Date(row.created_at).toLocaleString(
-"ar-IQ",{
+?new Date(row.created_at).toLocaleString("ar-IQ",{
 timeZone:"Asia/Baghdad"
-})
+}):"";
 
-:"";
+box.append(title,date);
+root.append(box);
 
-box.append(titl
+}
+
+}catch(e){
+
+if(version===panelVersion){
+root.textContent="تعذر تحميل الإشعارات.";
+}
+
+}
+
+}
+
+}
+
+document.querySelectorAll("[data-panel]").forEach(b=>{
+b.onclick=()=>openPanel(b.dataset.panel);
+});
+
+$("bellBtn").onclick=()=>{
+openPanel("notifications");
+};
+
+$("closePanel").onclick=()=>{
+panelVersion++;
+$("panel").close();
+};
+
+load();
+
+</script>
+</body>
+</html>
