@@ -1,4 +1,470 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PROFIT PLUS | استعادة كلمة المرور</title><style>body{background:#0b1018;color:#fff;font:16px Arial;margin:0;padding:20px;line-height:1.7}main{max-width:650px;margin:auto}h1,h2,a{color:#d4af37}section,article{background:#171c26;border:1px solid #66552b;border-radius:18px;padding:20px;margin:15px 0}input,button,select{box-sizing:border-box;width:100%;padding:13px;margin:8px 0;border-radius:10px;border:1px solid #66552b;font:inherit}input,select{background:#0b1018;color:white}button{background:#d4af37;color:#111}button:disabled{opacity:.5}small{color:#b9bfca}a{display:inline-block;margin:8px}</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><main><a href="dashboard.html">← رجوع</a><h1>استعادة كلمة المرور</h1><small>نسخة اختبار — لا أموال حقيقية</small><section><form id="f"><label>البريد الإلكتروني<input id="mail" type="email" required></label><button>إرسال رابط الاستعادة</button></form><form id="change" hidden><label>كلمة المرور الجديدة<input id="pw" type="password" minlength="8" required></label><button>حفظ</button></form></section><p id="msg" role="status"></p></main><script>const client = supabase.createClient(
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS | استعادة كلمة المرور</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+background:#0b1018;
+color:#fff;
+font:16px Arial;
+margin:0;
+padding:20px;
+line-height:1.7;
+}
+
+main{
+max-width:650px;
+margin:auto;
+}
+
+h1,h2,a{
+color:#d4af37;
+}
+
+section{
+background:#171c26;
+border:1px solid #66552b;
+border-radius:18px;
+padding:20px;
+margin:15px 0;
+}
+
+input,button{
+width:100%;
+padding:13px;
+margin:8px 0;
+border-radius:10px;
+border:1px solid #66552b;
+font:inherit;
+}
+
+input{
+background:#0b1018;
+color:white;
+}
+
+button{
+background:#d4af37;
+color:#111;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+
+small{
+color:#b9bfca;
+}
+
+a{
+display:inline-block;
+margin:8px;
+}
+
+.security-box{
+background:#0b1018;
+border:1px solid #343b48;
+border-radius:12px;
+padding:12px;
+margin:15px 0;
+text-align:center;
+}
+
+#captcha{
+direction:ltr;
+width:100%;
+min-height:65px;
+}
+
+#securityStatus{
+font-size:13px;
+color:#d4af37;
+}
+
+#msg{
+color:#d4af37;
+overflow-wrap:anywhere;
+}
+
+[hidden]{
+display:none!important;
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+<a href="index.html">← تسجيل الدخول</a>
+
+<h1>استعادة كلمة المرور</h1>
+
+<small>نسخة اختبار — لا أموال حقيقية</small>
+
+<section>
+
+<form id="f">
+
+<label>
+البريد الإلكتروني
+
+<input
+id="mail"
+type="email"
+autocomplete="email"
+required>
+
+</label>
+
+<div class="security-box">
+
+<p>🔒 التحقق الأمني</p>
+
+<div id="captcha"></div>
+
+<p id="securityStatus" role="status">
+جاري تحميل الحماية...
+</p>
+
+</div>
+
+<button id="sendBtn" disabled>
+إرسال رابط الاستعادة
+</button>
+
+</form>
+
+<form id="change" hidden>
+
+<label>
+كلمة المرور الجديدة
+
+<input
+id="pw"
+type="password"
+autocomplete="new-password"
+minlength="8"
+required>
+
+</label>
+
+<button id="saveBtn">
+حفظ كلمة المرور الجديدة
+</button>
+
+</form>
+
+</section>
+
+<p id="msg" role="status"></p>
+
+</main>
+
+<script>
+
+const client = supabase.createClient(
 "https://nrhmdcxcrextgderorqr.supabase.co",
 "sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
-); const msg=document.getElementById('msg'); async function run(){try{  const f=document.getElementById('f'),c=document.getElementById('change');client.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){f.hidden=true;c.hidden=false;}});f.onsubmit=async e=>{e.preventDefault();await client.auth.resetPasswordForEmail(document.getElementById('mail').value,{redirectTo:new URL('reset.html',location.href).href});msg.textContent='إذا كان الحساب مؤهلاً ستصلك رسالة الاستعادة.';};c.onsubmit=async e=>{e.preventDefault();const r=await client.auth.updateUser({password:document.getElementById('pw').value});c.reset();msg.textContent=r.error?'تعذر التغيير':'تم التغيير';}; }catch(e){msg.textContent='تعذر إكمال العملية. تحقق من الإعدادات.';}} run();</script></html>
+);
+
+const msg = document.getElementById("msg");
+const f = document.getElementById("f");
+const c = document.getElementById("change");
+const sendBtn = document.getElementById("sendBtn");
+const saveBtn = document.getElementById("saveBtn");
+const securityStatus = document.getElementById("securityStatus");
+
+let captchaToken = "";
+let widgetId = null;
+let processing = false;
+let recoveryMode = false;
+
+function refreshButton(){
+
+sendBtn.disabled =
+processing || !captchaToken || recoveryMode;
+
+}
+
+window.onTurnstileLoad = function(){
+
+if(recoveryMode) return;
+
+try{
+
+widgetId = turnstile.render("#captcha",{
+
+sitekey:"0x4AAAAAAHBOBD4A-VOnQ2C0",
+
+theme:"dark",
+
+size:"flexible",
+
+callback:function(token){
+
+captchaToken = token;
+
+securityStatus.textContent =
+"تم التحقق الأمني بنجاح ✓";
+
+securityStatus.style.color = "#4ade80";
+
+refreshButton();
+
+},
+
+"expired-callback":function(){
+
+captchaToken = "";
+
+securityStatus.textContent =
+"انتهت صلاحية التحقق";
+
+securityStatus.style.color = "#d4af37";
+
+refreshButton();
+
+},
+
+"error-callback":function(){
+
+captchaToken = "";
+
+securityStatus.textContent =
+"تعذر التحقق، أعد تحميل الصفحة";
+
+securityStatus.style.color = "#f87171";
+
+refreshButton();
+
+}
+
+});
+
+}catch(error){
+
+securityStatus.textContent =
+"تعذر تحميل الحماية";
+
+}
+
+};
+
+function resetCaptcha(){
+
+captchaToken = "";
+
+securityStatus.textContent =
+"جاري إعادة التحقق...";
+
+securityStatus.style.color = "#d4af37";
+
+if(window.turnstile && widgetId !== null){
+
+try{
+
+turnstile.reset(widgetId);
+
+}catch(error){
+
+securityStatus.textContent =
+"يرجى إعادة تحميل الصفحة";
+
+}
+
+}
+
+refreshButton();
+
+}
+
+client.auth.onAuthStateChange((event,session)=>{
+
+if(event === "PASSWORD_RECOVERY" && session){
+
+recoveryMode = true;
+
+f.hidden = true;
+
+c.hidden = false;
+
+msg.textContent =
+"أدخل كلمة المرور الجديدة";
+
+}
+
+});
+
+f.onsubmit = async function(e){
+
+e.preventDefault();
+
+if(processing || recoveryMode) return;
+
+const email =
+document.getElementById("mail").value.trim();
+
+if(!email){
+
+msg.textContent = "أدخل البريد الإلكتروني";
+
+return;
+
+}
+
+if(!captchaToken){
+
+msg.textContent = "أكمل التحقق الأمني";
+
+return;
+
+}
+
+processing = true;
+
+refreshButton();
+
+msg.textContent = "جاري إرسال الطلب...";
+
+try{
+
+const {error} =
+await client.auth.resetPasswordForEmail(email,{
+
+redirectTo:new URL(
+"reset.html",
+location.href
+).href,
+
+captchaToken:captchaToken
+
+});
+
+if(error){
+
+msg.textContent =
+"تعذر إرسال الطلب، حاول لاحقاً";
+
+return;
+
+}
+
+msg.textContent =
+"إذا كان الحساب مؤهلاً ستصلك رسالة الاستعادة.";
+
+}catch(error){
+
+msg.textContent = "تعذر الاتصال بالخادم";
+
+}finally{
+
+processing = false;
+
+resetCaptcha();
+
+}
+
+};
+
+c.onsubmit = async function(e){
+
+e.preventDefault();
+
+if(!recoveryMode || processing) return;
+
+const password =
+document.getElementById("pw").value;
+
+if(password.length < 8){
+
+msg.textContent =
+"كلمة المرور يجب أن تكون 8 أحرف على الأقل";
+
+return;
+
+}
+
+processing = true;
+
+saveBtn.disabled = true;
+
+msg.textContent = "جاري حفظ كلمة المرور...";
+
+try{
+
+const {error} =
+await client.auth.updateUser({
+
+password:password
+
+});
+
+if(error){
+
+msg.textContent =
+"تعذر تغيير كلمة المرور، حاول مجدداً";
+
+return;
+
+}
+
+c.reset();
+
+c.hidden = true;
+
+msg.textContent =
+"تم تغيير كلمة المرور بنجاح ✓";
+
+const {error:signOutError} =
+await client.auth.signOut({scope:"local"});
+
+if(signOutError){
+
+msg.textContent =
+"تم تغيير كلمة المرور، لكن تعذر تسجيل الخروج";
+
+return;
+
+}
+
+setTimeout(()=>{
+
+location.replace("index.html");
+
+},2000);
+
+}catch(error){
+
+msg.textContent = "تعذر إكمال العملية";
+
+}finally{
+
+processing = false;
+
+saveBtn.disabled = false;
+
+}
+
+};
+
+</script>
+
+<script
+src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit"
+async defer>
+</script>
+
+</body>
+</html>
