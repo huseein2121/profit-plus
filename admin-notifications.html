@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS - إدارة الإشعارات</title>
+
+<style>
+*{
+box-sizing:border-box;
+}
+body{
+margin:0;
+background:#0b1018;
+color:#fff;
+font-family:Arial,sans-serif;
+}
+header{
+background:#171c26;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #d4af37;
+}
+.logo{
+color:#d4af37;
+font-size:21px;
+font-weight:bold;
+}
+a{
+color:#d4af37;
+text-decoration:none;
+}
+main{
+max-width:850px;
+margin:auto;
+padding:16px;
+}
+.hero{
+background:linear-gradient(135deg,#282317,#171c26);
+border:1px solid #665522;
+border-radius:22px;
+padding:22px;
+margin:15px 0;
+}
+h1,h2,h3{
+color:#d4af37;
+}
+h1{
+font-size:25px;
+}
+p{
+color:#aeb4c0;
+font-size:14px;
+line-height:1.8;
+}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin:18px 0;
+}
+.stat,.panel{
+background:#171c26;
+border:1px solid #303641;
+border-radius:18px;
+padding:18px;
+}
+.stat span{
+font-size:13px;
+color:#aaa;
+}
+.stat strong{
+display:block;
+color:#d4af37;
+font-size:30px;
+margin-top:12px;
+}
+label{
+display:block;
+color:#ccc;
+font-size:14px;
+margin:18px 0 8px;
+}
+input,select,textarea{
+width:100%;
+padding:14px;
+background:#0b1018;
+border:1px solid #343b48;
+border-radius:12px;
+color:#fff;
+font-size:15px;
+}
+textarea{
+min-height:130px;
+resize:vertical;
+}
+button{
+width:100%;
+padding:15px;
+border:0;
+border-radius:12px;
+background:#d4af37;
+color:#111;
+font-weight:bold;
+font-size:15px;
+margin-top:16px;
+cursor:pointer;
+}
+button:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+.secondary{
+background:#171c26;
+color:#d4af37;
+border:1px solid #665522;
+}
+.notice{
+background:#211e15;
+border:1px solid #665522;
+color:#e7cb75;
+border-radius:14px;
+padding:15px;
+font-size:13px;
+line-height:1.8;
+}
+#status,#sendStatus{
+text-align:center;
+padding:15px;
+font-size:14px;
+}
+footer{
+text-align:center;
+color:#888;
+font-size:12px;
+padding:25px;
+}
+[hidden]{
+display:none!important;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">PROFIT PLUS</div>
+<a href="dashboard.html">الرئيسية</a>
+</header>
+
+<main>
+
+<div class="hero">
+
+<h1>📢 إدارة الإشعارات</h1>
+
+<p>
+إرسال رسائل الإدارة والتنبيهات
+ومتابعة إحصائيات الإشعارات.
+</p>
+
+</div>
+
+<div class="notice">
+🔒 هذه الصفحة خاصة بإدارة المنصة.
+تأكد من محتوى الرسالة والمستلمين قبل الإرسال.
+</div>
+
+<div id="status" role="status">
+جاري التحقق من الصلاحيات...
+</div>
+
+<section id="adminContent" hidden>
+
+<div class="grid">
+
+<div class="stat">
+<span>إجمالي الإشعارات</span>
+<strong id="total">0</strong>
+</div>
+
+<div class="stat">
+<span>الإشعارات المقروءة</span>
+<strong id="read">0</strong>
+</div>
+
+<div class="stat">
+<span>غير المقروءة</span>
+<strong id="unread">0</strong>
+</div>
+
+<div class="stat">
+<span>إشعارات اليوم</span>
+<strong id="today">0</strong>
+</div>
+
+</div>
+
+<button id="refresh" class="secondary">
+↻ تحديث الإحصائيات
+</button>
+
+<h2>إرسال إشعار جديد</h2>
+
+<div class="panel">
+
+<form id="notificationForm">
+
+<label>إرسال إلى</label>
+
+<select id="recipient">
+<option value="self">
+حسابي فقط - اختبار
+</option>
+<option value="member">
+عضو محدد
+</option>
+<option value="all">
+جميع الأعضاء
+</option>
+</select>
+
+<div id="memberField" hidden>
+
+<label>معرف العضو UUID</label>
+
+<input id="memberId"
+type="text"
+placeholder="معرف المستخدم"
+autocomplete="off">
+
+</div>
+
+<label>نوع الإشعار</label>
+
+<select id="category">
+<option value="announcement">
+📢 إعلان الإدارة
+</option>
+<option value="system">
+⚙️ النظام
+</option>
+<option value="support">
+🎧 الدعم الفني
+</option>
+<option value="survey">
+📋 الاستبيانات
+</option>
+</select>
+
+<label>عنوان الإشعار</label>
+
+<input id="title"
+type="text"
+maxlength="150"
+placeholder="اكتب عنوان الإشعار"
+required>
+
+<label>محتوى الإشعار</label>
+
+<textarea id="message"
+maxlength="2000"
+placeholder="اكتب نص الإشعار هنا..."
+required></textarea>
+
+<p id="characters">0 / 2000</p>
+
+<button id="send" type="submit" disabled>
+📨 إرسال الإشعار
+</button>
+
+</form>
+
+<div id="sendStatus" role="status"></div>
+
+</div>
+
+<button id="openNotifications"
+class="secondary">
+🔔 فتح مركز الإشعارات
+</button>
+
+</section>
+
+</main>
+
+<footer>
+PROFIT PLUS © 2026
+<br>
+نظام إدارة الإشعارات
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const client=supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+);
+
+const el=id=>document.getElementById(id);
+
+let currentUser=null;
+let authorized=false;
+let sending=false;
+
+function showStatus(id,message,error=false){
+
+el(id).textContent=message;
+
+el(id).style.color=
+error?"#f87171":"#4ade80";
+
+}
+
+async function checkAdmin(){
+
+const {data:auth,error:authError}=
+await client.auth.getUser();
+
+if(authError||!auth.user){
+
+location.replace("index.html");
+
+throw new Error("Login required");
+
+}
+
+const {data,error}=
+await client.rpc("is_admin");
+
+if(error)throw error;
+
+if(data!==true){
+
+throw new Error("Access denied");
+
+}
+
+currentUser=auth.user;
+
+return true;
+
+}
+
+async function loadStats(){
+
+const {data,error}=
+await client.rpc(
+"pp_admin_notification_stats"
+);
+
+if(error)throw error;
+
+const stats=data||{};
+
+el("total").textContent=stats.total||0;
+
+el("read").textContent=stats.read||0;
+
+el("unread").textContent=stats.unread||0;
+
+el("today").textContent=stats.today||0;
+
+}
+
+async function initialize(){
+
+authorized=false;
+
+el("adminContent").hidden=true;
+
+el("send").disabled=true;
+
+showStatus(
+"status",
+"جاري التحقق من صلاحيات الإدارة..."
+);
+
+try{
+
+await checkAdmin();
+
+await loadStats();
+
+authorized=true;
+
+el("adminContent").hidden=false;
+
+el("send").disabled=false;
+
+showStatus(
+"status",
+"✓ تم تحميل بيانات الإشعارات"
+);
+
+}catch(error){
+
+authorized=false;
+
+el("adminContent").hidden=true;
+
+showStatus(
+"status",
+"تعذر الدخول أو تحميل بيانات الإدارة",
+true
+);
+
+console.error(error);
+
+}
+
+}
+
+el("recipient").addEventListener(
+"change",()=>{
+
+const member=
+el("recipient").value==="member";
+
+el("memberField").hidden=!member;
+
+el("memberId").required=member;
+
+});
+
+el("message").addEventListener(
+"input",()=>{
+
+el("characters").textContent=
+el("message").value.length+" / 2000";
+
+});
+
+el("notificationForm").addEventListener(
+"submit",async event=>{
+
+event.preventDefault();
+
+if(!authorized||sending)return;
+
+const title=el("title").value.trim();
+
+const message=el("message").value.trim();
+
+const category=el("category").value;
+
+const recipient=el("recipient").value;
+
+let userId=null;
+
+if(title.length<1||title.length>150){
+
+showStatus(
+"sendStatus",
+"أدخل عنواناً صحيحاً",
+true
+);
+
+return;
+
+}
+
+if(message.length<1||message.length>2000){
+
+showStatus(
+"sendStatus",
+"أدخل رسالة صحيحة",
+true
+);
+
+return;
+
+}
+
+if(recipient==="self"){
+
+userId=currentUser.id;
+
+}else if(recipient==="member"){
+
+userId=el("memberId").value.trim();
+
+const uuidPattern=
+/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+if(!uuidPattern.test(userId)){
+
+showStatus(
+"sendStatus",
+"معرف العضو غير صحيح",
+true
+);
+
+return;
+
+}
+
+}else if(recipient==="all"){
+
+const confirmed=confirm(
+"هل أنت متأكد من إرسال هذا الإشعار لجميع الأعضاء؟"
+);
+
+if(!confirmed)return;
+
+userId=null;
+
+}else{
+
+return;
+
+}
+
+sending=true;
+
+el("send").disabled=true;
+
+el("refresh").disabled=true;
+
+el("send").textContent="جاري الإرسال...";
+
+let delivered=false;
+
+try{
+
+await checkAdmin();
+
+if(recipient==="self"){
+
+userId=currentUser.id;
+
+}
+
+const {data,error}=
+await client.rpc(
+"pp_admin_send_notification",{
+
+p_user_id:userId,
+
+p_title:title,
+
+p_message:message,
+
+p_category:category
+
+});
+
+if(error)throw error;
+
+delivered=true;
+
+showStatus(
+"sendStatus",
+"✓ تم إرسال الإشعار إلى "+
+Number(data||0)+" عضو"
+);
+
+el("notificationForm").reset();
+
+el("memberField").hidden=true;
+
+el("memberId").required=false;
+
+el("characters").textContent="0 / 2000";
+
+await loadStats();
+
+}catch(error){
+
+showStatus(
+"sendStatus",
+delivered
+?"تم الإرسال، لكن تعذر تحديث الإحصائيات"
+:"تعذر تأكيد الإرسال. تحقق من الإشعارات قبل إعادة المحاولة.",
+true
+);
+
+console.error(error);
+
+}finally{
+
+sending=false;
+
+el("send").disabled=!authorized;
+
+el("refresh").disabled=false;
+
+el("send").textContent="📨 إرسال الإشعار";
+
+}
+
+});
+
+el("refresh").addEventListener(
+"click",async()=>{
+
+if(sending)return;
+
+el("refresh").disabled=true;
+
+try{
+
+await checkAdmin();
+
+await loadStats();
+
+showStatus(
+"status",
+"✓ تم تحديث الإحصائيات"
+);
+
+}catch(error){
+
+authorized=false;
+
+el("adminContent").hidden=true;
+
+showStatus(
+"status",
+"تعذر تحديث البيانات أو التحقق من الصلاحيات",
+true
+);
+
+}finally{
+
+el("refresh").disabled=false;
+
+}
+
+});
+
+el("openNotifications").addEventListener(
+"click",()=>{
+
+location.href="notifications.html";
+
+});
+
+initialize();
+
+</script>
+
+</body>
+</html>
