@@ -992,8 +992,48 @@ b.onclick=()=>openPanel(b.dataset.panel);
 });
 
 $("bellBtn").onclick=()=>{
-openPanel("notifications");
+location.href="notifications.html";
 };
+
+async function ppRefreshNotificationCount(){
+const badge=$("notificationCount");
+
+try{
+
+const {data,error}=await client.rpc(
+"pp_unread_notifications"
+);
+
+if(error)throw error;
+
+const count=Number(data||0);
+
+badge.textContent=count>99?"99+":count;
+
+badge.style.display=
+count>0?"block":"none";
+
+}catch(error){
+
+badge.style.display="none";
+console.error(error);
+
+}
+
+}
+
+ppRefreshNotificationCount();
+
+setInterval(()=>{
+if(!document.hidden){
+ppRefreshNotificationCount();
+}
+},30000);
+
+window.addEventListener(
+"pageshow",
+ppRefreshNotificationCount
+);
 
 $("closePanel").onclick=()=>{
 panelVersion++;
