@@ -103,6 +103,32 @@ line-height:1.8;
 margin-top:30px;
 }
 
+.security-box{
+background:#0b1018;
+border:1px solid #343b48;
+border-radius:12px;
+padding:10px;
+margin-top:15px;
+}
+
+.security-title{
+color:#d4af37;
+font-size:13px;
+margin:5px 0 12px;
+}
+
+#captcha{
+width:100%;
+min-height:65px;
+direction:ltr;
+}
+
+#securityStatus{
+font-size:12px;
+color:#a5acb8;
+line-height:1.6;
+}
+
 [hidden]{
 display:none!important;
 }
@@ -139,17 +165,37 @@ type="password"
 autocomplete="current-password"
 placeholder="كلمة المرور">
 
-<button id="loginBtn" onclick="login()">
+<div class="security-box">
+
+<p class="security-title">
+🔒 التحقق الأمني
+</p>
+
+<div id="captcha"></div>
+
+<p id="securityStatus" role="status">
+جاري تحميل الحماية...
+</p>
+
+</div>
+
+<button id="loginBtn" onclick="login()" disabled>
 تسجيل الدخول
 </button>
 
 <button id="registerBtn"
 class="secondary"
-onclick="register()">
+onclick="register()" disabled>
 إنشاء حساب جديد
 </button>
 
-<a href="reset.html" style="color:#d4af37">نسيت كلمة المرور؟</a><p id="message" role="status"></p>
+<p>
+<a href="reset.html" style="color:#d4af37">
+نسيت كلمة المرور؟
+</a>
+</p>
+
+<p id="message" role="status"></p>
 
 </div>
 
@@ -170,13 +216,154 @@ const msg = document.getElementById("message");
 const authBox = document.getElementById("auth");
 const loading = document.getElementById("loading");
 
+const securityStatus =
+document.getElementById("securityStatus");
+
 let redirecting = false;
+let captchaToken = "";
+let widgetId = null;
+let processing = false;
+let turnstileReady = false;
+
+function refreshButtons(){
+
+const disabled =
+processing || !captchaToken || redirecting;
+
+document.getElementById("loginBtn").disabled =
+disabled;
+
+document.getElementById("registerBtn").disabled =
+disabled;
+
+}
+
+function renderCaptcha(){
+
+if(!turnstileReady ||
+authBox.hidden ||
+widgetId !== null ||
+redirecting) return;
+
+try{
+
+widgetId = window.turnstile.render("#captcha",{
+
+sitekey:"0x4AAAAAAHBOBD4A-VOnQ2C0",
+
+theme:"dark",
+
+size:"flexible",
+
+callback:function(token){
+
+captchaToken = token;
+
+securityStatus.textContent =
+"تم التحقق الأمني بنجاح ✓";
+
+securityStatus.style.color = "#4ade80";
+
+refreshButtons();
+
+},
+
+"expired-callback":function(){
+
+captchaToken = "";
+
+securityStatus.textContent =
+"انتهت صلاحية التحقق، يرجى إعادة التحقق";
+
+securityStatus.style.color = "#d4af37";
+
+refreshButtons();
+
+},
+
+"error-callback":function(){
+
+captchaToken = "";
+
+securityStatus.textContent =
+"تعذر التحقق الأمني، أعد تحميل الصفحة";
+
+securityStatus.style.color = "#f87171";
+
+refreshButtons();
+
+}
+
+});
+
+}catch(error){
+
+captchaToken = "";
+
+securityStatus.textContent =
+"تعذر تحميل أداة الحماية";
+
+refreshButtons();
+
+}
+
+}
+
+window.onTurnstileLoad = function(){
+
+turnstileReady = true;
+
+renderCaptcha();
+
+};
+
+function resetCaptcha(){
+
+captchaToken = "";
+
+securityStatus.textContent =
+"جاري إعادة التحقق الأمني...";
+
+securityStatus.style.color = "#a5acb8";
+
+if(window.turnstile && widgetId !== null){
+
+try{
+
+window.turnstile.reset(widgetId);
+
+}catch(error){
+
+securityStatus.textContent =
+"يرجى إعادة تحميل الصفحة";
+
+}
+
+}
+
+refreshButtons();
+
+}
+
+function showAuth(){
+
+if(redirecting) return;
+
+loading.hidden = true;
+
+authBox.hidden = false;
+
+renderCaptcha();
+
+}
 
 function goDashboard(){
 
 if(redirecting) return;
 
 redirecting = true;
+
+refreshButtons();
 
 location.replace("dashboard.html");
 
@@ -185,21 +372,26 @@ location.replace("dashboard.html");
 function credentials(){
 
 return {
+
 email:document.getElementById("email").value.trim(),
+
 password:document.getElementById("password").value
+
 };
 
 }
 
 function busy(state){
 
-document.getElementById("loginBtn").disabled = state;
+processing = state;
 
-document.getElementById("registerBtn").disabled = state;
+refreshButtons();
 
 }
 
 async function register(){
+
+if(processing || redirecting) return;
 
 const c = credentials();
 
@@ -207,6 +399,15 @@ if(!c.email || c.password.length < 8){
 
 msg.textContent =
 "أدخل البريد وكلمة مرور من 8 أحرف على الأقل";
+
+return;
+
+}
+
+if(!captchaToken){
+
+msg.textContent =
+"أكمل التحقق الأمني أولاً";
 
 return;
 
@@ -224,6 +425,8 @@ const {data,error} = await client.auth.signUp({
 
 options:{
 
+captchaToken:captchaToken,
+
 emailRedirectTo:
 new URL("index.html",location.href).href,
 
@@ -238,6 +441,7 @@ ref:new URLSearchParams(location.search).get("ref")
 if(error){
 
 msg.textContent = error.message;
+
 return;
 
 }
@@ -259,13 +463,21 @@ msg.textContent = "تعذر الاتصال بالخادم";
 
 }finally{
 
+if(!redirecting){
+
+resetCaptcha();
+
 busy(false);
 
 }
 
 }
 
+}
+
 async function login(){
+
+if(processing || redirecting) return;
 
 const c = credentials();
 
@@ -278,6 +490,15 @@ return;
 
 }
 
+if(!captchaToken){
+
+msg.textContent =
+"أكمل التحقق الأمني أولاً";
+
+return;
+
+}
+
 busy(true);
 
 msg.textContent = "جاري تسجيل الدخول...";
@@ -285,11 +506,22 @@ msg.textContent = "جاري تسجيل الدخول...";
 try{
 
 const {data,error} =
-await client.auth.signInWithPassword(c);
+await client.auth.signInWithPassword({
+
+...c,
+
+options:{
+
+captchaToken:captchaToken
+
+}
+
+});
 
 if(error){
 
 msg.textContent = error.message;
+
 return;
 
 }
@@ -306,7 +538,13 @@ msg.textContent = "تعذر الاتصال بالخادم";
 
 }finally{
 
+if(!redirecting){
+
+resetCaptcha();
+
 busy(false);
+
+}
 
 }
 
@@ -320,8 +558,7 @@ goDashboard();
 
 }else{
 
-loading.hidden = true;
-authBox.hidden = false;
+showAuth();
 
 }
 
@@ -336,9 +573,10 @@ await client.auth.getSession();
 
 if(error){
 
-loading.hidden = true;
-authBox.hidden = false;
+showAuth();
+
 msg.textContent = "تعذر التحقق من الجلسة";
+
 return;
 
 }
@@ -349,15 +587,14 @@ goDashboard();
 
 }else{
 
-loading.hidden = true;
-authBox.hidden = false;
+showAuth();
 
 }
 
 }catch(error){
 
-loading.hidden = true;
-authBox.hidden = false;
+showAuth();
+
 msg.textContent = "تعذر الاتصال بالخادم";
 
 }
@@ -367,5 +604,11 @@ msg.textContent = "تعذر الاتصال بالخادم";
 checkSession();
 
 </script>
+
+<script
+src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit"
+async defer>
+</script>
+
 </body>
 </html>
