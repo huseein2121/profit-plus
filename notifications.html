@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS - الإشعارات</title>
+
+<style>
+*{
+box-sizing:border-box;
+}
+body{
+margin:0;
+background:#0b1018;
+color:#fff;
+font-family:Arial,sans-serif;
+}
+header{
+background:#171c26;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #d4af37;
+}
+.logo{
+color:#d4af37;
+font-size:21px;
+font-weight:bold;
+}
+a{
+color:#d4af37;
+text-decoration:none;
+}
+main{
+max-width:850px;
+margin:auto;
+padding:16px;
+}
+.hero{
+background:linear-gradient(135deg,#282317,#171c26);
+border:1px solid #665522;
+border-radius:22px;
+padding:22px;
+margin:15px 0;
+}
+h1,h2,h3{
+color:#d4af37;
+}
+h1{
+font-size:25px;
+}
+p{
+color:#aeb4c0;
+font-size:14px;
+line-height:1.8;
+}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin:18px 0;
+}
+.stat{
+background:#171c26;
+border:1px solid #303641;
+border-radius:18px;
+padding:18px;
+}
+.stat span{
+font-size:13px;
+color:#aaa;
+}
+.stat strong{
+display:block;
+color:#d4af37;
+font-size:30px;
+margin-top:12px;
+}
+button{
+background:#d4af37;
+color:#111;
+border:0;
+border-radius:12px;
+padding:13px;
+font-weight:bold;
+font-size:14px;
+cursor:pointer;
+width:100%;
+margin-top:10px;
+}
+button:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+.secondary{
+background:#171c26;
+color:#d4af37;
+border:1px solid #665522;
+}
+.notification{
+background:#171c26;
+border:1px solid #303641;
+border-radius:16px;
+padding:17px;
+margin:12px 0;
+overflow-wrap:anywhere;
+}
+.unread{
+border-right:4px solid #d4af37;
+background:#201f22;
+}
+.notification h3{
+margin:10px 0;
+font-size:18px;
+}
+.notification p{
+white-space:pre-wrap;
+}
+.category{
+font-size:12px;
+color:#d4af37;
+}
+.date{
+color:#888;
+font-size:11px;
+}
+.new{
+color:#4ade80;
+font-size:12px;
+}
+.empty{
+background:#171c26;
+border-radius:18px;
+padding:30px;
+text-align:center;
+}
+.symbol{
+font-size:45px;
+}
+#status{
+text-align:center;
+padding:15px;
+font-size:13px;
+}
+footer{
+text-align:center;
+color:#888;
+font-size:12px;
+padding:25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">PROFIT PLUS</div>
+<a href="dashboard.html">الرئيسية</a>
+</header>
+
+<main>
+
+<div class="hero">
+<h1>🔔 مركز الإشعارات</h1>
+<p>
+تابع آخر أخبار المنصة ورسائل الإدارة
+والتنبيهات الخاصة بحسابك.
+</p>
+</div>
+
+<div class="grid">
+
+<div class="stat">
+<span>إجمالي الإشعارات</span>
+<strong id="total">—</strong>
+</div>
+
+<div class="stat">
+<span>غير المقروءة</span>
+<strong id="unread">—</strong>
+</div>
+
+</div>
+
+<button id="readAll" disabled>
+✓ تحديد الكل كمقروء
+</button>
+
+<button id="refresh" class="secondary">
+↻ تحديث الإشعارات
+</button>
+
+<div id="status" role="status">
+جاري تحميل الإشعارات...
+</div>
+
+<h2>آخر الإشعارات</h2>
+
+<div id="notifications"></div>
+
+<button id="more" class="secondary" hidden>
+عرض المزيد
+</button>
+
+</main>
+
+<footer>
+PROFIT PLUS © 2026
+<br>
+مركز الإشعارات الذكي
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const client = supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+);
+
+const el=id=>document.getElementById(id);
+
+const categories={
+system:"⚙️ النظام",
+support:"🎧 الدعم الفني",
+reward:"💰 المكافآت",
+survey:"📋 الاستبيانات",
+announcement:"📢 إعلان الإدارة"
+};
+
+let limit=30;
+let busy=false;
+
+function showStatus(message,error=false){
+
+el("status").textContent=message;
+
+el("status").style.color=
+error?"#f87171":"#4ade80";
+
+}
+
+function emptyState(){
+
+const box=document.createElement("div");
+box.className="empty";
+
+const symbol=document.createElement("div");
+symbol.className="symbol";
+symbol.textContent="🔔";
+
+const title=document.createElement("h3");
+title.textContent="لا توجد إشعارات حالياً";
+
+const description=document.createElement("p");
+description.textContent=
+"ستظهر هنا الرسائل والتنبيهات الجديدة الخاصة بحسابك.";
+
+box.append(symbol,title,description);
+
+el("notifications").appendChild(box);
+
+}
+
+function renderNotification(n){
+
+const card=document.createElement("div");
+
+card.className=
+n.is_read?"notification":"notification unread";
+
+const category=document.createElement("div");
+
+category.className="category";
+
+category.textContent=
+categories[n.category]||"🔔 إشعار";
+
+const title=document.createElement("h3");
+
+title.textContent=n.title;
+
+const message=document.createElement("p");
+
+message.textContent=n.message;
+
+const date=document.createElement("div");
+
+date.className="date";
+
+date.textContent=
+new Date(n.created_at).toLocaleString("ar-IQ");
+
+card.append(category,title,message,date);
+
+if(!n.is_read){
+
+const badge=document.createElement("p");
+
+badge.className="new";
+
+badge.textContent="● إشعار جديد";
+
+const button=document.createElement("button");
+
+button.textContent="تحديد كمقروء";
+
+button.addEventListener("click",async()=>{
+
+if(busy)return;
+
+button.disabled=true;
+
+try{
+
+const {data,error}=await client.rpc(
+"pp_read_notification",
+{p_id:n.id}
+);
+
+if(error)throw error;
+
+if(data!==true){
+throw new Error("Notification unavailable");
+}
+
+await loadNotifications();
+
+}catch(error){
+
+showStatus("تعذر تحديث الإشعار",true);
+
+}finally{
+
+button.disabled=false;
+
+}
+
+});
+
+card.append(badge,button);
+
+}
+
+el("notifications").appendChild(card);
+
+}
+
+async function loadNotifications(){
+
+if(busy)return;
+
+busy=true;
+
+el("refresh").disabled=true;
+el("readAll").disabled=true;
+el("more").disabled=true;
+
+showStatus("جاري تحميل الإشعارات...");
+
+try{
+
+const {data:auth,error:authError}=
+await client.auth.getUser();
+
+if(authError||!auth.user){
+
+location.replace("index.html");
+
+return;
+
+}
+
+const results=await Promise.all([
+
+client.from("pp_notifications")
+.select(
+"id,title,message,category,is_read,created_at",
+{count:"exact"}
+)
+.eq("user_id",auth.user.id)
+.order("created_at",{ascending:false})
+.order("id",{ascending:false})
+.limit(limit),
+
+client.rpc("pp_unread_notifications")
+
+]);
+
+for(const result of results){
+
+if(result.error)throw result.error;
+
+}
+
+const notifications=results[0].data||[];
+
+const total=Number(results[0].count||0);
+
+const unread=Number(results[1].data||0);
+
+el("total").textContent=total;
+
+el("unread").textContent=unread;
+
+el("notifications").replaceChildren();
+
+if(notifications.length===0){
+
+emptyState();
+
+}else{
+
+for(const notification of notifications){
+
+renderNotification(notification);
+
+}
+
+}
+
+el("readAll").disabled=unread===0;
+
+el("more").hidden=
+notifications.length>=total;
+
+showStatus("✓ تم تحديث الإشعارات");
+
+}catch(error){
+
+el("total").textContent="—";
+
+el("unread").textContent="—";
+
+el("notifications").replaceChildren();
+
+el("more").hidden=true;
+
+showStatus(
+"تعذر تحميل الإشعارات، حاول مجدداً.",
+true
+);
+
+console.error(error);
+
+}finally{
+
+busy=false;
+
+el("refresh").disabled=false;
+
+el("more").disabled=false;
+
+}
+
+}
+
+el("readAll").addEventListener("click",async()=>{
+
+if(busy)return;
+
+el("readAll").disabled=true;
+
+try{
+
+const {error}=await client.rpc(
+"pp_read_all_notifications"
+);
+
+if(error)throw error;
+
+await loadNotifications();
+
+}catch(error){
+
+showStatus("تعذر قراءة الإشعارات",true);
+
+el("readAll").disabled=false;
+
+}
+
+});
+
+el("refresh").addEventListener("click",()=>{
+
+limit=30;
+
+loadNotifications();
+
+});
+
+el("more").addEventListener("click",()=>{
+
+limit+=30;
+
+loadNotifications();
+
+});
+
+loadNotifications();
+
+</script>
+
+</body>
+</html>
