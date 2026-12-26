@@ -2,278 +2,599 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
 <title>PROFIT PLUS | المهام اليومية</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-
 *{box-sizing:border-box}
-
-body{
-background:#0b1018;
-color:#fff;
-font-family:Arial,sans-serif;
-margin:0;
-padding:16px;
-line-height:1.7;
+[hidden]{display:none!important}
+:root{
+--gold:#d4af37;
+--muted:#a5acb8;
 }
-
+body{
+margin:0;
+background:#0b1018;
+color:white;
+font-family:Arial,Tahoma,sans-serif;
+line-height:1.8;
+padding:16px;
+}
 main{
-max-width:650px;
+max-width:760px;
 margin:auto;
 }
-
-.header{
+header{
 display:flex;
-align-items:center;
 justify-content:space-between;
-gap:10px;
-margin-bottom:22px;
+align-items:center;
+gap:12px;
 }
-
 .logo{
-color:#d4af37;
-font-size:24px;
+color:var(--gold);
+font-size:22px;
 font-weight:bold;
 }
-
-.top-back{
-color:#d4af37;
-border:1px solid #66552b;
-border-radius:10px;
-padding:8px 14px;
-text-decoration:none;
-font-size:14px;
-}
-
 h1,h2{
-color:#d4af37;
-}
-
-h1{
-text-align:center;
-font-size:23px;
-margin:20px 0;
-}
-
-h2{
+color:var(--gold);
 font-size:21px;
-text-align:center;
+margin:0 0 10px;
 }
-
-section,article{
-background:linear-gradient(145deg,#1c2230,#171c26);
-border:1px solid #66552b;
+.card{
+background:#171c26;
+border:1px solid #303744;
 border-radius:18px;
 padding:18px;
-margin:15px 0;
+margin:16px 0;
 }
-
-.stats{
+.hero{
+background:linear-gradient(135deg,#30291b,#171c26);
+border-color:#665527;
+}
+.badge{
+display:inline-block;
+color:#f0d478;
+background:#302b1c;
+border:1px solid #665527;
+border-radius:22px;
+padding:6px 12px;
+font-size:12px;
+margin-bottom:12px;
+}
+.note{
+color:var(--muted);
+font-size:13px;
+}
+.gold{color:var(--gold)}
+.green{color:#51dc91}
+.grid{
 display:grid;
 grid-template-columns:repeat(2,minmax(0,1fr));
 gap:10px;
 }
-
 .stat{
-background:#0b1018;
+background:#101620;
 border:1px solid #303744;
 border-radius:14px;
 padding:15px 8px;
 text-align:center;
 }
-
-.label{
-font-size:13px;
-color:#b9bfca;
-}
-
-.amount{
-font-size:25px;
+.value{
+font-size:26px;
+color:#f0d478;
 font-weight:bold;
-color:#d4af37;
-direction:ltr;
-overflow-wrap:anywhere;
 }
-
-.green,.success{
-color:#51dc91;
-}
-
-.error{
-color:#ff7777;
-}
-
-.line{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-padding:12px 0;
-border-bottom:1px solid #303744;
-}
-
-.progress{
-height:12px;
-background:#343944;
-border-radius:20px;
-overflow:hidden;
-margin:15px 0;
-}
-
-.fill{
-width:0%;
-height:100%;
-background:linear-gradient(90deg,#b89027,#f0d478);
-transition:width .4s;
-}
-
-button{
+.action,button{
 width:100%;
-padding:14px;
-margin-top:12px;
+display:block;
+background:#d4af37;
+color:#111;
+padding:13px;
 border:0;
 border-radius:12px;
-font-size:15px;
+font:inherit;
 font-weight:bold;
-background:linear-gradient(135deg,#f0d478,#b89027);
-color:#111;
-cursor:pointer;
-}
-
-button:disabled{
-background:#303744;
-color:#a5acb8;
-cursor:not-allowed;
-}
-
-.secondary{
-background:#171c26;
-border:1px solid #66552b;
-color:#d4af37;
-}
-
-img{
-width:100%;
-border-radius:14px;
-display:block;
-aspect-ratio:16/9;
-object-fit:contain;
-background:#0b1018;
-}
-
-small{
-color:#b9bfca;
-}
-
-.notice{
-background:#252319;
-font-size:13px;
-color:#f0d478;
-padding:14px;
-border:1px solid #66552b;
-border-radius:12px;
-margin-bottom:18px;
-}
-
-.status{
 text-align:center;
-color:#b9bfca;
-padding:8px;
-}
-
-.status.success{
-color:#51dc91;
-}
-
-.status.error{
-color:#ff7777;
-}
-
-#countdown{
-text-align:center;
-color:#d4af37;
-font-size:30px;
-font-weight:bold;
-direction:ltr;
-letter-spacing:2px;
-}
-
-.clock-box{
-background:#0b1018;
-border:1px solid #303744;
-border-radius:14px;
-padding:14px;
-margin-top:15px;
-text-align:center;
-}
-
-.back{
-display:block;
 text-decoration:none;
-text-align:center;
-color:#d4af37;
-background:#171c26;
-border:1px solid #66552b;
+cursor:pointer;
+margin-top:12px;
+}
+.secondary{
+background:#202632;
+color:var(--gold);
+border:1px solid #665527;
+}
+button:disabled{opacity:.5}
+.notice{
+background:#302b1c;
+border:1px solid #665527;
+color:#f0d478;
+padding:13px;
 border-radius:12px;
-padding:15px;
-margin:20px 0;
-}
-
-.task-reward{
-text-align:center;
-color:#51dc91;
-font-size:17px;
-font-weight:bold;
-margin-top:12px;
-}
-
-.task-number{
-color:#a5acb8;
 font-size:13px;
-text-align:center;
 }
-
-.task-done{
-border-color:#245d40;
-}
-
-.task-active{
-border-color:#d4af37;
-box-shadow:0 0 15px #d4af3720;
-}
-
-.task-progress{
-height:8px;
-background:#343944;
-border-radius:10px;
-overflow:hidden;
-margin-top:12px;
-}
-
-.task-fill{
-height:100%;
-width:0%;
-background:linear-gradient(90deg,#b89027,#f0d478);
-}
-
-#membershipStatus{
+#message{
 text-align:center;
 font-size:13px;
-color:#b9bfca;
+color:var(--muted);
 }
-
-.center{
+footer{
 text-align:center;
+color:var(--muted);
+font-size:12px;
+padding:20px;
 }
-
-[hidden]{
-display:none!important;
-}
-
 </style>
-<style>main{max-width:760px;margin:auto;padding:16px}.pp-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.pp-head a{color:#d4af37}.pp-card{background:#171c26;border:1px solid #66552b;border-radius:18px;padding:18px;margin:14px 0;text-align:right}.pp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pp-card h2,.pp-card h3{color:#d4af37}.pp-card a,.pp-action{display:block;padding:12px;margin:8px 0;background:#d4af37;color:#111;border-radius:12px;text-decoration:none;text-align:center;font-weight:bold}.pp-card input,.pp-card textarea{width:100%;background:#0b1018;color:white;border:1px solid #66552b;border-radius:10px;padding:12px;font:inherit}.pp-card img{width:100%;height:180px;object-fit:cover;border-radius:12px}.pp-money{font-size:36px;font-weight:bold;color:#d4af37;direction:ltr}.pp-note{color:#a5acb8;font-size:14px;line-height:1.8}[hidden]{display:none!important}</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
+</head>
 
-<body><main><header class="pp-head"><a href="dashboard.html">→ الرئيسية</a><strong style="color:#d4af37">PROFIT PLUS</strong></header><h1>📋 المهام اليومية</h1><p id="message" role="status"></p><div id="content" hidden><section class="pp-card"><h2>متابعة النشاط</h2><p>المهام مجانية ومتاحة عند نشرها. لا توجد مكافآت حضور تلقائية أو عوائد مرتبطة بالاشتراك.</p><div class="pp-grid"><div>المهام المتاحة <strong id="open">—</strong></div><div>مهام قيد المراجعة <strong id="pending">—</strong></div></div><a href="tasks.html">فتح مركز المهام</a></section></div></main><script>const db=supabase.createClient("https://nrhmdcxcrextgderorqr.supabase.co","sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI");const $=id=>document.getElementById(id);const put=(id,v)=>{if($(id))$(id).textContent=v};const money=v=>v==null||!Number.isFinite(Number(v))?'—':'$'+Number(v).toFixed(2);const ok=r=>{if(r.error)throw r.error;return r.data};async function user(){const r=await db.auth.getUser();if(r.error)throw r.error;if(!r.data.user){location.replace('index.html');throw Error('Login required')}return r.data.user}async function admin(){await user();if(ok(await db.rpc('is_admin'))!==true)throw Error('Access denied')}async function wallet(){const w=ok(await db.rpc('pp_get_real_wallet'));if(!w?.[0])throw Error('Wallet missing');return w[0]}function el(tag,txt,cls){const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e}function fail(e){console.error(e);put('message','تعذر تحميل البيانات أو التحقق من الصلاحية. حاول مجدداً.');put('status','تعذر تحميل البيانات أو التحقق من الصلاحية. حاول مجدداً.')}
-async function load(){await user();$('content').hidden=false;const u=await user();put('open',ok(await db.from('pp_real_tasks').select('id').eq('active',true)).length);put('pending',ok(await db.from('pp_real_task_completions').select('id').eq('user_id',u.id).eq('status','pending')).length);}load().catch(fail);</script></body>
+<body>
+
+<main>
+
+<header>
+<div class="logo">PROFIT PLUS</div>
+<a class="gold" href="dashboard.html">
+🏠 الرئيسية
+</a>
+</header>
+
+<section class="card hero">
+
+<span class="badge">عضوية مجانية</span>
+
+<h1>📋 مركز المهام اليومية</h1>
+
+<p class="note">
+تابع نشاطك اليومي والمهام المنشورة
+دون شراء باقة أو دفع رسوم.
+</p>
+
+<p class="note">
+تاريخ النشاط بتوقيت بغداد:
+<strong id="day">—</strong>
+</p>
+
+<button id="refresh" class="secondary">
+↻ تحديث المهام
+</button>
+
+<p id="message" role="status">
+جاري التحقق من الحساب...
+</p>
+
+</section>
+
+<div id="content" hidden>
+
+<h2>نشاط اليوم</h2>
+
+<div class="grid">
+
+<div class="stat">
+<div class="note">طلبات المهام اليوم</div>
+<div class="value" id="submitted">—</div>
+</div>
+
+<div class="stat">
+<div class="note">طلبات اليوم المعتمدة</div>
+<div class="value green" id="approvedToday">—</div>
+</div>
+
+<div class="stat">
+<div class="note">المهام النشطة في المنصة</div>
+<div class="value" id="open">—</div>
+</div>
+
+<div class="stat">
+<div class="note">جميع طلباتي قيد المراجعة</div>
+<div class="value" id="pending">—</div>
+</div>
+
+</div>
+
+<section class="card">
+
+<h2>📅 الحضور اليومي</h2>
+
+<p class="gold" id="attendanceState">—</p>
+
+<p class="note">
+سجل حضورك لتتبع نشاطك وتقييم أدائك.
+الحضور لا يمنح أموالاً قابلة للسحب تلقائياً.
+</p>
+
+<a class="action secondary" href="daily.html">
+فتح صفحة الحضور
+</a>
+
+</section>
+
+<section class="card">
+
+<h2>📝 المهام المنشورة</h2>
+
+<p class="note" id="taskState">—</p>
+
+<a class="action" href="tasks.html">
+دخول مركز المهام
+</a>
+
+<p class="note">
+المهام النشطة قد تشمل مهاماً أنجزتها سابقاً.
+تظهر أهلية المشاركة داخل مركز المهام.
+</p>
+
+</section>
+
+<section class="card">
+
+<h2>📊 الاستبيانات</h2>
+
+<p class="note">
+تظهر الاستبيانات المؤهلة عند اعتماد الشركات
+وإكمال الربط.
+</p>
+
+<a class="action secondary" href="surveys.html">
+عرض الاستبيانات
+</a>
+
+</section>
+
+<section class="card">
+
+<h2>🏆 تقييمي ومكافآتي</h2>
+
+<p class="note">
+راجع تقييم أدائك وسجل المكافآت المعتمدة.
+</p>
+
+<a class="action secondary" href="performance.html">
+تقييم الأداء
+</a>
+
+<a class="action secondary" href="rewards.html">
+مركز المكافآت
+</a>
+
+</section>
+
+<p class="notice">
+خلال المرحلة التجريبية،
+لا توجد أرباح مضمونة أو مكافآت تلقائية
+مقابل الانتظار أو مشاهدة الصور.
+تعتمد المكافآت على المهام المؤهلة واعتمادها.
+لا ترسل أي أموال.
+</p>
+
+<a class="action secondary" href="work-center.html">
+💼 مركز العمل
+</a>
+
+</div>
+
+</main>
+
+<footer>PROFIT PLUS © 2026</footer>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+let db=null,busy=false,leaving=false;
+
+function put(id,v){
+$(id).textContent=v??"—";
+}
+
+function message(t,e=false){
+
+put("message",t);
+
+$("message").style.color=
+e?"#ff7777":"#a5acb8";
+
+}
+
+function go(page){
+
+leaving=true;
+
+$("content").hidden=true;
+
+location.replace(page);
+
+}
+
+function count(r){
+
+if(!r||r.error||r.count==null)return null;
+
+return r.count;
+
+}
+
+async function load(){
+
+if(busy||leaving)return;
+
+if(!db){
+
+message("تعذر الاتصال بالخادم.",true);
+
+return;
+
+}
+
+busy=true;
+
+$("refresh").disabled=true;
+
+$("content").hidden=true;
+
+message("جاري التحقق من الحساب...");
+
+try{
+
+const auth=await db.auth.getUser();
+
+if(auth.error){
+
+if(
+auth.error.name==="AuthSessionMissingError"||
+auth.error.status===401
+){
+
+go("index.html");
+
+return;
+
+}
+
+throw auth.error;
+
+}
+
+const user=auth.data?.user;
+
+if(!user){
+
+go("index.html");
+
+return;
+
+}
+
+const access=await db.rpc(
+"pp_my_approval_status"
+);
+
+if(access.error)throw access.error;
+
+const a=access.data;
+
+if(!a||
+!["approved","pending","rejected"].includes(a.status)||
+typeof a.name_required!=="boolean"){
+
+throw Error("Invalid status");
+
+}
+
+if(a.status!=="approved"||a.name_required){
+
+go("approval.html");
+
+return;
+
+}
+
+const [active,pending,score]=
+await Promise.allSettled([
+
+db.from("pp_real_tasks")
+.select("id",{count:"exact",head:true})
+.eq("active",true),
+
+db.from("pp_real_task_completions")
+.select("id",{count:"exact",head:true})
+.eq("user_id",user.id)
+.eq("status","pending"),
+
+db.rpc("pp_get_member_score")
+
+]);
+
+const result=r=>
+r.status==="fulfilled"&&!r.value?.error
+?r.value:null;
+
+const open=count(result(active));
+
+const wait=count(result(pending));
+
+put("open",open);
+
+put("pending",wait);
+
+put(
+"taskState",
+
+open===null
+
+?"تعذر معرفة عدد المهام النشطة. حاول التحديث."
+
+:open===0
+
+?"لا توجد مهام نشطة حالياً. راجع المركز لاحقاً."
+
+:"توجد مهام نشطة. يمكنك مراجعتها داخل مركز المهام."
+
+);
+
+let partial=open===null||wait===null;
+
+const date=result(score)?.data?.period_end;
+
+const valid=typeof date==="string"&&
+/^\d{4}-\d{2}-\d{2}$/.test(date);
+
+put("day",valid?date:null);
+
+put("submitted",null);
+
+put("approvedToday",null);
+
+put(
+"attendanceState",
+"تعذر التحقق من الحضور اليوم."
+);
+
+if(valid){
+
+const start=new Date(
+date+"T00:00:00+03:00"
+);
+
+if(!Number.isFinite(start.getTime())){
+
+throw Error("Invalid date");
+
+}
+
+const from=start.toISOString();
+
+const to=new Date(
+start.getTime()+86400000
+).toISOString();
+
+const todayQuery=()=>db
+.from("pp_real_task_completions")
+.select("id",{count:"exact",head:true})
+.eq("user_id",user.id)
+.gte("created_at",from)
+.lt("created_at",to);
+
+const rows=await Promise.allSettled([
+
+todayQuery(),
+
+todayQuery().eq("status","approved"),
+
+db.from("daily_checkins")
+.select("id",{count:"exact",head:true})
+.eq("user_id",user.id)
+.eq("checkin_date",date)
+
+]);
+
+const submitted=count(result(rows[0]));
+
+const accepted=count(result(rows[1]));
+
+const attendance=count(result(rows[2]));
+
+put("submitted",submitted);
+
+put("approvedToday",accepted);
+
+put(
+"attendanceState",
+
+attendance===null
+
+?"تعذر التحقق من الحضور."
+
+:attendance>0
+
+?"✓ تم تسجيل حضور اليوم"
+
+:"لم تسجل حضورك اليوم بعد."
+
+);
+
+if(
+[submitted,accepted,attendance]
+.some(v=>v===null)
+){
+
+partial=true;
+
+}
+
+}else{
+
+partial=true;
+
+}
+
+$("content").hidden=false;
+
+message(
+
+partial
+
+?"تم تحميل بعض البيانات. حاول التحديث."
+
+:"✓ تم تحديث مركز المهام بنجاح",
+
+partial
+
+);
+
+}catch(e){
+
+console.error(e);
+
+$("content").hidden=true;
+
+message(
+"تعذر تحميل المهام أو التحقق من الحساب. حاول التحديث.",
+true
+);
+
+}finally{
+
+busy=false;
+
+if(!leaving)$("refresh").disabled=false;
+
+}
+
+}
+
+$("refresh").onclick=load;
+
+try{
+
+db=window.supabase.createClient(
+
+"https://nrhmdcxcrextgderorqr.supabase.co",
+
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+
+);
+
+load();
+
+window.addEventListener("pageshow",e=>{
+
+if(e.persisted)load();
+
+});
+
+}catch(e){
+
+console.error(e);
+
+message("تعذر الاتصال بالخادم.",true);
+
+}
+
+</script>
+
+</body>
 </html>
