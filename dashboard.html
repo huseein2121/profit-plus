@@ -92,6 +92,7 @@ dialog::backdrop{background:#000b}
 </section>
 
 <div id="accountContent" hidden>
+<section class="card"><h3>📣 أرباح الإعلانات التجريبية</h3><div class="money" id="adsDemoTotal">—</div><p id="adsDemoCount" class="note">جاري تحميل المكافآت</p><a class="action secondary" href="ads-rewards.html">سجل أرباح الإعلانات</a><p class="note">رصيد تجريبي غير قابل للسحب.</p></section>
 <section class="card wallet">
 <h3>💳 محفظتي</h3>
 <div class="note">إجمالي رصيد المحفظة</div>
@@ -363,6 +364,11 @@ return
 }
 
  approved=true;
+ db.rpc("pp_my_ads_rewards").then(({data,error})=>{
+ if(error||!data){put("adsDemoCount","تعذر تحميل مكافآت الإعلانات");return;}
+ put("adsDemoTotal","$"+Number(data.ads_demo_usd).toFixed(2));
+ put("adsDemoCount","المهام المعتمدة: "+data.completed_tasks);
+ }).catch(()=>put("adsDemoCount","تعذر تحميل مكافآت الإعلانات"));
 
  const count=s=>db.from("pp_real_task_completions").select("id",{count:"exact",head:true}).eq("user_id",uid).eq("status",s);
 
