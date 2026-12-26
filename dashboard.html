@@ -1000,7 +1000,7 @@ const badge=$("notificationCount");
 
 try{
 
-const {data,error}=await client.rpc(
+const {data,error}=await db.rpc(
 "pp_unread_notifications"
 );
 
@@ -1040,7 +1040,9 @@ panelVersion++;
 $("panel").close();
 };
 
-load();
+Promise.resolve(load()).then(()=>{
+ppRefreshNotificationCount();
+});
 
 </script>
 </body>
