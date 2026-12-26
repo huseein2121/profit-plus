@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS | طلبات التسجيل</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+margin:0;background:#0b1018;color:white;
+font-family:Arial,Tahoma,sans-serif;
+}
+header{
+background:#171c26;padding:18px;
+display:flex;justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #d4af37;
+}
+.logo{color:#d4af37;font-size:22px;font-weight:bold}
+a{color:#d4af37;text-decoration:none}
+main{max-width:900px;margin:auto;padding:16px}
+h1,h2,h3{color:#d4af37}
+h1{font-size:23px}
+.card{
+background:#171c26;border:1px solid #343944;
+border-radius:18px;padding:18px;margin:14px 0;
+overflow-wrap:anywhere;
+}
+.hero{
+background:linear-gradient(135deg,#30291b,#171c26);
+border-color:#665627;
+}
+p{color:#a5acb8;font-size:13px;line-height:1.8}
+button,select,textarea{
+width:100%;padding:13px;margin:8px 0;
+border:1px solid #665627;border-radius:12px;
+font:inherit;
+}
+select,textarea{
+background:#0b1018;color:white;
+}
+button{
+background:#d4af37;color:#111;
+font-weight:bold;cursor:pointer;
+}
+button:disabled{opacity:.4;cursor:not-allowed}
+.approve{background:#166534;color:white}
+.reject{background:#991b1b;color:white}
+.secondary{background:#202632;color:#d4af37}
+.grid{
+display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.badge{
+display:inline-block;padding:7px 11px;
+border-radius:20px;font-size:12px;
+}
+.pending{background:#49391a;color:#facc15}
+.approved{background:#173b29;color:#4ade80}
+.rejected{background:#431c24;color:#f87171}
+#status{
+text-align:center;padding:12px;font-size:13px;
+color:#a5acb8;
+}
+footer{text-align:center;padding:25px;color:#888;font-size:12px}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">PROFIT PLUS</div>
+<a href="dashboard.html">🏠 الرئيسية</a>
+</header>
+
+<main>
+
+<section class="card hero">
+
+<h1>👥 طلبات التسجيل</h1>
+
+<p>
+مراجعة الأعضاء الجدد والموافقة
+على حساباتهم أو رفض طلباتهم.
+</p>
+
+<button id="refresh">↻ تحديث الطلبات</button>
+
+<div id="status" role="status">
+جاري التحقق من صلاحيات الإدارة...
+</div>
+
+</section>
+
+<div id="content" hidden>
+
+<section class="card">
+
+<label for="filter">حالة الطلبات</label>
+
+<select id="filter">
+<option value="pending">بانتظار الموافقة</option>
+<option value="approved">الحسابات المعتمدة</option>
+<option value="rejected">الطلبات المرفوضة</option>
+<option value="all">جميع الحسابات</option>
+</select>
+
+<p id="pageInfo"></p>
+
+</section>
+
+<div id="requests"></div>
+
+<div class="grid">
+
+<button class="secondary" id="prev" disabled>
+الصفحة السابقة
+</button>
+
+<button class="secondary" id="next" disabled>
+الصفحة التالية
+</button>
+
+</div>
+
+</div>
+
+</main>
+
+<footer>
+PROFIT PLUS © 2026
+<br>
+Registration Control Center
+</footer>
+<script>
+"use strict";
+
+const db=window.supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+);
+
+const el=id=>document.getElementById(id);
+
+let busy=false;
+let offset=0;
+let count=0;
+let authorized=false;
+
+function status(text,error=false){
+el("status").textContent=text;
+el("status").style.color=error?"#f87171":"#4ade80";
+}
+
+function node(tag,text,cls){
+
+const n=document.createElement(tag);
+
+n.textContent=text;
+
+if(cls)n.className=cls;
+
+return n;
+
+}
+
+function date(value){
+
+return value
+
+?new Date(value).toLocaleString("ar-IQ",{
+timeZone:"Asia/Baghdad"
+})
+
+:"—";
+
+}
+
+function setBusy(value){
+
+busy=value;
+
+el("refresh").disabled=value;
+el("filter").disabled=value;
+
+el("prev").disabled=
+value||offset===0||!authorized;
+
+el("next").disabled=
+value||count<100||!authorized;
+
+el("requests").querySelectorAll("button")
+.forEach(b=>{
+
+b.disabled=
+value||!authorized||b.dataset.blocked==="yes";
+
+});
+
+}
+
+function handleError(e){
+
+console.error(e);
+
+if(e?.code==="42501"||
+String(e?.message).includes("Access denied")){
+
+authorized=false;
+el("content").hidden=true;
+el("requests").replaceChildren();
+
+status("⛔ الصفحة خاصة بالإدارة فقط",true);
+
+}else{
+
+status("تعذر تنفيذ العملية. حاول التحديث.",true);
+
+}
+
+}
+
+function render(rows){
+
+const root=el("requests");
+
+root.replaceChildren();
+
+if(rows.length===0){
+
+root.append(node("p","لا توجد طلبات بهذه الحالة."));
+
+return;
+
+}
+
+const labels={
+
+pending:"بانتظار الموافقة",
+approved:"معتمد",
+rejected:"مرفوض"
+
+};
+
+rows.forEach(r=>{
+
+const card=document.createElement("section");
+card.className="card";
+
+card.append(
+
+node("h3",r.full_name||"الاسم غير مسجل"),
+
+node("span",
+labels[r.status]||"غير معروف",
+"badge "+(labels[r.status]?r.status:"pending")
+),
+
+node("p","البريد: "+(r.email||"—")),
+
+node("p","رقم العضوية: "+(r.member_number??"—")),
+
+node("p",
+r.confirmed_at
+?"✅ البريد الإلكتروني مؤكد"
+:"⏳ البريد الإلكتروني غير مؤكد"
+),
+
+node("p","تاريخ التسجيل: "+date(r.created_at))
+
+);
+
+if(r.review_note){
+
+card.append(node("p","ملاحظة الإدارة: "+r.review_note));
+
+}
+
+if(r.status==="pending"){
+
+const note=document.createElement("textarea");
+
+note.placeholder="ملاحظة القرار (اختيارية)";
+
+note.maxLength=500;
+
+note.rows=2;
+
+card.append(note);
+
+const actions=document.createElement("div");
+
+actions.className="grid";
+
+const approve=node("button","✓ قبول العضو","approve");
+
+const reject=node("button","✕ رفض العضو","reject");
+
+if(!r.confirmed_at){
+
+approve.dataset.blocked="yes";
+approve.disabled=true;
+
+}
+
+approve.onclick=()=>review(r.user_id,true,note.value);
+
+reject.onclick=()=>review(r.user_id,false,note.value);
+
+actions.append(approve,reject);
+
+card.append(actions);
+
+}
+
+root.append(card);
+
+});
+
+}
+
+async function load(message){
+
+if(busy)return;
+
+setBusy(true);
+
+status("جاري تحميل الطلبات...");
+
+try{
+
+const {data:auth,error:authError}=await db.auth.getUser();
+
+if(authError){
+
+if(authError.name==="AuthSessionMissingError"){
+
+location.replace("index.html");
+
+return;
+
+}
+
+throw authError;
+
+}
+
+if(!auth?.user){
+
+location.replace("index.html");
+
+return;
+
+}
+
+const {data,error}=await db.rpc(
+
+"pp_admin_registration_requests",
+
+{
+
+p_status:el("filter").value,
+
+p_offset:offset
+
+}
+
+);
+
+if(error)throw error;
+
+if(!Array.isArray(data)){
+
+throw Error("Invalid response");
+
+}
+
+authorized=true;
+
+count=data.length;
+
+render(data);
+
+el("pageInfo").textContent=
+
+"الصفحة "+(Math.floor(offset/100)+1)+
+" — عدد السجلات المعروضة: "+count;
+
+el("content").hidden=false;
+
+status(message||"✓ تم تحميل الطلبات بنجاح");
+
+}catch(e){
+
+handleError(e);
+
+}finally{
+
+setBusy(false);
+
+}
+
+}
+
+async function review(id,approve,note){
+
+if(busy||!authorized)return;
+
+if(!confirm(
+approve
+?"هل تريد اعتماد حساب هذا العضو؟"
+:"هل تريد رفض طلب تسجيل هذا العضو؟"
+))return;
+
+setBusy(true);
+
+try{
+
+const {data,error}=await db.rpc(
+
+"pp_admin_review_registration",
+
+{
+
+p_user_id:id,
+
+p_approve:approve,
+
+p_note:note.trim()||null
+
+}
+
+);
+
+if(error)throw error;
+
+if(data!==true){
+
+throw Error("Decision not confirmed");
+
+}
+
+setBusy(false);
+
+await load(
+
+approve
+
+?"✓ تم قبول العضو بنجاح"
+
+:"✓ تم رفض طلب التسجيل"
+
+);
+
+}catch(e){
+
+handleError(e);
+
+}finally{
+
+setBusy(false);
+
+}
+
+}
+
+el("refresh").onclick=()=>load();
+
+el("filter").onchange=()=>{
+
+offset=0;
+
+load();
+
+};
+
+el("prev").onclick=()=>{
+
+offset=Math.max(0,offset-100);
+
+load();
+
+};
+
+el("next").onclick=()=>{
+
+offset+=100;
+
+load();
+
+};
+
+db.auth.onAuthStateChange((event)=>{
+
+if(event==="SIGNED_OUT"){
+
+authorized=false;
+
+el("content").hidden=true;
+
+el("requests").replaceChildren();
+
+location.replace("index.html");
+
+}
+
+});
+
+load();
+
+</script>
+</body>
+</html>
