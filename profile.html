@@ -2,247 +2,164 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PROFIT PLUS | البيانات الشخصية</title>
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS | حسابي</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-
 *{box-sizing:border-box}
-
-body{
-background:#0b1018;
-color:#fff;
-font-family:Arial,sans-serif;
-margin:0;
-padding:16px;
-line-height:1.7;
+[hidden]{display:none!important}
+:root{
+--gold:#d4af37;
+--muted:#a5acb8;
 }
-
+body{
+margin:0;
+background:#0b1018;
+color:white;
+font-family:Arial,Tahoma,sans-serif;
+line-height:1.8;
+padding:16px;
+}
 main{
 max-width:650px;
 margin:auto;
 }
-
-.header{
+header{
 display:flex;
 align-items:center;
 justify-content:space-between;
 gap:10px;
-margin-bottom:22px;
 }
-
 .logo{
-color:#d4af37;
-font-size:24px;
+color:var(--gold);
+font-size:23px;
 font-weight:bold;
 }
-
-.top-back{
-color:#d4af37;
-border:1px solid #66552b;
-border-radius:10px;
-padding:8px 14px;
-text-decoration:none;
-font-size:14px;
+h1,h2{
+color:var(--gold);
+font-size:21px;
 }
-
-h1,h2,h3{
-color:#d4af37;
-text-align:center;
-}
-
-h1{
-font-size:23px;
-}
-
-h2{
-font-size:20px;
-}
-
 .card{
 background:linear-gradient(145deg,#1c2230,#171c26);
 border:1px solid #66552b;
 border-radius:20px;
-padding:20px;
+padding:18px;
 margin:16px 0;
 }
-
+.center{text-align:center}
 .avatar{
-width:95px;
-height:95px;
-background:linear-gradient(135deg,#f0d478,#b89027);
-color:#111;
+width:88px;
+height:88px;
 border-radius:50%;
-margin:10px auto 20px;
-font-size:42px;
+background:#d4af37;
+margin:10px auto;
 display:grid;
 place-items:center;
-box-shadow:0 0 20px #d4af3725;
+font-size:40px;
 }
-
-.center{
-text-align:center;
-}
-
-.member-name{
-font-size:23px;
+.name{
+font-size:22px;
 font-weight:bold;
 overflow-wrap:anywhere;
 }
-
-.member-number{
-color:#d4af37;
-font-size:15px;
-margin-top:8px;
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:10px;
-margin-top:20px;
-}
-
-.stat{
-background:#0b1018;
-border:1px solid #343944;
-border-radius:14px;
-padding:15px 8px;
-text-align:center;
-}
-
-.stat-value{
-color:#d4af37;
-font-size:17px;
-font-weight:bold;
-margin-top:8px;
-overflow-wrap:anywhere;
-}
-
-label{
-display:block;
-color:#d4af37;
-font-size:14px;
-margin-top:18px;
-}
-
-input{
-width:100%;
-padding:15px;
-margin-top:8px;
-border:1px solid #444;
-border-radius:12px;
-background:#0b1018;
-color:white;
-font-size:16px;
-outline:none;
-}
-
-input:focus{
-border-color:#d4af37;
-}
-
-input[readonly]{
-color:#b9bfca;
-background:#10141e;
-}
-
-input:disabled{
-opacity:.6;
-}
-
-button{
-display:block;
-width:100%;
-padding:15px;
-margin-top:15px;
-background:linear-gradient(135deg,#f0d478,#b89027);
-color:#111;
-border:0;
-border-radius:12px;
-font-size:15px;
-font-weight:bold;
-cursor:pointer;
-}
-
-button:disabled{
-background:#303744;
-color:#a5acb8;
-cursor:not-allowed;
-}
-
-.secondary{
-background:#171c26;
-color:#d4af37;
+.badge{
+display:inline-block;
+background:#302b1c;
 border:1px solid #66552b;
+color:#f0d478;
+border-radius:20px;
+padding:5px 12px;
+margin:8px 0;
+font-size:12px;
 }
-
-.back{
-display:block;
-text-align:center;
-background:#171c26;
-color:#d4af37;
-border:1px solid #66552b;
-border-radius:12px;
-padding:15px;
-text-decoration:none;
-margin:20px 0;
+.note{
+color:var(--muted);
+font-size:13px;
 }
-
+.gold{color:var(--gold)}
+.green{color:#51dc91}
 .line{
 display:flex;
 justify-content:space-between;
 align-items:center;
 gap:12px;
-padding:14px 0;
+padding:13px 0;
 border-bottom:1px solid #343944;
 font-size:14px;
 }
-
-.line:last-child{
-border-bottom:0;
-}
-
+.line:last-child{border-bottom:0}
 .line strong{
-text-align:left;
+max-width:66%;
 overflow-wrap:anywhere;
+text-align:left;
 }
-
 .notice{
 background:#252319;
 border:1px solid #66552b;
 border-radius:12px;
-padding:14px;
+padding:12px;
 color:#f0d478;
 font-size:13px;
-margin:16px 0;
 }
-
-.note{
-color:#a5acb8;
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+margin:14px 0;
+}
+.stat{
+background:#0b1018;
+border:1px solid #343944;
+border-radius:14px;
+padding:14px 8px;
+text-align:center;
+}
+.value{
+color:#f0d478;
+font-size:22px;
+font-weight:bold;
+overflow-wrap:anywhere;
+}
+progress{
+width:100%;
+height:13px;
+accent-color:var(--gold);
+}
+.action,button{
+display:block;
+width:100%;
+background:#d4af37;
+color:#111;
+border:0;
+border-radius:12px;
+text-align:center;
+padding:13px;
+margin-top:12px;
+text-decoration:none;
+font:inherit;
+font-weight:bold;
+cursor:pointer;
+}
+.secondary{
+background:#171c26;
+border:1px solid #66552b;
+color:var(--gold);
+}
+button:disabled{opacity:.5}
+#message{
+text-align:center;
+color:var(--muted);
 font-size:13px;
 }
-
-.status{
+footer{
 text-align:center;
-font-size:14px;
-color:#a5acb8;
+color:var(--muted);
+font-size:12px;
+padding:20px;
 }
-
-.success,.green{
-color:#51dc91;
-}
-
-.error{
-color:#ff7777;
-}
-
-[hidden]{
-display:none!important;
-}
-
 </style>
 </head>
 
@@ -250,27 +167,20 @@ display:none!important;
 
 <main>
 
-<header class="header">
-
-<a class="top-back" href="dashboard.html">
-→ رجوع
+<header>
+<div class="logo">PROFIT PLUS</div>
+<a class="gold" href="dashboard.html">
+🏠 الرئيسية
 </a>
-
-<div class="logo">
-PROFIT PLUS
-</div>
-
 </header>
 
-<h1>
-البيانات الشخصية
-</h1>
+<h1>حسابي الشخصي</h1>
 
-<p id="message" class="status" role="status">
-جاري تحميل بيانات الحساب...
+<p id="message" role="status">
+جاري التحقق من الحساب...
 </p>
 
-<button id="refreshBtn" class="secondary" hidden>
+<button id="refreshBtn" class="secondary">
 ↻ تحديث البيانات
 </button>
 
@@ -278,232 +188,169 @@ PROFIT PLUS
 
 <section class="card center">
 
-<div class="avatar">
-👤
+<div class="avatar">👤</div>
+
+<div class="name" id="displayName">—</div>
+
+<div id="displayNumber" class="gold">—</div>
+
+<span class="badge">عضوية مجانية</span>
+
+<div class="grid">
+
+<div class="stat">
+<div class="note">نوع العضوية</div>
+<div class="green">مجانية</div>
 </div>
 
-<div class="member-name" id="displayName">
-—
+<div class="stat">
+<div class="note">حالة التسجيل</div>
+<div class="green">تمت الموافقة</div>
 </div>
 
-<div class="member-number" id="displayNumber">
-—
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>معلومات الحساب</h2>
+
+<div class="line">
+<span>🔒 الاسم الكامل</span>
+<strong id="fullName">—</strong>
+</div>
+
+<div class="line">
+<span>رقم العضوية</span>
+<strong id="memberId">—</strong>
+</div>
+
+<div class="line">
+<span>البريد الإلكتروني</span>
+<strong id="email" dir="ltr">—</strong>
+</div>
+
+<div class="line">
+<span>حالة البريد</span>
+<strong id="emailStatus">—</strong>
+</div>
+
+<div class="line">
+<span>تاريخ الانضمام</span>
+<strong id="registeredAt">—</strong>
+</div>
+
+<p class="notice">
+الاسم الكامل ثابت بعد تسجيله.
+إذا احتجت إلى تصحيح الاسم،
+يرجى التواصل مع الإدارة.
+</p>
+
+<a class="action secondary" href="support.html">
+🎧 طلب تصحيح البيانات
+</a>
+
+</section>
+
+<section class="card">
+
+<h2>🏆 مستوى العضوية</h2>
+
+<div class="center">
+
+<div id="rank" class="value">—</div>
+
+<div id="score" class="note">—</div>
+
+<progress max="100" value="0"
+id="progress" hidden
+aria-label="تقييم الأداء">
+</progress>
+
 </div>
 
 <div class="grid">
 
 <div class="stat">
-
-<div class="note">
-نوع العضوية
-</div>
-
-<div class="stat-value" id="membershipType">
-—
-</div>
-
+<div class="note">الحضور من آخر 30 يوماً</div>
+<div id="attendance" class="value">—</div>
 </div>
 
 <div class="stat">
-
-<div class="note">
-حالة العضوية
-</div>
-
-<div class="stat-value" id="membershipState">
-—
+<div class="note">أطول سلسلة حضور</div>
+<div id="streak" class="value">—</div>
 </div>
 
 </div>
 
-</div>
+<p class="note">
+المستوى يعتمد على تقييم النشاط
+ولا يتطلب دفع الأموال
+أو يضمن أرباحاً مالية.
+</p>
+
+<a class="action secondary" href="performance.html">
+📈 تفاصيل تقييم الأداء
+</a>
 
 </section>
 
 <section class="card">
 
-<h2>
-معلومات الحساب
-</h2>
+<h2>🔒 أمان الحساب</h2>
 
-<label for="fullName">
-الاسم الكامل
-</label>
-
-<input
-id="fullName"
-type="text"
-maxlength="100"
-autocomplete="name"
-placeholder="اكتب اسمك الكامل"
-disabled
->
-
-<label for="email">
-البريد الإلكتروني
-</label>
-
-<input
-id="email"
-type="email"
-readonly
-dir="ltr"
->
-
-<label for="memberId">
-رقم العضوية
-</label>
-
-<input
-id="memberId"
-readonly
-dir="ltr"
->
-
-<label for="registeredAt">
-تاريخ التسجيل
-</label>
-
-<input
-id="registeredAt"
-readonly
->
-
-<div class="line">
-
-<span>
-حالة البريد الإلكتروني
-</span>
-
-<strong id="emailStatus">
-—
-</strong>
-
-</div>
-
-<button id="saveBtn" type="button" disabled>
-✓ حفظ البيانات الشخصية
-</button>
-
-<p id="saveMessage" class="status" role="status">
+<p class="note">
+لا تشارك كلمة المرور
+أو رموز التحقق مع أي شخص.
 </p>
 
-<p class="note center">
-يمكنك تعديل اسمك الكامل فقط من هذه الصفحة.
-</p>
+<a class="action secondary" href="security.html">
+إعدادات الأمان
+</a>
+
+<a class="action secondary" href="support.html">
+الدعم الفني
+</a>
 
 </section>
 
-<section class="card">
-
-<h2>
-معلومات العضوية التجريبية
-</h2>
-
-<div class="line">
-
-<span>
-الباقة الحالية
-</span>
-
-<strong id="planName">
-—
-</strong>
-
 </div>
 
-<div class="line">
-
-<span>
-تاريخ التفعيل
-</span>
-
-<strong id="startedAt">
-—
-</strong>
-
-</div>
-
-<div class="line">
-
-<span>
-تاريخ الانتهاء
-</span>
-
-<strong id="expiresAt">
-—
-</strong>
-
-</div>
-
-<div class="line">
-
-<span>
-الأيام المتبقية
-</span>
-
-<strong id="remainingDays">
-—
-</strong>
-
-</div>
-
-</section>
-
-<div class="notice">
-حافظ على خصوصية معلومات حسابك،
-ولا تشارك كلمة المرور أو رموز التحقق مع أي شخص.
-جميع العضويات والمكافآت في المنصة تجريبية.
-</div>
-
-</div>
-
-<a class="back" href="dashboard.html">
+<a class="action secondary" href="dashboard.html">
 العودة إلى لوحة التحكم
 </a>
 
 </main>
 
-<script>
+<footer>PROFIT PLUS © 2026</footer>
 
-const client=supabase.createClient(
-"https://nrhmdcxcrextgderorqr.supabase.co",
-"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
-);
+<script>
 
 const $=id=>document.getElementById(id);
 
-let currentUser=null;
+let db=null,busy=false,leaving=false;
 
-let loading=false;
+function put(id,v){
+$(id).textContent=v??"—";
+}
 
-let saving=false;
+function message(text,error=false){
 
-let ready=false;
+put("message",text);
 
-let originalName="";
-
-function show(id,value){
-
-$(id).textContent=value;
+$("message").style.color=
+error?"#ff7777":"#a5acb8";
 
 }
 
-function message(text,type=""){
+function go(page){
 
-show("message",text);
+leaving=true;
 
-$("message").className=
-"status "+type;
+$("content").hidden=true;
 
-}
-
-function saveMessage(text,type=""){
-
-show("saveMessage",text);
-
-$("saveMessage").className=
-"status "+type;
+location.replace(page);
 
 }
 
@@ -511,617 +358,242 @@ function dateFormat(value){
 
 if(!value)return "—";
 
-const date=new Date(value);
+const d=new Date(value);
 
-if(!Number.isFinite(date.getTime())){
+if(!Number.isFinite(d.getTime()))return "—";
 
-return "—";
-
-}
-
-return date.toLocaleDateString(
-
-"ar-IQ",
-
-{
-
+return d.toLocaleDateString("ar-IQ",{
 timeZone:"Asia/Baghdad",
-
 year:"numeric",
-
 month:"long",
-
 day:"numeric"
+});
 
 }
 
-);
+function renderScore(data){
+
+const n=Number(data?.total_score);
+
+const valid=
+data?.total_score!=null&&
+Number.isFinite(n)&&n>=0&&n<=100;
+
+put("rank",valid?data.rank:null);
+
+put("score",valid?n+" / 100":null);
+
+put("attendance",valid?data.attendance_days:null);
+
+put("streak",valid?data.longest_streak:null);
+
+$("progress").hidden=!valid;
+
+if(valid)$("progress").value=n;
 
 }
 
-function controls(){
+async function load(){
 
-const name=$("fullName").value.trim();
+if(busy||leaving)return;
 
-$("refreshBtn").disabled=
+if(!db){
 
-loading||saving;
+message(
+"تعذر الاتصال بالخادم. أعد تحميل الصفحة.",
+true
+);
 
-$("fullName").disabled=
-
-loading||saving||!ready;
-
-$("saveBtn").disabled=
-
-loading||
-
-saving||
-
-!ready||
-
-!name||
-
-name===originalName||
-
-name.length>100;
-
-$("saveBtn").textContent=
-
-saving
-
-?"جاري حفظ البيانات..."
-
-:"✓ حفظ البيانات الشخصية";
+return;
 
 }
 
-function renderMembership(profile,plan){
+busy=true;
 
-const start=new Date(
-
-profile.demo_started_at
-
-).getTime();
-
-const expiry=new Date(
-
-profile.demo_expires_at
-
-).getTime();
-
-const now=Date.now();
-
-const active=Boolean(
-
-plan&&
-
-profile.demo_started_at&&
-
-profile.demo_expires_at&&
-
-Number.isFinite(start)&&
-
-Number.isFinite(expiry)&&
-
-start<=now&&
-
-expiry>now
-
-);
-
-show(
-
-"membershipType",
-
-active?plan.name:"العضوية الأساسية"
-
-);
-
-show(
-
-"membershipState",
-
-active
-
-?"فعالة تجريبياً"
-
-:plan
-
-?"غير فعالة"
-
-:"عضوية مجانية"
-
-);
-
-$("membershipState").className=
-
-"stat-value "+(active?"green":"");
-
-show(
-
-"planName",
-
-plan?plan.name:"لا توجد باقة مفعلة"
-
-);
-
-show(
-
-"startedAt",
-
-dateFormat(profile.demo_started_at)
-
-);
-
-show(
-
-"expiresAt",
-
-dateFormat(profile.demo_expires_at)
-
-);
-
-const remaining=active
-
-?Math.max(
-
-0,
-
-Math.ceil((expiry-now)/86400000)
-
-)
-
-:0;
-
-show(
-
-"remainingDays",
-
-remaining+" يوم"
-
-);
-
-}
-
-async function loadProfile(){
-
-if(loading||saving)return;
-
-loading=true;
-
-ready=false;
-
-currentUser=null;
+$("refreshBtn").disabled=true;
 
 $("content").hidden=true;
 
-message("جاري تحميل بيانات الحساب...");
-
-saveMessage("");
-
-controls();
+message("جاري التحقق من الحساب...");
 
 try{
 
-const {
+const auth=await db.auth.getUser();
 
-data:auth,
-
-error:authError
-
-}=await client.auth.getUser();
-
-if(authError){
+if(auth.error){
 
 if(
-
-authError.status===401||
-
-authError.name==="AuthSessionMissingError"
-
+auth.error.name==="AuthSessionMissingError"||
+auth.error.status===401
 ){
 
-location.replace("index.html");
+go("index.html");
 
 return;
 
 }
 
-throw authError;
+throw auth.error;
 
 }
 
-if(!auth.user){
+const user=auth.data?.user;
 
-location.replace("index.html");
+if(!user){
+
+go("index.html");
 
 return;
 
 }
 
-currentUser=auth.user;
+const approval=await db.rpc(
+"pp_my_approval_status"
+);
 
-$("refreshBtn").hidden=false;
+if(approval.error)throw approval.error;
 
-const result=await client
+const a=approval.data;
 
+if(!a||
+!["approved","pending","rejected"].includes(a.status)||
+typeof a.name_required!=="boolean"){
+
+throw Error("Invalid approval");
+
+}
+
+if(a.status!=="approved"||a.name_required){
+
+go("approval.html");
+
+return;
+
+}
+
+const {data:p,error}=await db
 .from("profiles")
-
-.select(`
-
-full_name,
-
-member_number,
-
-created_at,
-
-demo_plan_id,
-
-demo_started_at,
-
-demo_expires_at
-
-`)
-
-.eq("id",currentUser.id)
-
+.select("full_name,member_number,created_at")
+.eq("id",user.id)
 .single();
 
-if(result.error){
+if(error||!p){
 
-throw result.error;
-
-}
-
-const profile=result.data;
-
-if(!profile){
-
-throw new Error("Profile missing");
+throw error||Error("Missing profile");
 
 }
 
-let plan=null;
+const name=p.full_name||a.full_name||"—";
 
-if(profile.demo_plan_id!=null){
+put("displayName",name);
 
-const planResult=await client
+put("fullName",name);
 
-.from("plans")
-
-.select("id,name")
-
-.eq("id",profile.demo_plan_id)
-
-.maybeSingle();
-
-if(planResult.error){
-
-throw planResult.error;
-
-}
-
-plan=planResult.data;
-
-if(!plan){
-
-throw new Error("Plan missing");
-
-}
-
-}
-
-originalName=
-
-String(profile.full_name||"").trim();
-
-$("fullName").value=originalName;
-
-show(
-
-"displayName",
-
-originalName||"عضو PROFIT PLUS"
-
-);
-
-$("email").value=
-
-currentUser.email||"";
-
-$("memberId").value=
-
-profile.member_number??"";
-
-show(
-
+put(
 "displayNumber",
-
-profile.member_number!=null
-
-?"رقم العضوية: #"+profile.member_number
-
-:"رقم العضوية غير متاح"
-
+p.member_number==null
+?"—"
+:"رقم العضوية: #"+p.member_number
 );
 
-$("registeredAt").value=dateFormat(
+put("memberId",p.member_number);
 
-profile.created_at||
+put("email",user.email);
 
-currentUser.created_at
-
+put(
+"registeredAt",
+dateFormat(p.created_at||user.created_at)
 );
 
-const verified=Boolean(
-
-currentUser.email_confirmed_at
-
+const checked=Boolean(
+user.email_confirmed_at
 );
 
-show(
-
+put(
 "emailStatus",
-
-verified
-
-?"✓ البريد مؤكد"
-
-:"البريد غير مؤكد"
-
+checked?"✓ البريد مؤكد":"غير مؤكد"
 );
 
 $("emailStatus").className=
+checked?"green":"";
 
-verified?"green":"";
-
-renderMembership(profile,plan);
-
-ready=true;
+renderScore(null);
 
 $("content").hidden=false;
 
-message(
+try{
 
-"✓ تم تحميل بيانات الحساب بنجاح",
-
-"success"
-
+const {data,error}=await db.rpc(
+"pp_get_member_score"
 );
 
-}catch(error){
+if(error)throw error;
 
-currentUser=null;
+renderScore(data);
 
-ready=false;
+message("✓ تم تحديث بيانات الحساب");
+
+}catch(e){
+
+console.error(e);
+
+message(
+"تم تحميل الحساب، لكن تعذر تحميل تقييم الأداء.",
+true
+);
+
+}
+
+}catch(e){
+
+console.error(e);
 
 $("content").hidden=true;
 
-$("refreshBtn").hidden=false;
-
 message(
-
 "تعذر تحميل بيانات الحساب. حاول التحديث.",
-
-"error"
-
+true
 );
-
-console.error(error);
 
 }finally{
 
-loading=false;
+busy=false;
 
-controls();
-
+if(!leaving){
+$("refreshBtn").disabled=false;
 }
 
 }
 
-async function saveProfile(){
-
-if(
-
-loading||
-
-saving||
-
-!ready||
-
-!currentUser
-
-){
-
-return;
-
 }
 
-const name=$("fullName").value.trim();
-
-if(!name||name.length>100){
-
-saveMessage(
-
-"يرجى كتابة اسم صالح لا يتجاوز 100 حرف.",
-
-"error"
-
-);
-
-return;
-
-}
-
-if(name===originalName){
-
-return;
-
-}
-
-saving=true;
-
-controls();
-
-saveMessage("جاري حفظ الاسم...");
+$("refreshBtn").onclick=load;
 
 try{
 
-const auth=await client.auth.getUser();
+db=window.supabase.createClient(
 
-if(
+"https://nrhmdcxcrextgderorqr.supabase.co",
 
-auth.error||
-
-!auth.data.user||
-
-auth.data.user.id!==currentUser.id
-
-){
-
-ready=false;
-
-currentUser=null;
-
-$("content").hidden=true;
-
-message(
-
-"تعذر التحقق من الحساب. يرجى تحديث الصفحة.",
-
-"error"
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
 
 );
 
-return;
+load();
+
+window.addEventListener("pageshow",e=>{
+
+if(e.persisted)load();
+
+});
+
+}catch(e){
+
+console.error(e);
+
+message("تعذر الاتصال بالخادم.",true);
 
 }
-
-const result=await client
-
-.from("profiles")
-
-.update({
-
-full_name:name
-
-})
-
-.eq("id",currentUser.id)
-
-.select("id,full_name")
-
-.single();
-
-if(result.error){
-
-throw result.error;
-
-}
-
-originalName=String(
-
-result.data.full_name||""
-
-).trim();
-
-$("fullName").value=originalName;
-
-show(
-
-"displayName",
-
-originalName||"عضو PROFIT PLUS"
-
-);
-
-saveMessage(
-
-"✓ تم حفظ البيانات الشخصية بنجاح",
-
-"success"
-
-);
-
-}catch(error){
-
-saveMessage(
-
-"تعذر تأكيد حفظ البيانات. حدّث الصفحة للتحقق.",
-
-"error"
-
-);
-
-console.error(error);
-
-}finally{
-
-saving=false;
-
-controls();
-
-}
-
-}
-
-$("fullName").addEventListener(
-
-"input",
-
-()=>{
-
-saveMessage("");
-
-controls();
-
-}
-
-);
-
-$("saveBtn").onclick=saveProfile;
-
-$("refreshBtn").onclick=()=>{
-
-const changed=
-
-$("fullName").value.trim()!==originalName;
-
-if(ready&&changed){
-
-if(!window.confirm(
-
-"لديك تعديلات غير محفوظة. هل تريد تحديث الصفحة؟"
-
-)){
-
-return;
-
-}
-
-}
-
-loadProfile();
-
-};
-
-window.addEventListener(
-
-"pageshow",
-
-event=>{
-
-if(event.persisted&&!saving){
-
-loadProfile();
-
-}
-
-}
-
-);
-
-loadProfile();
 
 </script>
 
