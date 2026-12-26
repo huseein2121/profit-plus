@@ -2,259 +2,773 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1018">
 <title>PROFIT PLUS | دعوة الأصدقاء</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 
 body{
-background:#0b1018;
-color:white;
-font-family:Arial,sans-serif;
 margin:0;
-padding:16px;
+background:#0b1018;
+color:#fff;
+font-family:Arial,sans-serif;
 line-height:1.7
 }
 
-.container{
-max-width:600px;
-margin:auto
-}
-
-.header{
+header{
+position:sticky;
+top:0;
+z-index:5;
+background:#101620;
+border-bottom:1px solid #66552b;
+padding:16px;
 display:flex;
 align-items:center;
 justify-content:space-between;
-gap:10px;
-margin-bottom:20px
-}
-
-.logo{
-color:#d4af37;
-font-size:24px;
-font-weight:bold
-}
-
-.back{
-color:#d4af37;
-border:1px solid #66552b;
-border-radius:10px;
-padding:8px 14px;
-text-decoration:none;
-font-size:14px
-}
-
-h1,h2,h3{
-color:#d4af37
-}
-
-h2{
-text-align:center;
-font-size:23px
-}
-
-h3{
-margin-top:0
-}
-
-.card{
-background:#171c26;
-border:1px solid #66552b;
-border-radius:18px;
-padding:18px;
-margin-bottom:16px
-}
-
-.balance-card{
-background:linear-gradient(135deg,#292820,#171c26);
-text-align:center
-}
-
-.balance{
-font-size:38px;
-font-weight:bold;
-color:#d4af37;
-direction:ltr;
-margin:12px 0
-}
-
-.big-icon{
-font-size:42px;
-margin:8px
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
 gap:10px
 }
 
-.stat{
-background:#10141e;
-border:1px solid #303641;
-border-radius:12px;
-padding:14px 8px;
-text-align:center
-}
-
-.value{
-color:#d4af37;
-font-size:24px;
+.logo{
+font-size:22px;
 font-weight:bold;
-margin-top:8px;
-overflow-wrap:anywhere
+color:#d4af37
 }
 
-.green{
-color:#40d990
+main{
+max-width:650px;
+margin:auto;
+padding:16px
+}
+
+h1,h2,h3{
+color:#d4af37;
+margin:0 0 12px
+}
+
+h1{font-size:25px}
+h2{font-size:19px}
+
+.card{
+background:#171c26;
+border:1px solid #343944;
+border-radius:20px;
+padding:18px;
+margin:16px 0
+}
+
+.hero{
+background:linear-gradient(
+135deg,#30291b,#171c26 75%
+);
+border-color:#66552b;
+text-align:center
 }
 
 .note{
 color:#a5acb8;
 font-size:13px;
-line-height:1.8
+margin:8px 0
 }
 
-.notice{
-background:#252319;
-border:1px solid #665627;
-color:#e9cf78;
-border-radius:12px;
-padding:13px;
-font-size:13px;
-margin-bottom:16px
+.badge{
+display:inline-block;
+color:#f0d478;
+background:#302b1c;
+border:1px solid #66552b;
+border-radius:30px;
+padding:5px 12px;
+font-size:12px
 }
 
-.progress{
-height:10px;
-background:#303641;
-border-radius:20px;
-overflow:hidden;
-margin:12px 0
+.big{
+font-size:42px;
+margin:12px 0;
+color:#f0d478;
+font-weight:bold
 }
 
-.progress-fill{
-height:100%;
-width:0%;
-background:linear-gradient(90deg,#b89027,#f0d478);
-transition:width .4s
+.grid,.social{
+display:grid;
+grid-template-columns:repeat(
+2,minmax(0,1fr)
+);
+gap:10px
 }
 
-input{
-width:100%;
-padding:15px;
-background:#0b1018;
-color:#e7c765;
-border:1px solid #51452a;
-border-radius:12px;
-font-size:14px;
+.stat{
+background:#101620;
+border:1px solid #343944;
+border-radius:15px;
+padding:15px 8px;
 text-align:center
 }
 
-button{
+.value{
+color:#f0d478;
+font-size:27px;
+font-weight:bold
+}
+
+.green{
+color:#51dc91
+}
+
+button,.action{
 display:block;
 width:100%;
-padding:15px;
-margin-top:14px;
-background:linear-gradient(135deg,#f0d478,#b89027);
-color:#111;
 border:0;
 border-radius:12px;
-font-size:16px;
+padding:14px 8px;
+margin-top:10px;
+font:inherit;
 font-weight:bold;
+text-align:center;
+background:linear-gradient(
+135deg,#f0d478,#b89027
+);
+color:#111;
+text-decoration:none;
 cursor:pointer
 }
 
 button:disabled{
-opacity:.45;
+opacity:.5;
 cursor:not-allowed
 }
 
-.social{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:10px
-}
-
-.whatsapp{
-background:#16854b;
-color:white
-}
-
-.telegram{
-background:#237dab;
-color:white
-}
-
-.secondary{
-background:#10141e;
-color:#d4af37;
-border:1px solid #66552b
-}
-
-.history-row{
-background:#10141e;
-border:1px solid #303641;
-border-radius:12px;
-padding:15px;
-margin:10px 0;
-border-right:3px solid #d4af37;
-overflow-wrap:anywhere
-}
-
-.history-row strong{
+.secondary,.back{
+background:#202632;
+border:1px solid #66552b;
 color:#d4af37
 }
 
-.line{
+.back{
+border-radius:10px;
+padding:8px 12px;
+text-decoration:none;
+font-size:13px
+}
+
+.whatsapp{
+background:#167c46;
+color:#fff;
+font-size:14px
+}
+
+.telegram{
+background:#176f9e;
+color:#fff;
+font-size:14px
+}
+
+input{
+width:100%;
+background:#0b1018;
+color:#f0d478;
+border:1px solid #66552b;
+border-radius:12px;
+padding:13px;
+font-size:14px
+}
+
+.notice{
+background:#272318;
+border:1px solid #66552b;
+color:#f0d478;
+border-radius:12px;
+padding:13px;
+font-size:13px
+}
+
+.row{
 display:flex;
 justify-content:space-between;
 align-items:center;
-gap:10px;
-padding:12px 0;
-border-bottom:1px solid #303641
-}
-
-.level-rate{
-color:#d4af37;
-font-weight:bold
-}
-
-.level-active{
-background:#292820;
-border-radius:8px;
-padding:12px 8px
-}
-
-#message{
-color:#d4af37;
-font-size:14px;
-text-align:center
-}
-
-.bottom-back{
-display:block;
-text-align:center;
-color:#d4af37;
-border:1px solid #66552b;
+gap:8px;
+background:#101620;
+border:1px solid #343944;
 border-radius:12px;
-padding:15px;
-text-decoration:none;
-margin:20px 0
+padding:12px;
+margin:8px 0;
+flex-wrap:wrap
+}
+
+.status{
+text-align:center;
+font-size:13px;
+color:#a5acb8
 }
 
 footer{
-color:#9299a5;
-font-size:12px;
 text-align:center;
+color:#a5acb8;
+font-size:12px;
 padding:20px
 }
-</style>
-<style>main{max-width:760px;margin:auto;padding:16px}.pp-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.pp-head a{color:#d4af37}.pp-card{background:#171c26;border:1px solid #66552b;border-radius:18px;padding:18px;margin:14px 0;text-align:right}.pp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pp-card h2,.pp-card h3{color:#d4af37}.pp-card a,.pp-action{display:block;padding:12px;margin:8px 0;background:#d4af37;color:#111;border-radius:12px;text-decoration:none;text-align:center;font-weight:bold}.pp-card input,.pp-card textarea{width:100%;background:#0b1018;color:white;border:1px solid #66552b;border-radius:10px;padding:12px;font:inherit}.pp-card img{width:100%;height:180px;object-fit:cover;border-radius:12px}.pp-money{font-size:36px;font-weight:bold;color:#d4af37;direction:ltr}.pp-note{color:#a5acb8;font-size:14px;line-height:1.8}[hidden]{display:none!important}</style></head>
 
-<body><main><header class="pp-head"><a href="dashboard.html">→ الرئيسية</a><strong style="color:#d4af37">PROFIT PLUS</strong></header><h1>👥 دعوة الأصدقاء</h1><p id="message" role="status"></p><div id="content" hidden><section class="pp-card"><h2>الأصدقاء المسجلون</h2><div id="count" class="pp-money">—</div><p class="pp-note">الدعوة مجانية ولا توجد عمولات أو شروط مالية.</p></section><section class="pp-card"><h2>رابط دعوتك</h2><input id="link" readonly dir="ltr"><button id="copy" class="pp-action">نسخ الرابط</button></section><section class="pp-card"><h2>سجل الإحالات</h2><div id="rows"></div></section></div></main><script>const db=supabase.createClient("https://nrhmdcxcrextgderorqr.supabase.co","sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI");const $=id=>document.getElementById(id);const put=(id,v)=>{if($(id))$(id).textContent=v};const money=v=>v==null||!Number.isFinite(Number(v))?'—':'$'+Number(v).toFixed(2);const ok=r=>{if(r.error)throw r.error;return r.data};async function user(){const r=await db.auth.getUser();if(r.error)throw r.error;if(!r.data.user){location.replace('index.html');throw Error('Login required')}return r.data.user}async function admin(){await user();if(ok(await db.rpc('is_admin'))!==true)throw Error('Access denied')}async function wallet(){const w=ok(await db.rpc('pp_get_real_wallet'));if(!w?.[0])throw Error('Wallet missing');return w[0]}function el(tag,txt,cls){const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e}function fail(e){console.error(e);put('message','تعذر تحميل البيانات أو التحقق من الصلاحية. حاول مجدداً.');put('status','تعذر تحميل البيانات أو التحقق من الصلاحية. حاول مجدداً.')}
-async function load(){await user();$('content').hidden=false;const u=await user(),p=ok(await db.from('profiles').select('member_number').eq('id',u.id).single());const url=new URL('index.html',location.href);url.searchParams.set('ref',p.member_number);$('link').value=url.href;$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(url.href);put('message','تم نسخ الرابط')}catch(e){$('link').select();put('message','حدد الرابط وانسخه يدوياً')}};put('count',ok(await db.rpc('get_referral_count')));const rows=ok(await db.rpc('get_referral_history'));if(!rows.length)put('rows','لا توجد إحالات');for(const r of rows)$('rows').append(el('p',r.status+' — '+new Date(r.registered_at).toLocaleDateString('ar-IQ')));}load().catch(fail);</script></body>
+@media(max-width:360px){
+.logo{font-size:18px}
+.social .action{font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+PROFIT PLUS
+</div>
+
+<a class="back" href="dashboard.html">
+🏠 الرئيسية
+</a>
+
+</header>
+
+<main>
+
+<section class="card hero">
+
+<span class="badge">
+عضوية مجانية
+</span>
+
+<h1 style="margin-top:14px">
+👥 دعوة الأصدقاء
+</h1>
+
+<p class="note">
+شارك رابطك الخاص مع أصدقائك للتسجيل مجاناً.
+</p>
+
+<button id="refresh" class="secondary">
+↻ تحديث الإحالات
+</button>
+
+<p id="message" class="status" role="status">
+جاري تحميل البيانات...
+</p>
+
+</section>
+
+<div id="content" hidden>
+
+<section class="card hero">
+
+<div class="note">
+الأصدقاء المسجلون
+</div>
+
+<div id="count" class="big">
+—
+</div>
+
+<div class="grid">
+
+<div class="stat">
+
+<div class="note">
+بريد مؤكد في السجل
+</div>
+
+<div id="confirmed" class="value green">
+—
+</div>
+
+</div>
+
+<div class="stat">
+
+<div class="note">
+بانتظار تأكيد البريد في السجل
+</div>
+
+<div id="pending" class="value">
+—
+</div>
+
+</div>
+
+</div>
+
+<p class="note">
+تأكيد البريد لا يعني موافقة الإدارة على الحساب.
+</p>
+
+</section>
+
+<section class="card">
+
+<h2>🔗 رابط دعوتك</h2>
+
+<label class="note" for="link">
+رابط التسجيل الخاص بك
+</label>
+
+<input id="link" readonly dir="ltr">
+
+<button id="copy">
+📋 نسخ رابط الدعوة
+</button>
+
+<div class="social">
+
+<a id="wa"
+class="action whatsapp"
+target="_blank"
+rel="noopener noreferrer">
+واتساب 💬
+</a>
+
+<a id="tg"
+class="action telegram"
+target="_blank"
+rel="noopener noreferrer">
+تليجرام ✈️
+</a>
+
+</div>
+
+<p id="copyStatus"
+class="status"
+role="status">
+</p>
+
+</section>
+
+<section class="card">
+
+<h2>📜 سجل الإحالات</h2>
+
+<div id="rows" aria-live="polite">
+</div>
+
+</section>
+
+<div class="notice">
+
+الدعوة والتسجيل مجانيان.
+لا توجد عمولات مالية على الإحالات
+أو أرباح مضمونة.
+الحساب الجديد يحتاج تأكيد البريد
+وموافقة الإدارة.
+
+</div>
+
+</div>
+
+<a class="action secondary"
+href="dashboard.html">
+العودة إلى لوحة التحكم
+</a>
+
+</main>
+
+<footer>
+PROFIT PLUS © 2026
+</footer>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+const put=(id,v)=>{
+$(id).textContent=v??"—"
+};
+
+let db;
+let loading=false;
+
+function status(text,error=false){
+
+put("message",text);
+
+$("message").style.color=
+error?"#ff7777":"#a5acb8";
+
+}
+
+function valid(r){
+
+if(r.error)throw r.error;
+
+return r.data;
+
+}
+
+function shareLink(number){
+
+if(
+number==null||
+String(number).trim()===""
+){
+
+throw Error("Missing member number");
+
+}
+
+const url=new URL(
+"index.html",
+location.href
+);
+
+url.searchParams.set(
+"ref",
+String(number)
+);
+
+$("link").value=url.href;
+
+const msg=
+"انضم إلى PROFIT PLUS، منصة المهام والاستبيانات. التسجيل مجاني ويحتاج موافقة الإدارة.";
+
+const wa=new URL(
+"https://wa.me/"
+);
+
+wa.searchParams.set(
+"text",
+msg+"\n"+url.href
+);
+
+const tg=new URL(
+"https://t.me/share/url"
+);
+
+tg.searchParams.set(
+"url",
+url.href
+);
+
+tg.searchParams.set(
+"text",
+msg
+);
+
+$("wa").href=wa.href;
+
+$("tg").href=tg.href;
+
+}
+
+function renderRows(rows){
+
+if(!Array.isArray(rows)){
+
+throw Error("Invalid history");
+
+}
+
+const box=$("rows");
+
+box.replaceChildren();
+
+let confirmed=0;
+let pending=0;
+
+for(const r of rows){
+
+const raw=String(
+r.status??""
+).trim();
+
+let label=raw||"حالة غير معروفة";
+
+let color="";
+
+if(
+["مؤكد","confirmed"].includes(raw)
+){
+
+confirmed++;
+
+label="✓ البريد مؤكد";
+
+color="green";
+
+}else if(
+[
+"بانتظار التأكيد",
+"unconfirmed",
+"pending"
+].includes(raw)
+){
+
+pending++;
+
+label="⏳ بانتظار تأكيد البريد";
+
+}
+
+const row=document.createElement("div");
+
+row.className="row";
+
+const state=document.createElement("strong");
+
+state.className=color;
+
+state.textContent=label;
+
+const date=document.createElement("span");
+
+date.className="note";
+
+const d=new Date(r.registered_at);
+
+date.textContent=
+r.registered_at&&!isNaN(d.getTime())
+?
+d.toLocaleDateString("ar-IQ",{
+timeZone:"Asia/Baghdad"
+})
+:"—";
+
+row.append(state,date);
+
+box.append(row);
+
+}
+
+put("confirmed",confirmed);
+
+put("pending",pending);
+
+if(!rows.length){
+
+put("rows","لا توجد إحالات حتى الآن.");
+
+}
+
+}
+
+async function load(){
+
+if(loading)return;
+
+loading=true;
+
+$("refresh").disabled=true;
+
+$("content").hidden=true;
+
+put("copyStatus","");
+
+[
+"count",
+"confirmed",
+"pending"
+].forEach(id=>put(id,"—"));
+
+$("rows").replaceChildren();
+
+status("جاري تحديث الإحالات...");
+
+try{
+
+if(!db){
+
+db=window.supabase.createClient(
+
+"https://nrhmdcxcrextgderorqr.supabase.co",
+
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+
+);
+
+}
+
+const auth=await db.auth.getUser();
+
+if(auth.error){
+
+if(
+auth.error.name==="AuthSessionMissingError"||
+auth.error.status===401
+){
+
+location.replace("index.html");
+
+return;
+
+}
+
+throw auth.error;
+
+}
+
+const user=auth.data?.user;
+
+if(!user){
+
+location.replace("index.html");
+
+return;
+
+}
+
+const p=valid(
+
+await db.from("profiles")
+
+.select("member_number")
+
+.eq("id",user.id)
+
+.single()
+
+);
+
+shareLink(p.member_number);
+
+$("content").hidden=false;
+
+const results=await Promise.allSettled([
+
+db.rpc("get_referral_count"),
+
+db.rpc("get_referral_history")
+
+]);
+
+let failed=false;
+
+try{
+
+if(results[0].status==="rejected"){
+
+throw results[0].reason;
+
+}
+
+const n=valid(results[0].value);
+
+if(
+n==null||
+n===""||
+!Number.isSafeInteger(Number(n))||
+Number(n)<0
+){
+
+throw Error("Invalid count");
+
+}
+
+put("count",n);
+
+}catch(e){
+
+failed=true;
+
+console.error(e);
+
+}
+
+try{
+
+if(results[1].status==="rejected"){
+
+throw results[1].reason;
+
+}
+
+renderRows(
+valid(results[1].value)
+);
+
+}catch(e){
+
+failed=true;
+
+console.error(e);
+
+put(
+"rows",
+"تعذر تحميل سجل الإحالات."
+);
+
+}
+
+status(
+
+failed
+
+?"تعذر تحميل بعض الإحصائيات. حاول التحديث."
+
+:"✓ تم تحديث الإحالات بنجاح",
+
+failed
+
+);
+
+}catch(e){
+
+console.error(e);
+
+status(
+"تعذر تحميل البيانات. حاول التحديث.",
+true
+);
+
+}finally{
+
+loading=false;
+
+$("refresh").disabled=false;
+
+}
+
+}
+
+$("copy").onclick=async()=>{
+
+const input=$("link");
+
+if(!input.value)return;
+
+try{
+
+await navigator.clipboard.writeText(
+input.value
+);
+
+put(
+"copyStatus",
+"✓ تم نسخ رابط الدعوة"
+);
+
+}catch(e){
+
+input.focus();
+
+input.select();
+
+input.setSelectionRange(
+0,
+input.value.length
+);
+
+put(
+"copyStatus",
+"اضغط مطولاً على الرابط وانسخه."
+);
+
+}
+
+};
+
+$("refresh").onclick=load;
+
+load();
+
+</script>
+
+</body>
 </html>
