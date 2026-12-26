@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+<title>PROFIT PLUS - مكافحة الاحتيال</title>
+
+<style>
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+background:#0b1018;
+color:#fff;
+font-family:Arial,sans-serif;
+}
+
+header{
+padding:24px 15px;
+text-align:center;
+background:#171c26;
+border-bottom:1px solid #d4af37;
+}
+
+.logo{
+color:#d4af37;
+font-size:27px;
+font-weight:bold;
+letter-spacing:2px;
+}
+
+.subtitle{
+color:#9ca3af;
+font-size:11px;
+margin-top:8px;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:16px;
+}
+
+.hero{
+background:linear-gradient(135deg,#202735,#171c26);
+border:1px solid #343c49;
+border-radius:20px;
+padding:22px;
+margin-bottom:16px;
+}
+
+h2,h3{
+color:#d4af37;
+}
+
+p{
+color:#aeb7c5;
+line-height:1.8;
+font-size:14px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+margin-bottom:16px;
+}
+
+.card{
+background:#171c26;
+border:1px solid #2c3441;
+border-radius:18px;
+padding:20px 12px;
+text-align:center;
+}
+
+.label{
+color:#aeb7c5;
+font-size:13px;
+}
+
+.number{
+font-size:30px;
+font-weight:bold;
+color:#d4af37;
+margin-top:12px;
+}
+
+.red{
+color:#ef4444;
+}
+
+.green{
+color:#22c55e;
+}
+
+button,.link{
+display:block;
+width:100%;
+border:0;
+border-radius:12px;
+padding:14px;
+font-size:14px;
+font-weight:bold;
+cursor:pointer;
+text-decoration:none;
+text-align:center;
+margin-top:10px;
+}
+
+button:disabled{
+opacity:.45;
+cursor:not-allowed;
+}
+
+.gold{
+background:#d4af37;
+color:#0b1018;
+}
+
+.secondary,.link{
+background:#242c39;
+color:#fff;
+}
+
+.section{
+background:#171c26;
+border:1px solid #303744;
+border-radius:18px;
+padding:16px;
+margin-top:16px;
+}
+
+.alert{
+background:#101620;
+border:1px solid #343c49;
+border-radius:14px;
+padding:15px;
+margin-top:12px;
+overflow-wrap:anywhere;
+}
+
+.alert-title{
+font-size:16px;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.badge{
+display:inline-block;
+border-radius:8px;
+padding:6px 10px;
+font-size:12px;
+margin:4px;
+}
+
+.high{
+background:#431c24;
+color:#ff7777;
+}
+
+.medium{
+background:#49391a;
+color:#facc15;
+}
+
+.low{
+background:#173d30;
+color:#4ade80;
+}
+
+.status{
+background:#242c39;
+color:#ddd;
+}
+
+.actions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px;
+}
+
+.notice{
+background:#24251e;
+border:1px solid #66562a;
+color:#e6ce86;
+padding:15px;
+border-radius:12px;
+font-size:13px;
+line-height:1.8;
+margin-top:15px;
+}
+
+#message{
+text-align:center;
+padding:15px;
+font-size:14px;
+line-height:1.7;
+}
+
+.success{
+color:#22c55e;
+}
+
+.error{
+color:#ef4444;
+}
+
+footer{
+text-align:center;
+color:#77808e;
+font-size:12px;
+padding:25px;
+}
+
+[hidden]{
+display:none!important;
+}
+
+@media(min-width:700px){
+.grid{
+grid-template-columns:repeat(4,1fr);
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">PROFIT PLUS</div>
+<div class="subtitle">
+ADVANCED ANTI-FRAUD SYSTEM
+</div>
+</header>
+
+<main class="container">
+
+<div id="message" role="status">
+جاري التحقق من صلاحيات الإدارة...
+</div>
+
+<div id="content" hidden>
+
+<div class="hero">
+
+<h2>🛡️ مركز مكافحة الاحتيال</h2>
+
+<p>
+مراقبة المخالفات الأمنية والمالية
+والحالات التي تحتاج إلى مراجعة.
+</p>
+
+<button id="scanBtn" class="gold" disabled>
+🔍 بدء الفحص الأمني
+</button>
+
+<button id="refreshBtn" class="secondary" disabled>
+🔄 تحديث البيانات
+</button>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div>🛡️</div>
+<div class="label">إجمالي الحالات</div>
+<div class="number" id="total">—</div>
+</div>
+
+<div class="card">
+<div>🚨</div>
+<div class="label">خطورة عالية مفتوحة</div>
+<div class="number red" id="high">—</div>
+</div>
+
+<div class="card">
+<div>⏳</div>
+<div class="label">بانتظار المراجعة</div>
+<div class="number" id="open">—</div>
+</div>
+
+<div class="card">
+<div>✅</div>
+<div class="label">تمت المراجعة</div>
+<div class="number green" id="reviewed">—</div>
+</div>
+
+<div class="card">
+<div>📋</div>
+<div class="label">حالات مستبعدة</div>
+<div class="number" id="dismissed">—</div>
+</div>
+
+<div class="card">
+<div>🔒</div>
+<div class="label">حالة الاتصال</div>
+<div class="number green"
+id="systemStatus"
+style="font-size:18px">—</div>
+</div>
+
+</div>
+
+<div class="section">
+
+<h3>📋 سجل الحالات الأمنية</h3>
+
+<p>عرض أحدث 100 حالة مسجلة.</p>
+
+<div id="alerts">
+جاري تحميل السجل...
+</div>
+
+</div>
+
+<div class="notice">
+⚠️ التنبيهات الأمنية مؤشرات للمراجعة
+وليست إثباتاً للاحتيال.
+لا يقوم النظام بحظر الحسابات
+أو تعديل الأرصدة تلقائياً.
+</div>
+
+</div>
+
+<a class="link" href="admin-monitor.html">
+🛡️ العودة إلى مركز المراقبة
+</a>
+
+<a class="link" href="dashboard.html">
+🏠 العودة إلى الرئيسية
+</a>
+
+</main>
+
+<footer>
+PROFIT PLUS © 2026 | SECURITY SYSTEM
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const db = window.supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+);
+
+const el = id => document.getElementById(id);
+
+let busy = false;
+let authorized = false;
+
+function showMessage(message,error=false){
+
+el("message").textContent = message;
+
+el("message").className =
+error ? "error" : "success";
+
+}
+
+function setBusy(value){
+
+busy = value;
+
+el("scanBtn").disabled =
+value || !authorized;
+
+el("refreshBtn").disabled =
+value || !authorized;
+
+el("alerts").querySelectorAll("button")
+.forEach(button => {
+button.disabled = value || !authorized;
+});
+
+}
+
+function handleError(error){
+
+console.error(error);
+
+if(error?.code === "42501" ||
+error?.message?.includes("Access denied")){
+
+authorized = false;
+
+el("content").hidden = true;
+
+showMessage(
+"⛔ هذه الصفحة مخصصة للإدارة فقط.",
+true
+);
+
+}else{
+
+el("systemStatus").textContent =
+"تعذر الاتصال";
+
+showMessage(
+"تعذر تنفيذ العملية. حاول التحديث.",
+true
+);
+
+}
+
+}
+
+function makeElement(tag,text,className){
+
+const node = document.createElement(tag);
+
+node.textContent = text;
+
+if(className){
+node.className = className;
+}
+
+return node;
+
+}
+
+function renderAlerts(alerts){
+
+const root = el("alerts");
+
+root.replaceChildren();
+
+if(!Array.isArray(alerts) ||
+alerts.length === 0){
+
+root.appendChild(
+makeElement(
+"p",
+"لا توجد حالات أمنية مسجلة حالياً."
+)
+);
+
+return;
+
+}
+
+const severityLabels = {
+high:"خطورة عالية",
+medium:"خطورة متوسطة",
+low:"خطورة منخفضة"
+};
+
+const statusLabels = {
+open:"بانتظار المراجعة",
+reviewed:"تمت المراجعة",
+dismissed:"مستبعدة"
+};
+
+alerts.forEach(a => {
+
+const card = document.createElement("div");
+
+card.className = "alert";
+
+card.appendChild(
+makeElement(
+"div",
+a.title || "تنبيه أمني",
+"alert-title"
+)
+);
+
+const severity =
+["high","medium","low"].includes(a.severity)
+? a.severity : "low";
+
+card.appendChild(
+makeElement(
+"span",
+severityLabels[severity],
+"badge " + severity
+)
+);
+
+card.appendChild(
+makeElement(
+"span",
+statusLabels[a.status] || "غير معروف",
+"badge status"
+)
+);
+
+card.appendChild(
+makeElement(
+"p",
+a.details || ""
+)
+);
+
+card.appendChild(
+makeElement(
+"p",
+"رقم الحساب: " +
+(a.user_id || "حالة عامة")
+)
+);
+
+const date = new Date(a.created_at);
+
+card.appendChild(
+makeElement(
+"p",
+"التاريخ: " +
+date.toLocaleString("ar-IQ",{
+timeZone:"Asia/Baghdad"
+})
+)
+);
+
+if(a.status === "open"){
+
+const actions =
+document.createElement("div");
+
+actions.className = "actions";
+
+const review = makeElement(
+"button",
+"✓ تمت المراجعة",
+"gold"
+);
+
+review.onclick = () =>
+reviewAlert(a.id,"reviewed");
+
+const dismiss = makeElement(
+"button",
+"استبعاد الحالة",
+"secondary"
+);
+
+dismiss.onclick = () =>
+reviewAlert(a.id,"dismissed");
+
+actions.append(review,dismiss);
+
+card.appendChild(actions);
+
+}
+
+root.appendChild(card);
+
+});
+
+}
+
+async function fetchOverview(){
+
+const {data,error} = await db.rpc(
+"pp_admin_fraud_overview"
+);
+
+if(error) throw error;
+
+if(!data || typeof data !== "object"){
+throw new Error("Invalid response");
+}
+
+authorized = true;
+
+["total","high","open","reviewed","dismissed"]
+.forEach(key => {
+
+const value = Number(data[key]);
+
+el(key).textContent =
+Number.isFinite(value) ? value : "—";
+
+});
+
+renderAlerts(data.alerts);
+
+el("systemStatus").textContent = "متصل";
+
+el("content").hidden = false;
+
+}
+
+async function loadPage(){
+
+if(busy) return;
+
+setBusy(true);
+
+try{
+
+const {data,error} =
+await db.auth.getUser();
+
+if(error) throw error;
+
+if(!data.user){
+
+location.replace("index.html");
+
+return;
+
+}
+
+await fetchOverview();
+
+showMessage(
+"✓ تم تحديث البيانات الأمنية بنجاح"
+);
+
+}catch(error){
+
+handleError(error);
+
+}finally{
+
+setBusy(false);
+
+}
+
+}
+
+async function runScan(){
+
+if(busy || !authorized) return;
+
+setBusy(true);
+
+showMessage("جاري تنفيذ الفحص الأمني...");
+
+try{
+
+const {data,error} = await db.rpc(
+"pp_admin_fraud_scan"
+);
+
+if(error) throw error;
+
+await fetchOverview();
+
+const count = Number(data);
+
+showMessage(
+count === 0
+? "✓ اكتمل الفحص: لم تُسجل حالات جديدة."
+: "✓ اكتمل الفحص: تم تسجيل " +
+count + " حالة جديدة."
+);
+
+}catch(error){
+
+handleError(error);
+
+}finally{
+
+setBusy(false);
+
+}
+
+}
+
+async function reviewAlert(id,status){
+
+if(busy || !authorized) return;
+
+if(!confirm("هل تريد تحديث حالة هذا التنبيه؟")){
+return;
+}
+
+setBusy(true);
+
+try{
+
+const {data,error} = await db.rpc(
+"pp_admin_review_fraud",
+{
+p_id:id,
+p_status:status
+}
+);
+
+if(error) throw error;
+
+await fetchOverview();
+
+showMessage(
+data === true
+? "✓ تم تحديث حالة التنبيه"
+: "لم تتغير الحالة، ربما تمت مراجعتها سابقاً."
+);
+
+}catch(error){
+
+handleError(error);
+
+}finally{
+
+setBusy(false);
+
+}
+
+}
+
+el("scanBtn").onclick = runScan;
+
+el("refreshBtn").onclick = loadPage;
+
+loadPage();
+
+</script>
+
+</body>
+</html>
