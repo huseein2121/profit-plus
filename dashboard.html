@@ -349,6 +349,9 @@ go("index.html");return
  user=auth.data.user;
  const uid=user.id;
 
+ const v6approval=await db.rpc("pp_v6_my_status");
+ if(v6approval.error)throw v6approval.error;
+ if(v6approval.data?.status!=="approved"){go("approval.html");return;}
  const approval=await db.rpc("pp_my_approval_status");
 
  if(approval.error)throw approval.error;

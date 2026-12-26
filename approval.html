@@ -79,6 +79,9 @@ async function check(quiet=false){
    throw auth.error;
   }
   if(!auth.data?.user){go("index.html");return;}
+  const v6=await db.rpc("pp_v6_my_status");
+  if(v6.error)throw v6.error;
+  if(["rejected","suspended"].includes(v6.data?.status)){hideName();show("⛔",v6.data.status==="suspended"?"الحساب معلق":"طلب التسجيل مرفوض",v6.data.review_note||"تواصل مع الإدارة.");status("");return;}
   const {data,error}=await db.rpc("pp_my_approval_status");
   if(error)throw error;
   if(!data||!["pending","approved","rejected"].includes(data.status)){
@@ -93,7 +96,7 @@ async function check(quiet=false){
    show("👤","أكمل اسمك الكامل","لحفظ اسمك ضمن ملف العضوية، اكتب اسمك الصحيح.");
   }else if(data.name_required!==false){
    throw new Error("Missing name status");
-  }else if(data.status==="approved"){
+  }else if(data.status==="approved" && v6.data?.status==="approved"){
    go("dashboard.html");return;
   }else{
    hideName();
