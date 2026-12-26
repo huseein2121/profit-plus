@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1018">
+<title>PROFIT PLUS | مركز الشفافية</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:#0b1018;
+color:#fff;
+font-family:Arial,sans-serif;
+line-height:1.8
+}
+
+header{
+position:sticky;
+top:0;
+z-index:10;
+background:#101620;
+border-bottom:1px solid #66552b;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:16px;
+gap:10px
+}
+
+.logo{
+color:#d4af37;
+font-size:21px;
+font-weight:bold
+}
+
+main{
+max-width:720px;
+margin:auto;
+padding:16px
+}
+
+h1,h2,h3{
+color:#d4af37;
+margin:0 0 12px
+}
+
+h1{font-size:25px}
+h2{font-size:20px}
+h3{font-size:16px}
+
+.card{
+background:#171c26;
+border:1px solid #343944;
+border-radius:20px;
+padding:18px;
+margin:16px 0
+}
+
+.hero{
+background:linear-gradient(
+135deg,#30291b,#171c26 75%
+);
+border-color:#66552b
+}
+
+.note{
+color:#a5acb8;
+font-size:14px;
+margin:8px 0
+}
+
+.badge{
+display:inline-block;
+background:#302b1c;
+color:#f0d478;
+border:1px solid #66552b;
+padding:5px 12px;
+border-radius:20px;
+font-size:12px
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(
+2,minmax(0,1fr)
+);
+gap:10px
+}
+
+.stat{
+background:#101620;
+border:1px solid #343944;
+border-radius:14px;
+padding:14px 8px;
+text-align:center
+}
+
+.value{
+display:block;
+color:#f0d478;
+font-weight:bold;
+font-size:17px;
+margin-top:8px;
+overflow-wrap:anywhere
+}
+
+.green{color:#51dc91}
+.red{color:#ff9292}
+
+.notice{
+background:#272318;
+color:#f0d478;
+border:1px solid #66552b;
+border-radius:12px;
+padding:13px;
+font-size:13px;
+margin:14px 0
+}
+
+.line{
+border-bottom:1px solid #343944;
+padding:12px 0
+}
+
+.line:last-child{
+border-bottom:0
+}
+
+.line p{
+margin:4px 0
+}
+
+button,.action{
+display:block;
+width:100%;
+padding:13px 10px;
+border:0;
+border-radius:12px;
+background:linear-gradient(
+135deg,#f0d478,#b89027
+);
+color:#111;
+font:inherit;
+font-weight:bold;
+text-align:center;
+text-decoration:none;
+margin-top:10px;
+cursor:pointer
+}
+
+button:disabled{
+opacity:.5
+}
+
+.secondary,.back{
+background:#202632;
+border:1px solid #66552b;
+color:#d4af37
+}
+
+.back{
+padding:8px 12px;
+border-radius:10px;
+text-decoration:none;
+font-size:13px
+}
+
+#status{
+text-align:center;
+color:#a5acb8;
+font-size:13px
+}
+
+footer{
+text-align:center;
+color:#a5acb8;
+font-size:12px;
+padding:20px
+}
+
+ol{
+padding-right:21px;
+color:#c5cad2
+}
+
+li{margin:8px 0}
+
+@media(max-width:360px){
+.logo{font-size:18px}
+.value{font-size:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+PROFIT PLUS
+</div>
+
+<a class="back" href="index.html">
+دخول / تسجيل
+</a>
+
+</header>
+
+<main>
+
+<section class="card hero">
+
+<span class="badge">
+معلومات عامة
+</span>
+
+<h1 style="margin-top:15px">
+مركز الشفافية والثقة
+</h1>
+
+<p class="note">
+تعرّف على طريقة عمل المنصة،
+شروط المكافآت وحالة الخدمات
+قبل المشاركة.
+</p>
+
+<button id="refresh" class="secondary">
+↻ تحديث حالة الخدمات
+</button>
+
+<p id="status" role="status">
+جاري تحميل الحالة المعلنة...
+</p>
+
+</section>
+
+<section class="card">
+
+<h2>حالة الخدمات</h2>
+
+<div class="grid">
+
+<div class="stat">
+
+<div class="note">
+مرحلة التشغيل المعلنة
+</div>
+
+<strong id="mode" class="value">
+—
+</strong>
+
+</div>
+
+<div class="stat">
+
+<div class="note">
+التسجيل
+</div>
+
+<strong class="value">
+مجاني وبموافقة الإدارة
+</strong>
+
+</div>
+
+<div class="stat">
+
+<div class="note">
+المدفوعات الحقيقية
+</div>
+
+<strong id="payments" class="value">
+—
+</strong>
+
+</div>
+
+<div class="stat">
+
+<div class="note">
+السحب الحقيقي
+</div>
+
+<strong id="withdrawals" class="value">
+—
+</strong>
+
+</div>
+
+</div>
+
+<p class="note">
+هذه الحالة معلنة من إعدادات المنصة
+وليست تدقيقاً مستقلاً في توفر الخدمات.
+</p>
+
+<div class="notice">
+لا ترسل أموالاً أو رسوم تفعيل.
+التسجيل مجاني ولا توجد باقات مدفوعة.
+لا تُعد الأرصدة التجريبية أموالاً
+قابلة للسحب.
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>🏢 الشركات والشراكات</h2>
+
+<span class="badge">
+مرحلة التجهيز والاعتماد
+</span>
+
+<p class="note">
+لا تعني إضافة اسم شركة إلى المنصة
+وجود شراكة مؤكدة معها.
+تُعرض الشراكات الفعلية بعد الموافقة
+وإكمال الربط والاختبار.
+</p>
+
+<p class="note">
+لا نعلن هنا عن شريك مفعّل
+أو عدد عروض مضمون.
+</p>
+
+<a class="action secondary"
+href="work-center.html">
+مركز العمل للأعضاء
+</a>
+
+</section>
+
+<section class="card">
+
+<h2>📊 مصادر الإيرادات المستهدفة</h2>
+
+<div class="line">
+
+<h3>الاستبيانات المؤهلة</h3>
+
+<p class="note">
+مقابل استبيانات يؤكدها الشريك
+وفق شروطه.
+</p>
+
+</div>
+
+<div class="line">
+
+<h3>العروض والمهام</h3>
+
+<p class="note">
+مقابل أنشطة ممولة ومعتمدة
+من الشركاء أو الجهات المعلنة.
+</p>
+
+</div>
+
+<div class="line">
+
+<h3>الإعلانات</h3>
+
+<p class="note">
+وفق عقود الإعلان وشروط
+مقدمي الخدمة، عند تفعيلها.
+</p>
+
+</div>
+
+<div class="notice">
+هذه مصادر مستهدفة وليست إيرادات محققة.
+لا يعتمد نموذج العمل على رسوم التسجيل
+أو اشتراكات الأعضاء.
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>💰 كيف تُحتسب المكافآت؟</h2>
+
+<ol>
+
+<li>
+تتوفر المهمة بعد اعتمادها وتحديد
+شروطها ومكافأتها.
+</li>
+
+<li>
+يُكمل العضو المهمة ويرسل الإثبات
+المطلوب عند الحاجة.
+</li>
+
+<li>
+تُراجع المهمة ويُنتظر تأكيد الشريك
+أو الجهة الممولة.
+</li>
+
+<li>
+تُعتمد المكافأة المستحقة وفق الشروط،
+وتظل التسوية المالية خاضعة
+للتحقق وتفعيل الخدمة.
+</li>
+
+</ol>
+
+<p class="note">
+لا توجد عوائد يومية ثابتة أو أرباح مضمونة،
+ولا مكافآت مالية مقابل تسجيل الأصدقاء فقط.
+</p>
+
+</section>
+
+<section class="card">
+
+<h2>🛡️ حماية الأعضاء</h2>
+
+<div class="line">
+✓ تأكيد البريد الإلكتروني ومراجعة طلب التسجيل.
+</div>
+
+<div class="line">
+✓ تثبيت الاسم بعد التسجيل مع إمكانية
+طلب التصحيح من الإدارة.
+</div>
+
+<div class="line">
+✓ عدم نشر بيانات الحسابات والمحافظ
+الشخصية في هذه الصفحة.
+</div>
+
+<p class="note">
+لا تشارك كلمة المرور أو رموز التحقق
+مع أي شخص.
+</p>
+
+<a class="action secondary"
+href="support.html">
+الدعم الفني للأعضاء
+</a>
+
+</section>
+
+<section class="card">
+
+<h2>📢 آخر تحديثات المنصة</h2>
+
+<div class="line">
+
+<strong>
+نظام مراجعة التسجيل
+</strong>
+
+<p class="note">
+إضافة الموافقة اليدوية على الحسابات الجديدة.
+</p>
+
+</div>
+
+<div class="line">
+
+<strong>
+العضوية المجانية
+</strong>
+
+<p class="note">
+إيقاف نظام الباقات المدفوعة القديم.
+</p>
+
+</div>
+
+<div class="line">
+
+<strong>
+دعوة الأصدقاء
+</strong>
+
+<p class="note">
+مشاركة رابط التسجيل عبر واتساب
+وتليجرام دون عمولات مالية.
+</p>
+
+</div>
+
+</section>
+
+<a class="action secondary"
+href="about.html">
+من نحن
+</a>
+
+<a class="action secondary"
+href="dashboard.html">
+لوحة التحكم للأعضاء
+</a>
+
+</main>
+
+<footer>
+PROFIT PLUS © 2026
+</footer>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+let db;
+let loading=false;
+
+function flag(id,value){
+
+const e=$(id);
+
+e.className="value";
+
+if(value===false){
+
+e.textContent="متوقفة";
+
+e.classList.add("red");
+
+}else if(value===true){
+
+e.textContent="مفعّلة حسب الإعداد";
+
+e.classList.add("green");
+
+}else{
+
+e.textContent="غير معروفة";
+
+}
+
+}
+
+function modeLabel(v){
+
+const m=String(v??"").trim();
+
+const labels={
+
+pilot:"تجريبية",
+
+trial:"تجريبية",
+
+test:"تجريبية",
+
+beta:"تجريبية",
+
+experimental:"تجريبية",
+
+preparation:"التحضير",
+
+live:"تشغيل"
+
+};
+
+return labels[m.toLowerCase()]
+||m
+||"غير معروفة";
+
+}
+
+async function load(){
+
+if(loading)return;
+
+loading=true;
+
+$("refresh").disabled=true;
+
+$("status").textContent=
+"جاري تحديث الحالة المعلنة...";
+
+$("status").style.color=
+"#a5acb8";
+
+$("mode").textContent="—";
+
+flag("payments",null);
+
+flag("withdrawals",null);
+
+try{
+
+if(!db){
+
+db=window.supabase.createClient(
+
+"https://nrhmdcxcrextgderorqr.supabase.co",
+
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI",
+
+{
+
+auth:{
+
+persistSession:false,
+
+autoRefreshToken:false,
+
+detectSessionInUrl:false
+
+}
+
+}
+
+);
+
+}
+
+const {data,error}=
+
+await db.rpc(
+
+"pp_get_platform_status"
+
+);
+
+if(error)throw error;
+
+const s=Array.isArray(data)
+
+?data[0]
+
+:data;
+
+if(!s||typeof s!=="object"){
+
+throw Error("Invalid status");
+
+}
+
+$("mode").textContent=
+
+modeLabel(s.operating_mode);
+
+flag(
+
+"payments",
+
+s.real_payments_enabled
+
+);
+
+flag(
+
+"withdrawals",
+
+s.real_withdrawals_enabled
+
+);
+
+if(
+
+typeof s.real_payments_enabled!=="boolean"||
+
+typeof s.real_withdrawals_enabled!=="boolean"||
+
+!s.operating_mode
+
+){
+
+$("status").textContent=
+
+"بعض معلومات الحالة غير متاحة.";
+
+}else{
+
+$("status").textContent=
+
+"✓ تم تحميل الحالة المعلنة";
+
+}
+
+}catch(e){
+
+console.error(e);
+
+$("mode").textContent=
+
+"غير معروفة";
+
+$("status").textContent=
+
+"تعذر تحميل الحالة. حاول التحديث لاحقاً.";
+
+$("status").style.color=
+
+"#ff9292";
+
+}finally{
+
+loading=false;
+
+$("refresh").disabled=false;
+
+}
+
+}
+
+$("refresh").onclick=load;
+
+load();
+
+</script>
+
+</body>
+</html>
