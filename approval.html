@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS | حالة التسجيل</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;padding:20px;
+background:#0b1018;color:white;
+font-family:Arial,Tahoma,sans-serif;
+text-align:center;
+}
+h1{color:#d4af37;margin-top:40px}
+.card{
+max-width:500px;margin:30px auto;
+background:#171c26;
+border:1px solid #665627;
+border-radius:22px;padding:25px;
+}
+.symbol{font-size:55px;margin:15px}
+h2{color:#d4af37}
+p{color:#a5acb8;line-height:1.9}
+button{
+width:100%;padding:15px;
+border:0;border-radius:12px;
+background:#d4af37;color:#111;
+font-size:15px;font-weight:bold;
+margin-top:12px;cursor:pointer;
+}
+button:disabled{opacity:.5}
+.secondary{
+background:#202632;color:#d4af37;
+border:1px solid #665627;
+}
+footer{font-size:12px;color:#888}
+</style>
+</head>
+
+<body>
+
+<h1>PROFIT PLUS</h1>
+
+<div class="card">
+
+<div class="symbol" id="symbol">⏳</div>
+
+<h2 id="title">جاري التحقق من حسابك</h2>
+
+<p id="message" role="status">
+يرجى الانتظار...
+</p>
+
+<p id="note"></p>
+
+<button id="refresh">↻ تحديث حالة الطلب</button>
+
+<button class="secondary" id="logout">
+تسجيل الخروج
+</button>
+
+</div>
+
+<footer>PROFIT PLUS © 2026</footer>
+
+<script>
+const db=window.supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+);
+
+const el=id=>document.getElementById(id);
+
+let busy=false;
+let leaving=false;
+
+async function check(){
+
+if(busy||leaving)return;
+
+busy=true;
+el("refresh").disabled=true;
+
+try{
+
+const auth=await db.auth.getUser();
+
+if(leaving)return;
+
+if(auth.error){
+
+if(auth.error.name==="AuthSessionMissingError"){
+
+location.replace("index.html");
+return;
+
+}
+
+throw auth.error;
+
+}
+
+if(!auth.data?.user){
+
+location.replace("index.html");
+return;
+
+}
+
+const {data,error}=await db.rpc(
+"pp_my_approval_status"
+);
+
+if(error)throw error;
+
+if(leaving)return;
+
+if(data?.status==="approved"){
+
+leaving=true;
+
+location.replace("dashboard.html");
+
+return;
+
+}
+
+el("note").textContent=data?.review_note||"";
+
+if(data?.status==="pending"){
+
+el("symbol").textContent="⏳";
+
+el("title").textContent="بانتظار موافقة الإدارة";
+
+el("message").textContent=
+"تم تسجيل حسابك. ستتمكن من استخدام المنصة بعد موافقة الإدارة.";
+
+}else if(data?.status==="rejected"){
+
+el("symbol").textContent="❌";
+
+el("title").textContent="تم رفض طلب التسجيل";
+
+el("message").textContent=
+"لم تتم الموافقة على طلب حسابك.";
+
+}else{
+
+throw Error("Invalid status");
+
+}
+
+}catch(e){
+
+console.error(e);
+
+el("symbol").textContent="⚠️";
+
+el("title").textContent="تعذر التحقق";
+
+el("message").textContent=
+"تحقق من اتصال الإنترنت وحاول مجدداً.";
+
+}finally{
+
+busy=false;
+el("refresh").disabled=false;
+
+}
+
+}
+
+el("refresh").onclick=check;
+
+el("logout").onclick=async()=>{
+
+leaving=true;
+el("logout").disabled=true;
+
+try{
+
+const {error}=await db.auth.signOut({
+scope:"local"
+});
+
+if(error)throw error;
+
+location.replace("index.html");
+
+}catch(e){
+
+leaving=false;
+el("logout").disabled=false;
+
+el("message").textContent=
+"تعذر تسجيل الخروج. حاول مجدداً.";
+
+}
+
+};
+
+setInterval(()=>{
+
+if(!document.hidden)check();
+
+},30000);
+
+check();
+
+</script>
+</body>
+</html>
