@@ -3,126 +3,142 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PROFIT PLUS - مركز العمل</title>
+<title>PROFIT PLUS | مركز العمل V2</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-*{
-box-sizing:border-box;
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+--bg:#0b1018;
+--card:#171c26;
+--gold:#d4af37;
+--muted:#a5acb8;
+--border:#303744;
+--green:#4ade80;
 }
 body{
-margin:0;
-background:#0b1018;
-color:#fff;
-font-family:Arial,sans-serif;
+margin:0;background:var(--bg);
+color:white;font-family:Arial,Tahoma,sans-serif;
+padding-bottom:90px;
 }
 header{
-display:flex;
+position:sticky;top:0;z-index:100;
+background:#101620;
+display:flex;align-items:center;
 justify-content:space-between;
-align-items:center;
-background:#171c26;
-padding:20px;
-border-bottom:1px solid #d4af37;
+padding:16px;border-bottom:1px solid #665627;
 }
 .logo{
-color:#d4af37;
-font-size:21px;
+color:var(--gold);font-size:22px;
 font-weight:bold;
 }
-a{
-color:#d4af37;
-text-decoration:none;
+.logo small{
+display:block;color:var(--muted);
+font-size:10px;margin-top:5px;
+}
+.back{
+background:#202632;color:var(--gold);
+border:1px solid #665627;padding:12px;
+border-radius:12px;text-decoration:none;
+font-size:12px;
 }
 main{
-max-width:900px;
-margin:auto;
-padding:16px;
+max-width:1000px;margin:auto;padding:16px;
 }
 .hero{
-background:linear-gradient(135deg,#242218,#171c26);
-border:1px solid #665522;
-border-radius:22px;
-padding:25px 18px;
-margin:15px 0;
+background:linear-gradient(135deg,#30291b,#171c26);
+border:1px solid #665627;
+border-radius:22px;padding:22px;
 }
-h1,h2,h3{
-color:#d4af37;
-}
-h1{
-font-size:25px;
-}
-p{
-color:#aeb4c0;
-line-height:1.8;
-font-size:14px;
+h1,h2,h3{color:var(--gold)}
+h1{font-size:24px;margin:16px 0 10px}
+h2{font-size:18px;margin:25px 0 12px}
+h3{font-size:16px;margin:0 0 8px}
+p{color:var(--muted);line-height:1.9;font-size:13px}
+.badge{
+display:inline-block;padding:7px 12px;
+border:1px solid #665627;border-radius:25px;
+background:#302b1c;color:#f0d478;font-size:11px;
 }
 .grid{
 display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-margin:18px 0;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;margin:15px 0;
 }
-.stat,.company,.empty{
-background:#171c26;
-border:1px solid #303641;
-border-radius:18px;
-padding:18px;
+.stat,.card,.company,.empty{
+background:var(--card);border:1px solid var(--border);
+border-radius:18px;padding:17px;
 }
-.stat span{
-font-size:13px;
-color:#aeb4c0;
+.stat{text-align:center;min-width:0}
+.stat-icon{font-size:26px;margin-bottom:12px}
+.stat-label{color:var(--muted);font-size:12px}
+.stat-value{
+font-size:26px;color:#f0d478;font-weight:bold;
+margin-top:12px;overflow-wrap:anywhere;
 }
-.stat strong{
-display:block;
-font-size:27px;
-color:#d4af37;
-margin-top:12px;
-}
-.company{
-margin-bottom:12px;
-}
-.company h3{
-margin-top:0;
-}
+.green{color:var(--green)}
+.full{grid-column:1/-1}
 .notice{
-background:#211e15;
-border:1px solid #665522;
-color:#e7cb75;
-border-radius:14px;
-padding:16px;
-line-height:1.8;
-font-size:13px;
+background:#2b261b;border:1px solid #665627;
+border-radius:14px;padding:15px;color:#e7c765;
+font-size:12px;line-height:1.9;margin-top:15px;
 }
-button{
-width:100%;
-padding:14px;
-border:0;
-border-radius:12px;
-background:#d4af37;
-color:#111;
-font-size:15px;
-font-weight:bold;
-margin-top:15px;
+.action{
+display:block;width:100%;padding:14px;
+border:0;border-radius:12px;
+background:linear-gradient(135deg,#f0d478,#b89027);
+color:#111;text-decoration:none;
+text-align:center;font-size:14px;
+font-weight:bold;cursor:pointer;margin-top:12px;
 }
-button:disabled{
-opacity:.5;
+.action:disabled{opacity:.5;cursor:not-allowed}
+.secondary{
+background:#202632;border:1px solid #665627;
+color:var(--gold);
 }
-.empty{
-text-align:center;
-padding:30px 15px;
+.card{margin-bottom:12px}
+.feature{
+display:flex;align-items:center;gap:14px;
 }
-.empty .symbol{
-font-size:40px;
+.feature-icon{
+background:#302b1c;border:1px solid #665627;
+padding:16px;border-radius:16px;font-size:30px;
 }
+.feature p{margin:0}
+.company{margin-bottom:12px}
+.empty{text-align:center;padding:25px 15px}
+.empty-icon{font-size:38px}
 #status{
-text-align:center;
-font-size:13px;
-padding:14px;
+font-size:12px;text-align:center;
+padding-top:12px;color:var(--muted);
+line-height:1.8;
+}
+#updated{
+text-align:center;color:var(--muted);
+font-size:11px;margin-top:20px;
 }
 footer{
-text-align:center;
-padding:25px;
-color:#888;
-font-size:12px;
+text-align:center;padding:25px;
+color:var(--muted);font-size:11px;line-height:2;
+}
+.bottom-nav{
+position:fixed;bottom:0;left:0;right:0;
+background:#131923;display:flex;z-index:100;
+border-top:1px solid #51452a;padding:12px 3px;
+padding-bottom:calc(12px + env(safe-area-inset-bottom));
+}
+.bottom-nav a{
+flex:1;text-align:center;color:var(--muted);
+text-decoration:none;font-size:10px;
+}
+.bottom-nav span{
+display:block;font-size:22px;margin-bottom:5px;
+}
+.bottom-nav .active{color:var(--gold)}
+@media(min-width:750px){
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -130,207 +146,589 @@ font-size:12px;
 <body>
 
 <header>
-<div class="logo">PROFIT PLUS</div>
-<a href="dashboard.html">الرئيسية</a>
+<div class="logo">
+PROFIT PLUS
+<small>SMART WORK CENTER</small>
+</div>
+
+<a class="back" href="dashboard.html">
+🏠 الرئيسية
+</a>
 </header>
 
 <main>
 
-<div class="hero">
+<section class="hero">
+
+<span class="badge">● المرحلة التجريبية</span>
+
 <h1>💼 مركز العمل الذكي</h1>
+
 <p>
-مركز موحد للاستبيانات والعروض
-والمهام المقدمة من شركائنا
-بعد اعتمادها والتحقق منها.
+تابع المهام والاستبيانات والعروض
+والمكافآت من مكان واحد.
 </p>
+
+<button id="refresh" class="action secondary">
+↻ تحديث مركز العمل
+</button>
+
+<div id="status" role="status">
+جاري التحقق من الحساب...
 </div>
+
+</section>
+
+<div id="content" hidden>
+
+<h2>نظرة عامة</h2>
 
 <div class="grid">
 
 <div class="stat">
-<span>الشركات المفعلة</span>
-<strong id="active">—</strong>
+<div class="stat-icon">🏢</div>
+<div class="stat-label">الشركات المفعلة</div>
+<div class="stat-value" id="active">—</div>
 </div>
 
 <div class="stat">
-<span>العروض المتاحة</span>
-<strong id="offers">0</strong>
+<div class="stat-icon">📊</div>
+<div class="stat-label">عروض الشركات</div>
+<div class="stat-value" style="font-size:16px">
+غير متاحة
+</div>
 </div>
 
 <div class="stat">
-<span>حالة المكافآت</span>
-<strong style="font-size:20px">
-قريباً
-</strong>
+<div class="stat-icon">📋</div>
+<div class="stat-label">المهام النشطة</div>
+<div class="stat-value" id="activeTasks">—</div>
 </div>
 
 <div class="stat">
-<span>حالة المركز</span>
-<strong id="mode" style="font-size:20px">
+<div class="stat-icon">🛡️</div>
+<div class="stat-label">حالة المركز</div>
+<div class="stat-value" style="font-size:17px">
 التحضير
-</strong>
+</div>
 </div>
 
 </div>
 
 <div class="notice">
-🔒 العروض المالية غير متاحة حالياً.
-سيتم توفيرها بعد موافقة الشركاء
-واكتمال اختبارات الربط والتحقق.
-لا توجد أرباح مضمونة.
+العروض المالية غير متاحة حالياً.
+يتم توفيرها بعد موافقة الشركاء والتحقق من الربط والتمويل.
+المشاركة مجانية ولا توجد أرباح مضمونة.
 </div>
 
-<button id="refresh">
-تحديث مركز العمل
-</button>
+<h2>🎯 أقسام العمل</h2>
 
-<div id="status">
-جاري تحميل البيانات...
+<section class="card">
+
+<div class="feature">
+<div class="feature-icon">📋</div>
+<div>
+<h3>المهام اليومية</h3>
+<p>تابع الأنشطة والمهام التجريبية.</p>
+</div>
 </div>
 
-<h2>الشركات المتاحة</h2>
+<a class="action" href="practice.html">
+عرض المهام اليومية
+</a>
+
+</section>
+
+<section class="card">
+
+<div class="feature">
+<div class="feature-icon">📝</div>
+<div>
+<h3>المهام العامة</h3>
+<p>تصفح المهام المسجلة والمتاحة لحسابك.</p>
+</div>
+</div>
+
+<a class="action secondary" href="tasks.html">
+عرض المهام العامة
+</a>
+
+</section>
+
+<section class="card">
+
+<div class="feature">
+<div class="feature-icon">📊</div>
+<div>
+<h3>الاستبيانات المدفوعة</h3>
+<p>بانتظار اكتمال اعتماد الشركات والربط.</p>
+</div>
+</div>
+
+<a class="action secondary" href="surveys.html">
+دخول قسم الاستبيانات
+</a>
+
+</section>
+
+<section class="card">
+
+<div class="feature">
+<div class="feature-icon">📢</div>
+<div>
+<h3>مركز الإعلانات</h3>
+<p>تصفح المنتجات والصور دون مكافآت مالية لمجرد المشاهدة.</p>
+</div>
+</div>
+
+<a class="action secondary" href="ads.html">
+عرض مركز الإعلانات
+</a>
+
+</section>
+
+<section class="card">
+
+<div class="feature">
+<div class="feature-icon">📅</div>
+<div>
+<h3>الحضور اليومي</h3>
+<p>تابع حضورك ونشاط حسابك.</p>
+</div>
+</div>
+
+<a class="action secondary" href="daily.html">
+تسجيل الحضور
+</a>
+
+</section>
+
+<h2>📈 إحصاءات مهامي</h2>
+
+<div class="grid">
+
+<div class="stat">
+<div class="stat-icon">⏳</div>
+<div class="stat-label">قيد المراجعة</div>
+<div class="stat-value" id="pending">—</div>
+</div>
+
+<div class="stat">
+<div class="stat-icon">✅</div>
+<div class="stat-label">المهام المعتمدة</div>
+<div class="stat-value green" id="approved">—</div>
+</div>
+
+<div class="stat">
+<div class="stat-icon">❌</div>
+<div class="stat-label">المهام المرفوضة</div>
+<div class="stat-value" id="rejected">—</div>
+</div>
+
+<div class="stat">
+<div class="stat-icon">🎁</div>
+<div class="stat-label">مكافآت المهام المعتمدة</div>
+<div class="stat-value green" id="rewards"
+style="direction:ltr">—</div>
+</div>
+
+</div>
+
+<a class="action secondary" href="performance.html">
+📈 عرض تقييم الأداء
+</a>
+
+<a class="action secondary" href="history.html">
+📜 سجل العمليات
+</a>
+
+<h2>🏢 الشركات المفعلة</h2>
 
 <div id="companies"></div>
+
+<div id="adminSection" hidden>
+
+<h2>⚙️ إدارة الشراكات</h2>
+
+<a class="action secondary"
+href="admin-providers.html">
+إدارة الشركات والشراكات
+</a>
+
+<a class="action secondary"
+href="admin-monitor.html">
+مركز المراقبة الذكي
+</a>
+
+</div>
+
+<div id="updated"></div>
+
+</div>
 
 </main>
 
 <footer>
-PROFIT PLUS © 2026
-<br>
-مركز العمل والشراكات
+<strong style="color:#d4af37">PROFIT PLUS</strong>
+<p>© 2026 | جميع الحقوق محفوظة</p>
+Smart Work Center V2
 </footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<div class="bottom-nav">
+
+<a href="dashboard.html">
+<span>🏠</span>الرئيسية
+</a>
+
+<a class="active" href="work-center.html">
+<span>💼</span>العمل
+</a>
+
+<a href="surveys.html">
+<span>📊</span>الاستبيانات
+</a>
+
+<a href="rewards.html">
+<span>🎁</span>المكافآت
+</a>
+
+<a href="profile.html">
+<span>👤</span>حسابي
+</a>
+
+</div>
 <script>
+"use strict";
 
-const client = supabase.createClient(
+const el=id=>document.getElementById(id);
+
+let db=null;
+let loading=false;
+let currentUser=null;
+let leaving=false;
+
+function put(id,value){
+el(id).textContent=value??"—";
+}
+
+function status(message,error=false){
+put("status",message);
+el("status").style.color=
+error?"#f87171":"#a5acb8";
+}
+
+function timed(p,ms=20000){
+let timer;
+return Promise.race([
+Promise.resolve(p),
+new Promise((_,reject)=>{
+timer=setTimeout(()=>{
+reject(Error("Connection timeout"));
+},ms);
+})
+]).finally(()=>clearTimeout(timer));
+}
+
+function money(value){
+
+if(value==null||value===""||
+!Number.isFinite(Number(value)))return "—";
+
+return new Intl.NumberFormat("en-US",{
+style:"currency",
+currency:"USD",
+minimumFractionDigits:2,
+maximumFractionDigits:6
+}).format(Number(value));
+
+}
+
+try{
+
+db=window.supabase.createClient(
 "https://nrhmdcxcrextgderorqr.supabase.co",
 "sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
 );
 
-const el = id => document.getElementById(id);
+}catch(e){
 
-const categories = {
+status("تعذر الاتصال بالخادم.",true);
+console.error(e);
+
+}
+
+const categories={
+
 surveys:"استبيانات",
 offerwall:"عروض ومهام",
 video:"فيديوهات",
 ads:"إعلانات"
+
 };
 
-function showStatus(message,error=false){
+function create(tag,text,className){
 
-el("status").textContent=message;
+const node=document.createElement(tag);
+node.textContent=text;
 
-el("status").style.color=
-error ? "#f87171" : "#4ade80";
+if(className){
+node.className=className;
+}
+
+return node;
 
 }
 
-function emptyState(){
+function emptyState(error=false){
 
-const box=document.createElement("div");
-box.className="empty";
+const card=document.createElement("div");
+card.className="empty";
 
-const symbol=document.createElement("div");
-symbol.className="symbol";
-symbol.textContent="⏳";
+card.append(
 
-const title=document.createElement("h3");
-title.textContent="الشركات قيد التجهيز";
+create("div",error?"⚠️":"⏳","empty-icon"),
 
-const description=document.createElement("p");
+create("h3",
+error?"تعذر تحميل الشركات":"الشركات قيد التجهيز"),
 
-description.textContent=
-"لا توجد شركات مفعلة حالياً. ستظهر الشركات هنا بعد اعتمادها وتجهيز الربط.";
+create("p",
+error
+?"حاول تحديث مركز العمل مرة أخرى."
+:"لا توجد شركات مفعلة حالياً. ستظهر هنا بعد اعتمادها وتفعيلها.")
 
-box.append(symbol,title,description);
+);
 
-el("companies").appendChild(box);
+el("companies").append(card);
 
 }
 
 function renderProvider(provider){
 
 const card=document.createElement("div");
-
 card.className="company";
 
-const title=document.createElement("h3");
-
-title.textContent=provider.name;
-
-const category=document.createElement("p");
-
-category.textContent=
-categories[provider.category]
-|| provider.category;
-
-const reward=document.createElement("p");
-
-reward.textContent=
-"نسبة المكافآت المحددة: "+
-Number(provider.user_percent)+"%";
-
-const notice=document.createElement("p");
-
-notice.textContent=
-"العروض المالية غير متاحة حالياً.";
-
-const button=document.createElement("button");
-
-button.textContent="غير متاح حالياً";
-
-button.disabled=true;
-
 card.append(
-title,
-category,
-reward,
-notice,
-button
+
+create("h3",provider.name||"شركة"),
+
+create("span","مفعلة حسب السجل","badge"),
+
+create("p",
+categories[provider.category]
+||provider.category
+||"مهام وعروض")
+
 );
 
-el("companies").appendChild(card);
+if(provider.user_percent!=null){
+
+const percent=Number(provider.user_percent);
+
+if(Number.isFinite(percent)&&
+percent>=0&&percent<=100){
+
+card.append(
+create("p",
+"نسبة مكافآت العضو المسجلة: "+percent+"%")
+);
+
+}
+
+}
+
+card.append(
+create("div",
+"العروض المالية غير متاحة حالياً.",
+"notice")
+);
+
+el("companies").append(card);
+
+}
+
+function countTasks(id,taskStatus){
+
+return db.from("pp_real_task_completions")
+.select("id",{count:"exact",head:true})
+.eq("user_id",id)
+.eq("status",taskStatus);
+
+}
+
+async function getRewards(id){
+
+let total=0;
+
+for(let offset=0;!leaving;offset+=500){
+
+const {data,error}=await timed(
+
+db.from("pp_real_task_completions")
+.select("reward_snapshot")
+.eq("user_id",id)
+.eq("status","approved")
+.order("id")
+.range(offset,offset+499)
+
+);
+
+if(error)throw error;
+
+if(!Array.isArray(data)){
+throw Error("Invalid response");
+}
+
+for(const row of data){
+
+if(row.reward_snapshot==null){
+throw Error("Missing reward");
+}
+
+const amount=Number(row.reward_snapshot);
+
+if(!Number.isFinite(amount)||amount<0){
+throw Error("Invalid reward");
+}
+
+total+=amount;
+
+}
+
+if(data.length<500)return total;
+
+}
+
+throw Error("Cancelled");
+
+}
+
+function clearCenter(){
+
+currentUser=null;
+
+el("content").hidden=true;
+el("adminSection").hidden=true;
+el("companies").replaceChildren();
+
+[
+"active",
+"activeTasks",
+"pending",
+"approved",
+"rejected",
+"rewards",
+"updated"
+].forEach(id=>put(id,"—"));
+
+}
+
+function goLogin(){
+
+leaving=true;
+clearCenter();
+
+location.replace("index.html");
 
 }
 
 async function loadCenter(){
 
-el("refresh").disabled=true;
+if(loading||leaving)return;
 
-el("companies").replaceChildren();
+if(!db){
 
-el("active").textContent="—";
-
-el("offers").textContent="0";
-
-el("mode").textContent="التحضير";
-
-showStatus("جاري تحديث مركز العمل...");
-
-try{
-
-const {data:auth,error:authError}=
-await client.auth.getUser();
-
-if(authError || !auth.user){
-
-location.replace("index.html");
-
+status("تعذر الاتصال. أعد تحميل الصفحة.",true);
 return;
 
 }
 
-const {data,error}=
-await client.rpc("pp_get_active_providers");
+loading=true;
 
-if(error) throw error;
+el("refresh").disabled=true;
+el("adminSection").hidden=true;
 
-const providers=Array.isArray(data)
-? data : [];
+status("جاري تحديث مركز العمل...");
 
-el("active").textContent=
-providers.length;
+try{
+
+const auth=await timed(db.auth.getUser());
+
+if(leaving)return;
+
+if(auth.error){
+
+if(auth.error.name==="AuthSessionMissingError"){
+
+goLogin();
+return;
+
+}
+
+throw auth.error;
+
+}
+
+if(!auth.data?.user){
+
+goLogin();
+return;
+
+}
+
+const user=auth.data.user;
+
+if(currentUser&&currentUser.id!==user.id){
+
+clearCenter();
+
+}
+
+currentUser=user;
+
+const id=user.id;
+
+const queries=[
+
+db.rpc("pp_get_active_providers"),
+
+db.from("pp_real_tasks")
+.select("id",{count:"exact",head:true})
+.eq("active",true),
+
+countTasks(id,"pending"),
+
+countTasks(id,"approved"),
+
+countTasks(id,"rejected"),
+
+getRewards(id),
+
+db.rpc("is_admin")
+
+];
+
+const results=await Promise.allSettled(
+queries.map(q=>timed(q))
+);
+
+if(leaving||currentUser?.id!==id)return;
+
+function result(i){
+
+const r=results[i];
+
+return r.status==="fulfilled"&&!r.value?.error
+?r.value:null;
+
+}
+
+const providers=result(0)?.data;
+
+el("companies").replaceChildren();
+
+if(Array.isArray(providers)){
+
+put("active",providers.length);
 
 if(providers.length===0){
 
@@ -338,41 +736,117 @@ emptyState();
 
 }else{
 
-for(const provider of providers){
-
-renderProvider(provider);
+providers.forEach(renderProvider);
 
 }
 
+}else{
+
+put("active","—");
+emptyState(true);
+
 }
 
-showStatus("✓ تم تحديث مركز العمل");
+put("activeTasks",result(1)?.count);
+put("pending",result(2)?.count);
+put("approved",result(3)?.count);
+put("rejected",result(4)?.count);
+put("rewards",money(result(5)));
 
-}catch(error){
+el("adminSection").hidden=
+result(6)?.data!==true;
 
-el("active").textContent="—";
+el("content").hidden=false;
 
-el("companies").replaceChildren();
+const failed=results.some(r=>
+r.status==="rejected"||
+Boolean(r.value?.error)
+)||!Array.isArray(providers);
 
-showStatus(
-"تعذر تحميل البيانات، حاول مجدداً.",
+status(
+
+failed
+
+?"تعذر تحميل بعض البيانات. حاول التحديث."
+
+:"✓ تم تحديث مركز العمل بنجاح",
+
+failed
+
+);
+
+put("updated",
+
+"آخر محاولة تحديث: "+
+new Date().toLocaleString("ar-IQ",{
+timeZone:"Asia/Baghdad"
+})
+
+);
+
+}catch(e){
+
+console.error(e);
+clearCenter();
+
+status(
+"تعذر تحميل مركز العمل. تحقق من الاتصال وحاول مجدداً.",
 true
 );
 
-console.error(error);
-
 }finally{
 
+loading=false;
 el("refresh").disabled=false;
 
 }
 
 }
 
-el("refresh").addEventListener(
-"click",
-loadCenter
-);
+el("refresh").onclick=loadCenter;
+
+if(db){
+
+db.auth.onAuthStateChange((event,session)=>{
+
+if(event==="SIGNED_OUT"){
+
+goLogin();
+return;
+
+}
+
+if(event==="SIGNED_IN"&&currentUser&&
+session?.user&&session.user.id!==currentUser.id){
+
+clearCenter();
+location.reload();
+
+}
+
+});
+
+}
+
+setInterval(()=>{
+
+if(!document.hidden){
+
+loadCenter();
+
+}
+
+},60000);
+
+window.addEventListener("pageshow",event=>{
+
+if(event.persisted){
+
+loadCenter();
+
+}
+
+});
 
 loadCenter();
 
