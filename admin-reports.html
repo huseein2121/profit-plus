@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+<title>PROFIT PLUS - التقارير الذكية</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:#0b1018;
+color:#fff;
+font-family:Arial,sans-serif;
+}
+
+header{
+background:#171c26;
+text-align:center;
+padding:25px 15px;
+border-bottom:1px solid #d4af37;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#d4af37;
+letter-spacing:2px;
+}
+
+.subtitle{
+font-size:11px;
+color:#9ca3af;
+margin-top:10px;
+}
+
+main{
+max-width:1100px;
+margin:auto;
+padding:15px;
+}
+
+h2,h3{color:#d4af37}
+
+p{
+font-size:13px;
+color:#aeb7c5;
+line-height:1.8;
+}
+
+.section{
+background:#171c26;
+border:1px solid #303744;
+border-radius:18px;
+padding:16px;
+margin-bottom:15px;
+}
+
+.periods{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:6px;
+}
+
+button,.link{
+border:0;
+border-radius:12px;
+padding:13px 8px;
+background:#242c39;
+color:#fff;
+font-size:13px;
+font-weight:bold;
+cursor:pointer;
+text-align:center;
+text-decoration:none;
+}
+
+button:disabled{
+opacity:.45;
+cursor:not-allowed;
+}
+
+.selected,.gold{
+background:#d4af37;
+color:#0b1018;
+}
+
+.full,.link{
+display:block;
+width:100%;
+margin-top:10px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+margin-bottom:15px;
+}
+
+.card{
+background:#171c26;
+border:1px solid #303744;
+border-radius:18px;
+padding:18px 10px;
+text-align:center;
+overflow-wrap:anywhere;
+}
+
+.label{
+font-size:13px;
+color:#aeb7c5;
+margin-top:8px;
+}
+
+.value{
+font-size:25px;
+color:#d4af37;
+font-weight:bold;
+margin-top:12px;
+}
+
+.green{color:#22c55e}
+
+#message{
+text-align:center;
+padding:15px;
+font-size:14px;
+line-height:1.7;
+}
+
+.success{color:#22c55e}
+.error{color:#ef4444}
+
+.chart{
+height:180px;
+display:flex;
+align-items:flex-end;
+gap:3px;
+direction:ltr;
+border-bottom:1px solid #525966;
+padding:10px 0 0;
+}
+
+.bar{
+flex:1;
+min-width:0;
+background:#d4af37;
+border-radius:3px 3px 0 0;
+}
+
+.chart-labels{
+display:flex;
+justify-content:space-between;
+direction:ltr;
+font-size:10px;
+color:#aeb7c5;
+margin-top:10px;
+}
+
+.table-wrap{
+overflow-x:auto;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+font-size:12px;
+white-space:nowrap;
+}
+
+th,td{
+padding:12px 10px;
+text-align:center;
+border-bottom:1px solid #303744;
+}
+
+th{color:#d4af37}
+
+.notice{
+background:#25251e;
+color:#e6ce86;
+border:1px solid #66562a;
+border-radius:12px;
+padding:14px;
+font-size:12px;
+line-height:1.8;
+}
+
+footer{
+text-align:center;
+color:#77808e;
+padding:25px;
+font-size:12px;
+}
+
+[hidden]{display:none!important}
+
+@media(min-width:700px){
+.grid{
+grid-template-columns:repeat(4,1fr);
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">PROFIT PLUS</div>
+<div class="subtitle">
+SMART REPORTS & ANALYTICS
+</div>
+</header>
+
+<main>
+
+<div id="message" role="status">
+جاري التحقق من صلاحيات الإدارة...
+</div>
+
+<div id="content" hidden>
+
+<div class="section">
+
+<h2>📊 التقارير الذكية</h2>
+
+<p>اختر الفترة الزمنية للتقرير.</p>
+
+<div class="periods">
+
+<button data-days="1">اليوم</button>
+<button data-days="7">7 أيام</button>
+<button data-days="30" class="selected">
+30 يوماً
+</button>
+<button data-days="90">90 يوماً</button>
+
+</div>
+
+<p id="periodText"></p>
+
+<button id="refreshBtn" class="full">
+🔄 تحديث التقرير
+</button>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div>👥</div>
+<div class="label">إجمالي الأعضاء</div>
+<div class="value" id="total_members">—</div>
+</div>
+
+<div class="card">
+<div>📈</div>
+<div class="label">الأعضاء الجدد</div>
+<div class="value" id="new_members">—</div>
+</div>
+
+<div class="card">
+<div>⚡</div>
+<div class="label">الأعضاء المسجل حضورهم</div>
+<div class="value green" id="active_members">—</div>
+</div>
+
+<div class="card">
+<div>📋</div>
+<div class="label">طلبات المهام</div>
+<div class="value" id="total_tasks">—</div>
+</div>
+
+<div class="card">
+<div>✅</div>
+<div class="label">المهام المعتمدة</div>
+<div class="value green" id="approved_tasks">—</div>
+</div>
+
+<div class="card">
+<div>💰</div>
+<div class="label">الإيرادات المسواة</div>
+<div class="value" id="gross_revenue">—</div>
+</div>
+
+<div class="card">
+<div>💵</div>
+<div class="label">حصة المنصة</div>
+<div class="value green" id="platform_revenue">—</div>
+</div>
+
+<div class="card">
+<div>🎁</div>
+<div class="label">حصة الأعضاء</div>
+<div class="value" id="member_rewards">—</div>
+</div>
+
+<div class="card">
+<div>🛡️</div>
+<div class="label">التنبيهات الأمنية</div>
+<div class="value" id="fraud_alerts">—</div>
+</div>
+
+</div>
+
+<div class="section">
+<h3>📈 تسجيل الأعضاء الجدد</h3>
+<div id="membersChart" class="chart"></div>
+<div id="membersLabels" class="chart-labels"></div>
+<p id="membersSummary"></p>
+</div>
+
+<div class="section">
+<h3>💰 الإيرادات حسب تاريخ إنشاء السجل</h3>
+<div id="revenueChart" class="chart"></div>
+<div id="revenueLabels" class="chart-labels"></div>
+<p id="revenueSummary"></p>
+</div>
+
+<div class="section">
+
+<h3>🏢 تقارير الشركات</h3>
+
+<div class="table-wrap">
+
+<table>
+<thead>
+<tr>
+<th>الشركة</th>
+<th>المعاملات</th>
+<th>الإيرادات</th>
+<th>الأعضاء</th>
+<th>المنصة</th>
+</tr>
+</thead>
+<tbody id="providers"></tbody>
+</table>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h3>📅 التقرير اليومي</h3>
+
+<div class="table-wrap">
+
+<table>
+<thead>
+<tr>
+<th>التاريخ</th>
+<th>الأعضاء الجدد</th>
+<th>الحضور</th>
+<th>المهام</th>
+<th>الإيرادات</th>
+<th>حصة المنصة</th>
+</tr>
+</thead>
+<tbody id="daily"></tbody>
+</table>
+
+</div>
+
+<button id="exportBtn" class="gold full">
+📥 تصدير التقرير اليومي CSV
+</button>
+
+<p id="updatedAt"></p>
+
+</div>
+
+<div class="notice">
+التقارير تستبعد الإيرادات التجريبية.
+حصة المنصة ليست صافي الربح بعد المصاريف.
+النشاط محسوب من تسجيل الحضور.
+الإيرادات المسواة مصنفة حسب تاريخ إنشاء
+السجل وليس تاريخ التسوية.
+</div>
+
+</div>
+
+<a class="link" href="admin-monitor.html">
+🛡️ مركز المراقبة الذكي
+</a>
+
+<a class="link" href="dashboard.html">
+🏠 العودة إلى الرئيسية
+</a>
+
+</main>
+
+<footer>
+PROFIT PLUS © 2026 | SMART REPORTS
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const db = window.supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+);
+
+const el = id => document.getElementById(id);
+
+let days = 30;
+let report = null;
+let busy = false;
+let authorized = false;
+
+const money = value =>
+new Intl.NumberFormat("en-US",{
+style:"currency",
+currency:"USD",
+minimumFractionDigits:2,
+maximumFractionDigits:6
+}).format(Number(value)||0);
+
+function message(text,error=false){
+
+el("message").textContent = text;
+
+el("message").className =
+error ? "error" : "success";
+
+}
+
+function setBusy(value){
+
+busy = value;
+
+document.querySelectorAll("[data-days]")
+.forEach(button => {
+button.disabled = value || !authorized;
+});
+
+el("refreshBtn").disabled =
+value || !authorized;
+
+el("exportBtn").disabled =
+value || !authorized || !report;
+
+}
+
+function addRow(root,values){
+
+const row = document.createElement("tr");
+
+values.forEach(value => {
+
+const cell = document.createElement("td");
+
+cell.textContent = String(value ?? "—");
+
+row.appendChild(cell);
+
+});
+
+root.appendChild(row);
+
+}
+
+function drawChart(
+chartId,labelsId,rows,key,color
+){
+
+const root = el(chartId);
+
+root.replaceChildren();
+
+const values = rows.map(row =>
+Math.max(0,Number(row[key])||0)
+);
+
+const max = Math.max(1,...values);
+
+rows.forEach((row,index) => {
+
+const bar = document.createElement("div");
+
+bar.className = "bar";
+
+bar.style.height =
+(values[index]/max*100) + "%";
+
+bar.style.background = color;
+
+bar.title =
+row.date + ": " + values[index];
+
+root.appendChild(bar);
+
+});
+
+const labels = el(labelsId);
+
+labels.replaceChildren();
+
+if(rows.length){
+
+const first = document.createElement("span");
+
+first.textContent = rows[0].date;
+
+const last = document.createElement("span");
+
+last.textContent =
+rows[rows.length-1].date;
+
+labels.append(first,last);
+
+}
+
+}
+
+function render(data){
+
+const numbers = [
+"total_members",
+"new_members",
+"active_members",
+"total_tasks",
+"approved_tasks",
+"fraud_alerts"
+];
+
+numbers.forEach(key => {
+
+el(key).textContent =
+Number(data[key])||0;
+
+});
+
+[
+"gross_revenue",
+"platform_revenue",
+"member_rewards"
+].forEach(key => {
+
+el(key).textContent = money(data[key]);
+
+});
+
+el("periodText").textContent =
+"من " + data.start_date +
+" إلى " + data.end_date;
+
+document.querySelectorAll("[data-days]")
+.forEach(button => {
+
+button.classList.toggle(
+"selected",
+Number(button.dataset.days) === days
+);
+
+});
+
+const rows = data.daily_reports || [];
+
+drawChart(
+"membersChart",
+"membersLabels",
+rows,
+"members",
+"#d4af37"
+);
+
+drawChart(
+"revenueChart",
+"revenueLabels",
+rows,
+"revenue",
+"#22c55e"
+);
+
+el("membersSummary").textContent =
+"الأعضاء الجدد خلال الفترة: " +
+data.new_members;
+
+el("revenueSummary").textContent =
+"إجمالي الإيرادات: " +
+money(data.gross_revenue);
+
+const daily = el("daily");
+
+daily.replaceChildren();
+
+[...rows].reverse().forEach(row => {
+
+addRow(daily,[
+row.date,
+row.members,
+row.active,
+row.tasks,
+money(row.revenue),
+money(row.platform_share)
+]);
+
+});
+
+const providers = el("providers");
+
+providers.replaceChildren();
+
+const companies =
+data.provider_reports || [];
+
+if(!companies.length){
+
+const row = document.createElement("tr");
+
+const cell = document.createElement("td");
+
+cell.colSpan = 5;
+
+cell.textContent =
+"لا توجد إيرادات شركات مسواة خلال الفترة.";
+
+row.appendChild(cell);
+
+providers.appendChild(row);
+
+}else{
+
+companies.forEach(company => {
+
+addRow(providers,[
+company.provider,
+company.transactions,
+money(company.revenue),
+money(company.rewards),
+money(company.platform_share)
+]);
+
+});
+
+}
+
+el("updatedAt").textContent =
+"آخر تحديث: " +
+new Date(data.updated_at)
+.toLocaleString("ar-IQ",{
+timeZone:"Asia/Baghdad"
+});
+
+el("content").hidden = false;
+
+}
+
+async function loadReports(){
+
+if(busy) return;
+
+report = null;
+
+setBusy(true);
+
+message("جاري تحميل التقرير...");
+
+try{
+
+const {data:auth,error:authError} =
+await db.auth.getUser();
+
+if(authError) throw authError;
+
+if(!auth.user){
+
+location.replace("index.html");
+
+return;
+
+}
+
+const {data,error} = await db.rpc(
+"pp_admin_reports",
+{p_days:days}
+);
+
+if(error) throw error;
+
+if(!data ||
+!Array.isArray(data.daily_reports)){
+
+throw new Error("Invalid report");
+
+}
+
+authorized = true;
+
+render(data);
+
+report = data;
+
+message("✓ تم تحديث التقارير بنجاح");
+
+}catch(error){
+
+console.error(error);
+
+authorized = false;
+
+report = null;
+
+el("content").hidden = true;
+
+if(error?.code === "42501" ||
+error?.message?.includes("Access denied")){
+
+message(
+"⛔ هذه الصفحة مخصصة للإدارة فقط.",
+true
+);
+
+}else{
+
+message(
+"تعذر تحميل التقرير. أعد فتح الصفحة.",
+true
+);
+
+}
+
+}finally{
+
+setBusy(false);
+
+}
+
+}
+
+function csvCell(value){
+
+let text = String(value ?? "");
+
+if(/^[=+\-@\t\r\n]/.test(text)){
+text = "'" + text;
+}
+
+return '"' +
+text.replace(/"/g,'""') +
+'"';
+
+}
+
+function exportCSV(){
+
+if(!authorized || !report || busy) return;
+
+const rows = [[
+"التاريخ",
+"الأعضاء الجدد",
+"الحضور",
+"المهام",
+"الإيرادات USD",
+"حصة المنصة USD"
+]];
+
+report.daily_reports.forEach(row => {
+
+rows.push([
+row.date,
+row.members,
+row.active,
+row.tasks,
+row.revenue,
+row.platform_share
+]);
+
+});
+
+const csv = "\uFEFF" +
+rows.map(row =>
+row.map(csvCell).join(",")
+).join("\r\n");
+
+const blob = new Blob(
+[csv],
+{type:"text/csv;charset=utf-8;"}
+);
+
+const url = URL.createObjectURL(blob);
+
+const link = document.createElement("a");
+
+link.href = url;
+
+link.download =
+"PROFIT-PLUS-" +
+report.period +
+"DAYS-" +
+report.end_date +
+".csv";
+
+document.body.appendChild(link);
+
+link.click();
+
+link.remove();
+
+setTimeout(() =>
+URL.revokeObjectURL(url),1000
+);
+
+}
+
+document.querySelectorAll("[data-days]")
+.forEach(button => {
+
+button.onclick = () => {
+
+if(busy || !authorized) return;
+
+days = Number(button.dataset.days);
+
+loadReports();
+
+};
+
+});
+
+el("refreshBtn").onclick = loadReports;
+
+el("exportBtn").onclick = exportCSV;
+
+db.auth.onAuthStateChange(event => {
+
+if(event === "SIGNED_OUT"){
+
+authorized = false;
+
+report = null;
+
+el("content").hidden = true;
+
+location.replace("index.html");
+
+}
+
+});
+
+loadReports();
+
+</script>
+
+</body>
+</html>
