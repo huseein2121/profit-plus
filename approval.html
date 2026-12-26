@@ -3,215 +3,146 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PROFIT PLUS | حالة التسجيل</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+<meta name="theme-color" content="#0b1018">
+<title>PROFIT PLUS | حالة الحساب</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;padding:20px;
-background:#0b1018;color:white;
-font-family:Arial,Tahoma,sans-serif;
-text-align:center;
-}
-h1{color:#d4af37;margin-top:40px}
-.card{
-max-width:500px;margin:30px auto;
-background:#171c26;
-border:1px solid #665627;
-border-radius:22px;padding:25px;
-}
-.symbol{font-size:55px;margin:15px}
-h2{color:#d4af37}
-p{color:#a5acb8;line-height:1.9}
-button{
-width:100%;padding:15px;
-border:0;border-radius:12px;
-background:#d4af37;color:#111;
-font-size:15px;font-weight:bold;
-margin-top:12px;cursor:pointer;
-}
-button:disabled{opacity:.5}
-.secondary{
-background:#202632;color:#d4af37;
-border:1px solid #665627;
-}
-footer{font-size:12px;color:#888}
+[hidden]{display:none!important}
+body{margin:0;background:#0b1018;color:white;font-family:Arial,Tahoma,sans-serif;padding:24px 16px;text-align:center;line-height:1.8}
+main{max-width:430px;margin:30px auto}
+h1{font-size:30px;color:#d4af37}
+h2{font-size:22px;color:#e7c765}
+.card{background:#171c26;border:1px solid #665627;border-radius:22px;padding:22px 18px}
+#symbol{font-size:54px}
+p{color:#a5acb8;font-size:14px;overflow-wrap:anywhere}
+button{width:100%;background:#d4af37;color:#111;padding:14px;border:0;border-radius:12px;font:inherit;font-weight:bold;cursor:pointer;margin-top:10px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#202632;color:#e7c765;border:1px solid #665627}
+input{width:100%;background:#0b1018;color:white;font:inherit;padding:14px;border:1px solid #665627;border-radius:12px;margin:8px 0}
+.notice{background:#302b1c;color:#e7c765;padding:12px;border:1px solid #665627;border-radius:12px;font-size:13px}
+footer{color:#a5acb8;font-size:12px;margin-top:24px}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-
 <body>
-
+<main>
 <h1>PROFIT PLUS</h1>
-
-<div class="card">
-
-<div class="symbol" id="symbol">⏳</div>
-
+<section class="card">
+<div id="symbol">⏳</div>
 <h2 id="title">جاري التحقق من حسابك</h2>
-
-<p id="message" role="status">
-يرجى الانتظار...
-</p>
-
-<p id="note"></p>
-
-<button id="refresh">↻ تحديث حالة الطلب</button>
-
-<button class="secondary" id="logout">
-تسجيل الخروج
-</button>
-
-</div>
-
+<p id="message">يرجى الانتظار...</p>
+<form id="nameForm" hidden>
+<label for="fullName">الاسم الكامل</label>
+<input id="fullName" type="text" maxlength="100" minlength="2" required autocomplete="name" placeholder="اسمك الكامل">
+<p class="notice">سيُحفظ الاسم مرة واحدة. إذا احتجت إلى تصحيحه لاحقاً، تواصل مع الإدارة.</p>
+<button id="saveName" type="submit">حفظ الاسم</button>
+</form>
+<button id="refresh" type="button">↻ تحديث حالة الحساب</button>
+<button id="logout" type="button" class="secondary">تسجيل الخروج</button>
+<p id="status" role="status"></p>
+</section>
 <footer>PROFIT PLUS © 2026</footer>
-
+</main>
 <script>
-const db=window.supabase.createClient(
-"https://nrhmdcxcrextgderorqr.supabase.co",
-"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
-);
-
-const el=id=>document.getElementById(id);
-
-let busy=false;
-let leaving=false;
-
-async function check(){
-
-if(busy||leaving)return;
-
-busy=true;
-el("refresh").disabled=true;
-
-try{
-
-const auth=await db.auth.getUser();
-
-if(leaving)return;
-
-if(auth.error){
-
-if(auth.error.name==="AuthSessionMissingError"){
-
-location.replace("index.html");
-return;
-
+const $=id=>document.getElementById(id);
+let db=null,busy=false,leaving=false,canSetName=false;
+function status(text,error=false){
+ $("status").textContent=text;
+ $("status").style.color=error?"#f87171":"#4ade80";
 }
-
-throw auth.error;
-
+function setBusy(value){
+ busy=value;
+ $("refresh").disabled=value||leaving;
+ $("logout").disabled=value||leaving;
+ $("saveName").disabled=value||leaving||!canSetName;
 }
-
-if(!auth.data?.user){
-
-location.replace("index.html");
-return;
-
+function hideName(){
+ canSetName=false;
+ $("nameForm").hidden=true;
+ $("fullName").value="";
 }
-
-const {data,error}=await db.rpc(
-"pp_my_approval_status"
-);
-
-if(error)throw error;
-
-if(leaving)return;
-
-if(data?.status==="approved"){
-
-leaving=true;
-
-location.replace("dashboard.html");
-
-return;
-
+function go(page){leaving=true;hideName();setBusy(true);location.replace(page);}
+function show(symbol,title,message){
+ $("symbol").textContent=symbol;
+ $("title").textContent=title;
+ $("message").textContent=message;
 }
-
-el("note").textContent=data?.review_note||"";
-
-if(data?.status==="pending"){
-
-el("symbol").textContent="⏳";
-
-el("title").textContent="بانتظار موافقة الإدارة";
-
-el("message").textContent=
-"تم تسجيل حسابك. ستتمكن من استخدام المنصة بعد موافقة الإدارة.";
-
-}else if(data?.status==="rejected"){
-
-el("symbol").textContent="❌";
-
-el("title").textContent="تم رفض طلب التسجيل";
-
-el("message").textContent=
-"لم تتم الموافقة على طلب حسابك.";
-
-}else{
-
-throw Error("Invalid status");
-
+async function check(quiet=false){
+ if(!db||busy||leaving)return;
+ setBusy(true);
+ if(!quiet)status("جاري تحديث حالة الحساب...");
+ try{
+  const auth=await db.auth.getUser();
+  if(auth.error){
+   if(auth.error.name==="AuthSessionMissingError"){go("index.html");return;}
+   throw auth.error;
+  }
+  if(!auth.data?.user){go("index.html");return;}
+  const {data,error}=await db.rpc("pp_my_approval_status");
+  if(error)throw error;
+  if(!data||!["pending","approved","rejected"].includes(data.status)){
+   throw new Error("Invalid registration status");
+  }
+  if(data.status==="rejected"){
+   hideName();
+   show("⛔","طلب التسجيل مرفوض","لم تتم الموافقة على حسابك. "+(data.review_note||"تواصل مع الإدارة للاستفسار."));
+  }else if(data.name_required===true){
+   canSetName=true;
+   $("nameForm").hidden=false;
+   show("👤","أكمل اسمك الكامل","لحفظ اسمك ضمن ملف العضوية، اكتب اسمك الصحيح.");
+  }else if(data.name_required!==false){
+   throw new Error("Missing name status");
+  }else if(data.status==="approved"){
+   go("dashboard.html");return;
+  }else{
+   hideName();
+   show("⏳","بانتظار موافقة الإدارة","تم استلام طلبك. سيتم فتح حسابك بعد الموافقة عليه. يمكنك تحديث الحالة هنا.");
+  }
+  status("");
+ }catch(error){
+  console.error(error);
+  canSetName=false;$("nameForm").hidden=true;
+  show("⚠️","تعذر التحقق من الحساب","لم يتم تأكيد حالة الحساب. حاول تحديثها مرة أخرى.");
+  status("تعذر الاتصال أو قراءة حالة التسجيل.",true);
+ }finally{if(!leaving)setBusy(false);}
 }
-
-}catch(e){
-
-console.error(e);
-
-el("symbol").textContent="⚠️";
-
-el("title").textContent="تعذر التحقق";
-
-el("message").textContent=
-"تحقق من اتصال الإنترنت وحاول مجدداً.";
-
-}finally{
-
-busy=false;
-el("refresh").disabled=false;
-
-}
-
-}
-
-el("refresh").onclick=check;
-
-el("logout").onclick=async()=>{
-
-leaving=true;
-el("logout").disabled=true;
-
-try{
-
-const {error}=await db.auth.signOut({
-scope:"local"
-});
-
-if(error)throw error;
-
-location.replace("index.html");
-
-}catch(e){
-
-leaving=false;
-el("logout").disabled=false;
-
-el("message").textContent=
-"تعذر تسجيل الخروج. حاول مجدداً.";
-
-}
-
+$("nameForm").onsubmit=async event=>{
+ event.preventDefault();
+ if(!db||busy||leaving||!canSetName)return;
+ const name=$("fullName").value.trim();
+ if(name.length<2||name.length>100||/[\u0000-\u001f\u007f-\u009f]/.test(name)){
+  status("اكتب اسمك الصحيح من حرفين إلى 100 حرف.",true);return;
+ }
+ if(!confirm("هل أنت متأكد من الاسم؟ لن تتمكن من تغييره بنفسك بعد الحفظ."))return;
+ setBusy(true);status("جاري حفظ الاسم...");
+ let saved=false;
+ try{
+  const {data,error}=await db.rpc("pp_set_my_name",{p_name:name});
+  if(error)throw error;
+  if(data!==true)throw new Error("Name not saved");
+  saved=true;hideName();status("تم حفظ الاسم.");
+ }catch(error){console.error(error);status("تعذر حفظ الاسم. حدّث حالة الحساب قبل المحاولة مجدداً.",true)}
+ finally{setBusy(false);}
+ if(saved)await check();
 };
-
-setInterval(()=>{
-
-if(!document.hidden)check();
-
-},30000);
-
-check();
-
+$("refresh").onclick=()=>check();
+$("logout").onclick=async()=>{
+ if(!db||busy||leaving)return;
+ setBusy(true);
+ try{
+  const {error}=await db.auth.signOut({scope:"local"});
+  if(error)throw error;
+  go("index.html");
+ }catch(error){console.error(error);status("تعذر تسجيل الخروج. حاول مرة أخرى.",true);setBusy(false);}
+};
+try{
+ db=window.supabase.createClient(
+  "https://nrhmdcxcrextgderorqr.supabase.co",
+  "sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+ );
+ check();
+ setInterval(()=>{if(!document.hidden)check(true)},30000);
+}catch(error){console.error(error);status("تعذر الاتصال بالخادم. أعد تحميل الصفحة.",true);}
 </script>
 </body>
 </html>
