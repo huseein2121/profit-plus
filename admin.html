@@ -211,7 +211,7 @@ footer{text-align:center;color:#a5acb8;font-size:12px;padding:20px}
 
 <section class="card">
 
-<h2>⚙️ أقسام الإدارة</h2>
+<h2>🎯 إدارة النشاط</h2><div class="grid"><div class="stat"><small>مهام تدريبية منشورة</small><strong class="num" id="training_published">—</strong></div><div class="stat"><small>طلبات تدريب معلقة</small><strong class="num" id="training_pending">—</strong></div><div class="stat"><small>إعلانات داخلية منشورة</small><strong class="num" id="announcement_count">—</strong></div><div class="stat"><small>طلبات دعم معلقة</small><strong class="num" id="support_pending">—</strong></div></div><div class="grid services"><a class="service" href="admin-tasks.html"><span>📝</span>إدارة المهام</a><a class="service" href="admin-announcements.html"><span>📢</span>إدارة الإعلانات</a></div></section><section class="card"><h2>⚙️ أقسام الإدارة</h2>
 
 <div class="grid services">
 
@@ -358,7 +358,7 @@ $("content").hidden=true;
 ...counts,
 ...amounts,
 "providers",
-"unread"
+"unread","training_published","training_pending","announcement_count","support_pending"
 ].forEach(id=>put(id,"—"));
 
 status("جاري التحقق من صلاحية المدير...");
@@ -459,7 +459,8 @@ const results=await Promise.allSettled([
 
 db.rpc("pp_get_active_providers"),
 
-db.rpc("pp_unread_notifications")
+db.rpc("pp_unread_notifications"),
+ db.rpc("pp_v6_admin_extra_stats")
 
 ]);
 
@@ -498,6 +499,11 @@ failed=true;
 
 }
 
+const extra=results[2];
+for(const id of ["training_published","training_pending","announcement_count","support_pending"]){
+ const v=extra.status==="fulfilled"&&!extra.value.error?count(extra.value.data?.[id]):"—";
+ put(id,v);if(v==="—")failed=true;
+}
 status(
 
 failed

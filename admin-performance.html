@@ -331,9 +331,8 @@ id="loadMore" hidden>
 </button>
 
 <div class="notice">
-التقييم مستقل عن قيمة الاشتراك.
-الحضور والاستمرارية خلال آخر 30 يوماً،
-ودرجة المهام الأساسية تبقى بعد إكمالها.
+العضوية مجانية والتقييم يعتمد على النشاط.
+التقييم خلال آخر 30 يوماً: الحضور 40، المهام المعتمدة 40، والاستمرارية 20. لا مكافآت مالية مرتبطة بالتقييم.
 التقييم لا يمثل رصيداً مالياً أو قرار توظيف.
 الإحصاءات والبحث تخص الأعضاء المحملين فقط.
 </div>
@@ -458,8 +457,8 @@ details.append(
 detail("أيام الحضور",
 bounded(m.attendance_days,30)+"/30"),
 
-detail("المهام الأساسية",
-bounded(m.completed_tasks,3)+"/3"),
+detail("المهام المعتمدة",
+Math.max(0,Number(m.completed_tasks)||0)),
 
 detail("أطول استمرارية",
 bounded(m.longest_streak,30)+" يوم")
@@ -471,7 +470,7 @@ card.append(
 scoreLine("الحضور اليومي",
 m.attendance_score,40),
 
-scoreLine("المهام الأساسية",
+scoreLine("المهام المعتمدة",
 m.task_score,40),
 
 scoreLine("الانضباط",
@@ -637,7 +636,7 @@ return;
 const nextOffset = reset ? 0 : offset;
 
 const {data,error} =
-await client.rpc("pp_admin_performance",{
+await client.rpc("pp_v6_admin_performance",{
 p_offset:nextOffset
 });
 

@@ -167,6 +167,7 @@ const groups=[
 ["🏠","الرئيسية","dashboard.html"],
 ["👤","حسابي","profile.html"],
 ["🔔","الإشعارات","notifications.html"],
+["📢","إعلانات الإدارة","announcements.html"],
 ["🏆","مستوى العضوية","performance.html"]]],
 
 ["مركز العمل",[
@@ -174,6 +175,7 @@ const groups=[
 ["📊","الاستبيانات","surveys.html"],
 ["📋","المهام اليومية","practice.html"],
 ["📝","المهام العامة","tasks.html"],
+["🎯","المهام التدريبية","training.html"],
 ["📢","الإعلانات","ads.html"],
 ["📅","الحضور","daily.html"],
 ["🎁","المكافآت","rewards.html"]]],
@@ -199,6 +201,8 @@ const admins=[
 ["💰","الإيرادات","admin-revenue.html"],
 ["🏢","الشركات","admin-providers.html"],
 ["🔔","الإشعارات","admin-notifications.html"],
+["📝","إدارة المهام","admin-tasks.html"],
+["📢","إدارة الإعلانات","admin-announcements.html"],
 ["📁","سجل الإيداعات السابق","admin-deposits.html"],
 ["📤","السحوبات","admin-withdrawals.html"],
 ["👥","الأعضاء","admin-members.html"],
@@ -384,7 +388,7 @@ return
 
  rewards(uid),
 
- db.rpc("pp_get_member_score"),
+ db.rpc("pp_v6_member_activity"),
 
  db.rpc("pp_unread_notifications")
 

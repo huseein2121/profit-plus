@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS | 📝 إدارة المهام</title>
+<link rel="stylesheet" href="v6.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="v6.js" defer></script></head>
+<body data-page="admin-tasks">
+<header><div class="logo">PROFIT PLUS</div><a class="back" href="admin.html">رجوع ←</a></header>
+<main><section class="card hero"><h1>📝 إدارة المهام</h1><p class="note">أنشئ المهام التدريبية وراجع المشاركات. المسودات المالية خاصة بالإدارة ولا يمكن نشرها أو دفع مكافآت منها.</p><button id="refresh" class="secondary">↻ تحديث البيانات</button><p id="status" class="status" role="status">جاري التحقق...</p></section>
+<div id="content" hidden><section class="card"><h2>ملخص المهام</h2><div class="grid"><div class="stat"><small>التدريبية المنشورة</small><strong class="value" id="published">—</strong></div><div class="stat"><small>المسودات</small><strong class="value" id="drafts">—</strong></div><div class="stat"><small>مشاركات معلقة</small><strong class="value" id="pending">—</strong></div><div class="stat"><small>مشاركات معتمدة</small><strong class="value" id="approved">—</strong></div><div class="stat"><small>طلبات مالية سابقة معلقة</small><strong class="value" id="financial_pending">—</strong></div></div></section><section class="card"><h2>إنشاء مهمة أو تعديل مسودة</h2><form id="taskForm"><input id="editId" type="hidden"><label for="title">عنوان المهمة</label><input id="title" required minlength="3" maxlength="150">
+<label for="description">وصف المهمة والدليل المطلوب</label><textarea id="description" required minlength="10" maxlength="3000"></textarea>
+<label for="taskKind">نوع المهمة</label><select id="taskKind"><option value="training">تدريبية — بدون مقابل مالي</option><option value="funded_draft">مسودة مهمة مالية مستقبلية</option></select>
+<label for="reward">المكافأة المقترحة بالدولار (للمسودة المالية فقط)</label><input id="reward" type="number" min="0" max="1000000" step="0.000001" value="0">
+<button type="submit" class="secondary">حفظ مسودة</button><button id="publish" type="submit">نشر المهمة التدريبية</button><button id="cancel" class="secondary" type="button">إلغاء التعديل</button></form></section><section class="card"><h2>مراجعة المشاركات التدريبية</h2><p class="note">أقدم 50 طلباً؛ القبول لا يغيّر الأرصدة.</p><div id="queue"></div></section><section class="card"><h2>سجل المهام</h2><div id="rows"></div><div class="grid"><button id="prev" class="secondary">السابق</button><button id="next" class="secondary">التالي</button></div><p class="status" id="pageNumber"></p></section></div></main><footer>PROFIT PLUS © 2026</footer></body></html>

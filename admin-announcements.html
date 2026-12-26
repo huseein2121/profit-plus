@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS | 📢 إدارة الإعلانات الداخلية</title>
+<link rel="stylesheet" href="v6.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="v6.js" defer></script></head>
+<body data-page="admin-announcements">
+<header><div class="logo">PROFIT PLUS</div><a class="back" href="admin.html">رجوع ←</a></header>
+<main><section class="card hero"><h1>📢 إدارة الإعلانات الداخلية</h1><p class="note">انشر إعلانات للأعضاء أو احفظها كمسودة خاصة بالإدارة. لا ترسل هذه الصفحة رسائل بريدية.</p><button id="refresh" class="secondary">↻ تحديث البيانات</button><p id="status" class="status" role="status">جاري التحقق...</p></section>
+<div id="content" hidden><section class="card"><h2>الإحصاءات</h2><div class="grid"><div class="stat"><small>منشورة</small><strong class="value" id="published">—</strong></div><div class="stat"><small>مسودات</small><strong class="value" id="drafts">—</strong></div></div></section><section class="card"><h2>إعلان جديد أو تعديل مسودة</h2><form id="announcementForm"><input type="hidden" id="editId"><label for="title">العنوان</label><input id="title" required minlength="3" maxlength="150"><label for="bodyText">محتوى الإعلان</label><textarea id="bodyText" required minlength="5" maxlength="3000"></textarea><label for="kind">النوع</label><select id="kind"><option value="info">عام</option><option value="important">مهم</option></select><button type="submit" class="secondary">حفظ مسودة</button><button type="submit" id="publish">نشر للأعضاء</button><button type="button" id="cancel" class="secondary">إلغاء التعديل</button></form></section><section class="card"><h2>سجل الإعلانات</h2><div id="rows"></div><div class="grid"><button id="prev" class="secondary">السابق</button><button id="next" class="secondary">التالي</button></div><p class="status" id="pageNumber"></p></section></div></main><footer>PROFIT PLUS © 2026</footer></body></html>
