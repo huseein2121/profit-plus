@@ -1,0 +1,23 @@
+/* PROFIT PLUS HUB — shared visual identity */
+:root{--gold:#e4c66b;--bg:#0e111b;--card:#191e29;--muted:#aeb7c6;--light:#f4d784;color-scheme:dark}
+body{background:#0e111b!important;color:#f3f1eb;font-family:system-ui,Arial,Tahoma,sans-serif!important;line-height:1.7;min-height:100vh}
+body.pp-has-nav{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+main{width:100%;box-sizing:border-box}
+body:not(.pp-hub) header:not(.hero){background:#131923;border-color:#303846}
+.logo,.brand{color:#e4c66b!important;letter-spacing:.6px}
+h1,h2,h3{color:#e4c66b}h1{font-size:clamp(23px,5.5vw,34px)}
+.card,.panel,.stat,.service,.entry,.provider,.feature,.balance-card{background:#191e29;border:1px solid #303846;border-radius:20px;box-shadow:none}
+.hero,.card.hero,.wallet,.balance-card{background:radial-gradient(ellipse at 0 0,#574526 0,transparent 65%),linear-gradient(135deg,#242631,#141a24)!important;border:1px solid #63512f!important;border-radius:24px}
+.note,.muted,.status,small{color:#aeb7c6}
+.value,.money,.points,.amount,.stat-value{color:#e9ca73}
+button,.action,.btn{border-radius:13px;font-family:inherit}
+button:not(:disabled):not(.secondary):not(.danger):not(.icon):not(.menu-btn):not(.back):not(.refresh):not([aria-pressed]):not(.close){background:#e0bc60;color:#17130a}
+.secondary,.back,.refresh,.icon{background:#1a202b;color:#e4c66b;border:1px solid #51462d;border-radius:12px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:#101620;color:#f3f1eb;border:1px solid #414957;border-radius:12px;font-family:inherit;max-width:100%}
+:focus-visible{outline:2px solid #e4c66b;outline-offset:3px}
+.badge,.demo{background:#302b22;color:#e4c66b;border-color:#665433;border-radius:30px}
+.notice{border-color:#63512f;border-radius:13px}
+.pp-nav{position:fixed!important;inset:auto 0 0!important;width:100%!important;max-width:none!important;display:flex!important;flex-direction:row!important;justify-content:space-around;align-items:center;gap:0!important;margin:0!important;padding:10px 4px calc(10px + env(safe-area-inset-bottom))!important;background:#131923!important;border:0!important;border-top:1px solid #343d4b!important;z-index:90!important;box-sizing:border-box;overflow:visible!important}
+.pp-nav a{display:flex!important;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:auto!important;min-width:0;margin:0!important;padding:4px 0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#b4bdcb!important;text-decoration:none!important;font-size:11px!important;font-weight:500!important;line-height:1.5;text-align:center!important}
+.pp-nav a[aria-current=page]{color:#e4c66b!important}.pp-nav svg{width:23px;height:23px;stroke:#e4c66b;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:420px){.card,.panel{padding:15px}.grid>*{min-width:0;overflow-wrap:anywhere}}

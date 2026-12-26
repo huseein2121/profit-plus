@@ -56,8 +56,9 @@ dialog::backdrop{background:#000b}
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="pwa.js" defer></script>
 
+<link rel="stylesheet" href="pp-theme.css?v=1">
 </head>
-<body>
+<body class="pp-has-nav">
 </head>
 <body>
 
@@ -144,15 +145,7 @@ PROFIT PLUS © 2026
 <button class="action secondary" data-panel="terms">الشروط والأحكام</button>
 </footer>
 
-<div class="bottom-nav">
-<a class="active" href="dashboard.html"><span>🏠</span>الرئيسية</a>
-<a href="work-center.html"><span>💼</span>العمل</a>
-<a href="hub.html"><span>🌐</span>مركز الشركات HUB</a>
-<a href="surveys.html"><span>📊</span>الاستبيانات</a>
-<a href="rewards.html"><span>🎁</span>المكافآت</a>
-<a href="referral.html"><span>👥</span>الإحالات</a>
-<a href="profile.html"><span>👤</span>حسابي</a>
-</div>
+
 
 <dialog id="panel">
 <h3 id="panelTitle"></h3>
@@ -601,5 +594,6 @@ status("تعذر الاتصال بالخادم.",true)
 }
 
 </script>
+<nav class="pp-nav" aria-label="التنقل الرئيسي"><a href="dashboard.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11H3z"/><path d="M9 21v-7h6v7"/></svg><span>الرئيسية</span></a><a href="hub.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 9-9 9-9-9z"/><path d="m12 8 4 4-4 4-4-4z"/></svg><span>الشركات</span></a><a href="work-center.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>العمل</span></a><a href="wallet.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M21 10h-6v5h6"/></svg><span>المحفظة</span></a></nav>
 </body>
 </html>
