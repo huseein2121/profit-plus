@@ -1,1 +1,841 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PROFIT PLUS - الاستبيانات</title><style>*{box-sizing:border-box}body{margin:0;background:#0b1018;color:#fff;font-family:Arial,sans-serif;line-height:1.8}main{max-width:600px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center;gap:12px}h1,h2,h3,strong{color:#d4af37}h1{font-size:22px}h2{font-size:24px}.card{background:#171c26;border:1px solid #34333a;border-radius:18px;padding:20px;margin:16px 0}.status{background:#302b1c;color:#f0d478;border-radius:12px;padding:12px}p{color:#c4c8d0}a{color:#d4af37}button{width:100%;padding:14px;border:0;border-radius:12px;background:#292f39;color:#c4c8d0;font-size:16px}footer{text-align:center;color:#a9adb7;font-size:13px}</style></head><body><main><header><h1>PROFIT PLUS</h1><a href="dashboard.html">الرئيسية</a></header><h2>الاستبيانات المدفوعة</h2><p>شارك برأيك في الاستبيانات المؤهلة عند توفرها.</p><section class="card"><h3>CPX Research</h3><div class="status">قريباً — طلب الشراكة قيد المراجعة</div><p>لم يتم تفعيل الاستبيانات أو المكافآت بعد. بعد الموافقة والربط والاختبار ستظهر الاستبيانات المتاحة حسب الأهلية.</p><button disabled>الاستبيانات غير متاحة حالياً</button></section><section class="card"><h3>كيف يعمل النظام؟</h3><p>اختر استبياناً متاحاً، وأجب بصدق، وانتظر تأكيد الشريك قبل إضافة أي مكافأة. لا توجد أرباح مضمونة ولا يلزم شراء باقة للمشاركة.</p><p>لا تستخدم حسابات متعددة أو بيانات غير صحيحة.</p></section><footer>PROFIT PLUS — صفحة تمهيدية</footer></main></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS | الاستبيانات V2</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+--bg:#0b1018;
+--card:#171c26;
+--gold:#d4af37;
+--muted:#a5acb8;
+--green:#4ade80;
+--border:#303744;
+}
+body{
+margin:0;background:var(--bg);
+color:#fff;font-family:Arial,Tahoma,sans-serif;
+padding-bottom:90px;
+}
+header{
+position:sticky;top:0;z-index:100;
+background:#101620;padding:16px;
+border-bottom:1px solid #665627;
+display:flex;align-items:center;
+justify-content:space-between;
+}
+.logo{
+font-size:22px;font-weight:bold;color:var(--gold);
+}
+.logo small{
+display:block;color:var(--muted);
+font-size:10px;margin-top:5px;
+}
+.back{
+background:#202632;color:var(--gold);
+border:1px solid #665627;
+padding:12px;border-radius:12px;
+text-decoration:none;font-size:12px;
+}
+main{
+max-width:1000px;margin:auto;padding:16px;
+}
+.hero{
+background:linear-gradient(135deg,#30291b,#171c26);
+border:1px solid #665627;
+padding:22px;border-radius:22px;
+}
+h1,h2,h3{color:var(--gold)}
+h1{font-size:24px;margin:16px 0 10px}
+h2{font-size:18px;margin:25px 0 12px}
+h3{font-size:17px;margin:0 0 10px}
+p{color:var(--muted);font-size:13px;line-height:1.9}
+.badge{
+display:inline-block;background:#302b1c;
+border:1px solid #665627;color:#f0d478;
+border-radius:25px;padding:7px 12px;
+font-size:11px;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;margin:15px 0;
+}
+.card,.stat,.company,.empty{
+background:var(--card);border:1px solid var(--border);
+padding:18px;border-radius:18px;
+}
+.stat{text-align:center;min-width:0}
+.stat-icon{
+font-size:28px;margin-bottom:10px;
+}
+.label{
+color:var(--muted);font-size:12px;
+line-height:1.8;
+}
+.value{
+color:#f0d478;font-weight:bold;
+font-size:26px;margin-top:10px;
+overflow-wrap:anywhere;
+}
+.green{color:var(--green)}
+.money{direction:ltr}
+.full{grid-column:1/-1}
+.reward-card{
+background:linear-gradient(135deg,#30291b,#171c26);
+border:1px solid #8d7534;
+margin:16px 0;text-align:center;
+}
+.reward-total{
+color:#4ade80;font-size:36px;
+font-weight:bold;margin:18px 0;
+direction:ltr;overflow-wrap:anywhere;
+}
+.action{
+display:block;width:100%;padding:14px;
+border:0;border-radius:12px;
+background:linear-gradient(135deg,#f0d478,#b89027);
+color:#111;font-size:14px;font-weight:bold;
+cursor:pointer;text-align:center;
+text-decoration:none;margin-top:12px;
+}
+.action:disabled{opacity:.5;cursor:not-allowed}
+.secondary{
+background:#202632;border:1px solid #665627;
+color:var(--gold);
+}
+.notice{
+background:#2b261b;border:1px solid #665627;
+border-radius:14px;padding:15px;color:#e7c765;
+font-size:12px;line-height:1.9;margin:15px 0;
+}
+.company{margin-bottom:12px}
+.empty{text-align:center;padding:30px 15px}
+.empty-icon{font-size:40px;margin-bottom:15px}
+.step{
+border-bottom:1px solid var(--border);
+padding:12px 0;color:#d1d5db;
+font-size:13px;line-height:1.8;
+}
+.step:last-child{border-bottom:0}
+#status{
+text-align:center;padding-top:14px;
+font-size:12px;line-height:1.8;
+color:var(--muted);
+}
+#updated{
+text-align:center;color:var(--muted);
+font-size:11px;margin-top:20px;
+}
+footer{
+text-align:center;color:var(--muted);
+font-size:11px;padding:25px;line-height:2;
+}
+.bottom-nav{
+position:fixed;bottom:0;left:0;right:0;z-index:100;
+background:#131923;border-top:1px solid #51452a;
+display:flex;padding:12px 3px;
+padding-bottom:calc(12px + env(safe-area-inset-bottom));
+}
+.bottom-nav a{
+flex:1;text-align:center;color:var(--muted);
+text-decoration:none;font-size:10px;
+}
+.bottom-nav span{
+display:block;font-size:23px;margin-bottom:5px;
+}
+.bottom-nav .active{color:var(--gold)}
+@media(min-width:750px){
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+PROFIT PLUS
+<small>SMART SURVEY CENTER</small>
+</div>
+
+<a class="back" href="dashboard.html">
+🏠 الرئيسية
+</a>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+<span class="badge">● المرحلة التجريبية</span>
+
+<h1>📊 مركز الاستبيانات الذكي</h1>
+
+<p>
+شارك برأيك في الاستبيانات المؤهلة
+بعد اعتماد الشركات وإكمال الربط.
+</p>
+
+<button class="action secondary" id="refresh">
+↻ تحديث الاستبيانات
+</button>
+
+<div id="status" role="status">
+جاري التحقق من الحساب...
+</div>
+
+</section>
+
+<div id="content" hidden>
+
+<section class="card reward-card">
+
+<div class="label">
+إجمالي حصتي من الاستبيانات المسواة
+</div>
+
+<div class="reward-total" id="settledReward">
+—
+</div>
+
+<div class="grid">
+
+<div class="stat">
+<div class="label">مكافآت معلقة</div>
+<div class="value money" id="pendingReward">—</div>
+</div>
+
+<div class="stat">
+<div class="label">معتمدة غير مسواة</div>
+<div class="value money" id="approvedReward">—</div>
+</div>
+
+</div>
+
+<p>
+هذه إحصاءات الاستبيانات المسجلة، وليست رصيداً
+متاحاً للسحب بالضرورة.
+</p>
+
+</section>
+
+<h2>📈 إحصاءات استبياناتي</h2>
+
+<div class="grid">
+
+<div class="stat">
+<div class="stat-icon">🏢</div>
+<div class="label">شركات الاستبيانات المفعلة</div>
+<div class="value" id="providersCount">—</div>
+</div>
+
+<div class="stat">
+<div class="stat-icon">⏳</div>
+<div class="label">بانتظار التأكيد</div>
+<div class="value" id="pendingCount">—</div>
+</div>
+
+<div class="stat">
+<div class="stat-icon">✅</div>
+<div class="label">معتمدة غير مسواة</div>
+<div class="value green" id="approvedCount">—</div>
+</div>
+
+<div class="stat">
+<div class="stat-icon">💰</div>
+<div class="label">الاستبيانات المسواة</div>
+<div class="value green" id="settledCount">—</div>
+</div>
+
+</div>
+
+<div class="notice">
+
+🔒 الاستبيانات المالية غير متاحة حالياً.
+لا يتطلب التسجيل إيداع أموال أو شراء باقة.
+تخضع المكافآت لتأكيد الشركاء والتسوية الفعلية.
+
+</div>
+
+<h2>🏢 شركات الاستبيانات المفعلة</h2>
+
+<div id="companies"></div>
+
+<h2>كيف يعمل النظام؟</h2>
+
+<section class="card">
+
+<div class="step">
+🔍 اختر استبياناً مؤهلاً عند توفره.
+</div>
+
+<div class="step">
+📝 أجب عن الأسئلة بصدق.
+</div>
+
+<div class="step">
+⏳ انتظر تأكيد الشركة.
+</div>
+
+<div class="step">
+✅ تابع حالة المكافأة المسجلة.
+</div>
+
+<div class="step">
+🛡️ لا تستخدم حسابات متعددة أو بيانات غير صحيحة.
+</div>
+
+</section>
+
+<a class="action secondary" href="work-center.html">
+💼 العودة إلى مركز العمل
+</a>
+
+<a class="action secondary" href="support.html">
+🎧 التواصل مع الدعم الفني
+</a>
+
+<div id="adminSection" hidden>
+
+<h2>⚙️ إدارة الاستبيانات</h2>
+
+<a class="action secondary"
+href="admin-providers.html">
+🏢 إدارة الشركات
+</a>
+
+<a class="action secondary"
+href="admin-revenue.html">
+💰 إدارة الإيرادات
+</a>
+
+<a class="action secondary"
+href="admin-reports.html">
+📊 التقارير الذكية
+</a>
+
+</div>
+
+<div id="updated"></div>
+
+</div>
+
+</main>
+
+<footer>
+<strong style="color:#d4af37">
+PROFIT PLUS
+</strong>
+<p>جميع الحقوق محفوظة © 2026</p>
+Smart Survey Center V2
+</footer>
+
+<div class="bottom-nav">
+
+<a href="dashboard.html">
+<span>🏠</span>الرئيسية
+</a>
+
+<a href="work-center.html">
+<span>💼</span>العمل
+</a>
+
+<a class="active" href="surveys.html">
+<span>📊</span>الاستبيانات
+</a>
+
+<a href="rewards.html">
+<span>🎁</span>المكافآت
+</a>
+
+<a href="profile.html">
+<span>👤</span>حسابي
+</a>
+
+</div>
+<script>
+"use strict";
+
+const el=id=>document.getElementById(id);
+
+let db=null;
+let currentUser=null;
+let loading=false;
+let leaving=false;
+
+function put(id,value){
+el(id).textContent=value??"—";
+}
+
+function status(message,error=false){
+
+put("status",message);
+
+el("status").style.color=
+error?"#f87171":"#a5acb8";
+
+}
+
+function timed(p,ms=20000){
+
+let timer;
+
+return Promise.race([
+
+Promise.resolve(p),
+
+new Promise((_,reject)=>{
+
+timer=setTimeout(()=>{
+reject(Error("Connection timeout"));
+},ms);
+
+})
+
+]).finally(()=>clearTimeout(timer));
+
+}
+
+function money(value){
+
+if(value==null||value===""||
+!Number.isFinite(Number(value))||
+Number(value)<0)return "—";
+
+return new Intl.NumberFormat("en-US",{
+
+style:"currency",
+
+currency:"USD",
+
+minimumFractionDigits:2,
+
+maximumFractionDigits:6
+
+}).format(Number(value));
+
+}
+
+function count(value){
+
+if(value==null||value==="")return "—";
+
+const n=Number(value);
+
+return Number.isSafeInteger(n)&&n>=0
+?n:"—";
+
+}
+
+try{
+
+db=window.supabase.createClient(
+
+"https://nrhmdcxcrextgderorqr.supabase.co",
+
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+
+);
+
+}catch(e){
+
+status("تعذر الاتصال بالخادم.",true);
+console.error(e);
+
+}
+
+function create(tag,text,className){
+
+const node=document.createElement(tag);
+
+node.textContent=text;
+
+if(className){
+node.className=className;
+}
+
+return node;
+
+}
+
+function emptyState(error=false){
+
+const card=document.createElement("div");
+
+card.className="empty";
+
+card.append(
+
+create("div",
+error?"⚠️":"⏳",
+"empty-icon"),
+
+create("h3",
+error
+?"تعذر تحميل الشركات"
+:"الاستبيانات قيد التجهيز"),
+
+create("p",
+error
+?"حاول تحديث الصفحة مجدداً."
+:"لا توجد شركات استبيانات مفعلة حالياً. ستظهر الشركات بعد اعتمادها وتجهيز الربط.")
+
+);
+
+el("companies").append(card);
+
+}
+
+function renderProvider(provider){
+
+const card=document.createElement("div");
+
+card.className="company";
+
+card.append(
+
+create("h3",provider.name||"شركة استبيانات"),
+
+create("span","مفعلة حسب السجل","badge"),
+
+create("p","استبيانات"),
+
+create("div",
+"الاستبيانات المالية غير متاحة حالياً.",
+"notice")
+
+);
+
+el("companies").append(card);
+
+}
+
+function clearPage(){
+
+currentUser=null;
+
+el("content").hidden=true;
+
+el("adminSection").hidden=true;
+
+el("companies").replaceChildren();
+
+[
+"providersCount",
+"pendingCount",
+"approvedCount",
+"settledCount",
+"pendingReward",
+"approvedReward",
+"settledReward",
+"updated"
+].forEach(id=>put(id,"—"));
+
+}
+
+function goLogin(){
+
+leaving=true;
+
+clearPage();
+
+location.replace("index.html");
+
+}
+
+function pick(data,...keys){
+
+for(const key of keys){
+
+if(data?.[key]!=null){
+return data[key];
+}
+
+}
+
+return null;
+
+}
+
+async function loadSurveys(){
+
+if(loading||leaving)return;
+
+if(!db){
+
+status(
+"تعذر الاتصال. أعد تحميل الصفحة.",
+true
+);
+
+return;
+
+}
+
+loading=true;
+
+el("refresh").disabled=true;
+
+el("adminSection").hidden=true;
+
+status("جاري تحديث الاستبيانات...");
+
+try{
+
+const auth=await timed(db.auth.getUser());
+
+if(leaving)return;
+
+if(auth.error){
+
+if(auth.error.name==="AuthSessionMissingError"){
+
+goLogin();
+return;
+
+}
+
+throw auth.error;
+
+}
+
+if(!auth.data?.user){
+
+goLogin();
+return;
+
+}
+
+const user=auth.data.user;
+
+if(currentUser&&currentUser.id!==user.id){
+
+clearPage();
+
+}
+
+currentUser=user;
+
+const id=user.id;
+
+const results=await Promise.allSettled([
+
+timed(
+db.rpc("pp_get_active_providers")
+),
+
+timed(
+db.rpc("pp_get_my_survey_stats")
+),
+
+timed(
+db.rpc("is_admin")
+)
+
+]);
+
+if(leaving||currentUser?.id!==id)return;
+
+function result(index){
+
+const r=results[index];
+
+return r.status==="fulfilled"&&!r.value?.error
+?r.value:null;
+
+}
+
+const providers=result(0)?.data;
+
+el("companies").replaceChildren();
+
+if(Array.isArray(providers)){
+
+const surveyProviders=providers.filter(p=>
+p&&
+p.is_active!==false&&
+["surveys","survey"].includes(p.category)
+);
+
+put("providersCount",surveyProviders.length);
+
+if(surveyProviders.length===0){
+
+emptyState();
+
+}else{
+
+surveyProviders.forEach(renderProvider);
+
+}
+
+}else{
+
+put("providersCount","—");
+
+emptyState(true);
+
+}
+
+const response=result(1)?.data;
+
+const s=Array.isArray(response)
+?response[0]:response;
+
+const fields={
+
+pendingCount:count(
+pick(s,"pending_count","pending_surveys")
+),
+
+approvedCount:count(
+pick(s,"approved_count","approved_surveys")
+),
+
+settledCount:count(
+pick(s,"settled_count","settled_surveys")
+),
+
+pendingReward:money(
+pick(s,"pending_reward_usd","pending_rewards_usd","pending_rewards")
+),
+
+approvedReward:money(
+pick(s,"approved_reward_usd","approved_rewards_usd","approved_rewards")
+),
+
+settledReward:money(
+pick(s,"settled_reward_usd","settled_rewards_usd","settled_rewards")
+)
+
+};
+
+Object.entries(fields).forEach(([key,value])=>{
+
+put(key,value);
+
+});
+
+el("adminSection").hidden=
+result(2)?.data!==true;
+
+el("content").hidden=false;
+
+const failed=results.some(r=>
+
+r.status==="rejected"||
+Boolean(r.value?.error)
+
+)||!Array.isArray(providers)||
+Object.values(fields).includes("—");
+
+status(
+
+failed
+
+?"تعذر تحميل بعض الإحصاءات. حاول التحديث."
+
+:"✓ تم تحديث الاستبيانات بنجاح",
+
+failed
+
+);
+
+put("updated",
+
+"آخر محاولة تحديث: "+
+
+new Date().toLocaleString("ar-IQ",{
+
+timeZone:"Asia/Baghdad"
+
+})
+
+);
+
+}catch(e){
+
+console.error(e);
+
+clearPage();
+
+status(
+
+"تعذر تحميل مركز الاستبيانات. حاول مجدداً.",
+
+true
+
+);
+
+}finally{
+
+loading=false;
+
+el("refresh").disabled=false;
+
+}
+
+}
+
+el("refresh").onclick=loadSurveys;
+
+if(db){
+
+db.auth.onAuthStateChange((event,session)=>{
+
+if(event==="SIGNED_OUT"){
+
+goLogin();
+
+return;
+
+}
+
+if(event==="SIGNED_IN"&&currentUser&&
+session?.user&&session.user.id!==currentUser.id){
+
+clearPage();
+
+location.reload();
+
+}
+
+});
+
+}
+
+setInterval(()=>{
+
+if(!document.hidden){
+
+loadSurveys();
+
+}
+
+},60000);
+
+window.addEventListener("pageshow",event=>{
+
+if(event.persisted){
+
+loadSurveys();
+
+}
+
+});
+
+loadSurveys();
+
+</script>
+
+</body>
+</html>
