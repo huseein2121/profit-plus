@@ -3,447 +3,166 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PROFIT PLUS</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+<meta name="theme-color" content="#0b1018">
+<title>PROFIT PLUS | تسجيل الدخول</title>
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{
-background:#0b1018;color:white;
-font-family:Arial,sans-serif;
-text-align:center;margin:0;padding:20px;
-min-height:100vh;
-}
-h1{color:#d4af37;font-size:36px;margin-top:45px}
-.subtitle{color:#a5acb8;line-height:1.8}
-.card{
-background:#171c26;border:1px solid #d4af37;
-border-radius:22px;padding:25px;
-max-width:450px;margin:30px auto;
-}
-input{
-width:100%;padding:16px;margin:8px 0;
-border:1px solid #444;border-radius:12px;
-background:#0b1018;color:white;font-size:16px;
-outline:none;
-}
-input:focus{border-color:#d4af37}
-button{
-width:100%;padding:16px;margin-top:12px;
-background:linear-gradient(135deg,#f0d478,#b89027);
-color:#111;border:0;border-radius:12px;
-font-size:17px;font-weight:bold;cursor:pointer;
-}
+body{margin:0;background:#0b1018;color:#fff;font-family:Arial,Tahoma,sans-serif;padding:24px 16px;line-height:1.7}
+main{max-width:430px;margin:25px auto}
+header{text-align:center;margin-bottom:24px}
+h1{color:#d4af37;font-size:30px;margin:0}
+h2{color:#e7c765;font-size:20px}
+p,small{color:#a5acb8}
+.card{background:#171c26;border:1px solid #665627;border-radius:22px;padding:20px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{border:0;border-radius:12px;padding:13px;font:inherit;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.5;cursor:not-allowed}
-.secondary{
-background:transparent;
-border:1px solid #d4af37;color:#d4af37;
-}
-#message{color:#d4af37;line-height:1.8;overflow-wrap:anywhere}
-.badge{
-display:inline-block;background:#d4af3720;color:#d4af37;
-padding:8px 16px;border-radius:20px;font-size:13px;
-}
-.footer{color:#8b929e;font-size:13px;line-height:1.8;margin-top:30px}
-.security-box{
-background:#0b1018;border:1px solid #343b48;
-border-radius:12px;padding:10px;margin-top:15px;
-}
-.security-title{color:#d4af37;font-size:13px}
-#captcha{width:100%;min-height:65px;direction:ltr}
-#securityStatus{font-size:12px;color:#a5acb8}
-a{color:#d4af37}
+.tabs button{background:#202632;color:#d4af37;border:1px solid #51452a}
+.tabs button[aria-pressed="true"],#submit{background:#d4af37;color:#111}
+label{display:block;color:#e7c765;font-size:13px;margin:15px 0 5px}
+input{width:100%;background:#0b1018;border:1px solid #454b58;border-radius:12px;padding:14px;color:white;font:inherit}
+input:focus{outline:2px solid #d4af37;outline-offset:1px}
+#email,#password{direction:ltr;text-align:left}
+#submit{width:100%;margin-top:16px}
+#captcha{margin-top:18px;max-width:100%;overflow:hidden}
+#status{font-size:13px;text-align:center;white-space:pre-line;overflow-wrap:anywhere}
+.notice{font-size:12px;color:#e7c765;background:#302b1c;border:1px solid #665627;border-radius:12px;padding:12px}
+footer{text-align:center;color:#a5acb8;font-size:12px;margin-top:24px}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-
 <body>
-
-<h1>PROFIT PLUS</h1>
-
-<p class="subtitle">
-منصة المهام والاستبيانات والمكافآت
-</p>
-
-<span class="badge">المرحلة التجريبية</span>
-
-<p id="loading">جاري التحقق من الحساب...</p>
-
-<div class="card" id="auth" hidden>
-
-<h2>مرحباً بك</h2>
-
-<p class="subtitle">
-سجل الدخول أو أنشئ حساباً مجانياً
-</p>
-
-<input id="email"
-type="email"
-autocomplete="email"
-placeholder="البريد الإلكتروني">
-
-<input id="password"
-type="password"
-autocomplete="current-password"
-placeholder="كلمة المرور">
-
-<div class="security-box">
-
-<p class="security-title">🔒 التحقق الأمني</p>
-
-<div id="captcha"></div>
-
-<p id="securityStatus">جاري تحميل الحماية...</p>
-
+<main>
+<header><h1>PROFIT PLUS</h1><small>منصة المهام والمكافآت</small></header>
+<section class="card">
+<div class="tabs">
+<button id="loginMode" type="button" aria-pressed="true">تسجيل الدخول</button>
+<button id="registerMode" type="button" aria-pressed="false">إنشاء حساب</button>
 </div>
-
-<button id="loginBtn" disabled>
-تسجيل الدخول
-</button>
-
-<button id="registerBtn" class="secondary" disabled>
-إنشاء حساب جديد
-</button>
-
-<p class="subtitle">
-الحسابات الجديدة تخضع لموافقة الإدارة
-بعد تأكيد البريد الإلكتروني.
-</p>
-
-<a href="reset.html">نسيت كلمة المرور؟</a>
-
-<p id="message" role="status"></p>
-
+<h2 id="title">مرحباً بك</h2>
+<form id="form">
+<div id="nameGroup" hidden>
+<label for="fullName">الاسم الكامل</label>
+<input id="fullName" type="text" autocomplete="name" maxlength="100" placeholder="اكتب اسمك الكامل" disabled>
+<p class="notice">اكتب اسمك الصحيح. بعد تسجيله لا يمكنك تغييره بنفسك. يمكن طلب التصحيح من الإدارة.</p>
 </div>
-
-<div class="footer">
-المشاركة مجانية.
-الإيداع والسحب الحقيقي متوقفان خلال الاختبار.
-<br><br>
-© PROFIT PLUS 2026
-</div>
-
+<label for="email">البريد الإلكتروني</label>
+<input id="email" type="email" autocomplete="email" required>
+<label for="password">كلمة المرور</label>
+<input id="password" type="password" autocomplete="current-password" required>
+<div id="captcha" dir="ltr"></div>
+<button id="submit" type="submit" disabled>تسجيل الدخول</button>
+</form>
+<p id="status" role="status">جاري تجهيز التحقق...</p>
+<p class="notice">التسجيل مجاني. الحساب الجديد يحتاج تأكيد البريد وموافقة الإدارة. لا ترسل أي أموال.</p>
+</section>
+<footer>PROFIT PLUS © 2026</footer>
+</main>
 <script>
-const el=id=>document.getElementById(id);
-
-const db=window.supabase.createClient(
-"https://nrhmdcxcrextgderorqr.supabase.co",
-"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
-);
-
-let token="";
-let widget=null;
-let ready=false;
-let processing=false;
-let redirecting=false;
-
-function message(text){
-el("message").textContent=text;
+const $=id=>document.getElementById(id);
+let db=null,mode="login",token="",widget=null,busy=false,checking=true,leaving=false;
+function status(message,error=false){
+ $("status").textContent=message;
+ $("status").style.color=error?"#f87171":"#a5acb8";
 }
-
-function buttons(){
-const disabled=processing||!token||redirecting;
-el("loginBtn").disabled=disabled;
-el("registerBtn").disabled=disabled;
+function controls(){
+ $("submit").disabled=!db||!token||busy||checking||leaving;
+ $("loginMode").disabled=busy||leaving;
+ $("registerMode").disabled=busy||leaving;
 }
-
-function goApproval(){
-
-if(redirecting)return;
-
-redirecting=true;
-
-buttons();
-
-location.replace("approval.html");
-
+function choose(next){
+ if(busy||leaving)return;
+ mode=next;
+ const register=mode==="register";
+ $("nameGroup").hidden=!register;
+ $("fullName").disabled=!register;
+ $("fullName").required=register;
+ $("fullName").minLength=2;
+ $("password").autocomplete=register?"new-password":"current-password";
+ $("title").textContent=register?"إنشاء حساب جديد":"مرحباً بك";
+ $("submit").textContent=register?"إرسال طلب التسجيل":"تسجيل الدخول";
+ $("loginMode").setAttribute("aria-pressed",String(!register));
+ $("registerMode").setAttribute("aria-pressed",String(register));
+ controls();
 }
-
-function renderCaptcha(){
-
-if(!ready||el("auth").hidden||
-widget!==null||redirecting)return;
-
-try{
-
-widget=window.turnstile.render("#captcha",{
-
-sitekey:"0x4AAAAAAHBOBD4A-VOnQ2C0",
-
-theme:"dark",
-
-size:"flexible",
-
-callback:t=>{
-
-token=t;
-
-el("securityStatus").textContent=
-"✓ تم التحقق الأمني بنجاح";
-
-el("securityStatus").style.color="#4ade80";
-
-buttons();
-
-},
-
-"expired-callback":()=>{
-
-token="";
-
-el("securityStatus").textContent=
-"انتهى التحقق، يرجى إعادة التحقق.";
-
-buttons();
-
-},
-
-"error-callback":()=>{
-
-token="";
-
-el("securityStatus").textContent=
-"تعذر التحقق الأمني. أعد تحميل الصفحة.";
-
-buttons();
-
-}
-
-});
-
-}catch(e){
-
-token="";
-
-el("securityStatus").textContent=
-"تعذر تحميل الحماية.";
-
-buttons();
-
-}
-
-}
-
-window.onTurnstileLoad=()=>{
-
-ready=true;
-
-renderCaptcha();
-
-};
-
-function showAuth(){
-
-if(redirecting)return;
-
-el("loading").hidden=true;
-
-el("auth").hidden=false;
-
-renderCaptcha();
-
-}
-
+function goApproval(){leaving=true;controls();location.replace("approval.html")}
 function resetCaptcha(){
-
-token="";
-
-el("securityStatus").textContent=
-"جاري إعادة التحقق...";
-
-if(window.turnstile&&widget!==null){
-
-try{
-
-window.turnstile.reset(widget);
-
-}catch(e){
-
-el("securityStatus").textContent=
-"أعد تحميل الصفحة.";
-
+ token="";
+ if(widget!==null&&window.turnstile){
+  try{window.turnstile.reset(widget)}catch(e){console.error(e)}
+ }
+ controls();
 }
-
+window.ppCaptchaReady=()=>{
+ try{
+ widget=window.turnstile.render("#captcha",{
+ sitekey:"0x4AAAAAAHBOBD4A-VOnQ2C0",
+ theme:"dark",size:"flexible",
+ callback(value){token=value;controls();if(!busy&&!checking&&["جاري تجهيز التحقق...","أكمل التحقق للمتابعة.","انتهت صلاحية التحقق. يرجى إعادته."].includes($("status").textContent))status("تم التحقق. يمكنك المتابعة.");},
+ "expired-callback"(){token="";controls();if(!busy)status("انتهت صلاحية التحقق. يرجى إعادته.");},
+ "error-callback"(){token="";controls();if(!busy)status("تعذر التحقق. أعد تحميل الصفحة إذا استمرت المشكلة.",true);}
+ });
+ }catch(e){status("تعذر تحميل التحقق.",true);console.error(e)}
+};
+function errorText(error){
+ const code=error?.code||"";
+ const message=String(error?.message||"");
+ if(code==="email_not_confirmed")return "أكد بريدك الإلكتروني أولاً.";
+ if(code==="invalid_credentials")return "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+ if(code==="weak_password")return "اختر كلمة مرور أقوى.";
+ if(code.includes("rate_limit"))return "انتظر قليلاً ثم حاول مجدداً.";
+ if(/captcha/i.test(code+" "+message))return "تعذر قبول التحقق. أعد المحاولة.";
+ return "تعذر إكمال العملية. تحقق من بياناتك وحاول مرة أخرى.";
 }
-
-buttons();
-
+$("loginMode").onclick=()=>choose("login");
+$("registerMode").onclick=()=>choose("register");
+$("form").onsubmit=async event=>{
+ event.preventDefault();
+ if(busy||checking||leaving||!db||!token)return;
+ const register=mode==="register";
+ const name=$("fullName").value.trim();
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ if(register&&(name.length<2||name.length>100||/[\u0000-\u001f\u007f-\u009f]/.test(name))){
+  status("يرجى كتابة اسم صحيح من حرفين إلى 100 حرف.",true);return;
+ }
+ if(register&&password.length<8){status("كلمة المرور يجب أن تكون 8 أحرف على الأقل.",true);return;}
+ busy=true;controls();status(register?"جاري إنشاء الحساب...":"جاري تسجيل الدخول...");
+ try{
+  const captchaToken=token;
+  const result=register?await db.auth.signUp({
+   email,password,options:{
+    captchaToken,
+    emailRedirectTo:new URL("index.html",location.href).href,
+    data:{full_name:name,ref:new URLSearchParams(location.search).get("ref")}
+   }
+  }):await db.auth.signInWithPassword({email,password,options:{captchaToken}});
+  if(result.error)throw result.error;
+  if(result.data?.session){goApproval();return;}
+  if(register){
+   $("password").value="";
+   status("راجع بريدك الإلكتروني لتأكيد التسجيل. بعد التأكيد سجل الدخول وانتظر قرار الإدارة.");
+  }else{status("تعذر إنشاء جلسة الدخول. حاول مرة أخرى.",true);}
+ }catch(error){console.error(error);status(errorText(error),true)}
+ finally{busy=false;if(!leaving)resetCaptcha();}
+};
+async function start(){
+ try{
+  db=window.supabase.createClient(
+   "https://nrhmdcxcrextgderorqr.supabase.co",
+   "sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+  );
+  const {data,error}=await db.auth.getSession();
+  if(error)throw error;
+  if(data?.session){goApproval();return;}
+  if(new URLSearchParams(location.search).has("ref"))choose("register");
+  status(token?"تم التحقق. يمكنك المتابعة.":"أكمل التحقق للمتابعة.");
+ }catch(error){console.error(error);status("تعذر التحقق من جلسة الحساب. أعد تحميل الصفحة.",true)}
+ finally{checking=false;controls();}
 }
-
-async function submit(register){
-
-if(processing||redirecting||!token)return;
-
-const email=el("email").value.trim();
-const password=el("password").value;
-
-if(!email||!el("email").checkValidity()||!password){
-
-message("أدخل البريد الإلكتروني وكلمة المرور.");
-
-return;
-
-}
-
-if(register&&password.length<8){
-
-message("كلمة المرور يجب أن تكون 8 أحرف على الأقل.");
-
-return;
-
-}
-
-processing=true;
-
-buttons();
-
-message(register
-?"جاري إنشاء الحساب..."
-:"جاري تسجيل الدخول..."
-);
-
-try{
-
-let result;
-
-if(register){
-
-result=await db.auth.signUp({
-
-email,
-password,
-
-options:{
-
-captchaToken:token,
-
-emailRedirectTo:
-new URL("index.html",location.href).href,
-
-data:{
-ref:new URLSearchParams(location.search).get("ref")
-}
-
-}
-
-});
-
-}else{
-
-result=await db.auth.signInWithPassword({
-
-email,
-password,
-
-options:{
-captchaToken:token
-}
-
-});
-
-}
-
-if(result.error){
-
-message(result.error.message);
-
-return;
-
-}
-
-if(result.data?.session){
-
-goApproval();
-
-}else if(register){
-
-message("إذا اكتمل التسجيل ستصلك رسالة لتأكيد بريدك، ثم ينتظر حسابك موافقة الإدارة.");
-
-}
-
-}catch(e){
-
-message("تعذر الاتصال بالخادم. حاول مجدداً.");
-
-}finally{
-
-if(!redirecting){
-
-processing=false;
-
-resetCaptcha();
-
-buttons();
-
-}
-
-}
-
-}
-
-el("loginBtn").onclick=()=>submit(false);
-
-el("registerBtn").onclick=()=>submit(true);
-
-db.auth.onAuthStateChange((event,session)=>{
-
-if(session){
-
-goApproval();
-
-}else{
-
-showAuth();
-
-}
-
-});
-
-async function checkSession(){
-
-try{
-
-const {data,error}=await db.auth.getSession();
-
-if(error){
-
-showAuth();
-
-message("تعذر التحقق من الجلسة.");
-
-return;
-
-}
-
-if(data?.session){
-
-goApproval();
-
-}else{
-
-showAuth();
-
-}
-
-}catch(e){
-
-showAuth();
-
-message("تعذر الاتصال بالخادم.");
-
-}
-
-}
-
-checkSession();
-
+start();
 </script>
-
-<script
-src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit"
-async defer>
-</script>
-
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=ppCaptchaReady&render=explicit" async defer></script>
 </body>
 </html>
