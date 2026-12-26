@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS - مركز المراقبة</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+--bg:#0b1018;
+--card:#171c26;
+--gold:#d4af37;
+--muted:#929baa;
+--border:#303744;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:var(--bg);
+color:white;
+font-family:Arial,Tahoma,sans-serif;
+}
+
+header{
+background:#101620;
+padding:20px 15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid var(--border);
+}
+
+.logo{
+color:var(--gold);
+font-size:22px;
+font-weight:bold;
+}
+
+.subtitle{
+color:var(--muted);
+font-size:10px;
+margin-top:5px;
+}
+
+.back{
+color:var(--gold);
+text-decoration:none;
+background:var(--card);
+padding:10px;
+border-radius:10px;
+font-size:13px;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:15px;
+}
+
+.hero{
+background:linear-gradient(
+135deg,#30291b,#171c26);
+border:1px solid #62552c;
+border-radius:20px;
+padding:20px;
+}
+
+.hero h1{
+color:var(--gold);
+font-size:22px;
+margin:0 0 12px;
+}
+
+.hero p{
+font-size:13px;
+color:var(--muted);
+line-height:1.8;
+}
+
+button{
+width:100%;
+padding:14px;
+background:var(--gold);
+color:#0b1018;
+border:0;
+border-radius:12px;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:disabled{opacity:.5}
+
+h2{
+font-size:17px;
+color:var(--gold);
+margin:25px 0 12px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+}
+
+.card{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:18px;
+padding:17px;
+min-width:0;
+}
+
+.card-icon{
+font-size:25px;
+margin-bottom:12px;
+}
+
+.card-label{
+color:var(--muted);
+font-size:12px;
+line-height:1.6;
+}
+
+.card-value{
+color:var(--gold);
+font-size:24px;
+font-weight:bold;
+margin-top:10px;
+overflow-wrap:anywhere;
+}
+
+.panel{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:18px;
+padding:15px;
+}
+
+.health-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+padding:15px 0;
+border-bottom:1px solid var(--border);
+font-size:13px;
+}
+
+.health-row:last-child{
+border-bottom:0;
+}
+
+.badge{
+padding:6px 10px;
+border-radius:20px;
+font-size:11px;
+}
+
+.good{
+background:#123522;
+color:#22c55e;
+}
+
+.bad{
+background:#401c23;
+color:#ef4444;
+}
+
+.warning{
+background:#3d3216;
+color:var(--gold);
+}
+
+.links{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.links a{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:12px;
+padding:15px 8px;
+color:var(--gold);
+text-decoration:none;
+text-align:center;
+font-size:13px;
+}
+
+.notice{
+background:#292416;
+border:1px solid #62552c;
+padding:15px;
+border-radius:14px;
+font-size:12px;
+line-height:1.8;
+color:#e3c66a;
+margin-top:15px;
+}
+
+#status,#updated{
+text-align:center;
+padding:15px;
+font-size:12px;
+color:var(--muted);
+}
+
+footer{
+text-align:center;
+padding:25px;
+font-size:11px;
+color:var(--muted);
+}
+
+[hidden]{display:none!important}
+
+@media(min-width:750px){
+.grid{
+grid-template-columns:repeat(4,minmax(0,1fr));
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div>
+<div class="logo">PROFIT PLUS</div>
+<div class="subtitle">
+SMART CONTROL CENTER
+</div>
+</div>
+
+<a class="back" href="dashboard.html">
+الرئيسية ↗
+</a>
+</header>
+
+<div class="container">
+
+<div class="hero">
+
+<h1>🛡️ مركز المراقبة الذكي</h1>
+
+<p>
+مركز الإدارة الرئيسي لمراقبة الأعضاء
+والأموال والشركات والمهام
+ومؤشرات حماية المنصة.
+</p>
+
+<button id="refreshBtn" disabled>
+↻ تحديث بيانات المنصة
+</button>
+
+<div id="status" role="status">
+جاري التحقق من صلاحيات الإدارة...
+</div>
+
+</div>
+
+<main id="monitor" hidden>
+
+<h2>👥 مراقبة الأعضاء</h2>
+<div class="grid" id="members"></div>
+
+<h2>💰 المراقبة المالية</h2>
+<div class="grid" id="finance"></div>
+
+<div class="notice">
+الإيرادات المسواة تستبعد البيانات التجريبية.
+حصة المنصة ليست صافي الربح المحاسبي.
+اللوحة للمراقبة فقط ولا تنفذ معاملات مالية.
+</div>
+
+<h2>🏢 مراقبة الشركات</h2>
+<div class="grid" id="providers"></div>
+
+<h2>📋 مراقبة المهام</h2>
+<div class="grid" id="tasks"></div>
+
+<h2>🎧 الدعم الفني</h2>
+<div class="grid" id="support"></div>
+
+<h2>🔔 الإشعارات</h2>
+<div class="grid" id="notifications"></div>
+
+<h2>💳 طلبات السحب</h2>
+<div class="grid" id="withdrawals"></div>
+
+<h2>🛡️ مؤشرات حماية الأنظمة</h2>
+<div class="panel" id="health"></div>
+
+<h2>⚙️ وضع تشغيل المنصة</h2>
+<div class="panel" id="modes"></div>
+
+<h2>🚀 الوصول السريع</h2>
+
+<div class="links">
+
+<a href="admin-members.html">
+👥 إدارة الأعضاء
+</a>
+
+<a href="admin-revenue.html">
+💰 إدارة الإيرادات
+</a>
+
+<a href="admin-support.html">
+🎧 إدارة الدعم
+</a>
+
+<a href="admin-notifications.html">
+🔔 إدارة الإشعارات
+</a>
+
+<a href="admin-withdrawals.html">
+💳 إدارة السحب
+</a>
+
+<a href="admin-deposits.html">
+📥 إدارة الإيداعات
+</a>
+
+<a href="admin-performance.html">
+📊 مراقبة الأداء
+</a>
+
+<a href="work-center.html">
+💼 مركز العمل
+</a>
+
+</div>
+
+<div id="updated"></div>
+
+</main>
+</div>
+
+<footer>
+PROFIT PLUS © 2026
+<br>
+Smart Administration System
+</footer
+<script>
+
+const db=supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+);
+
+const el=id=>document.getElementById(id);
+
+const money=value=>
+new Intl.NumberFormat("en-US",{
+style:"currency",
+currency:"USD",
+minimumFractionDigits:2,
+maximumFractionDigits:6
+}).format(Number(value));
+
+const number=value=>
+Number(value).toLocaleString("en-US");
+
+const groups={
+
+members:[
+["👥","إجمالي الأعضاء","total_members"],
+["🆕","أعضاء جدد اليوم","new_members_today"],
+["🟢","سجلوا حضور اليوم","active_today"],
+["📅","حضور آخر 7 أيام","active_week"]
+],
+
+finance:[
+["💵","الأرصدة المتاحة","total_balance",true],
+["🔒","الأرصدة المحجوزة","reserved_balance",true],
+["📈","الإيرادات المسواة","gross_revenue",true],
+["🏦","حصة المنصة","platform_revenue",true],
+["🎁","حصة الأعضاء","member_rewards",true],
+["⏳","الإيرادات المعلقة","pending_revenue",true],
+["📑","عدد المعاملات","total_transactions"]
+],
+
+providers:[
+["🏢","إجمالي الشركات","total_providers"],
+["⏳","بانتظار الموافقة","pending_providers"],
+["✔️","الشركات المعتمدة","approved_providers"],
+["🟢","الشركات المفعلة","active_providers"]
+],
+
+tasks:[
+["📋","إجمالي المهام","total_tasks"],
+["⚡","المهام النشطة","active_tasks"],
+["⏳","طلبات المراجعة","pending_tasks"],
+["✔️","المهام المعتمدة","approved_tasks"],
+["❌","المهام المرفوضة","rejected_tasks"]
+],
+
+support:[
+["🎧","إجمالي التذاكر","total_support"],
+["⏳","بانتظار الرد","pending_support"],
+["💬","تم الرد عليها","answered_support"],
+["🔒","التذاكر المغلقة","closed_support"]
+],
+
+notifications:[
+["🔔","إجمالي الإشعارات","total_notifications"],
+["📩","غير المقروءة","unread_notifications"]
+],
+
+withdrawals:[
+["💳","طلبات السحب المعلقة","pending_withdrawals"],
+["💵","قيمة السحب المعلق","pending_withdrawal_amount",true]
+]
+
+};
+
+function renderCards(id,items,data){
+
+const parent=el(id);
+parent.replaceChildren();
+
+items.forEach(item=>{
+
+const card=document.createElement("div");
+card.className="card";
+
+const icon=document.createElement("div");
+icon.className="card-icon";
+icon.textContent=item[0];
+
+const label=document.createElement("div");
+label.className="card-label";
+label.textContent=item[1];
+
+const value=document.createElement("div");
+value.className="card-value";
+
+value.textContent=data[item[2]]==null
+?"—"
+:item[3]
+?money(data[item[2]])
+:number(data[item[2]]);
+
+card.append(icon,label,value);
+parent.appendChild(card);
+
+});
+
+}
+
+function healthRow(parent,label,value,type){
+
+const row=document.createElement("div");
+row.className="health-row";
+
+const name=document.createElement("span");
+name.textContent=label;
+
+const badge=document.createElement("span");
+badge.className="badge "+type;
+badge.textContent=value;
+
+row.append(name,badge);
+parent.appendChild(row);
+
+}
+
+function renderHealth(data){
+
+const panel=el("health");
+panel.replaceChildren();
+
+const checks=[
+
+["حماية الجداول RLS",
+data.rls_protected===true],
+
+["فحص قيم الأرصدة",
+data.wallet_safe===true],
+
+["عدم تكرار المعاملات",
+data.duplicate_transactions!=null
+&&Number(data.duplicate_transactions)===0],
+
+["عدم تسوية الإيرادات التجريبية",
+data.settled_test_revenue!=null
+&&Number(data.settled_test_revenue)===0],
+
+["مشغلات الإشعارات الخمسة",
+Number(data.notification_triggers)===5],
+
+["وجود قفل تفعيل الشركات",
+data.provider_lock===true]
+
+];
+
+checks.forEach(item=>{
+
+healthRow(
+panel,
+item[0],
+item[1]?"ناجح":"يحتاج مراجعة",
+item[1]?"good":"bad"
+);
+
+});
+
+healthRow(
+panel,
+"اتصال قاعدة البيانات",
+"متصل",
+"good"
+);
+
+}
+
+function renderModes(data){
+
+const panel=el("modes");
+panel.replaceChildren();
+
+healthRow(
+panel,
+"وضع التشغيل المسجل",
+data.operating_mode??"غير محدد",
+"warning"
+);
+
+healthRow(
+panel,
+"الوضع المالي المسجل",
+data.financial_mode??"غير محدد",
+"warning"
+);
+
+}
+
+let loading=false;
+
+async function loadMonitor(){
+
+if(loading)return;
+
+loading=true;
+
+el("refreshBtn").disabled=true;
+
+el("status").textContent=
+"جاري تحديث البيانات...";
+
+el("status").style.color="#929baa";
+
+try{
+
+const {
+data:{user},
+error:authError
+}=await db.auth.getUser();
+
+if(authError||!user){
+
+el("monitor").hidden=true;
+
+location.replace("index.html");
+
+return;
+
+}
+
+const {data,error}=await db.rpc(
+"pp_admin_monitor"
+);
+
+if(error)throw error;
+
+if(!data||typeof data!=="object"){
+throw new Error("Invalid response");
+}
+
+Object.entries(groups).forEach(
+([id,items])=>{
+renderCards(id,items,data);
+}
+);
+
+renderHealth(data);
+renderModes(data);
+
+el("monitor").hidden=false;
+
+el("status").textContent=
+"✓ تم تحديث بيانات المنصة بنجاح";
+
+el("status").style.color="#22c55e";
+
+el("updated").textContent=
+"آخر تحديث: "+
+new Date(data.updated_at)
+.toLocaleString("ar-IQ",{
+timeZone:"Asia/Baghdad"
+});
+
+}catch(error){
+
+el("monitor").hidden=true;
+
+el("status").textContent=
+error.code==="42501"||
+error.message==="Access denied"
+?"⛔ هذه الصفحة خاصة بالإدارة فقط"
+:"تعذر تحميل البيانات. حاول مجدداً.";
+
+el("status").style.color="#ef4444";
+
+console.error(error);
+
+}finally{
+
+loading=false;
+el("refreshBtn").disabled=false;
+
+}
+
+}
+
+el("refreshBtn").onclick=loadMonitor;
+
+loadMonitor();
+
+setInterval(()=>{
+
+if(!document.hidden){
+loadMonitor();
+}
+
+},60000);
+
+window.addEventListener(
+"pageshow",
+event=>{
+if(event.persisted){
+loadMonitor();
+}
+}
+);
+
+</script>
+
+</body>
+</html>
