@@ -1,137 +1,60 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PROFIT PLUS</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
-
+[hidden]{display:none!important}
 body{
-background:#0b1018;
-color:white;
+background:#0b1018;color:white;
 font-family:Arial,sans-serif;
-text-align:center;
-margin:0;
-padding:20px;
+text-align:center;margin:0;padding:20px;
 min-height:100vh;
 }
-
-h1{
-color:#d4af37;
-font-size:36px;
-margin-top:45px;
-}
-
-.subtitle{
-color:#a5acb8;
-line-height:1.8;
-}
-
+h1{color:#d4af37;font-size:36px;margin-top:45px}
+.subtitle{color:#a5acb8;line-height:1.8}
 .card{
-background:#171c26;
-border:1px solid #d4af37;
-border-radius:22px;
-padding:25px;
-max-width:450px;
-margin:30px auto;
+background:#171c26;border:1px solid #d4af37;
+border-radius:22px;padding:25px;
+max-width:450px;margin:30px auto;
 }
-
 input{
-width:100%;
-padding:16px;
-margin:8px 0;
-border:1px solid #444;
-border-radius:12px;
-background:#0b1018;
-color:white;
-font-size:16px;
+width:100%;padding:16px;margin:8px 0;
+border:1px solid #444;border-radius:12px;
+background:#0b1018;color:white;font-size:16px;
 outline:none;
 }
-
-input:focus{
-border-color:#d4af37;
-}
-
+input:focus{border-color:#d4af37}
 button{
-width:100%;
-padding:16px;
-margin-top:12px;
+width:100%;padding:16px;margin-top:12px;
 background:linear-gradient(135deg,#f0d478,#b89027);
-color:#111;
-border:0;
-border-radius:12px;
-font-size:17px;
-font-weight:bold;
-cursor:pointer;
+color:#111;border:0;border-radius:12px;
+font-size:17px;font-weight:bold;cursor:pointer;
 }
-
-button:disabled{
-opacity:.5;
-cursor:not-allowed;
-}
-
+button:disabled{opacity:.5;cursor:not-allowed}
 .secondary{
 background:transparent;
-border:1px solid #d4af37;
-color:#d4af37;
+border:1px solid #d4af37;color:#d4af37;
 }
-
-#message{
-color:#d4af37;
-line-height:1.8;
-overflow-wrap:anywhere;
-}
-
+#message{color:#d4af37;line-height:1.8;overflow-wrap:anywhere}
 .badge{
-display:inline-block;
-background:#d4af3720;
-color:#d4af37;
-padding:8px 16px;
-border-radius:20px;
-font-size:13px;
+display:inline-block;background:#d4af3720;color:#d4af37;
+padding:8px 16px;border-radius:20px;font-size:13px;
 }
-
-.footer{
-color:#8b929e;
-font-size:13px;
-line-height:1.8;
-margin-top:30px;
-}
-
+.footer{color:#8b929e;font-size:13px;line-height:1.8;margin-top:30px}
 .security-box{
-background:#0b1018;
-border:1px solid #343b48;
-border-radius:12px;
-padding:10px;
-margin-top:15px;
+background:#0b1018;border:1px solid #343b48;
+border-radius:12px;padding:10px;margin-top:15px;
 }
-
-.security-title{
-color:#d4af37;
-font-size:13px;
-margin:5px 0 12px;
-}
-
-#captcha{
-width:100%;
-min-height:65px;
-direction:ltr;
-}
-
-#securityStatus{
-font-size:12px;
-color:#a5acb8;
-line-height:1.6;
-}
-
-[hidden]{
-display:none!important;
-}
+.security-title{color:#d4af37;font-size:13px}
+#captcha{width:100%;min-height:65px;direction:ltr}
+#securityStatus{font-size:12px;color:#a5acb8}
+a{color:#d4af37}
 </style>
 </head>
 
@@ -140,10 +63,10 @@ display:none!important;
 <h1>PROFIT PLUS</h1>
 
 <p class="subtitle">
-منصة الإعلانات والمهام والمكافآت
+منصة المهام والاستبيانات والمكافآت
 </p>
 
-<span class="badge">النسخة التجريبية</span>
+<span class="badge">المرحلة التجريبية</span>
 
 <p id="loading">جاري التحقق من الحساب...</p>
 
@@ -152,7 +75,7 @@ display:none!important;
 <h2>مرحباً بك</h2>
 
 <p class="subtitle">
-سجل الدخول أو أنشئ حساباً جديداً
+سجل الدخول أو أنشئ حساباً مجانياً
 </p>
 
 <input id="email"
@@ -167,87 +90,84 @@ placeholder="كلمة المرور">
 
 <div class="security-box">
 
-<p class="security-title">
-🔒 التحقق الأمني
-</p>
+<p class="security-title">🔒 التحقق الأمني</p>
 
 <div id="captcha"></div>
 
-<p id="securityStatus" role="status">
-جاري تحميل الحماية...
-</p>
+<p id="securityStatus">جاري تحميل الحماية...</p>
 
 </div>
 
-<button id="loginBtn" onclick="login()" disabled>
+<button id="loginBtn" disabled>
 تسجيل الدخول
 </button>
 
-<button id="registerBtn"
-class="secondary"
-onclick="register()" disabled>
+<button id="registerBtn" class="secondary" disabled>
 إنشاء حساب جديد
 </button>
 
-<p>
-<a href="reset.html" style="color:#d4af37">
-نسيت كلمة المرور؟
-</a>
+<p class="subtitle">
+الحسابات الجديدة تخضع لموافقة الإدارة
+بعد تأكيد البريد الإلكتروني.
 </p>
+
+<a href="reset.html">نسيت كلمة المرور؟</a>
 
 <p id="message" role="status"></p>
 
 </div>
 
 <div class="footer">
-جميع الأرصدة والمكافآت تجريبية وغير قابلة للسحب الحقيقي.
+المشاركة مجانية.
+الإيداع والسحب الحقيقي متوقفان خلال الاختبار.
 <br><br>
 © PROFIT PLUS 2026
 </div>
 
 <script>
+const el=id=>document.getElementById(id);
 
-const client = supabase.createClient(
+const db=window.supabase.createClient(
 "https://nrhmdcxcrextgderorqr.supabase.co",
 "sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
 );
 
-const msg = document.getElementById("message");
-const authBox = document.getElementById("auth");
-const loading = document.getElementById("loading");
+let token="";
+let widget=null;
+let ready=false;
+let processing=false;
+let redirecting=false;
 
-const securityStatus =
-document.getElementById("securityStatus");
+function message(text){
+el("message").textContent=text;
+}
 
-let redirecting = false;
-let captchaToken = "";
-let widgetId = null;
-let processing = false;
-let turnstileReady = false;
+function buttons(){
+const disabled=processing||!token||redirecting;
+el("loginBtn").disabled=disabled;
+el("registerBtn").disabled=disabled;
+}
 
-function refreshButtons(){
+function goApproval(){
 
-const disabled =
-processing || !captchaToken || redirecting;
+if(redirecting)return;
 
-document.getElementById("loginBtn").disabled =
-disabled;
+redirecting=true;
 
-document.getElementById("registerBtn").disabled =
-disabled;
+buttons();
+
+location.replace("approval.html");
 
 }
 
 function renderCaptcha(){
 
-if(!turnstileReady ||
-authBox.hidden ||
-widgetId !== null ||
-redirecting) return;
+if(!ready||el("auth").hidden||
+widget!==null||redirecting)return;
 
 try{
 
-widgetId = window.turnstile.render("#captcha",{
+widget=window.turnstile.render("#captcha",{
 
 sitekey:"0x4AAAAAAHBOBD4A-VOnQ2C0",
 
@@ -255,177 +175,148 @@ theme:"dark",
 
 size:"flexible",
 
-callback:function(token){
+callback:t=>{
 
-captchaToken = token;
+token=t;
 
-securityStatus.textContent =
-"تم التحقق الأمني بنجاح ✓";
+el("securityStatus").textContent=
+"✓ تم التحقق الأمني بنجاح";
 
-securityStatus.style.color = "#4ade80";
+el("securityStatus").style.color="#4ade80";
 
-refreshButtons();
-
-},
-
-"expired-callback":function(){
-
-captchaToken = "";
-
-securityStatus.textContent =
-"انتهت صلاحية التحقق، يرجى إعادة التحقق";
-
-securityStatus.style.color = "#d4af37";
-
-refreshButtons();
+buttons();
 
 },
 
-"error-callback":function(){
+"expired-callback":()=>{
 
-captchaToken = "";
+token="";
 
-securityStatus.textContent =
-"تعذر التحقق الأمني، أعد تحميل الصفحة";
+el("securityStatus").textContent=
+"انتهى التحقق، يرجى إعادة التحقق.";
 
-securityStatus.style.color = "#f87171";
+buttons();
 
-refreshButtons();
+},
+
+"error-callback":()=>{
+
+token="";
+
+el("securityStatus").textContent=
+"تعذر التحقق الأمني. أعد تحميل الصفحة.";
+
+buttons();
 
 }
 
 });
 
-}catch(error){
+}catch(e){
 
-captchaToken = "";
+token="";
 
-securityStatus.textContent =
-"تعذر تحميل أداة الحماية";
+el("securityStatus").textContent=
+"تعذر تحميل الحماية.";
 
-refreshButtons();
-
-}
+buttons();
 
 }
 
-window.onTurnstileLoad = function(){
+}
 
-turnstileReady = true;
+window.onTurnstileLoad=()=>{
+
+ready=true;
 
 renderCaptcha();
 
 };
-
-function resetCaptcha(){
-
-captchaToken = "";
-
-securityStatus.textContent =
-"جاري إعادة التحقق الأمني...";
-
-securityStatus.style.color = "#a5acb8";
-
-if(window.turnstile && widgetId !== null){
-
-try{
-
-window.turnstile.reset(widgetId);
-
-}catch(error){
-
-securityStatus.textContent =
-"يرجى إعادة تحميل الصفحة";
-
-}
-
-}
-
-refreshButtons();
-
-}
 
 function showAuth(){
 
-if(redirecting) return;
+if(redirecting)return;
 
-loading.hidden = true;
+el("loading").hidden=true;
 
-authBox.hidden = false;
+el("auth").hidden=false;
 
 renderCaptcha();
 
 }
 
-function goDashboard(){
+function resetCaptcha(){
 
-if(redirecting) return;
+token="";
 
-redirecting = true;
+el("securityStatus").textContent=
+"جاري إعادة التحقق...";
 
-refreshButtons();
-
-location.replace("dashboard.html");
-
-}
-
-function credentials(){
-
-return {
-
-email:document.getElementById("email").value.trim(),
-
-password:document.getElementById("password").value
-
-};
-
-}
-
-function busy(state){
-
-processing = state;
-
-refreshButtons();
-
-}
-
-async function register(){
-
-if(processing || redirecting) return;
-
-const c = credentials();
-
-if(!c.email || c.password.length < 8){
-
-msg.textContent =
-"أدخل البريد وكلمة مرور من 8 أحرف على الأقل";
-
-return;
-
-}
-
-if(!captchaToken){
-
-msg.textContent =
-"أكمل التحقق الأمني أولاً";
-
-return;
-
-}
-
-busy(true);
-
-msg.textContent = "جاري إنشاء الحساب...";
+if(window.turnstile&&widget!==null){
 
 try{
 
-const {data,error} = await client.auth.signUp({
+window.turnstile.reset(widget);
 
-...c,
+}catch(e){
+
+el("securityStatus").textContent=
+"أعد تحميل الصفحة.";
+
+}
+
+}
+
+buttons();
+
+}
+
+async function submit(register){
+
+if(processing||redirecting||!token)return;
+
+const email=el("email").value.trim();
+const password=el("password").value;
+
+if(!email||!el("email").checkValidity()||!password){
+
+message("أدخل البريد الإلكتروني وكلمة المرور.");
+
+return;
+
+}
+
+if(register&&password.length<8){
+
+message("كلمة المرور يجب أن تكون 8 أحرف على الأقل.");
+
+return;
+
+}
+
+processing=true;
+
+buttons();
+
+message(register
+?"جاري إنشاء الحساب..."
+:"جاري تسجيل الدخول..."
+);
+
+try{
+
+let result;
+
+if(register){
+
+result=await db.auth.signUp({
+
+email,
+password,
 
 options:{
 
-captchaToken:captchaToken,
+captchaToken:token,
 
 emailRedirectTo:
 new URL("index.html",location.href).href,
@@ -438,111 +329,52 @@ ref:new URLSearchParams(location.search).get("ref")
 
 });
 
-if(error){
-
-msg.textContent = error.message;
-
-return;
-
-}
-
-if(data.session){
-
-goDashboard();
-
 }else{
 
-msg.textContent =
-"تحقق من بريدك الإلكتروني لتأكيد الحساب";
+result=await db.auth.signInWithPassword({
 
-}
-
-}catch(error){
-
-msg.textContent = "تعذر الاتصال بالخادم";
-
-}finally{
-
-if(!redirecting){
-
-resetCaptcha();
-
-busy(false);
-
-}
-
-}
-
-}
-
-async function login(){
-
-if(processing || redirecting) return;
-
-const c = credentials();
-
-if(!c.email || !c.password){
-
-msg.textContent =
-"أدخل البريد الإلكتروني وكلمة المرور";
-
-return;
-
-}
-
-if(!captchaToken){
-
-msg.textContent =
-"أكمل التحقق الأمني أولاً";
-
-return;
-
-}
-
-busy(true);
-
-msg.textContent = "جاري تسجيل الدخول...";
-
-try{
-
-const {data,error} =
-await client.auth.signInWithPassword({
-
-...c,
+email,
+password,
 
 options:{
-
-captchaToken:captchaToken
-
+captchaToken:token
 }
 
 });
 
-if(error){
+}
 
-msg.textContent = error.message;
+if(result.error){
+
+message(result.error.message);
 
 return;
 
 }
 
-if(data.session){
+if(result.data?.session){
 
-goDashboard();
+goApproval();
+
+}else if(register){
+
+message("إذا اكتمل التسجيل ستصلك رسالة لتأكيد بريدك، ثم ينتظر حسابك موافقة الإدارة.");
 
 }
 
-}catch(error){
+}catch(e){
 
-msg.textContent = "تعذر الاتصال بالخادم";
+message("تعذر الاتصال بالخادم. حاول مجدداً.");
 
 }finally{
 
 if(!redirecting){
 
+processing=false;
+
 resetCaptcha();
 
-busy(false);
+buttons();
 
 }
 
@@ -550,11 +382,15 @@ busy(false);
 
 }
 
-client.auth.onAuthStateChange((event,session)=>{
+el("loginBtn").onclick=()=>submit(false);
+
+el("registerBtn").onclick=()=>submit(true);
+
+db.auth.onAuthStateChange((event,session)=>{
 
 if(session){
 
-goDashboard();
+goApproval();
 
 }else{
 
@@ -568,22 +404,21 @@ async function checkSession(){
 
 try{
 
-const {data,error} =
-await client.auth.getSession();
+const {data,error}=await db.auth.getSession();
 
 if(error){
 
 showAuth();
 
-msg.textContent = "تعذر التحقق من الجلسة";
+message("تعذر التحقق من الجلسة.");
 
 return;
 
 }
 
-if(data.session){
+if(data?.session){
 
-goDashboard();
+goApproval();
 
 }else{
 
@@ -591,11 +426,11 @@ showAuth();
 
 }
 
-}catch(error){
+}catch(e){
 
 showAuth();
 
-msg.textContent = "تعذر الاتصال بالخادم";
+message("تعذر الاتصال بالخادم.");
 
 }
 
