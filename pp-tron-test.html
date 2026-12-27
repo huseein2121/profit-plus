@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PROFIT PLUS | V18.6</title>
+<title>PROFIT PLUS | V26.2</title>
 
 <style>
 *{box-sizing:border-box}
@@ -92,7 +92,7 @@ small{color:#b9bec8}
 
 <a href="admin.html">العودة إلى الإدارة</a>
 
-<h1>PROFIT PLUS — V18.6</h1>
+<h1>PROFIT PLUS — V26.2</h1>
 
 <div class="notice">
 مركز التحقق الإلكتروني الآمن — قراءة فقط
@@ -122,6 +122,7 @@ small{color:#b9bec8}
 <option value="funding">
 التحقق من طلب التمويل Funding ID
 </option>
+<option value="withdrawal">التحقق من طلب السحب Withdrawal ID</option>
 </select>
 
 <div id="txidBox" hidden>
@@ -163,6 +164,11 @@ small{color:#b9bec8}
 
 </div>
 
+<div id="withdrawalBox" hidden>
+<label for="withdrawalId">رقم طلب السحب</label>
+<input id="withdrawalId" dir="ltr" maxlength="36" autocomplete="off" spellcheck="false" placeholder="Withdrawal UUID">
+<button id="withdrawalSample" class="secondary" disabled>اختبار طلب سحب غير موجود</button>
+</div>
 <button id="run" disabled>
 بدء الاختبار
 </button>
@@ -210,6 +216,7 @@ function controls(enabled){
  run.disabled=!enabled;
  mode.disabled=!enabled;
  sample.disabled=!enabled;
+ el("withdrawalSample").disabled=!enabled;
 }
 
 function timeout(promise,ms,message){
@@ -405,6 +412,7 @@ function updateMode(){
  el("fundingBox").hidden=
   mode.value!=="funding";
 
+ el("withdrawalBox").hidden=mode.value!=="withdrawal";
  out.textContent="";
 
 }
@@ -418,6 +426,10 @@ sample.addEventListener("click",()=>{
  el("fundingId").value=
  "00000000-0000-0000-0000-000000000000";
 
+});
+
+el("withdrawalSample").addEventListener("click",()=>{
+ el("withdrawalId").value="00000000-0000-0000-0000-000000000000";
 });
 
 // تنفيذ الاختبار
@@ -477,7 +489,13 @@ async function executeTest(){
 
   }
 
-  // الحصول على جلسة المدير
+  if(selected==="withdrawal"){
+ const withdrawal_id=el("withdrawalId").value.trim().toLowerCase();
+ if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(withdrawal_id)) throw new Error("رقم طلب السحب غير صالح");
+ payload={withdrawal_id};
+ }
+
+ // الحصول على جلسة المدير
 
   const sessionResult=await timeout(
    db.auth.getSession(),
@@ -587,7 +605,9 @@ async function executeTest(){
     "success"
    );
 
-  }else if(!response.ok){
+  }else if(selected==="withdrawal" && response.status===404 && result.error==="Started withdrawal unavailable" && payload.withdrawal_id==="00000000-0000-0000-0000-000000000000"){
+ status("نجح رفض طلب السحب غير الموجود","success");
+ }else if(!response.ok){
 
    status(
     "لم ينجح الاختبار",
@@ -619,6 +639,9 @@ async function executeTest(){
     result.matching_test===true
      ?"success":"gold"
    );
+
+  }else if(selected==="withdrawal"){
+ status(result.matching_withdrawal===true?"تطابقت بيانات السحب؛ لم تعتمد الأموال":"لم تتأكد مطابقة السحب",result.matching_withdrawal===true?"success":"gold");
 
   // اختبار التمويل
 
