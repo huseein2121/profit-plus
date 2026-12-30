@@ -1,0 +1,1 @@
+V40 DEMO ONLY. Install separate SQL first. 10 existing images, seven unique per user/day; overlap across users possible. Existing wallet unchanged. Admin level RPC only; no admin UI yet. No cash funding or withdrawals enabled. Timer does not prove actual viewing. Test on staging first. Existing legacy activity rank remains separate.
