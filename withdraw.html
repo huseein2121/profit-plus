@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,232 +7,479 @@
 <title>PROFIT PLUS | مركز السحب</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="pp-theme.css?v=1">
 
 <style>
 *{box-sizing:border-box}
 
 body{
 background:#0b1018;
-color:white;
+color:#fff;
 font-family:Arial,sans-serif;
 margin:0;
-padding:16px;
-line-height:1.7
+padding:16px 16px 100px;
+line-height:1.8
 }
 
-.container{
+main{
 max-width:600px;
 margin:auto
 }
 
 .header{
 display:flex;
-align-items:center;
 justify-content:space-between;
-gap:10px;
-margin-bottom:20px
+align-items:center;
+gap:12px;
+margin-bottom:22px
 }
 
 .logo{
 color:#d4af37;
-font-size:24px;
+font-size:22px;
 font-weight:bold
 }
 
 .back{
 color:#d4af37;
+text-decoration:none;
 border:1px solid #66552b;
 border-radius:10px;
-padding:8px 14px;
-text-decoration:none;
-font-size:14px
+padding:8px 14px
 }
 
-.subtitle{
-text-align:center;
+h1{
 color:#d4af37;
-font-size:23px;
-font-weight:bold;
-margin:15px 0
+text-align:center;
+font-size:26px
+}
+
+h2{
+color:#d4af37;
+font-size:20px;
+margin:0 0 16px
 }
 
 .card{
 background:#171c26;
 border:1px solid #66552b;
 border-radius:18px;
-padding:18px;
-margin-bottom:16px
+padding:20px;
+margin:16px 0
 }
 
-.balance{text-align:center}
-
-.amount{
-font-size:38px;
-color:#d4af37;
-font-weight:bold;
-margin:12px 0
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:10px
-}
-
-.stat{
-background:#10141e;
-border:1px solid #303641;
-border-radius:12px;
-padding:14px 8px;
+.balance{
 text-align:center
 }
 
-.value{
-color:#d4af37;
-font-size:23px;
+.amount{
+font-size:40px;
 font-weight:bold;
-margin-top:8px;
-overflow-wrap:anywhere
+color:#d4af37;
+direction:ltr;
+margin:10px 0
 }
 
 .muted{
 color:#a5acb8;
-font-size:13px;
-line-height:1.8
-}
-
-.progress{
-height:10px;
-background:#303641;
-border-radius:20px;
-overflow:hidden;
-margin:12px 0
-}
-
-.progress-fill{
-height:100%;
-width:0%;
-background:linear-gradient(90deg,#b89027,#f0d478);
-transition:width .4s
-}
-
-label{
-display:block;
-margin:18px 0 8px;
 font-size:14px
-}
-
-input{
-width:100%;
-background:#0b1018;
-border:1px solid #66552b;
-border-radius:10px;
-color:white;
-padding:15px;
-font-size:16px;
-direction:ltr
-}
-
-button{
-width:100%;
-border:0;
-border-radius:12px;
-padding:15px;
-font-size:16px;
-font-weight:bold;
-cursor:pointer;
-background:linear-gradient(135deg,#f0d478,#b89027);
-color:#111;
-margin-top:15px
-}
-
-button:disabled{
-opacity:.45;
-cursor:not-allowed
-}
-
-.secondary{
-background:#10141e;
-color:#d4af37;
-border:1px solid #66552b
-}
-
-.notice{
-background:#252319;
-border:1px solid #665627;
-color:#e9cf78;
-border-radius:12px;
-padding:13px;
-font-size:13px;
-line-height:1.8;
-margin-bottom:16px
-}
-
-.status{
-text-align:center;
-font-size:14px;
-margin-top:12px
-}
-
-.record{
-background:#10141e;
-border:1px solid #303641;
-border-radius:14px;
-padding:14px;
-margin:12px 0;
-overflow-wrap:anywhere
 }
 
 .line{
 display:flex;
 justify-content:space-between;
 align-items:center;
-gap:10px;
-padding:10px 0;
+gap:12px;
+padding:13px 0;
 border-bottom:1px solid #303641
 }
 
-.summary{
-background:#10141e;
+.gold{
+color:#d4af37
+}
+
+.telegram{
+display:block;
+width:100%;
+background:linear-gradient(135deg,#f0d478,#b89027);
+color:#111;
+padding:17px 10px;
+border-radius:12px;
+text-decoration:none;
+font-size:17px;
+font-weight:bold;
+text-align:center;
+margin-top:20px
+}
+
+.telegram:hover{
+filter:brightness(1.1)
+}
+
+.username{
+text-align:center;
+color:#d4af37;
+direction:ltr;
+font-size:16px;
+margin:12px 0
+}
+
+.notice{
+background:#252319;
+border:1px solid #665627;
 border-radius:12px;
 padding:14px;
-margin-top:15px
+color:#e9cf78;
+font-size:13px;
+margin-top:16px
+}
+
+.record{
+background:#10141e;
+border:1px solid #303641;
+border-radius:12px;
+padding:14px;
+margin:10px 0
+}
+
+.record-top{
+display:flex;
+justify-content:space-between;
+gap:10px
 }
 
 .pending{color:#f0c65c}
-.approved{color:#70baff}
-.completed,.green{color:#40d990}
-.rejected,.red{color:#ff7777}
-.cancelled{color:#a5acb8}
+.processing,.approved{color:#70baff}
+.paid,.completed{color:#40d990}
+.rejected{color:#ff7777}
 
-.net{
-color:#40d990;
-font-size:28px;
-font-weight:bold
-}
-
-h2,h3{
-color:#d4af37;
-margin-top:0
-}
-
-.bottom-back{
-display:block;
+#message{
 text-align:center;
-color:#d4af37;
-border:1px solid #66552b;
-border-radius:12px;
-padding:15px;
-text-decoration:none;
-margin:20px 0
+color:#e9cf78;
+font-size:14px
 }
 
-[hidden]{display:none!important}
+.footer{
+text-align:center;
+color:#a5acb8;
+font-size:12px;
+margin:25px 0
+}
+
+[hidden]{
+display:none!important
+}
 </style>
-<style>main{max-width:760px;margin:auto;padding:16px}.pp-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.pp-head a{color:#d4af37}.pp-card{background:#171c26;border:1px solid #66552b;border-radius:18px;padding:18px;margin:14px 0;text-align:right}.pp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pp-card h2,.pp-card h3{color:#d4af37}.pp-card a,.pp-action{display:block;padding:12px;margin:8px 0;background:#d4af37;color:#111;border-radius:12px;text-decoration:none;text-align:center;font-weight:bold}.pp-card input,.pp-card textarea{width:100%;background:#0b1018;color:white;border:1px solid #66552b;border-radius:10px;padding:12px;font:inherit}.pp-card img{width:100%;height:180px;object-fit:cover;border-radius:12px}.pp-money{font-size:36px;font-weight:bold;color:#d4af37;direction:ltr}.pp-note{color:#a5acb8;font-size:14px;line-height:1.8}[hidden]{display:none!important}</style><link rel="stylesheet" href="pp-theme.css?v=1">
 </head>
 
-<body class="pp-has-nav"><main><header class="pp-head"><a href="dashboard.html">→ الرئيسية</a><strong style="color:#d4af37">PROFIT PLUS</strong></header><h1>💳 السحب</h1><p><a href="pp-v4.html">معاينة رسوم السحب والتواصل مع الإدارة</a></p><p id="message" role="status"></p><div id="content" hidden><section class="pp-card"><h2>الرصيد المتاح</h2><div id="balance" class="pp-money">—</div><p>المحجوز: <strong id="reserved">—</strong></p><p class="pp-note">السحب غير متاح حالياً. لا تدخل عنوان محفظتك أو ترسل أموالاً. أي إتاحة مستقبلية مرهونة بالتمويل والتحقق والمتطلبات اللازمة.</p></section><section class="pp-card"><h2>سجل طلبات السحب</h2><div id="rows"></div></section></div></main><script>const db=supabase.createClient("https://nrhmdcxcrextgderorqr.supabase.co","sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI");const $=id=>document.getElementById(id);const put=(id,v)=>{if($(id))$(id).textContent=v};const money=v=>v==null||!Number.isFinite(Number(v))?'—':'$'+Number(v).toFixed(2);const ok=r=>{if(r.error)throw r.error;return r.data};async function user(){const r=await db.auth.getUser();if(r.error)throw r.error;if(!r.data.user){location.replace('index.html');throw Error('Login required')}return r.data.user}async function admin(){await user();if(ok(await db.rpc('is_admin'))!==true)throw Error('Access denied')}async function wallet(){const w=ok(await db.rpc('pp_get_real_wallet'));if(!w?.[0])throw Error('Wallet missing');return w[0]}function el(tag,txt,cls){const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e}function fail(e){console.error(e);put('message','تعذر تحميل البيانات أو التحقق من الصلاحية. حاول مجدداً.');put('status','تعذر تحميل البيانات أو التحقق من الصلاحية. حاول مجدداً.')}
-async function load(){await user();$('content').hidden=false;const u=await user(),w=await wallet();put('balance',money(w.available_usd));put('reserved',money(w.reserved_usd));const rows=ok(await db.from('pp_real_withdrawals').select('amount_usd,status,created_at').eq('user_id',u.id).order('created_at',{ascending:false}));if(!rows.length)put('rows','لا توجد طلبات');for(const r of rows)$('rows').append(el('p',money(r.amount_usd)+' — '+({pending:'قيد المراجعة',paid:'مدفوع',completed:'مكتمل',rejected:'مرفوض',processing:'قيد المعالجة'}[r.status]||r.status)))}load().catch(fail);</script><nav class="pp-nav" aria-label="التنقل الرئيسي"><a href="dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11H3z"/><path d="M9 21v-7h6v7"/></svg><span>الرئيسية</span></a><a href="hub.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 9-9 9-9-9z"/><path d="m12 8 4 4-4 4-4-4z"/></svg><span>الشركات</span></a><a href="work-center.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>العمل</span></a><a href="wallet.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M21 10h-6v5h6"/></svg><span>المحفظة</span></a></nav>
+<body class="pp-has-nav">
+
+<main>
+
+<header class="header">
+<a class="back" href="dashboard.html">→ الرئيسية</a>
+<div class="logo">PROFIT PLUS</div>
+</header>
+
+<h1>💳 مركز سحب الأرباح</h1>
+
+<p id="message" role="status">
+جاري تحميل الحساب...
+</p>
+
+<div id="content" hidden>
+
+<section class="card balance">
+
+<h2>الرصيد المتاح</h2>
+
+<div id="balance" class="amount">—</div>
+
+<p class="muted">
+الرصيد المحجوز:
+<strong id="reserved">—</strong>
+</p>
+
+</section>
+
+<section class="card">
+
+<h2>💰 معلومات السحب</h2>
+
+<div class="line">
+<span>الحد الأدنى للسحب</span>
+<strong class="gold">$30.00</strong>
+</div>
+
+<div class="line">
+<span>طريقة التحويل</span>
+<strong>USDT</strong>
+</div>
+
+<div class="line">
+<span>شبكة التحويل</span>
+<strong>TRC20</strong>
+</div>
+
+<div class="line">
+<span>عمولة السحب الأساسية</span>
+<strong class="gold">15%</strong>
+</div>
+
+<div class="line">
+<span>معالجة الطلبات</span>
+<strong>يدوياً عبر الإدارة</strong>
+</div>
+
+<div class="notice">
+السحب المالي غير متاح حالياً.
+الأرصدة التجريبية لا تمثل أموالاً حقيقية
+ولا يمكن سحبها.
+يمكنك التواصل مع الإدارة للاستفسار
+عن موعد إتاحة السحب.
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>✈️ قسم السحوبات الرسمي</h2>
+
+<p class="muted">
+هذا القسم مخصص لأعضاء منصة PROFIT PLUS
+للتواصل والاستفسار عن سحب الأرباح
+ومتابعة الطلبات مع الإدارة.
+</p>
+
+<a class="telegram"
+href="https://t.me/ProfitPlus_Officia"
+target="_blank"
+rel="noopener noreferrer">
+✈️ التواصل مع قسم السحوبات
+</a>
+
+<p class="username">
+@ProfitPlus_Officia
+</p>
+
+<div class="notice">
+⚠️ تنبيه أمني:
+لا تشارك كلمة المرور أو رمز التحقق
+مع أي شخص.
+لا ترسل أموالاً أو تدفع رسوم تفعيل
+مسبقة مقابل سحب الأرباح.
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>📋 سجل طلبات السحب</h2>
+
+<div id="rows">
+جاري تحميل السجل...
+</div>
+
+</section>
+
+<div class="footer">
+PROFIT PLUS © 2026
+<br>
+جميع الحقوق محفوظة
+</div>
+
+</div>
+
+</main>
+
+<script>
+
+const db = supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+);
+
+const $ = id => document.getElementById(id);
+
+const money = value => {
+if(value == null || !Number.isFinite(Number(value))){
+return "—";
+}
+return "$" + Number(value).toFixed(2);
+};
+
+const statuses = {
+pending:"قيد المراجعة",
+approved:"تمت الموافقة",
+processing:"قيد المعالجة",
+paid:"تم الدفع",
+completed:"مكتمل",
+rejected:"مرفوض",
+cancelled:"ملغي"
+};
+
+function ok(result){
+if(result.error) throw result.error;
+return result.data;
+}
+
+async function load(){
+
+const auth = await db.auth.getUser();
+
+if(auth.error){
+throw auth.error;
+}
+
+if(!auth.data.user){
+location.replace("index.html");
+return;
+}
+
+const user = auth.data.user;
+
+$("content").hidden = false;
+$("message").textContent = "";
+
+try{
+
+const wallet = ok(
+await db.rpc("pp_get_real_wallet")
+);
+
+if(!wallet || !wallet[0]){
+throw Error("Wallet missing");
+}
+
+$("balance").textContent =
+money(wallet[0].available_usd);
+
+$("reserved").textContent =
+money(wallet[0].reserved_usd);
+
+}catch(error){
+
+console.error(error);
+
+$("message").textContent =
+"تعذر تحميل الرصيد حالياً.";
+
+}
+
+try{
+
+const rows = ok(
+await db.from("pp_real_withdrawals")
+.select("amount_usd,status,created_at")
+.eq("user_id",user.id)
+.order("created_at",{ascending:false})
+);
+
+$("rows").replaceChildren();
+
+if(!rows || rows.length === 0){
+
+$("rows").textContent =
+"لا توجد طلبات سحب سابقة.";
+
+return;
+
+}
+
+for(const row of rows){
+
+const card = document.createElement("div");
+card.className = "record";
+
+const top = document.createElement("div");
+top.className = "record-top";
+
+const amount = document.createElement("strong");
+amount.className = "gold";
+amount.textContent = money(row.amount_usd);
+
+const status = document.createElement("span");
+
+status.className =
+Object.prototype.hasOwnProperty.call(
+statuses,row.status
+) ? row.status : "muted";
+
+status.textContent =
+statuses[row.status] || "غير محدد";
+
+const date = document.createElement("div");
+date.className = "muted";
+
+date.textContent = new Date(
+row.created_at
+).toLocaleString("ar-IQ",{
+timeZone:"Asia/Baghdad"
+});
+
+top.append(amount,status);
+card.append(top,date);
+$("rows").append(card);
+
+}
+
+}catch(error){
+
+console.error(error);
+
+$("rows").textContent =
+"تعذر تحميل سجل السحوبات.";
+
+}
+
+}
+
+load().catch(error=>{
+
+console.error(error);
+
+$("message").textContent =
+"تعذر تحميل الحساب أو التحقق من تسجيل الدخول.";
+
+});
+
+</script>
+
+<nav class="pp-nav" aria-label="التنقل الرئيسي">
+
+<a href="dashboard.html">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M3 10 12 3l9 7v11H3z"/>
+<path d="M9 21v-7h6v7"/>
+</svg>
+<span>الرئيسية</span>
+</a>
+
+<a href="hub.html">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="m12 3 9 9-9 9-9-9z"/>
+<path d="m12 8 4 4-4 4-4-4z"/>
+</svg>
+<span>الشركات</span>
+</a>
+
+<a href="work-center.html">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<rect x="4" y="4" width="16" height="16" rx="2"/>
+<path d="M8 9h8M8 13h8M8 17h5"/>
+</svg>
+<span>العمل</span>
+</a>
+
+<a href="wallet.html" aria-current="page">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<rect x="3" y="5" width="18" height="15" rx="3"/>
+<path d="M21 10h-6v5h6"/>
+</svg>
+<span>المحفظة</span>
+</a>
+
+</nav>
+
 </body>
 </html>
