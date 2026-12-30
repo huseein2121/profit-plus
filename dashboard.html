@@ -1,2 +1,612 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PROFIT PLUS</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#0b1018;color:#fff;font:16px Arial;line-height:1.6;padding-bottom:90px}header,nav{background:#101620;padding:14px;text-align:center;border-bottom:1px solid #665627}header strong{color:#d4af37;font-size:26px}main{max-width:720px;margin:auto;padding:16px}section{background:linear-gradient(135deg,#211e17,#171c26);border:1px solid #665627;border-radius:20px;padding:20px;margin-bottom:14px}h2,p{margin:6px 0}small{color:#c6c8cf}a,button{color:#e9c85e}a{text-decoration:none}.balance{font-size:44px;color:#4ade80;font-weight:bold;direction:ltr;text-align:center}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid a,.contact,button{display:block;background:#171c26;border:1px solid #665627;border-radius:14px;padding:16px;text-align:center;font:inherit;color:#e9c85e}.grid span{display:block;font-size:28px}nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;gap:8px;font-size:13px}button{cursor:pointer} .center{text-align:center}</style></head><body><header><strong>♛ PROFIT PLUS</strong><br><small>منصة المهام والمكافآت</small></header><main><p id="status" role="status">جارٍ التحقق من الحساب...</p><div id="content" hidden><section><small>عضوية مجانية</small><h2 id="name">مرحباً بك</h2><p id="member"></p><strong id="vip"></strong></section><section class="center"><h2>رصيد المكافآت</h2><small>رصيد داخلي غير قابل للتحويل إلى أموال</small><div class="balance" id="balance">—</div><p>للاستعلام عن الحساب، يرجى التواصل مع المدير.</p><a class="contact" href="https://t.me/ProfitPlus_Officia" rel="noopener noreferrer">التواصل عبر التليجرام</a></section><section><h2>مهام اليوم</h2><p id="today">—</p><a href="vip-tasks.html">عرض المهام اليومية ←</a></section><div class="grid"><a href="vip-tasks.html"><span>▣</span>المهام اليومية</a><a href="vip-tasks.html#history"><span>★</span>المكافآت</a><a href="vip-tasks.html"><span>♛</span>مستوى VIP</a><a href="referral.html"><span>♧</span>الإحالات</a><a href="profile.html"><span>◎</span>حسابي</a><a href="notifications.html"><span>♢</span>الإشعارات</a><a id="admin" hidden href="admin.html">لوحة الإدارة</a><a id="balances" hidden href="admin-balances.html">إدارة الأرصدة</a></div><p><a href="terms.html">الشروط</a> · <a href="privacy.html">الخصوصية</a></p><button id="logout">تسجيل الخروج</button></div></main><nav id="nav" hidden><a href="dashboard.html">الرئيسية</a><a href="vip-tasks.html">المهام</a><a href="vip-tasks.html#history">المكافآت</a><a href="profile.html">حسابي</a></nav><script>
-const db=supabase.createClient('https://nrhmdcxcrextgderorqr.supabase.co','sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI');const $=x=>document.getElementById(x);const money=x=>'$'+Number(x).toFixed(2);async function load(){const u=await db.auth.getUser();if(u.error||!u.data.user){location.replace('index.html');return}const [a,b]=await Promise.all([db.rpc('pp_v6_my_status'),db.rpc('pp_my_approval_status')]);if(a.error||b.error)throw Error('تعذر التحقق من الحساب');if(a.data?.status!=='approved'||b.data?.status!=='approved'||b.data?.name_required!==false){location.replace('approval.html');return}const [p,r,v,ad]=await Promise.all([db.from('profiles').select('full_name,member_number').eq('id',u.data.user.id).single(),db.rpc('pp43_my_balance'),db.rpc('pp40_my_day'),db.rpc('is_admin')]);if(!p.error){$('name').textContent='مرحباً بك، '+(p.data.full_name||'');$('member').textContent='ID: '+p.data.member_number}if(!r.error&&r.data!==null&&Number.isFinite(Number(r.data)))$('balance').textContent=money(r.data);else $('balance').textContent='غير متاح';if(!v.error&&v.data){$('vip').textContent='VIP '+v.data.level;$('today').textContent='المهام المكتملة: '+v.data.tasks.filter(t=>t.done).length+' / '+v.data.tasks.length+' | مكافآت اليوم: '+money(v.data.today)}if(!ad.error&&ad.data===true){$('admin').hidden=false;$('balances').hidden=false}$('content').hidden=false;$('nav').hidden=false;$('status').textContent=''}$('logout').onclick=async()=>{await db.auth.signOut();location.replace('index.html')};load().catch(()=>{$('status').textContent='تعذر تحميل الحساب. أعد المحاولة.'});</script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROFIT PLUS</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--gold:#d4af37;--bg:#0b1018;--card:#171c26;--muted:#a5acb8}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,Tahoma,sans-serif;padding-bottom:95px;line-height:1.7}
+header{position:sticky;top:0;z-index:110;background:#101620;border-bottom:1px solid #51452a;padding:14px;display:flex;justify-content:space-between;align-items:center}
+.logo{color:var(--gold);font-size:22px;font-weight:bold;text-align:center}
+.logo small{display:block;color:var(--muted);font-size:10px}
+button{font:inherit;cursor:pointer;border:0}
+button:disabled{opacity:.5}
+.icon{position:relative;background:#202632;color:var(--gold);border:1px solid #665627;border-radius:12px;padding:10px;font-size:20px}
+#notificationCount{position:absolute;top:-5px;right:-5px;background:#dc2626;color:white;border-radius:15px;padding:2px 5px;font-size:11px}
+#overlay{position:fixed;inset:0;background:#000a;z-index:115}
+nav{position:fixed;inset:0 0 0 auto;z-index:120;width:min(88vw,380px);overflow:auto;background:var(--card);padding:16px}
+nav a,nav .menu-btn{display:block;width:100%;text-decoration:none;color:white;background:#202632;border-right:3px solid var(--gold);border-radius:12px;padding:14px;text-align:right;margin:7px 0;font-size:14px}
+.menu-title{color:var(--gold);font-size:13px;margin:22px 0 8px}
+main{max-width:900px;margin:auto;padding:16px}
+h2,h3{color:var(--gold);margin:0 0 10px}
+.card{background:var(--card);border:1px solid #303744;border-radius:20px;padding:18px;margin:15px 0}
+.hero,.wallet{background:linear-gradient(135deg,#30291b,#171c26);border-color:#665627}
+.badge{display:inline-block;color:#f0d478;background:#302b1c;border:1px solid #665627;border-radius:20px;padding:6px 12px;font-size:12px;margin-bottom:10px}
+.note{font-size:13px;color:var(--muted);line-height:1.8}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.stat{background:#101620;border:1px solid #303744;border-radius:15px;text-align:center;padding:14px 6px}
+.money{font-size:23px;font-weight:bold;color:#f0d478;direction:ltr;overflow-wrap:anywhere}
+.balance{font-size:40px;color:#f0d478;font-weight:bold;direction:ltr;text-align:right;overflow-wrap:anywhere}
+.green{color:#4ade80}
+.action{display:block;width:100%;background:#d4af37;color:#111;text-decoration:none;text-align:center;border-radius:12px;padding:13px;font-size:14px;font-weight:bold;margin-top:12px}
+.secondary{background:#202632;color:var(--gold);border:1px solid #665627}
+.notice{background:#302b1c;color:#e7c765;border:1px solid #665627;border-radius:12px;padding:12px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.service{background:var(--card);border:1px solid #303744;border-radius:14px;text-align:center;text-decoration:none;color:#e7c765;padding:16px 4px;font-size:12px}
+.service span{display:block;font-size:26px}
+progress{width:100%;accent-color:var(--gold)}
+#status{text-align:center;color:var(--muted);font-size:12px;min-height:20px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#131923;z-index:100;border-top:1px solid #51452a;display:flex;justify-content:space-around;padding:10px 2px}
+.bottom-nav a{flex:1;text-align:center;color:var(--muted);text-decoration:none;font-size:10px}
+.bottom-nav span{display:block;font-size:22px}
+.bottom-nav .active{color:var(--gold)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+dialog{width:calc(100% - 30px);max-width:500px;background:var(--card);color:white;border:1px solid #665627;border-radius:18px;padding:20px}
+dialog::backdrop{background:#000b}
+@media(min-width:750px){.grid{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:360px){.logo{font-size:18px}.balance{font-size:32px}.money{font-size:19px}}
+</style>
+ </style>
+
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="pwa.js" defer></script>
+
+<link rel="stylesheet" href="pp-theme.css?v=1">
+</head>
+<body class="pp-has-nav"><div style="padding:12px;text-align:center;background:#171c26"><a style="color:#e4c66b" href="live.html">المركز المالي V30.1 — PROFIT PLUS</a></div>
+</head>
+<body>
+
+<header>
+<button class="icon" id="menuBtn" aria-label="القائمة" aria-expanded="false">☰</button>
+<div class="logo">PROFIT PLUS<small>منصة المهام والمكافآت</small></div>
+<button class="icon" id="bellBtn" aria-label="الإشعارات">🔔
+<span id="notificationCount" hidden>0</span></button>
+</header>
+<div id="overlay" hidden></div>
+<nav id="menu" hidden>
+<button class="icon" id="closeMenu">✕</button>
+<div class="card">
+<strong id="menuName">مرحباً بك</strong>
+<div class="note">رقم العضوية: <span id="menuMember">—</span></div>
+<span class="badge">عضوية مجانية</span>
+</div>
+<div id="menuLinks"></div>
+<div id="adminSection" hidden></div>
+<button class="menu-btn" id="logoutBtn">🚪 تسجيل الخروج</button>
+</nav>
+
+<main>
+<section class="card hero">
+<span class="badge">المرحلة التجريبية</span>
+<span class="badge">عضوية مجانية</span>
+<h2 id="welcomeName">مرحباً بك 👋</h2>
+<div class="note">رقم العضوية: <strong id="memberNumber">—</strong></div>
+<button class="action secondary" id="refreshBtn">↻ تحديث بيانات الحساب</button>
+<p id="status" role="status">جاري التحقق من الحساب...</p>
+</section>
+
+<div id="accountContent" hidden><section class="card"><h3>مهام الصور — VIP</h3><p class="note">7 مهام يومياً • مكافآت تجريبية متغيرة غير قابلة للسحب</p><a class="action" href="vip-tasks.html">المهام وسجل المكافآت اليومية</a></section>
+<section class="card"><h3>📣 أرباح الإعلانات التجريبية</h3><div class="money" id="adsDemoTotal">—</div><p id="adsDemoCount" class="note">جاري تحميل المكافآت</p><a class="action secondary" href="ads-rewards.html">سجل أرباح الإعلانات</a><p class="note">رصيد تجريبي غير قابل للسحب.</p></section>
+<section class="card wallet">
+<h3>💳 محفظتي</h3>
+<div class="note">إجمالي رصيد المحفظة</div>
+<div class="balance" id="dashboardBalance">—</div>
+<div class="stats">
+<div class="stat"><div class="note">الرصيد المتاح</div><div class="money green" id="availableBalance">—</div></div>
+<div class="stat"><div class="note">الرصيد المحجوز</div><div class="money" id="reservedReal">—</div></div>
+</div>
+<div class="stat"><div class="note">مكافآت المهام المعتمدة</div><div class="money green" id="earnedReal">—</div></div>
+<p class="notice">المحفظة قيد الاختبار. لا تقبل المنصة الإيداعات والسحب الحقيقي متوقف. لا ترسل أي أموال.</p>
+<a class="action secondary" href="history.html">📜 سجل العمليات</a>
+</section>
+
+<section class="card">
+<h3>🏆 مستوى العضوية</h3>
+<p class="note">المستوى يعتمد على النشاط والمهام والحضور، دون دفع الأموال.</p>
+<div class="money" id="rank">—</div>
+<div id="totalScore">—</div>
+<progress id="scoreProgress" max="100" value="0" hidden aria-label="تقييم الأداء"></progress>
+<div class="stats">
+<div class="stat"><div class="note">أيام الحضور خلال 30 يوماً</div><div class="money" id="attendance">—</div></div>
+<div class="stat"><div class="note">أطول سلسلة حضور</div><div class="money" id="streak">—</div></div>
+</div>
+<a class="action secondary" href="performance.html">عرض تقييم الأداء</a>
+</section>
+
+<section class="card">
+<h3>💼 مركز العمل</h3>
+<p class="note">تابع المهام وفرص العمل المتاحة مجاناً.</p>
+<a class="action" href="work-center.html">دخول مركز العمل</a>
+<a class="action secondary" href="surveys.html">📊 الاستبيانات</a>
+<p class="note">تتوفر الاستبيانات بعد اعتماد الشركاء وإكمال الربط. لا توجد أرباح مضمونة.</p>
+</section>
+
+<h3>📈 نشاط حسابي</h3>
+<div id="activity" class="stats"></div>
+<h3>خدمات المنصة</h3>
+<div id="services" class="grid"></div>
+
+<section class="card">
+<h3>👥 ادعُ أصدقاءك</h3>
+<p class="note">شارك رابط التسجيل المجاني دون عمولات مالية.</p>
+<a class="action" href="referral.html">دعوة الأصدقاء</a>
+</section>
+</div>
+<p style="text-align:center;margin:16px 0"><a style="display:inline-block;color:#d4af37;background:#171c26;border:1px solid #665627;border-radius:12px;padding:12px;text-decoration:none" href="https://t.me/ProfitPlus_Officia" target="_blank" rel="noopener noreferrer">قناة PROFIT PLUS على تليجرام</a></p></main>
+
+<footer>
+PROFIT PLUS © 2026
+<button class="action secondary" data-panel="privacy">سياسة الخصوصية</button>
+<button class="action secondary" data-panel="terms">الشروط والأحكام</button>
+</footer>
+
+
+
+<dialog id="panel">
+<h3 id="panelTitle"></h3>
+<p id="panelContent"></p>
+<button class="action secondary" id="closePanel">إغلاق</button>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+let db=null,user=null,busy=false,leaving=false,approved=false,notifying=false;
+
+const groups=[
+["حسابي",[
+["🏠","الرئيسية","dashboard.html"],
+["👤","حسابي","profile.html"],
+["🔔","الإشعارات","notifications.html"],
+["📢","إعلانات الإدارة","announcements.html"],
+["🏆","مستوى العضوية","performance.html"]]],
+
+["مركز العمل",[
+["💼","مركز العمل","work-center.html"],
+["🌐","مركز الشركات HUB","hub.html"],
+["📊","الاستبيانات","surveys.html"],
+["📋","المهام اليومية","practice.html"],
+["📝","المهام العامة","tasks.html"],
+["🎯","المهام التدريبية","training.html"],
+["📢","الإعلانات","ads.html"],
+["📣","الحملات التجريبية","campaigns.html"],
+["💼","مركز المعلنين","advertiser-dashboard.html"],
+["📅","الحضور","daily.html"],
+["🎁","المكافآت","rewards.html"]]],
+
+["المحفظة والإحالات",[
+["📜","سجل العمليات","history.html"],
+["💳","حالة السحب","withdraw.html"],
+["👥","الإحالات","referral.html"]]],
+
+["المساعدة والأمان",[
+["🎧","الدعم الفني","support.html"],
+["◈","مركز V4 والمحادثات","pp-v4.html"],
+["🔒","الأمان","security.html"],
+["ℹ️","من نحن","about.html"],
+["🛡️","مركز الشفافية والثقة","transparency.html"]]]
+];
+
+const admins=[
+["⚙️","لوحة الإدارة","admin.html"],
+["👤","طلبات التسجيل","admin-registrations.html"],
+["🛡️","المراقبة","admin-monitor.html"],
+["🔒","مكافحة الاحتيال","admin-fraud.html"],
+["📊","التقارير","admin-reports.html"],
+["💰","الإيرادات","admin-revenue.html"],
+["🏢","الشركات","admin-providers.html"],
+["📣","إدارة الحملات","admin-campaigns.html"],
+["🔔","الإشعارات","admin-notifications.html"],
+["📝","إدارة المهام","admin-tasks.html"],
+["📢","إدارة الإعلانات","admin-announcements.html"],
+["📁","سجل الإيداعات السابق","admin-deposits.html"],
+["📤","السحوبات","admin-withdrawals.html"],
+["👥","الأعضاء","admin-members.html"],
+["🎧","الدعم","admin-support.html"],
+["📈","الأداء","admin-performance.html"]
+];
+
+function link(item,service=false){
+ const a=document.createElement("a");a.href=item[2];
+ if(service){a.className="service";const s=document.createElement("span");s.textContent=item[0];a.append(s,item[1])}
+ else{a.textContent=item[0]+" "+item[1];a.onclick=()=>menu(false)}
+ return a;
+}
+
+function addGroup(root,title,items){
+ const h=document.createElement("div");h.className="menu-title";h.textContent=title;root.append(h);
+ items.forEach(i=>root.append(link(i)));
+}
+
+function menu(open){
+ $("menu").hidden=!open;$("overlay").hidden=!open;$("menuBtn").setAttribute("aria-expanded",String(open));document.body.style.overflow=open?"hidden":"";
+}
+
+groups.forEach(([name,items])=>addGroup($("menuLinks"),name,items));
+
+const faq=document.createElement("button");
+faq.className="menu-btn";
+faq.dataset.panel="faq";
+faq.textContent="❓ الأسئلة الشائعة";
+$("menuLinks").append(faq);
+
+addGroup($("adminSection"),"إدارة المنصة",admins);
+
+groups.flatMap(g=>g[1]).filter(i=>!["dashboard.html","withdraw.html"].includes(i[2])).forEach(i=>$("services").append(link(i,true)));
+
+const cards=[
+["pendingTasks","قيد المراجعة"],
+["approvedTasks","المهام المعتمدة"],
+["availableTasks","المهام النشطة"],
+["rejectedTasks","المهام المرفوضة"],
+["referralCount","الأصدقاء المسجلون"],
+["unreadTotal","الإشعارات الجديدة"]
+];
+
+cards.forEach(([id,title])=>{
+ const box=document.createElement("div");box.className="stat";
+ const n=document.createElement("div");n.className="money";n.id=id;n.textContent="—";
+ const t=document.createElement("div");t.className="note";t.textContent=title;box.append(n,t);$("activity").append(box);
+});
+
+function put(id,v){$(id).textContent=v??"—"}
+
+function money(v){
+ if(v==null||v===""||!Number.isFinite(Number(v)))return "—";
+ return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",minimumFractionDigits:2,maximumFractionDigits:6}).format(Number(v));
+}
+
+function status(t,e=false){
+put("status",t);
+$("status").style.color=e?"#f87171":"#a5acb8"
+}
+
+function hide(){
+ user=null;approved=false;
+ $("accountContent").hidden=true;
+ $("adminSection").hidden=true;
+ $("notificationCount").hidden=true;
+ $("scoreProgress").hidden=true;
+ put("welcomeName","مرحباً بك 👋");
+ put("menuName","مرحباً بك");
+ put("memberNumber","—");
+ put("menuMember","—");
+}
+
+function go(page){
+leaving=true;
+hide();
+location.replace(page)
+}
+
+$("menuBtn").onclick=()=>menu($("menu").hidden);
+$("closeMenu").onclick=()=>menu(false);
+$("overlay").onclick=()=>menu(false);
+$("bellBtn").onclick=()=>location.href="notifications.html";
+
+function unread(v){
+ const n=Number(v);
+ if(v==null||!Number.isFinite(n)||n<0){
+put("unreadTotal","—");
+$("notificationCount").hidden=true;
+return
+}
+ put("unreadTotal",n);
+ put("notificationCount",n>99?"99+":n);
+ $("notificationCount").hidden=n===0;
+}
+
+async function rewards(uid){
+ let sum=0;
+ for(let i=0;!leaving;i+=500){
+  const {data,error}=await db.from("pp_real_task_completions").select("reward_snapshot").eq("user_id",uid).eq("status","approved").order("id").range(i,i+499);
+  if(error||!Array.isArray(data))throw error||Error("Invalid rewards");
+  for(const row of data){
+const n=Number(row.reward_snapshot);
+if(row.reward_snapshot==null||!Number.isFinite(n)||n<0)throw Error("Invalid amount");
+sum+=n
+}
+  if(data.length<500)return sum;
+ }
+ throw Error("Cancelled");
+}
+
+async function load(){
+
+ if(busy||leaving)return;
+
+ if(!db){
+status("تعذر الاتصال بالخادم.",true);
+return
+}
+
+ busy=true;
+ hide();
+ $("refreshBtn").disabled=true;
+ status("جاري التحقق من الحساب...");
+
+ try{
+
+  const auth=await db.auth.getUser();
+
+  if(leaving)return;
+
+  if(auth.error){
+if(auth.error.name==="AuthSessionMissingError"){
+go("index.html");return
+}
+throw auth.error
+}
+
+ if(!auth.data?.user){
+go("index.html");return
+}
+
+ user=auth.data.user;
+ const uid=user.id;
+
+ const v6approval=await db.rpc("pp_v6_my_status");
+ if(v6approval.error)throw v6approval.error;
+ if(v6approval.data?.status!=="approved"){go("approval.html");return;}
+ const approval=await db.rpc("pp_my_approval_status");
+
+ if(approval.error)throw approval.error;
+
+ if(leaving)return;
+
+ const a=approval.data;
+
+ if(!a||!["approved","pending","rejected"].includes(a.status)||typeof a.name_required!=="boolean")throw Error("Invalid approval");
+
+ if(a.status!=="approved"||a.name_required){
+go("approval.html");
+return
+}
+
+ approved=true;
+ db.rpc("pp_my_ads_rewards").then(({data,error})=>{
+ if(error||!data){put("adsDemoCount","تعذر تحميل مكافآت الإعلانات");return;}
+ put("adsDemoTotal","$"+Number(data.ads_demo_usd).toFixed(2));
+ put("adsDemoCount","المهام المعتمدة: "+data.completed_tasks);
+ }).catch(()=>put("adsDemoCount","تعذر تحميل مكافآت الإعلانات"));
+
+ const count=s=>db.from("pp_real_task_completions").select("id",{count:"exact",head:true}).eq("user_id",uid).eq("status",s);
+
+ const results=await Promise.allSettled([
+
+ db.from("profiles").select("full_name,member_number").eq("id",uid).single(),
+
+ db.rpc("pp_get_real_wallet"),
+
+ count("pending"),
+
+ count("approved"),
+
+ count("rejected"),
+
+ db.from("pp_real_tasks").select("id",{count:"exact",head:true}).eq("active",true),
+
+ db.rpc("get_referral_count"),
+
+ db.rpc("is_admin"),
+
+ rewards(uid),
+
+ db.rpc("pp_v6_member_activity"),
+
+ db.rpc("pp_unread_notifications")
+
+ ]);
+
+ if(leaving||user?.id!==uid)return;
+
+ const r=i=>results[i].status==="fulfilled"&&!results[i].value?.error?results[i].value:null;
+
+ const p=r(0)?.data;
+
+ const name=p?.full_name||a.full_name||"عضو PROFIT PLUS";
+
+ put("welcomeName","مرحباً بك، "+name+" 👋");
+
+ put("menuName",name);
+
+ put("memberNumber",p?.member_number);
+
+ put("menuMember",p?.member_number);
+
+ const wd=r(1)?.data;
+
+ const w=Array.isArray(wd)?wd[0]:wd;
+
+ put("dashboardBalance",money(w?.total_usd));
+
+ put("availableBalance",money(w?.available_usd));
+
+ put("reservedReal",money(w?.reserved_usd));
+
+ put("earnedReal",money(r(8)));
+
+ put("pendingTasks",r(2)?.count);
+
+ put("approvedTasks",r(3)?.count);
+
+ put("rejectedTasks",r(4)?.count);
+
+ put("availableTasks",r(5)?.count);
+
+ put("referralCount",r(6)?.data);
+
+ $("adminSection").hidden=r(7)?.data!==true;
+
+ const score=r(9)?.data;
+
+ const total=Number(score?.total_score);
+
+ const valid=score?.total_score!=null&&Number.isFinite(total)&&total>=0&&total<=100;
+
+ put("rank",valid?score.rank:null);
+
+ put("totalScore",valid?total+" / 100":null);
+
+ put("attendance",valid?score.attendance_days:null);
+
+ put("streak",valid?score.longest_streak:null);
+
+ $("scoreProgress").hidden=!valid;
+
+ if(valid)$("scoreProgress").value=total;
+
+ unread(r(10)?.data);
+
+ $("accountContent").hidden=false;
+
+ const failed=results.some(x=>x.status==="rejected"||!!x.value?.error)||!p||!w;
+
+ status(failed?"تعذر تحميل بعض البيانات. حاول التحديث.":"✓ تم تحديث بيانات الحساب بنجاح",failed);
+
+ }catch(e){
+
+console.error(e);
+
+hide();
+
+status("تعذر التحقق من الحساب. حاول التحديث.",true)
+
+ }finally{
+
+busy=false;
+
+if(!leaving)$("refreshBtn").disabled=false
+
+ }
+
+}
+
+$("refreshBtn").onclick=load;
+
+$("logoutBtn").onclick=async()=>{
+
+ if(!db||leaving)return;
+
+ leaving=true;
+
+ hide();
+
+ menu(false);
+
+ try{
+
+const {error}=await db.auth.signOut({scope:"local"});
+
+if(error)throw error;
+
+location.replace("index.html")
+
+ }catch(e){
+
+console.error(e);
+
+leaving=false;
+
+status("تعذر تسجيل الخروج.",true)
+
+ }
+
+};
+
+async function notifications(){
+
+ if(!db||!approved||!user||busy||leaving||notifying)return;
+
+ notifying=true;
+
+ const uid=user.id;
+
+ try{
+
+const {data,error}=await db.rpc("pp_unread_notifications");
+
+if(error)throw error;
+
+if(approved&&!leaving&&user?.id===uid)unread(data)
+
+ }catch(e){
+
+console.error(e);
+
+if(user?.id===uid)unread(null)
+
+ }finally{
+
+notifying=false
+
+ }
+
+}
+
+const info={
+
+ faq:["الأسئلة الشائعة","العضوية مجانية. المستوى حسب تقييم النشاط والمهام والحضور. لا توجد أرباح مضمونة. لا تقبل المنصة الإيداعات والسحب الحقيقي متوقف."],
+
+ privacy:["سياسة الخصوصية","تستخدم المنصة بيانات الحساب والنشاط لتشغيل الخدمات، وSupabase للمصادقة والبيانات، وGitHub Pages للاستضافة، وCloudflare للحماية، وResend لبريد الحساب. تواصل مع الدعم للاستفسار أو طلب تصحيح البيانات أو حذفها."],
+
+ terms:["الشروط والأحكام","العضوية مجانية. لا تقبل المنصة الإيداعات، والسحب الحقيقي متوقف. لا توجد عوائد مضمونة أو باقات مدفوعة. المكافآت تعتمد على المهام المؤهلة وتأكيد الشركاء عند تفعيلها."]
+
+};
+
+document.querySelectorAll("[data-panel]").forEach(b=>b.onclick=()=>{
+
+ menu(false);
+
+ const [t,c]=info[b.dataset.panel];
+
+ put("panelTitle",t);
+
+ put("panelContent",c);
+
+ $("panel").showModal();
+
+});
+
+$("closePanel").onclick=()=>$("panel").close();
+
+try{
+
+ db=window.supabase.createClient(
+
+ "https://nrhmdcxcrextgderorqr.supabase.co",
+
+ "sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+
+ );
+
+ load();
+
+ setInterval(()=>{
+
+if(!document.hidden)notifications()
+
+},30000);
+
+ window.addEventListener("pageshow",e=>{
+
+if(e.persisted)load()
+
+});
+
+}catch(e){
+
+console.error(e);
+
+status("تعذر الاتصال بالخادم.",true)
+
+}
+
+</script>
+<nav class="pp-nav" aria-label="التنقل الرئيسي"><a href="dashboard.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11H3z"/><path d="M9 21v-7h6v7"/></svg><span>الرئيسية</span></a><a href="hub.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 9-9 9-9-9z"/><path d="m12 8 4 4-4 4-4-4z"/></svg><span>الشركات</span></a><a href="work-center.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>العمل</span></a><a href="wallet.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M21 10h-6v5h6"/></svg><span>المحفظة</span></a></nav>
+</body>
+</html>

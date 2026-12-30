@@ -1,1 +1,294 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=vip-tasks.html"><title>PROFIT PLUS</title><a href="vip-tasks.html">العودة إلى المنصة</a></html>
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROFIT PLUS - المحفظة</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#0b1018;
+color:#fff;
+font-family:Arial,sans-serif;
+}
+header{
+padding:20px;
+background:#171c26;
+border-bottom:1px solid #d4af37;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+header strong{color:#d4af37;font-size:22px}
+a{color:#d4af37;text-decoration:none}
+main{max-width:700px;margin:auto;padding:18px}
+h2,h3{color:#d4af37}
+.balance{
+background:linear-gradient(135deg,#292519,#171c26);
+border:1px solid #d4af37;
+border-radius:24px;
+padding:30px 15px;
+text-align:center;
+margin-bottom:18px;
+}
+.amount{
+font-size:42px;
+font-weight:bold;
+color:#d4af37;
+margin:20px 0;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+}
+.card{
+background:#171c26;
+border:1px solid #303641;
+border-radius:18px;
+padding:22px 10px;
+text-align:center;
+}
+.value{
+color:#d4af37;
+font-size:24px;
+font-weight:bold;
+margin-bottom:12px;
+overflow-wrap:anywhere;
+}
+small{color:#aab0bb}
+.notice{
+background:#242116;
+color:#e3c66c;
+border:1px solid #685b30;
+border-radius:16px;
+padding:16px;
+margin:20px 0;
+line-height:1.8;
+}
+button{
+width:100%;
+padding:17px;
+border:0;
+border-radius:14px;
+font-size:17px;
+font-weight:bold;
+background:#d4af37;
+color:#111;
+margin-top:12px;
+}
+button:disabled{opacity:.55}
+.history{
+background:#171c26;
+border-radius:18px;
+padding:16px;
+margin-top:20px;
+}
+.transaction{
+display:flex;
+justify-content:space-between;
+gap:10px;
+padding:15px 0;
+border-bottom:1px solid #303641;
+}
+.transaction strong{color:#d4af37}
+#status{text-align:center;color:#b8bdc7;padding:15px}
+footer{text-align:center;color:#777;padding:25px}
+</style>
+<link rel="stylesheet" href="pp-theme.css?v=1">
+</head>
+<body class="pp-has-nav"><div style="padding:12px;text-align:center;background:#171c26"><a style="color:#e4c66b" href="live.html">المركز المالي V30.1 — PROFIT PLUS</a></div>
+
+<header>
+<strong>PROFIT PLUS</strong>
+<a href="dashboard.html">الرئيسية ↩</a>
+</header>
+
+<main>
+<h2>💳 محفظتي المالية</h2>
+
+<div class="balance">
+<small>إجمالي الرصيد المؤكد</small>
+<div class="amount" id="balance">—</div>
+<small>USD • الدولار الأمريكي</small>
+</div>
+
+<div class="grid">
+<div class="card">
+<div class="value" id="available">—</div>
+<small>الرصيد المتاح</small>
+</div>
+
+<div class="card">
+<div class="value" id="pending">—</div>
+<small>المكافآت قيد المراجعة</small>
+</div>
+
+<div class="card">
+<div class="value" id="reserved">—</div>
+<small>الرصيد المحجوز</small>
+</div>
+
+<div class="card">
+<div class="value">متوقف</div>
+<small>حالة السحب</small>
+</div>
+</div>
+
+<button disabled>💸 طلب سحب USDT</button>
+
+<div class="notice">
+🔒 المكافآت المالية تعتمد على الإيرادات المؤكدة من الشركاء.
+السحب غير مفعل حالياً لحين اكتمال الموافقات والاختبارات.
+</div>
+
+<div class="history">
+<h3>📋 سجل المعاملات المالية</h3>
+<div id="transactions">جاري التحميل...</div>
+</div>
+
+<div id="status" role="status"></div>
+</main>
+
+<footer>PROFIT PLUS © 2026</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" onerror="document.getElementById('status').textContent='تعذر تحميل مكتبة Supabase'"></script>
+
+<script>
+const client = supabase.createClient(
+"https://nrhmdcxcrextgderorqr.supabase.co",
+"sb_publishable_BnHKjiO5pOe2B994RRBBdg_Lg4GxoeI"
+);
+
+const el = id => document.getElementById(id);
+
+function money(value){
+return new Intl.NumberFormat("en-US",{
+style:"currency",
+currency:"USD",
+minimumFractionDigits:2,
+maximumFractionDigits:6
+}).format(Number(value));
+}
+
+async function loadWallet(){
+
+el("status").textContent="جاري التحقق من الحساب...";
+
+try{
+
+const {data:{user},error:authError}
+= await client.auth.getUser();
+
+if(authError || !user){
+location.replace("index.html");
+return;
+}
+
+const [wallet,revenue,transactions] =
+await Promise.all([
+
+client.from("pp_real_wallets")
+.select("balance_usd,reserved_usd")
+.eq("user_id",user.id)
+.maybeSingle(),
+
+client.from("pp_survey_revenue")
+.select("user_reward_usd")
+.eq("user_id",user.id)
+.eq("is_test",false)
+.in("status",["pending","approved"]),
+
+client.from("pp_real_transactions")
+.select("transaction_type,amount_usd,created_at")
+.eq("user_id",user.id)
+.order("created_at",{ascending:false})
+.limit(30)
+
+]);
+
+if(wallet.error || revenue.error || transactions.error){
+throw new Error("Unable to load wallet");
+}
+
+const balance=Number(wallet.data?.balance_usd ?? 0);
+const reserved=Number(wallet.data?.reserved_usd ?? 0);
+
+const pending=(revenue.data || []).reduce(
+(sum,item)=>sum+Number(item.user_reward_usd || 0),0
+);
+
+el("balance").textContent=money(balance+reserved);
+el("available").textContent=money(balance);
+el("reserved").textContent=money(reserved);
+el("pending").textContent=money(pending);
+
+const list=el("transactions");
+list.replaceChildren();
+
+const labels={
+task_reward:"مكافأة مهمة",
+survey_reward:"مكافأة استبيان",
+withdrawal:"عملية سحب",
+refund:"استرداد",
+survey_reversal:"إلغاء مكافأة"
+};
+
+if(!transactions.data?.length){
+list.textContent="لا توجد معاملات مالية بعد";
+}else{
+
+for(const item of transactions.data){
+
+const row=document.createElement("div");
+row.className="transaction";
+
+const info=document.createElement("div");
+const name=document.createElement("div");
+
+name.textContent=labels[item.transaction_type]
+|| "معاملة مالية";
+
+const date=document.createElement("small");
+date.textContent=item.created_at
+? new Date(item.created_at).toLocaleString("ar-IQ")
+: "";
+
+info.append(name,date);
+
+const amount=document.createElement("strong");
+
+const debit=["withdrawal","survey_reversal"]
+.includes(item.transaction_type);
+
+amount.textContent=(debit?"-":"+")+
+money(Math.abs(Number(item.amount_usd)));
+
+row.append(info,amount);
+list.appendChild(row);
+
+}
+
+}
+
+el("status").textContent="✓ تم تحديث بيانات المحفظة";
+
+}catch(error){
+
+["balance","available","reserved","pending"]
+.forEach(id=>el(id).textContent="—");
+
+el("transactions").textContent="تعذر تحميل المعاملات";
+el("status").textContent="تعذر الاتصال بالبيانات. حاول تحديث الصفحة.";
+
+}
+
+}
+
+loadWallet();
+</script>
+<nav class="pp-nav" aria-label="التنقل الرئيسي"><a href="dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11H3z"/><path d="M9 21v-7h6v7"/></svg><span>الرئيسية</span></a><a href="hub.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 9-9 9-9-9z"/><path d="m12 8 4 4-4 4-4-4z"/></svg><span>الشركات</span></a><a href="work-center.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>العمل</span></a><a href="wallet.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M21 10h-6v5h6"/></svg><span>المحفظة</span></a></nav>
+</body>
+</html>
