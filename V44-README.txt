@@ -1,0 +1,1 @@
+V44: simplified dashboard using existing V43 balance and V40 tasks. Legacy payment routes replaced by redirects. No SQL or database changes. Other legacy administrative screens and scripts retained; not a complete removal of all historical payment code or terminology. Test login, approval, balance, tasks, admin and profile before release.
