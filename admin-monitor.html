@@ -212,7 +212,7 @@ grid-template-columns:repeat(4,minmax(0,1fr));
 <div class="grid" id="finance"></div>
 
 <div class="notice">
-الإيرادات المسواة تستبعد البيانات التجريبية.
+الإيرادات المسواة تستبعد بيانات المحاكاة.
 حصة المنصة ليست صافي الربح المحاسبي.
 الصفحة للمراقبة فقط ولا تنفذ معاملات مالية.
 </div>
@@ -370,7 +370,7 @@ const checks=[
 ["حماية الجداول RLS",data.rls_protected===true],
 ["فحص قيم الأرصدة",data.wallet_safe===true],
 ["عدم تكرار مراجع المعاملات",data.duplicate_transactions!=null&&Number(data.duplicate_transactions)===0],
-["عدم تسوية الإيرادات التجريبية",data.settled_test_revenue!=null&&Number(data.settled_test_revenue)===0],
+["استبعاد إيرادات المحاكاة من التسوية",data.settled_test_revenue!=null&&Number(data.settled_test_revenue)===0],
 ["مشغلات الإشعارات الخمسة",Number(data.notification_triggers)===5],
 ["وجود قفل تفعيل الشركات",data.provider_lock===true]
 ];
